@@ -338,6 +338,7 @@ footer b{color:#fff}
 .spbox .tabs{margin-bottom:12px}
 .sprow.me{background:rgba(255,138,31,.13);margin:0 -10px;padding:6px 10px}
 .sprow .tag{font:400 10px 'Bungee',sans-serif;background:#ff8a1f;color:#141a42;padding:2px 6px;margin-left:8px;vertical-align:2px}
+.spgap{text-align:center;color:var(--mute);letter-spacing:4px;padding:2px 0}
 .sprow{display:grid;grid-template-columns:52px 40px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .sprow:first-child{border:0}
 .sprow .v{font:400 22px 'Anton',sans-serif;text-align:right}
@@ -372,6 +373,38 @@ footer b{color:#fff}
 .pc .bs b{text-align:right;font-family:'Anton',sans-serif;font-weight:400;font-size:15px}
 .pc .bs .track{height:9px;margin:0;background:#2a2a2a}
 .pc .abil{font-size:14px;color:#ddd;margin-top:8px}
+
+
+/* ===== navegação ===== */
+html{scroll-padding-top:74px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:400 15px 'Bungee',sans-serif;padding:12px 16px;min-height:48px;background:#fff;color:#000;transform:skewX(-8deg);box-shadow:5px 5px 0 #000}
+.cta a:first-child{background:#000;color:#fff;box-shadow:5px 5px 0 #fff}
+.cta a span{display:inline-block;transform:skewX(8deg)}
+.cta a:hover{background:#ffd23f;color:#000}
+.cta a:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+nav{position:sticky}
+.navrow{display:flex;align-items:center}
+.navrow #rail{flex:1;min-width:0}
+.mbtn{flex:none;margin-left:max(12px,calc((100vw - 1180px)/2));display:flex;align-items:center;gap:7px;border:0;background:var(--ink);color:var(--bg);font:400 13px 'Bungee',sans-serif;padding:0 13px;min-height:40px;cursor:pointer;transform:skewX(-8deg)}
+.mbtn i{font-style:normal;transform:skewX(8deg);display:inline-block}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:#d7000f;transition:width .1s linear}
+.msheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:none}
+.msheet.on{display:block}
+.mpanel{position:absolute;left:0;top:0;bottom:0;width:min(360px,88vw);background:#0d0d10;color:#fff;overflow-y:auto;padding:20px 20px 30px;box-shadow:8px 0 0 #d7000f}
+.mpanel .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mpanel .mh b{font:400 22px 'Anton',sans-serif;letter-spacing:.02em}
+.mpanel .mx{border:0;background:#fff;color:#000;font:700 22px/1 sans-serif;width:44px;height:44px;cursor:pointer}
+.mpanel h4{font:400 12px 'Bungee',sans-serif;color:#000;background:#d7000f;color:#fff;display:inline-block;padding:3px 9px;margin:18px 0 6px;transform:skewX(-8deg)}
+.mpanel a{display:flex;justify-content:space-between;align-items:center;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 4px;border-bottom:1px solid #26262c;min-height:46px}
+.mpanel a small{color:#9a9aa5;font-weight:500;font-size:13px}
+.mpanel a:hover,.mpanel a.on{color:#ff5a66}
+.slink{margin-left:10px;vertical-align:middle;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 12px Rubik,sans-serif;padding:5px 10px;border-radius:99px;cursor:pointer;min-height:30px}
+.slink:hover{color:var(--ink);border-color:var(--ink)}
+.xtra{display:none!important}
+.morebtn{display:flex;justify-content:center;margin-top:14px}
+.morebtn button{border:2px solid var(--ink);background:transparent;color:var(--ink);font:400 14px 'Bungee',sans-serif;padding:10px 18px;min-height:46px;cursor:pointer;transform:skewX(-8deg)}
+.morebtn button:hover{background:var(--ink);color:var(--sbg,#000)}
 
 /* Persona 3 Reload: azul-marinho e ciano */
 .p3r{--sbg:#0a1638;--card:#10224f;--card2:#152b60;--ink:#eaf6ff;--mute:#9fc0e4;--line:rgba(0,183,255,.28);--red:#00b7ff;--red2:rgba(0,183,255,.14);--hink:#fff;--hmute:#9fc0e4;--kbg:#00b7ff;--kfg:#06112c;--ksh:#fff}
@@ -443,8 +476,8 @@ footer{margin-top:0!important;background:#000}
 .champ .orb{--s:clamp(42px,6.6vw,58px)}.champ.big .orb{--s:clamp(46px,7.6vw,66px)}
 @media(max-width:520px){.six .orb{--s:52px}.tier .orb{--s:50px}}
 
-.totop{position:fixed;right:16px;bottom:18px;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:60px;height:60px;border:0;background:#d7000f;color:#fff;font:400 18px/1 'Anton',sans-serif;cursor:pointer;clip-path:polygon(8% 0,100% 6%,92% 100%,0 92%);filter:drop-shadow(4px 4px 0 #000);opacity:0;transform:translateY(20px) rotate(-4deg);pointer-events:none;transition:opacity .2s,transform .2s}
-.totop span{font:400 12px 'Bungee',sans-serif;margin-top:2px}
+.totop{position:fixed;right:10px;bottom:12px;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:46px;height:46px;opacity:.9;border:0;background:#d7000f;color:#fff;font:400 14px/1 'Anton',sans-serif;cursor:pointer;clip-path:polygon(8% 0,100% 6%,92% 100%,0 92%);filter:drop-shadow(4px 4px 0 #000);opacity:0;transform:translateY(20px) rotate(-4deg);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop span{font:400 9px 'Bungee',sans-serif;margin-top:1px}
 .totop.on{opacity:1;transform:translateY(0) rotate(-4deg);pointer-events:auto}
 .totop:hover{background:#111}
 .totop:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -488,14 +521,16 @@ footer{margin-top:0!important;background:#000}
 <p class="sub" id="sub"></p>
 <div class="stats" id="stats"></div>
 <span class="date" id="date"></span>
+<div class="cta"><a href="#tiers"><span>Ver o meta</span></a><a href="#teamids"><span>Pegar um time</span></a><a href="#testador"><span>Testar meu time</span></a></div>
 </div>
 <div class="champs" id="champs" aria-label="Campeões dos maiores torneios"></div>
 </div>
 </header>
 
-<nav aria-label="Seções"><div class="wrap" id="rail">
+<nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><div class="wrap" id="rail">
 <a href="#resumo">Resumo</a><a href="#mudou">O que mudou</a><a href="#md">M-D</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#teamids">Team IDs</a><a href="#testador">Testador</a><a href="#estilos">Arquétipos</a><a href="#agenda">Agenda</a><a href="#brasil">Brasil</a><a href="#fontes">Fontes</a>
-</div></nav>
+</div></div><div class="prog" id="prog"></div></nav>
+<div class="msheet" id="msheet"><div class="mpanel" role="dialog" aria-modal="true" aria-label="Menu do site" id="mpanel"></div></div>
 
 <main>
 <section class="band th p3r" id="resumo"><div class="wrap">
@@ -907,14 +942,15 @@ $('chgrid').innerHTML=box('Subiram','▲','#3ee08f',up,'Ninguém subiu muito.')+
 /* ===== velocidade (precisa do DEX) ===== */
 let MYTEAM=[];
 const SPMONS=()=>{const set=new Set(MYTEAM);all.forEach(t=>t[4].forEach(m=>set.add(m)));DATA.md.news.forEach(n=>set.add(n[0]));return [...set].filter(m=>{const d=dexOf(m);return d&&d[1]})};
-let spf='all';
+let spf='all',spAll=false;
 const drawSpeed=()=>{if(!DEX){$('speed').innerHTML='<p style="color:var(--mute);margin:0">Carregando os status…</p>';return}
 let L=SPMONS().map(m=>({m,v:dexOf(m)[1][5],me:MYTEAM.includes(m)}));if(spf==='mega')L=L.filter(x=>/^Mega /.test(x.m)||x.me);
 L.sort((a,b)=>spf==='tr'?a.v-b.v:b.v-a.v);
 const grp=v=>v>=120?'Muito rápidos (120+)':v>=100?'Rápidos (100–119)':v>=80?'Médios (80–99)':v>=60?'Lentos (60–79)':'Bem lentos (menos de 60)';
-let last='',h='';L.forEach(x=>{const g=grp(x.v);if(g!==last){h+=`<span class="spgrp">${g}</span>`;last=g}h+=`<div class="sprow${x.me?' me':''}"><div class="v">${x.v}</div>${orbOnly(x.m)}<div><div class="nm">${link(x.m)}${x.me?'<span class="tag">seu time</span>':''}</div><div class="track"><div class="fill" style="width:${Math.min(100,x.v/160*100)}%;background:${x.me?'#ff8a1f':'#6f78c4'}"></div></div></div></div>`});
-$('speed').innerHTML=h;};
-$('spnote').textContent='Velocidade base dos Pokémon do top 8 e dos novos da M-D. Depois de analisar, os Pokémon do seu time aparecem em laranja no meio deles, pra você ver quem passa na frente de quem. Quem tem mais age primeiro, a não ser que tenha Trick Room (inverte a ordem) ou Tailwind (dobra a velocidade do seu lado). A velocidade final ainda depende dos pontos de status de cada set.';
+let keep=null;if(!spAll){keep=new Set();if(MYTEAM.length){L.forEach((x,i)=>{if(x.me)for(let k=i-2;k<=i+2;k++)keep.add(k)})}else{for(let k=0;k<10;k++)keep.add(k)}}
+let last='',h='',prevI=-2;L.forEach((x,i)=>{if(keep&&!keep.has(i))return;if(keep&&prevI>=0&&i>prevI+1)h+='<div class="spgap">⋯</div>';prevI=i;const g=grp(x.v);if(g!==last){h+=`<span class="spgrp">${g}</span>`;last=g}h+=`<div class="sprow${x.me?' me':''}"><div class="v">${x.v}</div>${orbOnly(x.m)}<div><div class="nm">${link(x.m)}${x.me?'<span class="tag">seu time</span>':''}</div><div class="track"><div class="fill" style="width:${Math.min(100,x.v/160*100)}%;background:${x.me?'#ff8a1f':'#6f78c4'}"></div></div></div></div>`});
+$('speed').innerHTML=h+(keep?`<div class="morebtn"><button type="button" id="spmore">Ver a lista completa (${L.length})</button></div>`:`<div class="morebtn"><button type="button" id="spmore">Mostrar só ${MYTEAM.length?'perto do seu time':'os mais rápidos'}</button></div>`);$('spmore').onclick=()=>{spAll=!spAll;drawSpeed()};};
+$('spnote').textContent='Velocidade base dos Pokémon do top 8 e dos novos da M-D. Depois de analisar, os Pokémon do seu time aparecem em laranja, junto com quem tá logo acima e logo abaixo deles na velocidade. Quem tem mais age primeiro, a não ser que tenha Trick Room (inverte a ordem) ou Tailwind (dobra a velocidade do seu lado). A velocidade final ainda depende dos pontos de status de cada set.';
 $('sptabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;spf=b.dataset.f;$('sptabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawSpeed()});
 
 /* ===== testador de time ===== */
@@ -974,6 +1010,29 @@ drawSpeed();
 
 /* trilho ativo */
 const links=[...document.querySelectorAll('#rail a')];
+/* ===== navegação: menu, progresso, links de seção, ver mais ===== */
+const GROUPS=[['Meta',[['resumo','Resumo','5 pontos pra entender tudo'],['mudou','O que mudou','quem subiu e quem caiu'],['tiers','Tier list',''],['uso','Uso',''],['megas','Megas',''],['ameaca','Ameaça da vez','']]],
+['Torneios',[['torneios','Top 8','times de cada torneio'],['brasil','VGC no Brasil','os brasileiros e onde jogar']]],
+['Jogar',[['teamids','Team IDs','times prontos pra copiar'],['testador','Testador','seu time contra o meta'],['estilos','Arquétipos','como vencer cada um']]],
+['Novidades',[['md','M-D','a regulation nova'],['agenda','Agenda','próximos torneios'],['fontes','Fontes','']]]];
+$('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div>`+GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
+let mLast=null;
+const mOpen=()=>{mLast=document.activeElement;$('msheet').classList.add('on');document.body.style.overflow='hidden';const cur=links.find(a=>a.classList.contains('on'));$('mpanel').querySelectorAll('a').forEach(a=>a.classList.toggle('on',cur&&a.getAttribute('href')===cur.getAttribute('href')));$('mx').focus()};
+const mClose=()=>{$('msheet').classList.remove('on');document.body.style.overflow='';mLast&&mLast.focus&&mLast.focus()};
+$('mbtn').addEventListener('click',mOpen);
+$('msheet').addEventListener('click',e=>{const a=e.target.closest('#mpanel a');if(a){e.preventDefault();mClose();const t=document.querySelector(a.getAttribute('href'));if(t){t.scrollIntoView();history.replaceState(null,'',a.getAttribute('href'))}return}if(e.target.id==='msheet'||e.target.id==='mx')mClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('msheet').classList.contains('on'))mClose()});
+const prog=$('prog');const onProg=()=>{const h=document.documentElement;prog.style.width=Math.min(100,h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'};window.addEventListener('scroll',onProg,{passive:true});onProg();
+document.querySelectorAll('main section[id] h2').forEach(h=>{const id=h.closest('section').id;const b=document.createElement('button');b.type='button';b.className='slink';b.textContent='Copiar link';b.setAttribute('aria-label','Copiar link desta seção');
+b.addEventListener('click',async()=>{const url=location.origin+location.pathname+'#'+id;let ok=false;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:h.textContent,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+try{await navigator.clipboard.writeText(url);ok=true}catch(e){prompt('Copia o link:',url)}if(ok){b.textContent='Link copiado';setTimeout(()=>b.textContent='Copiar link',1800)}});h.appendChild(b)});
+const clamp=(id,n,label)=>{const box=$(id);if(!box)return;const kids=[...box.children];const old=box.nextElementSibling;if(old&&old.classList.contains('morebtn'))old.remove();if(kids.length<=n)return;kids.slice(n).forEach(k=>k.classList.add('xtra'));const w=document.createElement('div');w.className='morebtn';w.innerHTML=`<button type="button" aria-expanded="false">${label} (${kids.length})</button>`;box.after(w);
+w.firstChild.addEventListener('click',()=>{const open=w.firstChild.getAttribute('aria-expanded')==='true';kids.slice(n).forEach(k=>k.classList.toggle('xtra',open));w.firstChild.setAttribute('aria-expanded',!open);w.firstChild.textContent=open?`${label} (${kids.length})`:'Mostrar menos';if(open)box.scrollIntoView({block:'start'})})};
+clamp('play',4,'Ver todos os Team IDs');clamp('watch',2,'Ver todos');clamp('brteams',4,'Ver todos os brasileiros');
+const clampTeams=()=>{if($('q').value.trim()){const o=$('teams').nextElementSibling;if(o&&o.classList.contains('morebtn'))o.remove();return}clamp('teams',4,'Ver o top 8 completo')};
+clampTeams();$('q').addEventListener('input',clampTeams);$('etabs').addEventListener('click',()=>setTimeout(clampTeams));
+
+
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const on=links.find(a=>a.classList.contains('on'));if(on){const r=$('rail');r.scrollTo({left:on.offsetLeft-r.clientWidth/2+on.clientWidth/2,behavior:'smooth'})}}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
 }
