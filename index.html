@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório de Meta VGC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: esports desk coverage, short punchy lines, built to scan (reader has ADHD, often on a phone)
+   IDEA: a tournament broadcast scouting report, the kind a caster keeps on the desk
+   PICTURE: the three major champions as type-coloured emblem teams on a dark stage
+   COLOUR and TYPE: charcoal stage + Poké red + the 18 type colours; Rubik heavy, Inter body
+   LAYOUT: full-width bands, one strong column up to 1120px, tabs for events, sticky rail with active state */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3ef,#0f0f12);--card:light-dark(#ffffff,#1b1b20);--card2:light-dark(#f8f7f4,#232329);--ink:light-dark(#17171b,#f2f1ec);
+--mute:light-dark(#5b5b66,#a5a4af);--line:light-dark(#e3e1db,#2b2b32);--red:#e3350d;--red2:light-dark(#fde5de,#3a1a13);--good:#1f9d55;--bad:#d63b2f;
+--stage:#131317;--stage2:#1d1d24;--stage3:#272730}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Rubik,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,5vw,44px);font-weight:900}
+h3{font-size:20px;font-weight:800}
+p{margin:.45em 0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(40px,6vw,84px) 0 0}
+.band:last-of-type{padding-bottom:clamp(40px,6vw,84px)}
+.kick{font:700 15px Rubik,sans-serif;color:var(--red);margin-bottom:8px}
+.lead{color:var(--mute);max-width:64ch;margin:8px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,24px)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* HERO */
+.hero{background:var(--stage);color:#f3f2ee;position:relative;overflow:hidden;padding:clamp(34px,5vw,72px) 0}
+.hero::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-200px;border-radius:50%;background:radial-gradient(closest-side,rgba(227,53,13,.32),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font:800 16px Rubik,sans-serif;margin-bottom:22px}
+.ball{width:28px;height:28px;border-radius:50%;background:linear-gradient(var(--red) 0 45%,#131317 45% 55%,#f3f2ee 55%);position:relative;box-shadow:0 0 0 3px #131317,0 0 0 4px #3a3a44;flex:none}
+.ball::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#f3f2ee;box-shadow:0 0 0 3px #131317}
+.hero h1{font-size:clamp(38px,6.6vw,68px);font-weight:900}
+.hero h1 span{color:var(--red)}
+.hero .sub{color:#c8c7cf;font-size:18px;max-width:46ch;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+.stat{background:var(--stage2);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font:900 clamp(26px,4vw,36px) Rubik,sans-serif;color:#fff;white-space:nowrap}
+.stat span{color:#b4b3bd;font-size:14.5px;line-height:1.35;display:block}
+.date{display:inline-block;margin-top:18px;font-size:13.5px;color:#b4b3bd;border:1px solid #34343d;border-radius:99px;padding:5px 12px}
+.champs{display:grid;gap:10px}
+.champ{background:var(--stage2);border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.champ.big{background:var(--stage3);outline:2px solid var(--red)}
+.champ .ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.champ .ch b{font:800 17px Rubik,sans-serif;color:#fff}
+.champ .ch span{font-size:13.5px;color:#b4b3bd}
+.champ .row6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.champ .tok a{font-size:11.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.champ .orb{--s:clamp(38px,6vw,52px)}
+.champ.big .orb{--s:clamp(42px,7vw,60px)}
+
+/* EMBLEM */
+.tok{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:1.2;text-align:center}
+.orb{--a:#999;--b:#999;width:var(--s,60px);height:var(--s,60px);border-radius:50%;position:relative;flex:none;
+background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),0 5px 12px rgba(0,0,0,.22);display:grid;place-items:center}
+.orb::before{content:"";position:absolute;inset:15%;border-radius:50%;background:rgba(255,255,255,.17)}
+.orb em{position:relative;font:900 calc(var(--s,60px)*.34) Rubik,sans-serif;font-style:normal;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.orb.mega{outline:3px solid var(--red);outline-offset:2px}
+.orb.mega::after{content:"M";position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font:900 11px/20px Rubik,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--card)}
+.hero .orb.mega::after{box-shadow:0 0 0 2px var(--stage2)}
+.hero .champ.big .orb.mega::after{box-shadow:0 0 0 2px var(--stage3)}
+.dx{text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--red);text-underline-offset:3px}
+.dx:hover{color:var(--red)}
+.hero .dx{color:#f3f2ee}
+
+/* RAIL */
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:9px 14px;border-radius:99px;min-height:42px;display:flex;align-items:center;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+nav a.on{background:var(--red);color:#fff}
+
+/* TLDR */
+.tl{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.tl .n{width:44px;height:44px;border-radius:14px;background:var(--red);color:#fff;font:900 20px Rubik,sans-serif;display:grid;place-items:center}
+.tl b{font:800 18px/1.2 Rubik,sans-serif;display:block}
+.tl span{color:var(--mute);font-size:15.5px}
+
+/* TIERS */
+.tier{display:grid;grid-template-columns:64px minmax(0,1fr);border-top:1px solid var(--line)}
+.tier:first-child{border:0}
+.tier .tg{display:grid;place-items:center;font:900 30px Rubik,sans-serif;color:#fff;border-radius:16px;margin:10px 0}
+.tier .tm{display:flex;flex-wrap:wrap;gap:14px 12px;padding:14px 0 14px 16px;align-items:flex-start}
+.tier .tok{width:72px}
+.tier .orb{--s:52px}
+.cnt{font-size:12px;color:var(--mute);font-weight:500}
+
+/* TABS */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* USAGE */
+.urow{display:grid;grid-template-columns:24px 40px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.urow:last-child{border:0}
+.urow .rk{font:800 15px Rubik,sans-serif;color:var(--mute);text-align:right}
+.urow .orb{--s:40px}
+.urow .orb::after{display:none}
+.nm{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:16px}
+.nm em{font-style:normal;color:var(--mute);font-weight:600;white-space:nowrap}
+.track{height:10px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}
+.fill{height:100%;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.more{margin-top:12px;width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:15px;cursor:pointer}
+.trow{display:grid;grid-template-columns:40px minmax(0,1fr) 70px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border:0}
+.trow .orb{--s:40px}.trow .orb::after{display:none}
+.trow .d{font:800 17px Rubik,sans-serif;text-align:right;white-space:nowrap}
+.up{color:var(--good)}.down{color:var(--bad)}
+.trow small{display:block;color:var(--mute);font-size:13.5px}
+
+/* MEGAS */
+.megas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mg{background:var(--card2);border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px}
+.mg .orb{--s:44px}
+.mg b{font:900 22px Rubik,sans-serif;display:block;line-height:1}
+.mg span{font-size:13.5px;line-height:1.25;display:block}
+
+/* SPOTLIGHT */
+.spot{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.spot .hd{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.spot .hd .orb{--s:84px}
+.bst{display:grid;gap:8px;margin-top:6px}
+.bs{display:grid;grid-template-columns:72px 40px minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px}
+.bs b{text-align:right;font-family:Rubik,sans-serif}
+.bs .track{margin:0;height:12px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{font-size:14px;padding:5px 11px;border-radius:99px;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
+.lbl{font:800 14px Rubik,sans-serif;color:var(--mute);margin:16px 0 4px}
+ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0}
+@media(max-width:760px){.spot{grid-template-columns:minmax(0,1fr)}}
+
+/* EVENTS / TEAMS */
+.evhead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin-bottom:14px;color:var(--mute);font-size:15px}
+.evhead b{color:var(--ink);font:800 20px Rubik,sans-serif}
+.story{background:var(--red2);border-radius:18px;padding:14px 16px;margin-bottom:14px;font-size:15.5px}
+.story b{font-family:Rubik,sans-serif}
+.search{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.search input{flex:1;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:0 14px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.team{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.team.first{border:2px solid var(--red)}
+.team.dim{opacity:.28}
+.thead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pl{font:900 28px Rubik,sans-serif;color:var(--red);min-width:44px}
+.who b{display:block;font:800 17px Rubik,sans-serif}.who span{font-size:14px;color:var(--mute)}
+.tag{margin-left:auto;max-width:46%;overflow:hidden;text-overflow:ellipsis;font:800 12.5px Rubik,sans-serif;color:#fff;border-radius:8px;padding:4px 9px;white-space:nowrap}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}
+.six .orb{--s:50px}
+.empty{color:var(--mute);padding:10px 0;display:none}
+
+/* ARCHETYPES */
+.arch{display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:64px}
+summary::-webkit-details-marker{display:none}
+.sw{width:14px;height:46px;border-radius:7px}
+summary small{display:block;color:var(--mute);font:500 15px Inter,sans-serif;margin-top:4px}
+.pm{width:34px;height:34px;border-radius:50%;background:var(--red2);color:var(--red);display:grid;place-items:center;font:900 20px Rubik,sans-serif;transition:transform .2s}
+details[open] .pm{transform:rotate(45deg)}
+.ab{padding:0 18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.ab h4{font:800 14px Rubik,sans-serif;color:var(--mute);margin:4px 0 6px}
+.keys{display:flex;flex-wrap:wrap;gap:12px}
+.keys .tok{width:70px;font-size:12px}.keys .orb{--s:44px}
+.share{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.share i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.chip{display:inline-block;font:700 13px Inter,sans-serif;color:#fff;border-radius:6px;padding:1px 8px;white-space:nowrap;vertical-align:1px}
+.note{background:var(--card2);border:1px dashed var(--line);border-radius:16px;padding:12px 16px;font-size:15px;margin-bottom:16px;color:var(--mute)}
+
+/* TEAM IDS */
+.alert{background:var(--red);color:#fff;border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;margin-bottom:18px}
+.alert .ic{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font:900 20px Rubik,sans-serif}
+.alert b{font-family:Rubik,sans-serif;font-size:17px;display:block;margin-bottom:2px}
+.alert span{font-size:15px;color:#ffe4dc}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none;counter-reset:h}
+.how li{counter-increment:h;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px 8px 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+.how li::before{content:counter(h);width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 13px Rubik,sans-serif;flex:none}
+.ids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.idc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.idc.top{border:2px solid var(--red)}
+.idc .h{display:flex;gap:10px;align-items:flex-start}
+.idc .h div{flex:1}
+.idc .h b{display:block;font:800 18px/1.2 Rubik,sans-serif}
+.idc .h small{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.code{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px dashed var(--line);border-radius:14px;padding:8px 8px 8px 14px}
+.code kbd{flex:1;font:700 clamp(19px,5vw,23px)/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.cp{min-height:44px;min-width:84px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:14.5px;cursor:pointer}
+.cp.ok{background:var(--good);color:#fff}
+.idc .six{gap:10px 4px}
+.idc .six .orb{--s:44px}
+.idc .six .tok{font-size:12px}
+.why{font-size:15px;color:var(--mute);margin:0}
+.why b{color:var(--ink)}
+.sub2{font:800 22px Rubik,sans-serif;margin:34px 0 6px}
+
+/* TIMELINE */
+.tline{display:grid;gap:0}
+.ev{display:grid;grid-template-columns:96px 20px minmax(0,1fr);gap:12px;align-items:start}
+.ev .when{font:800 15px Rubik,sans-serif;text-align:right;padding-top:2px;white-space:nowrap}
+.ev .dot{position:relative;height:100%;min-height:58px}
+.ev .dot::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--line)}
+.ev .dot::after{content:"";position:absolute;left:3px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
+.ev.big .dot::after{background:var(--red)}
+.ev .what b{display:block}.ev .what span{color:var(--mute);font-size:15px}
+.ev:last-child .dot::before{bottom:auto;height:18px}
+
+/* MISC */
+.res{padding:12px 0;border-top:1px solid var(--line)}
+.res:first-of-type{border:0;padding-top:0}
+.res b{display:block}.res span{font-size:15px;color:var(--mute)}
+.mini{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}.mini .orb{--s:30px}.mini .orb::after{display:none}.mini .orb.mega{outline-width:2px}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.check li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 54px;position:relative;font-weight:600;cursor:pointer;user-select:none;min-height:56px;display:flex;align-items:center}
+.check li::before{content:"";position:absolute;left:16px;top:50%;translate:0 -50%;width:22px;height:22px;border:2.5px solid var(--red);border-radius:7px}
+.check li.ok{color:var(--mute);text-decoration:line-through}
+.check li.ok::before{background:var(--red);box-shadow:inset 0 0 0 4px var(--card)}
+.src a{color:var(--red);font-weight:600}
+.src li{margin:8px 0}
+footer{background:var(--stage);color:#b4b3bd;font-size:14px;padding:30px 0;margin-top:clamp(40px,6vw,84px)}
+footer b{color:#fff}
+
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tier{grid-template-columns:48px minmax(0,1fr)}.tier .tg{font-size:24px}.tier .tok{width:62px}.tier .orb{--s:46px}.ev{grid-template-columns:78px 20px minmax(0,1fr)}.six .orb{--s:46px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<div>
+<div class="brand"><span class="ball" aria-hidden="true"></span>Speed Tie BR · Relatório de Meta</div>
+<h1 id="title"></h1>
+<p class="sub" id="sub"></p>
+<div class="stats" id="stats"></div>
+<span class="date" id="date"></span>
+</div>
+<div class="champs" id="champs" aria-label="Campeões dos maiores torneios"></div>
+</div>
+</header>
+
+<nav aria-label="Seções"><div class="wrap" id="rail">
+<a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#teamids">Team IDs</a><a href="#estilos">Estilos</a><a href="#agenda">Agenda</a><a href="#time">Seu time</a><a href="#fontes">Fontes</a>
+</div></nav>
+
+<main>
+<section class="band" id="resumo"><div class="wrap">
+<div class="kick">Em 1 minuto</div>
+<h2>O que você precisa saber</h2>
+<p class="lead">Se você só ler uma parte, leia esta.</p>
+<div class="grid g3" id="tldr"></div>
+</div></section>
+
+<section class="band" id="tiers"><div class="wrap">
+<div class="kick">Tier list</div>
+<h2>Quem mais aparece no topo</h2>
+<p class="lead" id="tiernote"></p>
+<div class="card" id="tierlist"></div>
+</div></section>
+
+<section class="band" id="uso"><div class="wrap">
+<div class="kick">Uso</div>
+<h2>Os mais usados e quem está subindo</h2>
+<p class="lead">Troque a aba para comparar o campo inteiro do LAIC com o uso geral da regulation.</p>
+<div class="grid g2">
+<div class="card"><div class="tabs" role="tablist" id="utabs"></div><p class="lead" style="margin:0 0 8px;font-size:15px" id="unote"></p><div id="usage"></div><button class="more" id="more" type="button">Ver top 20</button></div>
+<div class="card"><h3 id="trtitle"></h3><p class="lead" style="margin:6px 0 8px;font-size:15px" id="trnote"></p><div id="trend"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="megas"><div class="wrap">
+<div class="kick">Mega Evolução</div>
+<h2>Quais Megas estão ganhando</h2>
+<p class="lead" id="meganote"></p>
+<div class="grid g2">
+<div class="card"><h3 style="margin-bottom:12px">Megas nos times de top 8</h3><div class="megas" id="megagrid"></div></div>
+<div class="card"><h3 style="margin-bottom:6px">As Megas Z pegaram?</h3><div id="zmegas"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="ameaca"><div class="wrap">
+<div class="kick">Ameaça da vez</div>
+<div class="card spot" id="spot"></div>
+</div></section>
+
+<section class="band" id="torneios"><div class="wrap">
+<div class="kick">Resultados</div>
+<h2>Top 8 dos maiores torneios da M-C</h2>
+<p class="lead">Toque no nome de um Pokémon para abrir a página dele na Pokédex do Showdown, com o sprite. A Mega de cada time tem o selo M.</p>
+<div class="tabs" role="tablist" id="etabs"></div>
+<div class="search"><input id="q" type="search" placeholder="Filtrar por Pokémon (ex.: Raichu)" aria-label="Filtrar times por Pokémon" autocomplete="off"></div>
+<div class="evhead" id="evhead"></div>
+<div id="story"></div>
+<div class="teams" id="teams"></div>
+<p class="empty" id="empty">Nenhum time deste torneio usa esse Pokémon.</p>
+</div></section>
+
+<section class="band" id="teamids"><div class="wrap">
+<div class="kick">Team IDs</div>
+<h2>Times prontos para copiar no jogo</h2>
+<p class="lead">Códigos de times que foram bem em torneios da M-C. Toque em Copiar e cole na tela de Team ID do jogo.</p>
+<div class="alert" id="alert"></div>
+<ol class="how" id="how"></ol>
+<h3 class="sub2">Melhores Team IDs para jogar</h3>
+<p class="lead" style="margin-top:0" id="playnote"></p>
+<div class="ids" id="play"></div>
+<h3 class="sub2">Team IDs para ficar de olho</h3>
+<p class="lead" style="margin-top:0" id="watchnote"></p>
+<div class="ids" id="watch"></div>
+</div></section>
+
+<section class="band" id="estilos"><div class="wrap">
+<div class="kick">Arquétipos</div>
+<h2>Os estilos de time e onde cada um quebra</h2>
+<p class="lead" id="archnote"></p>
+<div class="card" style="margin-bottom:14px"><div class="share" id="share"></div><div class="legend" id="legend"></div></div>
+<div class="note">Os pontos fracos são análise de tipos e mecânicas, não dados das fontes. Teste no Showdown antes de confiar.</div>
+<div class="arch" id="arch"></div>
+</div></section>
+
+<section class="band" id="agenda"><div class="wrap">
+<div class="grid g2">
+<div class="card"><div class="kick">Agenda</div><h3 style="margin-bottom:16px">Próximos torneios oficiais</h3><div class="tline" id="tline"></div><p style="color:var(--mute);font-size:14.5px;margin-top:10px" id="agnote"></p></div>
+<div class="card"><div class="kick">Também vale estudar</div><h3 style="margin-bottom:12px">Outros resultados</h3><div id="others"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="time"><div class="wrap">
+<div class="kick">Teambuilding</div>
+<h2>Checklist para o seu time</h2>
+<p class="lead">Toque em cada item para marcar. Use antes de levar um time para a ranqueada ou para as simulações do bot.</p>
+<ul class="check" id="check"></ul>
+</div></section>
+
+<section class="band src" id="fontes"><div class="wrap">
+<div class="card"><div class="kick">Transparência</div><h3>Fontes e notas</h3><ul class="clean" id="sources"></ul><p style="color:var(--mute);font-size:15px" id="caveat"></p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><b>Speed Tie BR</b> · Relatório de meta de Pokémon Champions · <span id="foot"></span><br>Pokémon e nomes relacionados são marcas de Nintendo, Game Freak e The Pokémon Company. Os emblemas são originais e usam as cores dos tipos de cada Pokémon.</div></footer>
+
+<script>
+{
+/* ================= DATA: troque só este bloco a cada novo relatório ================= */
+const DATA={
+date:'01/12/2026',reg:'Regulation M-C',
+title:'O clima <span>manda</span> na M-C',
+sub:'Areia venceu dois dos três maiores torneios da regulation, e a chuva levou o LAIC em São Paulo. Veja quem domina, o que está subindo e como bater cada estilo.',
+stats:[['2.491','jogadores nos 3 maiores torneios da M-C'],['24','times de top 8 analisados'],['7 de 24','top 8 com Mega Raichu Y'],['12','Megas com 5%+ de uso no dia 2 do LAIC']],
+tldr:[
+['Clima decide o formato','Areia (Tyranitar + Excadrill) venceu Baltimore e Gdańsk. Chuva (Politoed + Swampert) venceu o LAIC.'],
+['Rillaboom e Sneasler no topo','Estão em 12 dos 24 times de top 8 e lideram o uso no LAIC, com mais de 40% cada.'],
+['Kingambit e Basculegion subiram','No LAIC, foram os que mais cresceram do dia 1 para o dia 2.'],
+['Mega Raichu Y é a ameaça da vez','Apareceu em 7 times de top 8, em 6 deles com Mega Staraptor ou Arcanine de Hisui.'],
+['Megas variadas','Salamence, Raichu Y e Floette empatam como as Megas mais vistas no top 8. As Megas Z quase não pegaram.']],
+champions:[
+['LAIC 2027 · São Paulo','Masahiro Taoka · Japão','Chuva',['Mega Gengar','Mega Swampert','Incineroar','Archaludon','Politoed','Rillaboom'],true],
+['Regional de Gdańsk','Javier Varela · Espanha','Areia',['Mega Staraptor','Mega Tyranitar','Excadrill','Gholdengo','Milotic','Sinistcha']],
+['Regional de Baltimore','Joseph Ugarte · EUA','Areia',['Mega Salamence','Mega Tyranitar','Excadrill','Corviknight','Sneasler','Indeedee']]],
+tierNote:'Quantas vezes cada Pokémon apareceu nos 24 times de top 8 do LAIC, de Baltimore e de Gdańsk. S = 10 ou mais, A = 6 a 9, B = 3 a 5, C = 2.',
+usageSets:[
+{id:'laic',label:'LAIC (652 times)',note:'% dos 652 times do LAIC que levaram cada Pokémon. Fonte: Munchstats.',rows:[['Rillaboom',43.9],['Sneasler',41.6],['Incineroar',38.2],['Kingambit',33.6],['Mega Raichu Y',23.9],['Basculegion',23.9],['Mega Charizard Y',23.6],['Mega Floette',19.2],['Garchomp',18.7],['Gholdengo',17.9]]},
+{id:'geral',label:'Geral M-C',note:'% dos times de torneio da M-C (agregado do Pikalytics).',rows:[['Sneasler',30.3],['Rillaboom',30.2],['Incineroar',27.1],['Garchomp',23.4],['Charizard',21.3],['Kingambit',20.3],['Archaludon',20.1],['Farigiraf',18.7],['Golisopod',17.8],['Basculegion',17.2],['Indeedee-F',15.9],['Salamence',15.7],['Gholdengo',14.1],['Raichu',14.0],['Pelipper',13.3],['Grimmsnarl',12.0],['Whimsicott',11.4],['Politoed',11.3],['Milotic',9.8],['Floette',9.4]]}],
+trend:{title:'Quem subiu no LAIC',note:'Uso no dia 1 (652 times) contra o dia 2 (93 times que passaram). Subir no dia 2 indica que o Pokémon venceu mais.',rows:[['Basculegion',23.9,32.3,8.3],['Kingambit',33.6,40.9,7.3],['Mega Salamence',null,23.7,5.9],['Mega Floette',19.2,24.7,5.6],['Sneasler',41.6,46.2,4.7],['Incineroar',38.2,41.9,3.8],['Mega Charizard Y',23.6,23.7,0],['Rillaboom',43.9,39.8,-4.1]]},
+megaNote:'Contagem das Megas levadas nos 24 times de top 8 dos três maiores torneios. Cada time pode levar mais de uma pedra Mega.',
+zmegas:[['Mega Garchomp Z','Vice no LAIC','Ganhou Levitate e chegou à final com Emilio Forbes, mas tem só cerca de 6% de uso geral.'],['Mega Lucario Z','Fora do top 25','No papel tem 164 de Ataque Especial e 151 de Velocidade, mas quase ninguém usa.'],['Mega Absol Z','Fora do top 25','Ainda não encontrou espaço nos times prontos.']],
+spotlight:{mon:'Mega Raichu Y',title:'Mega Raichu Y',why:'Esteve em 7 dos 24 times de top 8 e em quase 1 de cada 4 times do LAIC. É rápida, bate muito forte e ainda protege o time de golpes elétricos.',
+stats:[['HP',60],['Ataque',100],['Defesa',55],['Atq. Esp.',160],['Def. Esp.',80],['Velocidade',130]],
+set:{item:'Raichunite Y',ability:'Lightning Rod',moves:['Zap Cannon','Focus Blast','Fake Out','Protect']},
+partners:['Mega Staraptor','Arcanine-Hisui','Gholdengo','Rillaboom','Milotic'],
+beat:['Golpes de {ground} acertam em cheio: Garchomp e Excadrill são ótimas respostas.','Defesa baixa (55) e só 60 de HP: golpes físicos com prioridade, como Sucker Punch e Aqua Jet, derrubam rápido.','Não mire golpes {electric} no lado dela: a Lightning Rod puxa e anula.','Fake Out e Protect no turno 1 tiram o tempo do ataque duplo com Staraptor.']},
+events:[
+{id:'laic',tab:'LAIC · São Paulo',name:'LAIC 2027',meta:['20–22/11/2026','652 jogadores (Masters)','Internacional'],
+story:'<b>Como foi a final:</b> Taoka percebeu a troca do Farigiraf de Emilio Forbes e usou Perish Song com o Politoed para fechar o jogo. Antes, na semifinal, Forbes eliminou o campeão anterior, Yuma Kinugawa, com um Low Kick no Tyranitar que entrava em campo.',
+teams:[[1,'Masahiro Taoka','Japão','rain',['Mega Gengar','Mega Swampert','Incineroar','Archaludon','Politoed','Rillaboom']],[2,'Emilio Forbes','EUA','tr',['Mega Delphox','Mega Garchomp Z','Farigiraf','Kingambit','Torkoal','Venusaur']],[3,'Yuma Kinugawa','Japão','sand',['Mega Tyranitar','Mega Salamence','Sneasler','Excadrill','Milotic','Sinistcha']],[4,'Samuel Pereira','Espanha','raichu',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo','Milotic','Rillaboom']],[5,'Kandai Nagatome','Japão','good',['Mega Floette','Mega Salamence','Incineroar','Basculegion','Sneasler','Rillaboom']],[6,'Louis Markl','Alemanha','good',['Mega Raichu Y','Mega Floette','Incineroar','Basculegion','Volcarona','Rillaboom']],[7,'Daniel Núñez','México','raichu',['Mega Raichu Y','Mega Dragonite','Basculegion','Kingambit','Sylveon','Garchomp']],[8,'Adam Cherfaoui','França','raichu',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo','Milotic','Rillaboom']]]},
+{id:'gda',tab:'Gdańsk',name:'Regional de Gdańsk',meta:['31/10–1/11/2026','758 jogadores (Masters)','Regional'],story:'',
+teams:[[1,'Javier Varela','Espanha','sand',['Mega Staraptor','Mega Tyranitar','Excadrill','Gholdengo','Milotic','Sinistcha']],[2,'Jude Lee','Singapura','good',['Mega Floette','Mega Garchomp','Incineroar','Kingambit','Sneasler','Rillaboom']],[3,'Michael Kelsch','Alemanha','suntw',['Mega Charizard Y','Mega Salamence','Basculegion','Kingambit','Sneasler','Whimsicott']],[4,'Ko Tsukide','Japão','suntw',['Mega Charizard Y','Garchomp','Basculegion','Kingambit','Sneasler','Whimsicott']],[5,'Liam Chatterjee','Alemanha','suntw',['Mega Charizard Y','Mega Floette','Indeedee','Glimmora','Whimsicott','Garchomp']],[6,'Nikola Zirdum','Luxemburgo','good',['Mega Floette','Mega Salamence','Basculegion','Kingambit','Sneasler','Rillaboom']],[7,'Dennis Komen','Alemanha','suntw',['Mega Charizard Y','Mega Salamence','Basculegion','Kingambit','Sneasler','Whimsicott']],[8,'Alex Soto','Espanha','good',['Mega Delphox','Mega Floette','Incineroar','Kingambit','Sneasler','Sinistcha']]]},
+{id:'bal',tab:'Baltimore',name:'Regional de Baltimore',meta:['19–20/9/2026','1.081 jogadores','Regional · primeiro grande evento da M-C'],story:'',
+teams:[[1,'Joseph Ugarte','EUA','sand',['Mega Salamence','Mega Tyranitar','Excadrill','Corviknight','Sneasler','Indeedee']],[2,'Aditya Subramanian','Índia','tr',['Mega Charizard Y','Mega Golisopod','Farigiraf','Archaludon','Politoed','Grimmsnarl']],[3,'Brady Smith','EUA','rain',['Mega Gengar','Vivillon','Incineroar','Archaludon','Politoed','Rillaboom']],[4,'Blaik Thompson','EUA','good',['Mega Salamence','Mega Metagross','Arcanine-Hisui','Milotic','Sneasler','Indeedee']],[5,'Lorenzo Arce','EUA','raichu',['Mega Raichu Y','Mega Staraptor','Ceruledge','Gholdengo','Milotic','Rillaboom']],[6,'Esa Ishaque','Canadá','raichu',['Mega Raichu Y','Mega Froslass','Arcanine-Hisui','Kingambit','Sneasler','Rillaboom']],[7,'Conner Pietrusinski','EUA','raichu',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo','Sylveon','Rillaboom']],[8,'Cole Basham','EUA','good',['Mega Delphox','Mega Floette','Incineroar','Kingambit','Sneasler','Rillaboom']]]}],
+archNote:'Como os 24 times de top 8 se dividem. Toque em cada estilo para ver como ele funciona e como vencer.',
+arch:{
+good:['Goodstuffs com Floette','#3aa655','Pokémon fortes sem depender de clima',['Mega Floette','Sneasler','Kingambit','Incineroar'],
+'Mega Floette, Rillaboom, Incineroar, Kingambit, Basculegion e Sneasler: o núcleo mais usado do formato, flexível contra tudo.',
+['Mega Floette ({fairy}) sofre contra {steel} e {poison}: Kingambit, Gholdengo e Sneasler.','Basculegion só fica forte depois que aliados desmaiam (Last Respects). Intimidate e Protect cortam o impacto dele.','Muitos times usam Rillaboom e Incineroar juntos: Pokémon {flying} e {fire} pressionam essa dupla.'],'Goodstuffs'],
+raichu:['Mega Raichu Y + Mega Staraptor','#d9a800','O time da moda: ataque rápido',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo'],
+'Raichu Y e Staraptor atacam juntos desde o turno 1, com Arcanine de Hisui e Gholdengo de apoio.',
+['Arcanine de Hisui toma 4x de dano de {ground} e de {water}.','Raichu e Gholdengo também sofrem com {ground}: um Earthquake pressiona metade do time.','Staraptor é fraco a {rock}, {ice} e {electric}.'],'Raichu Y'],
+suntw:['Sol + Tailwind','#f06a2a','Mega Charizard Y com Whimsicott',['Mega Charizard Y','Whimsicott','Kingambit','Basculegion'],
+'Whimsicott liga o Tailwind e Mega Charizard Y bate com o sol. Kingambit, Basculegion e Sneasler completam.',
+['Trocar o clima (chuva ou areia) corta a força do Charizard.','Charizard toma 4x de dano de {rock}: Rock Slide pune muito.','Taunt ou Fake Out no Whimsicott atrasam o Tailwind.'],'Sol + Tailwind'],
+sand:['Areia','#b8863b','Campeão em Baltimore e Gdańsk',['Mega Tyranitar','Excadrill','Mega Salamence','Sinistcha'],
+'Mega Tyranitar liga a areia e o Excadrill fica muito rápido. Salamence, Staraptor ou Sneasler completam.',
+['Tyranitar é fraco a {fighting}, {water} e {grass}, e pesado: Low Kick acerta forte.','Sem areia, o Excadrill fica lento: trocar o clima desmonta o plano.','Excadrill é fraco a {fire}, {water}, {fighting} e {ground}.'],'Areia'],
+rain:['Chuva','#3d8bff','Campeão do LAIC',['Politoed','Mega Swampert','Archaludon','Mega Gengar'],
+'Politoed liga a chuva. Archaludon e Mega Swampert causam o dano; Rillaboom, Incineroar e Gengar dão suporte e controle.',
+['Troque o clima com Torkoal, Mega Charizard Y ou Mega Tyranitar.','Mega Swampert toma 4x de dano de {grass}.','A Lightning Rod da Mega Raichu Y puxa os golpes {electric} do Archaludon.','Cuidado com o Perish Song do Politoed: foi o golpe que decidiu a final do LAIC.'],'Chuva'],
+tr:['Trick Room','#8a5cd6','Farigiraf invertendo a velocidade',['Farigiraf','Mega Delphox','Torkoal','Mega Garchomp Z'],
+'Farigiraf monta o Trick Room e Pokémon lentos e fortes atacam primeiro. Pode vir com sol (Torkoal) ou com Charizard Y e Politoed.',
+['Fake Out e Taunt no Farigiraf antes do Trick Room. O Armor Tail dele bloqueia golpes de prioridade.','Torkoal é lento e fraco a {water}: fora do Trick Room, é um alvo fácil.','Ter seus próprios Pokémon lentos ajuda a aproveitar o Trick Room do oponente.'],'Trick Room']},
+ids:{
+alert:['A M-D começa hoje, 1/12, às 23h (Brasília)','Junto com ela entra um patch para todas as regulations: Rock Slide passa a ter 95% de precisão, mas só 20% de chance de fazer recuar (antes 30%), e a habilidade Stalwart passa a ignorar Substitute. Os Pokémon da M-C devem continuar valendo, então estes códigos seguem úteis, mas a M-D traz 24 Pokémon novos, como Heatran, Dondozo e Tatsugiri.'],
+how:['Abra Training','Entre em Replica Teams','Toque em Create using Team ID','Cole o código e confira o time antes de confirmar'],
+playNote:'Times que venceram ou chegaram à final de torneios grandes da M-C, um de cada estilo forte. Você ainda precisa ter ou recrutar os Pokémon com VP.',
+play:[
+{t:'Areia de Varela',tag:['Areia','#b8863b'],p:'Javier Varela · Espanha',r:'Campeão do Regional de Gdańsk (1/11)',c:'1V4XV BR3Y6',m:['Mega Staraptor','Mega Tyranitar','Excadrill','Gholdengo','Milotic','Sinistcha'],w:'<b>Por que jogar:</b> a areia venceu 2 dos 3 maiores torneios da M-C. A mesma lista também ficou no top 4 do Regional de Nice com Simone Sanvito.',top:true},
+{t:'Floette goodstuffs de Jude Lee',tag:['Goodstuffs','#3aa655'],p:'Jude Lee · Singapura',r:'Vice no Regional de Gdańsk (1/11)',c:'C8BN5 AKEH8',m:['Mega Floette','Mega Garchomp','Incineroar','Kingambit','Sneasler','Rillaboom'],w:'<b>Por que jogar:</b> usa o núcleo mais popular do formato. Com quase o mesmo time, Jude também fez top 4 em Brisbane.'},
+{t:'Sol e chuva de Kiran Singh',tag:['Clima duplo','#e3350d'],p:'Kiran Singh · Austrália',r:'Campeão em Brisbane (26/9) e no VR October Challenge #2 (11/10)',c:'TB0C8 5121Q',m:['Mega Charizard Y','Mega Garchomp Z','Venusaur','Archaludon','Pelipper','Grimmsnarl'],w:'<b>Por que jogar:</b> venceu dois torneios com o mesmo código. Escolhe entre sol e chuva conforme o oponente.'},
+{t:'Sol + Tailwind de Livinghouse',tag:['Sol + Tailwind','#f06a2a'],p:'Kyle Livinghouse · EUA',r:'Campeão do Regional de Puebla (25/10)',c:'0QK4A B237U',m:['Mega Charizard Y','Mega Froslass','Sneasler','Kingambit','Whimsicott','Garchomp'],w:'<b>Por que jogar:</b> é a versão campeã do estilo que lotou o top 8 de Gdańsk, com Mega Froslass como segunda opção de Mega.'},
+{t:'Garchomp Z + Raichu Y de Rios',tag:['Raichu Y','#d9a800'],p:'Eric Rios · Espanha',r:'Campeão do Regional de Frankfurt (26/9)',c:'9NNN3 N8A4G',m:['Mega Garchomp Z','Mega Raichu Y','Incineroar','Gholdengo','Volcarona','Rillaboom'],w:'<b>Por que jogar:</b> junta a Mega Raichu Y, a ameaça da vez, com a Mega Garchomp Z, e venceu um Regional.'},
+{t:'Raichu Y + Staraptor de Arce',tag:['Raichu Y','#d9a800'],p:'Lorenzo Arce · EUA',r:'Top 8 no Regional de Baltimore (22/9)',c:'X9L10 UL8JM',m:['Mega Raichu Y','Mega Staraptor','Ceruledge','Gholdengo','Milotic','Rillaboom'],w:'<b>Por que jogar:</b> é o time da moda do LAIC, quase igual aos de Pereira e Cherfaoui. Ótimo para aprender o estilo.'}],
+watchNote:'Estilos que estão aparecendo em vários torneios ou no topo da ranqueada. São os times que você pode enfrentar e vale testar contra.',
+watch:[
+{t:'Charizard Y + Aerodactyl',tag:['Sol','#f06a2a'],p:'Gabriele Karol Lopez · Itália',r:'Top 32 em Gdańsk (1/11)',c:'BKS8L 17LK5',m:['Mega Charizard Y','Mega Aerodactyl','Kingambit','Farigiraf','Sylveon','Garchomp'],w:'<b>De olho:</b> a mesma lista apareceu no top 32 de Louisville com dois jogadores e fez 11-1 no Alpensee Tour. Fique atento: o nerf do Rock Slide pode enfraquecer o Aerodactyl.'},
+{t:'Golisopod + Raichu Mega X na chuva',tag:['Chuva','#3d8bff'],p:'Danilo Modugno · Itália',r:'Top 64 em Gdańsk (1/11)',c:'RJWTJ GEJH1',m:['Mega Golisopod','Mega Raichu X','Basculegion','Sneasler','Pelipper','Archaludon'],w:'<b>De olho:</b> a mesma lista apareceu em Gdańsk, em Louisville e no top 4 da liga da Tailândia. O buff do Stalwart deixa o Archaludon ainda melhor.'},
+{t:'Charizard Y + Floette da ranqueada',tag:['Sol + Tailwind','#f06a2a'],p:'Mariruri · Japão',r:'3º lugar na ranqueada, temporada M-7 (4/11)',c:'F5JQV 16SGQ',m:['Mega Charizard Y','Mega Floette','Whimsicott','Kingambit','Basculegion','Garchomp'],w:'<b>De olho:</b> a Mega Floette está em 7 dos 11 times do top 41 da temporada M-7 listados pelo Victory Road.'},
+{t:'Mega Glimmora + Salamence',tag:['Nova Mega','#9b4fc0'],p:'Leonardo Bonanomi · Itália',r:'Top 32 em Gdańsk (1/11)',c:'6CNDD NSNSW',m:['Mega Glimmora','Mega Salamence','Kingambit','Volcarona','Garchomp','Rillaboom'],w:'<b>De olho:</b> a Mega Glimmora é nova e já apareceu em Gdańsk, Nice e Frankfurt.'},
+{t:'Froslass + Staraptor',tag:['Nova Mega','#3fb8c9'],p:'Jonne Veenstra · Holanda',r:'Top 32 em Gdańsk (1/11)',c:'MC027 MKNDF',m:['Mega Froslass','Mega Staraptor','Kingambit','Whimsicott','Armarouge','Glimmora'],w:'<b>De olho:</b> a Mega Froslass foi a segunda Mega do time campeão de Puebla e aparece cada vez mais.'},
+{t:'Garchomp Z no Trick Room',tag:['Trick Room','#8a5cd6'],p:'Sebastian Liu Li · Holanda',r:'Vice no Regional de Frankfurt (26/9)',c:'VE6L0 UD1B2',m:['Mega Garchomp Z','Sylveon','Incineroar','Farigiraf','Sneasler','Torkoal'],w:'<b>De olho:</b> é a mesma ideia do vice do LAIC (Garchomp Z + Farigiraf + Torkoal). Já são duas finais grandes.'}]},
+upcoming:[['4–6/12','Regional de Las Vegas','Estados Unidos',false],['16–17/1','Regional de Sydney','Austrália',false],['23–24/1','Regional de Mérida','México',false],['30–31/1','Regional de Birmingham','Reino Unido',false],['19–21/2','EUIC · Internacional da Europa','Londres, Reino Unido',true],['27–28/2','Regional de Santiago','Chile',false]],
+agendaNote:'O Serebii indica uma mudança de regras para os eventos a partir de 1º/1/2027, ainda sem detalhes.',
+others:[
+['Worlds 2026: Takuma Yamazaki (Japão)','Campeão mundial na M-B, a regulation anterior.',['Mega Floette','Mega Dragonite','Kingambit','Sneasler','Basculegion','Garchomp']],
+['Brasil no Worlds 2026','João Felipe Leite ficou em 4º na Masters, e Francisco Leite em 3º na Junior.',[]],
+['Sela133VII · 11-1 (Alpensee Tour, M-C)','Sol com Aerodactyl.',['Mega Charizard Y','Mega Aerodactyl','Garchomp','Farigiraf','Sylveon','Kingambit']],
+['Gotou · 10-0 (Glory of Champions #3, M-C)','Sol e chuva no mesmo time.',['Mega Charizard Y','Mega Metagross','Pelipper','Archaludon','Grimmsnarl','Basculegion']]],
+check:['Tem um golpe de Terra forte? Pune Raichu Y, Arcanine de Hisui, Gholdengo e Tyranitar.','Consegue trocar o clima? Areia, chuva e sol venceram ou chegaram à final.','Tem resposta para Rillaboom + Incineroar com Fake Out?','Tem resposta para Kingambit e Sneasler juntos?','Consegue parar ou aproveitar o Trick Room?','Seus golpes elétricos ainda funcionam com uma Mega Raichu Y no campo?','Tem cuidado com o Perish Song do Politoed?','Simulou contra os 24 times de top 8 desta página?'],
+sources:[['Victory Road: Replica Teams (Team IDs)','https://victoryroad.pro/champions-replica/'],['Pokémon Zone: Regulation M-D','https://www.pokemon-zone.com/champions/regulations/m-d/'],['Nintendo Everything: patch de 2/12','https://nintendoeverything.com/?p=929917'],['Vandal: como usar Team IDs','https://vandal.elespanol.com/en/pokemon-champions/pokemon-champions-best-replicated-teams.html'],['Victory Road: LAIC 2027','https://victoryroad.pro/2027-laic/'],['Victory Road: Regional de Baltimore 2027','https://victoryroad.pro/2027-baltimore/'],['Victory Road: Regional de Gdańsk 2027','https://victoryroad.pro/2027-gdansk/'],['Munchstats: uso no LAIC 2027','https://www.munchstats.com/tournaments/'],['Pikalytics: uso geral na M-C','https://www.pikalytics.com/ai/pokedex/gen9championsvgc2026regmc'],['Joking Joystick: destaques do LAIC 2027','https://jokingjoystick.com/news/pokemon/2027-laic-s-biggest-pokemon-moments-perish-song-300-damage-and-a-15-match-pokemon-go-run/'],['PlayNews: Megas Z na M-C','https://www.playnews.gg/en/guides/pokemon-champions-do-the-new-z-mega-evolutions-really-dominate-the-m-c-meta'],['Serebii: calendário 2027','https://serebii.net/playpokemon/2027/regional.shtml'],['Bulbagarden: Worlds 2026','https://bulbagarden.net/threads/2026-pokemon-vgc-world-championships-results-and-teams-takuma-yamazaki-is-your-2026-world-champion.311448/'],['Otia: resultados do Worlds 2026','https://otia.com/2026/08/2026-pokemon-world-championships-results-tcg-vgc-go-unite']],
+caveat:'Os Team IDs foram copiados da lista de Replica Teams do Victory Road. Antes de confirmar, sempre confira se o time que aparece na tela é o esperado. Tier list, contagem de Megas e divisão em estilos foram calculadas a partir dos 24 times de top 8 listados aqui; a classificação de cada time em um estilo é uma análise. O set da Mega Raichu Y reúne os golpes, o item e a habilidade mais citados em torneios online da M-C no Pikalytics. Sets completos (itens, golpes e natures) do top 8 estão nos links vrpastes do Victory Road. As cores dos emblemas seguem os tipos da forma base.'
+};
+/* ================= fim do DATA ================= */
+
+const TY={normal:['Normal','#9a9a8c'],fire:['Fogo','#f06a2a'],water:['Água','#3d8bff'],grass:['Planta','#3aa655'],electric:['Elétrico','#e3b400'],ice:['Gelo','#3fb8c9'],fighting:['Luta','#c4413a'],poison:['Veneno','#9b4fc0'],ground:['Terra','#b8863b'],flying:['Voador','#7f97e8'],psychic:['Psíquico','#ec5a8c'],bug:['Inseto','#8fae1b'],rock:['Pedra','#a1903f'],ghost:['Fantasma','#6a52a6'],dragon:['Dragão','#5a4ee0'],dark:['Sombrio','#4d4450'],steel:['Aço','#6f8a9c'],fairy:['Fada','#e2629d']};
+const MON={Sneasler:['fighting','poison'],Rillaboom:['grass'],Incineroar:['fire','dark'],Garchomp:['dragon','ground'],Charizard:['fire','flying'],Kingambit:['dark','steel'],Archaludon:['steel','dragon'],Farigiraf:['normal','psychic'],Golisopod:['bug','water'],Basculegion:['water','ghost'],'Indeedee-F':['psychic','normal'],Indeedee:['psychic','normal'],Salamence:['dragon','flying'],Gholdengo:['steel','ghost'],Raichu:['electric'],Pelipper:['water','flying'],Grimmsnarl:['dark','fairy'],Whimsicott:['grass','fairy'],Politoed:['water'],Milotic:['water'],Floette:['fairy'],Gengar:['ghost','poison'],Swampert:['water','ground'],Delphox:['fire','psychic'],Torkoal:['fire'],Venusaur:['grass','poison'],Tyranitar:['rock','dark'],Excadrill:['ground','steel'],Sinistcha:['grass','ghost'],Staraptor:['normal','flying'],'Arcanine-Hisui':['fire','rock'],Volcarona:['bug','fire'],Dragonite:['dragon','flying'],Sylveon:['fairy'],Aerodactyl:['rock','flying'],Metagross:['steel','psychic'],Lucario:['fighting','steel'],Absol:['dark'],Corviknight:['steel','flying'],Vivillon:['bug','flying'],Ceruledge:['fire','ghost'],Froslass:['ice','ghost'],Glimmora:['rock','poison'],Armarouge:['fire','psychic'],Snorlax:['normal'],Scrafty:['dark','fighting'],Primarina:['water','fairy'],Starmie:['water','psychic'],Annihilape:['fighting','ghost'],Kommo:['dragon','fighting'],'Kommo-o':['dragon','fighting'],Hippowdon:['ground'],Pyroar:['fire','normal'],Gardevoir:['psychic','fairy'],Camerupt:['fire','ground'],Mawile:['steel','fairy'],Kangaskhan:['normal'],Grapploct:['fighting'],Baxcalibur:['dragon','ice'],Dragapult:['dragon','ghost'],Altaria:['dragon','flying'],Noivern:['flying','dragon'],Blaziken:['fire','fighting'],Toxapex:['poison','water'],Meowstic:['psychic'],Watchog:['normal']};
+const NICE={'Arcanine-Hisui':'Arcanine de Hisui'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base=n=>n.replace(/^Mega /,'').replace(/ (X|Y|Z)$/,'');
+const dex=b=>'https://dex.pokemonshowdown.com/pokemon/'+b.toLowerCase().replace(/[^a-z0-9]/g,'');
+const nice=n=>{const b=base(n);return n.replace(b,NICE[b]||b)};
+const types=n=>MON[base(n)]||['normal'];
+const orbOnly=n=>{const t=types(n),a=TY[t[0]][1],c=TY[t[1]||t[0]][1];const tip=esc(nice(n)+' · '+t.map(x=>TY[x][0]).join('/'));const ini=base(n).replace(/[^A-Za-z]/g,'').slice(0,2);return `<div class="orb${/^Mega /.test(n)?' mega':''}" style="--a:${a};--b:${c}" role="img" aria-label="${tip}" title="${tip}"><em>${esc(ini)}</em></div>`};
+const link=(n,short)=>`<a class="dx" href="${dex(base(n))}" target="_blank" rel="noopener">${esc(short?(NICE[base(n)]||base(n)):nice(n))}</a>`;
+const tok=(n,extra='',short)=>`<div class="tok">${orbOnly(n)}${link(n,short)}${extra}</div>`;
+const chips=s=>esc(s).replace(/\{(\w+)\}/g,(m,k)=>TY[k]?`<span class="chip" style="background:${TY[k][1]}">${TY[k][0]}</span>`:m);
+const pct=v=>v.toFixed(1).replace('.',',')+'%';
+const $=id=>document.getElementById(id);
+const grow=root=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+
+/* hero */
+$('title').innerHTML=DATA.title;
+$('sub').textContent=DATA.sub;
+$('date').textContent='Atualizado em '+DATA.date+' · '+DATA.reg;
+$('foot').textContent='dados até '+DATA.date;
+$('stats').innerHTML=DATA.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
+$('champs').innerHTML=DATA.champions.map(c=>`<div class="champ${c[4]?' big':''}"><div class="ch"><b>${esc(c[1])}</b><span>${esc(c[0])} · ${esc(c[2])}</span></div><div class="row6">${c[3].map(m=>tok(m,'',true)).join('')}</div></div>`).join('');
+$('tldr').innerHTML=DATA.tldr.map((t,i)=>`<div class="card tl"><div class="n">${i+1}</div><div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div></div>`).join('');
+
+/* tier list, calculada a partir dos top 8 */
+const all=DATA.events.flatMap(e=>e.teams);
+const cnt={};all.forEach(t=>t[4].forEach(m=>{const b=base(m);cnt[b]=(cnt[b]||0)+1}));
+const tiers=[['S','#e3350d',10,99],['A','#f08a24',6,9],['B','#3aa655',3,5],['C','#6f8a9c',2,2]];
+$('tiernote').textContent=DATA.tierNote;
+$('tierlist').innerHTML=tiers.map(([t,c,lo,hi])=>{const ms=Object.entries(cnt).filter(([,v])=>v>=lo&&v<=hi).sort((a,b)=>b[1]-a[1]);if(!ms.length)return'';return `<div class="tier"><div class="tg" style="background:${c}">${t}</div><div class="tm">${ms.map(([m,v])=>tok(m,`<span class="cnt">${v} de ${all.length}</span>`)).join('')}</div></div>`}).join('');
+
+/* uso */
+let uset=0,shown=10;
+const drawUsage=()=>{const s=DATA.usageSets[uset],max=s.rows[0][1];$('unote').textContent=s.note;
+$('usage').innerHTML=s.rows.slice(0,shown).map((u,i)=>`<div class="urow"><div class="rk">${i+1}</div>${orbOnly(u[0])}<div><div class="nm">${link(u[0])}<em>${pct(u[1])}</em></div><div class="track"><div class="fill" data-w="${u[1]/max*100}" style="background:${i<3?'#e3350d':i<7?'#f08a24':'#9a9aa6'}"></div></div></div></div>`).join('');
+$('more').style.display=s.rows.length>10?'':'none';$('more').textContent=shown===10?'Ver top '+s.rows.length:'Mostrar só o top 10';grow($('usage'))};
+$('utabs').innerHTML=DATA.usageSets.map((s,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(s.label)}</button>`).join('');
+$('utabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;uset=+b.dataset.i;shown=10;$('utabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawUsage()});
+$('more').addEventListener('click',()=>{shown=shown===10?99:10;drawUsage()});
+drawUsage();
+$('trtitle').textContent=DATA.trend.title;$('trnote').textContent=DATA.trend.note;
+$('trend').innerHTML=DATA.trend.rows.map(r=>{const d=r[3]!=null?r[3]:r[2]-r[1];const cls=d>0.05?'up':d<-0.05?'down':'';const sign=d>0.05?'+':'';const from=r[1]!=null?pct(r[1])+' → ':'';return `<div class="trow">${orbOnly(r[0])}<div>${link(r[0])}<small>${from}${pct(r[2])} no dia 2</small></div><div class="d ${cls}">${sign}${d.toFixed(1).replace('.',',')}</div></div>`}).join('');
+
+/* megas */
+$('meganote').textContent=DATA.megaNote;
+const mc={};all.forEach(t=>t[4].filter(m=>/^Mega /.test(m)).forEach(m=>mc[m]=(mc[m]||0)+1));
+$('megagrid').innerHTML=Object.entries(mc).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<div class="mg">${orbOnly(m)}<div><b>${v}</b><span>${link(m,true)}${/ [XYZ]$/.test(m)?' '+m.slice(-1):''}</span></div></div>`).join('');
+$('zmegas').innerHTML=DATA.zmegas.map(z=>`<div class="res" style="display:flex;gap:14px;align-items:center">${orbOnly(z[0])}<div><b>${link(z[0])} · ${esc(z[1])}</b><span>${esc(z[2])}</span></div></div>`).join('');
+
+/* ameaca */
+const sp=DATA.spotlight;
+$('spot').innerHTML=`<div><div class="hd">${orbOnly(sp.mon)}<div><h2 style="font-size:clamp(28px,4.4vw,40px)">${esc(sp.title)}</h2><div class="pills">${types(sp.mon).map(t=>`<span class="chip" style="background:${TY[t][1]}">${TY[t][0]}</span>`).join(' ')}</div></div></div><p>${esc(sp.why)}</p><div class="lbl">Status base</div><div class="bst">${sp.stats.map(([k,v])=>`<div class="bs"><span>${esc(k)}</span><b>${v}</b><div class="track"><div class="fill" data-w="${Math.min(100,v/180*100)}" style="background:${v>=130?'#1f9d55':v>=90?'#e3b400':'#e3350d'}"></div></div></div>`).join('')}</div></div>
+<div><div class="lbl" style="margin-top:0">Set mais comum</div><div class="pills"><span class="pill"><b>Item:</b> ${esc(sp.set.item)}</span><span class="pill"><b>Habilidade:</b> ${esc(sp.set.ability)}</span></div><div class="pills">${sp.set.moves.map(m=>`<span class="pill">${esc(m)}</span>`).join('')}</div>
+<div class="lbl">Parceiros frequentes</div><div class="keys">${sp.partners.map(m=>tok(m)).join('')}</div>
+<div class="lbl">Como vencer</div><ul class="clean">${sp.beat.map(b=>`<li>${chips(b)}</li>`).join('')}</ul></div>`;
+grow($('spot'));
+
+/* torneios */
+let ev=0;
+const drawEvent=()=>{const e=DATA.events[ev],q=$('q').value.trim().toLowerCase();
+$('evhead').innerHTML=`<b>${esc(e.name)}</b>${e.meta.map(m=>`<span>${esc(m)}</span>`).join('')}`;
+$('story').innerHTML=e.story?`<div class="story">${e.story}</div>`:'';
+let shownN=0;
+$('teams').innerHTML=e.teams.map(t=>{const a=DATA.arch[t[3]];const hit=!q||t[4].some(m=>nice(m).toLowerCase().includes(q)||m.toLowerCase().includes(q));if(hit)shownN++;return `<article class="team${t[0]===1?' first':''}${hit?'':' dim'}"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div></article>`}).join('');
+$('empty').style.display=q&&!shownN?'block':'none'};
+$('etabs').innerHTML=DATA.events.map((e,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(e.tab)}</button>`).join('');
+$('etabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;ev=+b.dataset.i;$('etabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawEvent()});
+$('q').addEventListener('input',drawEvent);
+drawEvent();
+
+/* estilos */
+$('archnote').textContent=DATA.archNote;
+const ac={};all.forEach(t=>ac[t[3]]=(ac[t[3]]||0)+1);
+const keys=Object.keys(DATA.arch).sort((a,b)=>(ac[b]||0)-(ac[a]||0));
+$('share').innerHTML=keys.map(k=>`<i style="width:${(ac[k]||0)/all.length*100}%;background:${DATA.arch[k][1]}" title="${esc(DATA.arch[k][0])}"></i>`).join('');
+$('legend').innerHTML=keys.map(k=>`<span><i style="background:${DATA.arch[k][1]}"></i>${esc(DATA.arch[k][0])} · ${ac[k]||0}</span>`).join('');
+$('arch').innerHTML=keys.map((k,i)=>{const a=DATA.arch[k];return `<details${i===0?' open':''}><summary><span class="sw" style="background:${a[1]}"></span><div><h3>${esc(a[0])}</h3><small>${esc(a[2])} · ${ac[k]||0} de ${all.length} times de top 8</small></div><span class="pm" aria-hidden="true">+</span></summary><div class="ab"><div><h4>Peças-chave</h4><div class="keys">${a[3].map(m=>tok(m)).join('')}</div><h4 style="margin-top:14px">Como funciona</h4><p>${esc(a[4])}</p></div><div><h4>Como vencer</h4><ul class="clean">${a[5].map(x=>`<li>${chips(x)}</li>`).join('')}</ul></div></div></details>`}).join('');
+
+/* team ids */
+const I=DATA.ids;
+$('alert').innerHTML=`<div class="ic" aria-hidden="true">!</div><div><b>${esc(I.alert[0])}</b><span>${esc(I.alert[1])}</span></div>`;
+$('how').innerHTML=I.how.map(h=>`<li>${esc(h)}</li>`).join('');
+$('playnote').textContent=I.playNote;$('watchnote').textContent=I.watchNote;
+const idCard=d=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.p)} · ${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div><div class="code"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c.replace(/\s/g,''))}" aria-label="Copiar código ${esc(d.c)}">Copiar</button></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`;
+$('play').innerHTML=I.play.map(idCard).join('');
+$('watch').innerHTML=I.watch.map(idCard).join('');
+document.getElementById('teamids').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const c=b.dataset.c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(err){try{const r=document.createRange();const k=b.previousElementSibling;r.selectNodeContents(k);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}b.textContent=ok?'Copiado':'Selecione';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1800)});
+
+/* agenda e outros */
+$('tline').innerHTML=DATA.upcoming.map(u=>`<div class="ev${u[3]?' big':''}"><div class="when">${esc(u[0])}</div><div class="dot"></div><div class="what"><b>${esc(u[1])}</b><span>${esc(u[2])}</span></div></div>`).join('');
+$('agnote').textContent=DATA.agendaNote;
+$('others').innerHTML=DATA.others.map(o=>`<div class="res"><b>${esc(o[0])}</b><span>${esc(o[1])}</span>${o[2].length?`<div class="mini">${o[2].map(orbOnly).join('')}</div>`:''}</div>`).join('');
+
+/* checklist com memoria local */
+let done=[];try{done=JSON.parse(localStorage.getItem('vgc-check')||'[]')}catch(e){}
+$('check').innerHTML=DATA.check.map((c,i)=>`<li tabindex="0" role="checkbox" aria-checked="${done.includes(i)}" data-i="${i}" class="${done.includes(i)?'ok':''}">${esc(c)}</li>`).join('');
+const toggle=li=>{const i=+li.dataset.i;li.classList.toggle('ok');const on=li.classList.contains('ok');li.setAttribute('aria-checked',on);done=on?[...done,i]:done.filter(x=>x!==i);try{localStorage.setItem('vgc-check',JSON.stringify(done))}catch(e){}};
+$('check').addEventListener('click',e=>{const li=e.target.closest('li');if(li)toggle(li)});
+$('check').addEventListener('keydown',e=>{const li=e.target.closest('li');if(li&&(e.key===' '||e.key==='Enter')){e.preventDefault();toggle(li)}});
+
+$('sources').innerHTML=DATA.sources.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
+$('caveat').textContent=DATA.caveat;
+
+/* trilho ativo */
+const links=[...document.querySelectorAll('#rail a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const on=links.find(a=>a.classList.contains('on'));if(on){const r=$('rail');r.scrollTo({left:on.offsetLeft-r.clientWidth/2+on.clientWidth/2,behavior:'smooth'})}}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
