@@ -334,13 +334,17 @@ footer b{color:#fff}
 .p5t{--sbg:#0d0d10;--card:#17171c;--card2:#202027;--ink:#fff;--mute:#b3b3bd;--line:#2c2c34;--red:#ff2942;--red2:rgba(255,41,66,.14);--hink:#fff;--hmute:#b9b9c2;--kbg:#fff;--kfg:#0d0d10;--ksh:#ff2942;--accent-ink:#ff2942}
 .p5t::before{background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,41,66,.18) 22px 24px,transparent 24px 61px);-webkit-mask-image:linear-gradient(90deg,transparent 0 55%,#000);mask-image:linear-gradient(90deg,transparent 0 55%,#000)}
 .p5t h2{font-style:italic;transform:skewX(-10deg);transform-origin:left}
+.spbox{margin-top:14px}.spbox h3{margin-bottom:6px}.spn{color:var(--mute);font-size:15px;margin:0 0 12px}
+.spbox .tabs{margin-bottom:12px}
+.sprow.me{background:rgba(255,138,31,.13);margin:0 -10px;padding:6px 10px}
+.sprow .tag{font:400 10px 'Bungee',sans-serif;background:#ff8a1f;color:#141a42;padding:2px 6px;margin-left:8px;vertical-align:2px}
 .sprow{display:grid;grid-template-columns:52px 40px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .sprow:first-child{border:0}
 .sprow .v{font:400 22px 'Anton',sans-serif;text-align:right}
 .sprow .orb{--s:38px}.sprow .orb::after{display:none}
 .sprow .nm{font-size:15px}
 .sprow .track{height:9px;margin-top:5px}
-.spgrp{font:400 12px 'Bungee',sans-serif;color:#0d0d10;background:#ff2942;display:inline-block;padding:3px 9px;margin:14px 0 4px;transform:skewX(-8deg)}
+.spgrp{font:400 12px 'Bungee',sans-serif;color:#141a42;background:#ff8a1f;display:inline-block;padding:3px 9px;margin:14px 0 4px;transform:skewX(-8deg)}
 .spgrp:first-child{margin-top:0}
 /* Persona 2 Eternal Punishment: azul-profundo e laranja */
 .p2ep{--sbg:#141a42;--card:#1d2457;--card2:#252d68;--ink:#f3f4ff;--mute:#aab0de;--line:rgba(255,138,31,.25);--red:#ff8a1f;--red2:rgba(255,138,31,.15);--hink:#fff;--hmute:#b9bfe8;--kbg:#ff8a1f;--kfg:#141a42;--ksh:#fff;--accent-ink:#ff8a1f}
@@ -490,7 +494,7 @@ footer{margin-top:0!important;background:#000}
 </header>
 
 <nav aria-label="Seções"><div class="wrap" id="rail">
-<a href="#resumo">Resumo</a><a href="#mudou">O que mudou</a><a href="#md">M-D</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#velocidade">Velocidade</a><a href="#teamids">Team IDs</a><a href="#testador">Testador</a><a href="#estilos">Arquétipos</a><a href="#agenda">Agenda</a><a href="#brasil">Brasil</a><a href="#fontes">Fontes</a>
+<a href="#resumo">Resumo</a><a href="#mudou">O que mudou</a><a href="#md">M-D</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#teamids">Team IDs</a><a href="#testador">Testador</a><a href="#estilos">Arquétipos</a><a href="#agenda">Agenda</a><a href="#brasil">Brasil</a><a href="#fontes">Fontes</a>
 </div></nav>
 
 <main>
@@ -564,14 +568,6 @@ footer{margin-top:0!important;background:#000}
 <p class="empty" id="empty">Nenhum time deste torneio usa esse Pokémon.</p>
 </div></section>
 
-<section class="band th p5t" id="velocidade"><div class="wrap">
-<div class="kick">Speed tiers</div>
-<h2>Quem é mais rápido</h2>
-<p class="lead" id="spnote"></p>
-<div class="tabs" role="tablist" id="sptabs"><button class="tab" role="tab" aria-selected="true" data-f="all">Todos</button><button class="tab" role="tab" aria-selected="false" data-f="mega">Só Megas</button><button class="tab" role="tab" aria-selected="false" data-f="tr">Trick Room (mais lentos primeiro)</button></div>
-<div class="card"><div id="speed"></div></div>
-</div></section>
-
 <section class="band th p5r" id="teamids"><div class="wrap">
 <div class="kick">Team IDs</div>
 <h2>Times prontos para copiar no jogo</h2>
@@ -596,6 +592,12 @@ footer{margin-top:0!important;background:#000}
 <p class="tmsg" id="tmsg" role="status"></p>
 </div>
 <div id="tout"></div>
+<div class="card spbox" id="velocidade">
+<h3>Quem é mais rápido</h3>
+<p class="spn" id="spnote"></p>
+<div class="tabs" role="tablist" id="sptabs"><button class="tab" role="tab" aria-selected="true" data-f="all">Todos</button><button class="tab" role="tab" aria-selected="false" data-f="mega">Só Megas</button><button class="tab" role="tab" aria-selected="false" data-f="tr">Trick Room (mais lentos primeiro)</button></div>
+<div id="speed"></div>
+</div>
 </div></section>
 
 <section class="band th p4au" id="estilos"><div class="wrap">
@@ -903,15 +905,16 @@ const box=(t,ic,col,list,empty)=>`<div class="card chc"><h3><i style="background
 $('chgrid').innerHTML=box('Subiram','▲','#3ee08f',up,'Ninguém subiu muito.')+box('Caíram','▼','#ff6f59',dn,'Ninguém caiu muito.')+box('Chegaram no top 8','+','#0fd6c8',nw,'Nenhum Pokémon novo no top 8.');}
 
 /* ===== velocidade (precisa do DEX) ===== */
-const SPMONS=()=>{const set=new Set();all.forEach(t=>t[4].forEach(m=>set.add(m)));DATA.md.news.forEach(n=>set.add(n[0]));return [...set].filter(m=>{const d=dexOf(m);return d&&d[1]})};
+let MYTEAM=[];
+const SPMONS=()=>{const set=new Set(MYTEAM);all.forEach(t=>t[4].forEach(m=>set.add(m)));DATA.md.news.forEach(n=>set.add(n[0]));return [...set].filter(m=>{const d=dexOf(m);return d&&d[1]})};
 let spf='all';
 const drawSpeed=()=>{if(!DEX){$('speed').innerHTML='<p style="color:var(--mute);margin:0">Carregando os status…</p>';return}
-let L=SPMONS().map(m=>({m,v:dexOf(m)[1][5]}));if(spf==='mega')L=L.filter(x=>/^Mega /.test(x.m));
+let L=SPMONS().map(m=>({m,v:dexOf(m)[1][5],me:MYTEAM.includes(m)}));if(spf==='mega')L=L.filter(x=>/^Mega /.test(x.m)||x.me);
 L.sort((a,b)=>spf==='tr'?a.v-b.v:b.v-a.v);
 const grp=v=>v>=120?'Muito rápidos (120+)':v>=100?'Rápidos (100–119)':v>=80?'Médios (80–99)':v>=60?'Lentos (60–79)':'Bem lentos (menos de 60)';
-let last='',h='';L.forEach(x=>{const g=grp(x.v);if(g!==last){h+=`<span class="spgrp">${g}</span>`;last=g}h+=`<div class="sprow"><div class="v">${x.v}</div>${orbOnly(x.m)}<div><div class="nm">${link(x.m)}</div><div class="track"><div class="fill" style="width:${Math.min(100,x.v/160*100)}%;background:#ff2942"></div></div></div></div>`});
+let last='',h='';L.forEach(x=>{const g=grp(x.v);if(g!==last){h+=`<span class="spgrp">${g}</span>`;last=g}h+=`<div class="sprow${x.me?' me':''}"><div class="v">${x.v}</div>${orbOnly(x.m)}<div><div class="nm">${link(x.m)}${x.me?'<span class="tag">seu time</span>':''}</div><div class="track"><div class="fill" style="width:${Math.min(100,x.v/160*100)}%;background:${x.me?'#ff8a1f':'#6f78c4'}"></div></div></div></div>`});
 $('speed').innerHTML=h;};
-$('spnote').textContent='Velocidade base dos Pokémon que apareceram no top 8 e dos novos da M-D. Quem tem mais age primeiro, a não ser que tenha Trick Room (inverte a ordem) ou Tailwind (dobra a velocidade do seu lado). A velocidade final ainda depende dos pontos de status de cada set.';
+$('spnote').textContent='Velocidade base dos Pokémon do top 8 e dos novos da M-D. Depois de analisar, os Pokémon do seu time aparecem em laranja no meio deles, pra você ver quem passa na frente de quem. Quem tem mais age primeiro, a não ser que tenha Trick Room (inverte a ordem) ou Tailwind (dobra a velocidade do seu lado). A velocidade final ainda depende dos pontos de status de cada set.';
 $('sptabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;spf=b.dataset.f;$('sptabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawSpeed()});
 
 /* ===== testador de time ===== */
@@ -939,7 +942,7 @@ const runTest=()=>{const txt=$('tin').value;if(!DEX){$('tmsg').textContent='Aind
 const team=parseTeam(txt);if(!team.length){$('tmsg').textContent='Não achei nenhum Pokémon. Cola o time exportado do Showdown.';$('tout').innerHTML='';return}
 const unknown=team.filter(n=>!dexOf(n));const ok=team.filter(n=>dexOf(n));
 $('tmsg').textContent=`Analisando ${ok.length} Pokémon${unknown.length?` (não reconheci: ${unknown.join(', ')})`:''}.`;
-const T=ok.map(n=>({n,t:types(n)}));
+const T=ok.map(n=>({n,t:types(n)}));MYTEAM=ok;drawSpeed();
 const cells=Object.keys(TY).map(a=>{const ms=T.map(x=>mult(a,x.t));const w=ms.filter(v=>v>1).length,r=ms.filter(v=>v<1).length;const bad=w>=3||(w>=2&&r===0);return {a,w,r,bad}});
 const dt=cells.map(c=>`<div class="dcell ${c.bad?'bad':c.r>=2&&c.w===0?'ok':''}">${tchip(c.a)}<span><b>${c.w}</b> ${c.w===1?'fraco':'fracos'} · <em>${c.r}</em> ${c.r===1?'resiste':'resistem'}</span></div>`).join('');
 const probs=cells.filter(c=>c.bad).map(c=>TY[c.a][0]);
