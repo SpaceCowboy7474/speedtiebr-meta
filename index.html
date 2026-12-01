@@ -398,7 +398,7 @@ footer{margin-top:0!important;background:#000}
 <section class="band th p1" id="torneios"><div class="wrap">
 <div class="kick">Resultados</div>
 <h2>Top 8 dos maiores torneios da M-C</h2>
-<p class="lead">Toque no nome de um Pokémon para abrir a página dele na Pokédex do Showdown, com o sprite. A Mega de cada time tem o selo M.</p>
+<p class="lead">Toque no nome de um Pokémon para abrir a página dele na Pokédex do Serebii. A Mega de cada time tem o selo M.</p>
 <div class="tabs" role="tablist" id="etabs"></div>
 <div class="search"><input id="q" type="search" placeholder="Filtrar por Pokémon (ex.: Raichu)" aria-label="Filtrar times por Pokémon" autocomplete="off"></div>
 <div class="evhead" id="evhead"></div>
@@ -539,7 +539,7 @@ const MON={Sneasler:['fighting','poison'],Rillaboom:['grass'],Incineroar:['fire'
 const NICE={'Arcanine-Hisui':'Arcanine de Hisui'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base=n=>n.replace(/^Mega /,'').replace(/ (X|Y|Z)$/,'');
-const dex=b=>'https://dex.pokemonshowdown.com/pokemon/'+b.toLowerCase().replace(/[^a-z0-9]/g,'');
+const dex=b=>'https://serebii.net/pokedex-champions/'+(b==='Kommo-o'?'kommo-o':b.split('-')[0]).toLowerCase().replace(/[^a-z0-9-]/g,'');
 const nice=n=>{const b=base(n);return n.replace(b,NICE[b]||b)};
 const types=n=>MON[base(n)]||['normal'];
 const orbOnly=n=>{const t=types(n),a=TY[t[0]][1],c=TY[t[1]||t[0]][1];const tip=esc(nice(n)+' · '+t.map(x=>TY[x][0]).join('/'));const ini=base(n).replace(/[^A-Za-z]/g,'').slice(0,2);return `<div class="orb${/^Mega /.test(n)?' mega':''}" style="--a:${a};--b:${c}" role="img" aria-label="${tip}" title="${tip}"><em>${esc(ini)}</em></div>`};
