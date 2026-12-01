@@ -588,7 +588,7 @@ footer{margin-top:0!important;background:#000}
 <p class="lead">Cola o time no formato do Showdown (do jeito que sai no botão de exportar) e toca em Analisar. Nada sai do seu navegador.</p>
 <div class="card">
 <textarea id="tin" rows="9" spellcheck="false" aria-label="Time no formato do Showdown" placeholder="Rillaboom @ Miracle Seed&#10;Ability: Grassy Surge&#10;- Fake Out&#10;&#10;Incineroar @ Sitrus Berry&#10;..."></textarea>
-<div class="tbtns"><button class="cp" type="button" id="tgo">Analisar</button><button class="tab" type="button" id="tex">Usar time de exemplo</button></div>
+<div class="tbtns"><button class="cp" type="button" id="tgo">Analisar</button><button class="tab" type="button" id="tex">Usar time de exemplo</button><button class="tab" type="button" id="tsh" hidden>Compartilhar análise</button></div>
 <p class="tmsg" id="tmsg" role="status"></p>
 </div>
 <div id="tout"></div>
@@ -942,7 +942,7 @@ const runTest=()=>{const txt=$('tin').value;if(!DEX){$('tmsg').textContent='Aind
 const team=parseTeam(txt);if(!team.length){$('tmsg').textContent='Não achei nenhum Pokémon. Cola o time exportado do Showdown.';$('tout').innerHTML='';return}
 const unknown=team.filter(n=>!dexOf(n));const ok=team.filter(n=>dexOf(n));
 $('tmsg').textContent=`Analisando ${ok.length} Pokémon${unknown.length?` (não reconheci: ${unknown.join(', ')})`:''}.`;
-const T=ok.map(n=>({n,t:types(n)}));MYTEAM=ok;drawSpeed();
+const T=ok.map(n=>({n,t:types(n)}));MYTEAM=ok;drawSpeed();LASTTEAM=ok;$('tsh').hidden=false;$('tsh').textContent='Compartilhar análise';
 const cells=Object.keys(TY).map(a=>{const ms=T.map(x=>mult(a,x.t));const w=ms.filter(v=>v>1).length,r=ms.filter(v=>v<1).length;const bad=w>=3||(w>=2&&r===0);return {a,w,r,bad}});
 const dt=cells.map(c=>`<div class="dcell ${c.bad?'bad':c.r>=2&&c.w===0?'ok':''}">${tchip(c.a)}<span><b>${c.w}</b> ${c.w===1?'fraco':'fracos'} · <em>${c.r}</em> ${c.r===1?'resiste':'resistem'}</span></div>`).join('');
 const probs=cells.filter(c=>c.bad).map(c=>TY[c.a][0]);
@@ -956,10 +956,18 @@ $('tout').innerHTML=`<div class="card" style="margin-top:14px"><h3 style="margin
 <p style="color:var(--hmute);font-size:14px;margin-top:12px">Análise só por tipos e STAB (golpe do mesmo tipo do Pokémon), sem contar golpes de cobertura, itens e habilidades. Megas entram com o tipo da Mega quando a pedra tá no item.</p>`;
 try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'testador-usado',title:'Testador usado',event:true})}catch(e){}};
 $('tgo').addEventListener('click',runTest);
+let LASTTEAM=[];
+const shareURL=()=>location.origin+location.pathname+'#time='+LASTTEAM.map(encodeURIComponent).join(',');
+$('tsh').addEventListener('click',async()=>{if(!LASTTEAM.length)return;const url=shareURL(),txt='Meu time contra o meta do VGC: '+LASTTEAM.map(nice).join(', ');
+try{if(navigator.share){await navigator.share({title:'Testador de time · Speed Tie BR',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+try{await navigator.clipboard.writeText(url);$('tsh').textContent='Link copiado'}catch(e){prompt('Copia o link:',url)}
+try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'testador-compartilhado',title:'Testador compartilhado',event:true})}catch(e){}});
+const toPaste=list=>list.map(n=>{const m=n.match(/^Mega (.+?)( [XYZ])?$/);if(!m)return n;const b=m[1];return b+' @ '+(b==='Floette'?'Floett':b.replace(/[^A-Za-z]/g,''))+'ite'+(m[2]||'')}).join('\n\n');
+const fromHash=()=>{const h=location.hash.match(/^#time=(.+)$/);if(!h)return false;const list=h[1].split(',').map(decodeURIComponent).filter(x=>x&&x.length<40).slice(0,6);if(!list.length)return false;$('tin').value=toPaste(list);return true};
 $('tex').addEventListener('click',()=>{$('tin').value=EX;runTest()});
 
 /* ===== carrega o Pokédex compacto ===== */
-fetch('dex.json').then(r=>r.json()).then(d=>{DEX=d;drawSpeed();
+fetch('dex.json').then(r=>r.json()).then(d=>{DEX=d;drawSpeed();if(fromHash()){runTest();setTimeout(()=>$('testador').scrollIntoView({behavior:'smooth'}),300)}
 document.querySelectorAll('.ob[data-mon]').forEach(o=>{if(o.closest('.pc'))return;const n=o.dataset.mon,t=types(n),orb=o.querySelector('.orb');orb.style.setProperty('--a',TY[t[0]][1]);orb.style.setProperty('--b',TY[t[1]||t[0]][1])});
 }).catch(()=>{$('speed').innerHTML='<p style="color:var(--mute);margin:0">Não consegui carregar os status agora.</p>'});
 drawSpeed();
