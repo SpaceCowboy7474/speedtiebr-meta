@@ -308,6 +308,14 @@ footer b{color:#fff}
 .mdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .mdp:first-child{border:0;padding-top:0}
 .mdp span{color:var(--mute)}
+/* Persona 5 Strikers com as cores do Brasil: verde, amarelo e azul */
+.pbr{--sbg:#063d24;--card:#0a4f30;--card2:#0e5e3a;--ink:#f3fff6;--mute:#a9d6b8;--line:rgba(255,223,0,.25);--red:#ffdf00;--red2:rgba(255,223,0,.14);--hink:#fff;--hmute:#c4e8cf;--kbg:#ffdf00;--kfg:#063d24;--ksh:#1e5bd8;--accent-ink:#ffdf00}
+.pbr::before{background:linear-gradient(-58deg,transparent 0 74%,#ffdf00 74% 80%,transparent 80% 82%,#1e5bd8 82% 85%,transparent 85%)}
+.pbr::before{-webkit-mask-image:linear-gradient(90deg,transparent 0 68%,#000 82%);mask-image:linear-gradient(90deg,transparent 0 68%,#000 82%)}
+.pbr::after{background-image:radial-gradient(rgba(255,223,0,.16) 1.5px,transparent 1.8px);background-size:14px 14px;-webkit-mask-image:linear-gradient(110deg,#000 0 30%,transparent 60%);mask-image:linear-gradient(110deg,#000 0 30%,transparent 60%)}
+.pbr h2{font-family:'Bowlby One SC',Rubik,sans-serif;text-transform:none}
+.brf .mdf{background:#ffdf00;color:#063d24;box-shadow:5px 5px 0 #1e5bd8}
+@media(max-width:700px){.pbr::before{display:none}}
 /* Persona 3 Reload: azul-marinho e ciano */
 .p3r{--sbg:#0a1638;--card:#10224f;--card2:#152b60;--ink:#eaf6ff;--mute:#9fc0e4;--line:rgba(0,183,255,.28);--red:#00b7ff;--red2:rgba(0,183,255,.14);--hink:#fff;--hmute:#9fc0e4;--kbg:#00b7ff;--kfg:#06112c;--ksh:#fff}
 .p3r::before{background:linear-gradient(115deg,transparent 0 58%,rgba(0,183,255,.16) 58% 64%,transparent 64% 70%,rgba(0,183,255,.08) 70% 86%,transparent 86%)}
@@ -423,7 +431,7 @@ footer{margin-top:0!important;background:#000}
 </header>
 
 <nav aria-label="Seções"><div class="wrap" id="rail">
-<a href="#resumo">Resumo</a><a href="#md">M-D</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#teamids">Team IDs</a><a href="#estilos">Estratégias</a><a href="#agenda">Agenda</a><a href="#fontes">Fontes</a>
+<a href="#resumo">Resumo</a><a href="#md">M-D</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#brasil">Brasil</a><a href="#teamids">Team IDs</a><a href="#estilos">Arquétipos</a><a href="#agenda">Agenda</a><a href="#fontes">Fontes</a>
 </div></nav>
 
 <main>
@@ -490,6 +498,19 @@ footer{margin-top:0!important;background:#000}
 <p class="empty" id="empty">Nenhum time deste torneio usa esse Pokémon.</p>
 </div></section>
 
+<section class="band th pbr" id="brasil"><div class="wrap">
+<div class="kick">Brasil</div>
+<h2 id="brtitle"></h2>
+<p class="lead" id="brlead"></p>
+<div class="mdfacts brf" id="brfacts"></div>
+<h3 class="sub2" style="margin-top:26px">Os brasileiros no top 32 do LAIC</h3>
+<div class="teams" id="brteams" style="margin-top:12px"></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h3 style="margin-bottom:8px">Também mandaram bem</h3><div id="brmore"></div></div>
+<div class="card"><h3 style="margin-bottom:8px">Onde jogar no Brasil</h3><div id="brplay"></div></div>
+</div>
+</div></section>
+
 <section class="band th p5r" id="teamids"><div class="wrap">
 <div class="kick">Team IDs</div>
 <h2>Times prontos para copiar no jogo</h2>
@@ -505,8 +526,8 @@ footer{margin-top:0!important;background:#000}
 </div></section>
 
 <section class="band th p4au" id="estilos"><div class="wrap">
-<div class="kick">Estratégias</div>
-<h2>As estratégias e onde cada uma quebra</h2>
+<div class="kick">Arquétipos</div>
+<h2>Os arquétipos e onde cada um quebra</h2>
 <p class="lead" id="archnote"></p>
 <div class="card" style="margin-bottom:14px"><div class="share" id="share"></div><div class="legend" id="legend"></div></div>
 <div class="note">Os pontos fracos são análise minha de tipos e mecânicas, não dados das fontes. Testa no Showdown antes de confiar.</div>
@@ -535,7 +556,7 @@ footer{margin-top:0!important;background:#000}
 const DATA={
 date:'01/12/2026',reg:'Regulation M-C',
 title:'O clima *manda* na M-C',
-sub:'A areia levou dois dos três maiores torneios da regulation e a chuva fechou o LAIC aqui no Brasil. Bora ver quem tá mandando, quem tá subindo e como passar por cima de cada estratégia.',
+sub:'A areia levou dois dos três maiores torneios da regulation e a chuva fechou o LAIC aqui no Brasil. Bora ver quem tá mandando, quem tá subindo e como passar por cima de cada arquétipo.',
 stats:[['2.491','jogadores nos 3 maiores torneios da M-C'],['24','times de top 8 analisados'],['7 de 24','top 8 com Mega Raichu Y'],['12','Megas com 5%+ de uso no dia 2 do LAIC']],
 tldr:[
 ['Quem manda é o clima','Areia (Tyranitar + Excadrill) levou Baltimore e Gdańsk. Chuva (Politoed + Swampert) levou o LAIC.'],
@@ -574,7 +595,7 @@ teams:[[1,'Masahiro Taoka','Japão','rain',['Mega Gengar','Mega Swampert','Incin
 teams:[[1,'Javier Varela','Espanha','sand',['Mega Staraptor','Mega Tyranitar','Excadrill','Gholdengo','Milotic','Sinistcha']],[2,'Jude Lee','Singapura','good',['Mega Floette','Mega Garchomp','Incineroar','Kingambit','Sneasler','Rillaboom']],[3,'Michael Kelsch','Alemanha','suntw',['Mega Charizard Y','Mega Salamence','Basculegion','Kingambit','Sneasler','Whimsicott']],[4,'Ko Tsukide','Japão','suntw',['Mega Charizard Y','Garchomp','Basculegion','Kingambit','Sneasler','Whimsicott']],[5,'Liam Chatterjee','Alemanha','suntw',['Mega Charizard Y','Mega Floette','Indeedee','Glimmora','Whimsicott','Garchomp']],[6,'Nikola Zirdum','Luxemburgo','good',['Mega Floette','Mega Salamence','Basculegion','Kingambit','Sneasler','Rillaboom']],[7,'Dennis Komen','Alemanha','suntw',['Mega Charizard Y','Mega Salamence','Basculegion','Kingambit','Sneasler','Whimsicott']],[8,'Alex Soto','Espanha','good',['Mega Delphox','Mega Floette','Incineroar','Kingambit','Sneasler','Sinistcha']]]},
 {id:'bal',tab:'Baltimore',name:'Regional de Baltimore',meta:['19–20/9/2026','1.081 jogadores','Regional · primeiro grande evento da M-C'],story:'',
 teams:[[1,'Joseph Ugarte','EUA','sand',['Mega Salamence','Mega Tyranitar','Excadrill','Corviknight','Sneasler','Indeedee']],[2,'Aditya Subramanian','Índia','tr',['Mega Charizard Y','Mega Golisopod','Farigiraf','Archaludon','Politoed','Grimmsnarl']],[3,'Brady Smith','EUA','rain',['Mega Gengar','Vivillon','Incineroar','Archaludon','Politoed','Rillaboom']],[4,'Blaik Thompson','EUA','good',['Mega Salamence','Mega Metagross','Arcanine-Hisui','Milotic','Sneasler','Indeedee']],[5,'Lorenzo Arce','EUA','raichu',['Mega Raichu Y','Mega Staraptor','Ceruledge','Gholdengo','Milotic','Rillaboom']],[6,'Esa Ishaque','Canadá','raichu',['Mega Raichu Y','Mega Froslass','Arcanine-Hisui','Kingambit','Sneasler','Rillaboom']],[7,'Conner Pietrusinski','EUA','raichu',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo','Sylveon','Rillaboom']],[8,'Cole Basham','EUA','good',['Mega Delphox','Mega Floette','Incineroar','Kingambit','Sneasler','Rillaboom']]]}],
-archNote:'Como os 24 times de top 8 se dividem. Toca em cada estratégia pra ver como ela funciona e como passar por cima.',
+archNote:'Como os 24 times de top 8 se dividem. Toca em cada arquétipo pra ver como ele funciona e como passar por cima.',
 arch:{
 good:['Goodstuffs com Floette','#3aa655','Pokémon forte sem depender de clima',['Mega Floette','Sneasler','Kingambit','Incineroar'],
 'Mega Floette, Rillaboom, Incineroar, Kingambit, Basculegion e Sneasler: o núcleo mais usado do formato, encara qualquer coisa.',
@@ -594,18 +615,29 @@ rain:['Chuva','#3d8bff','Campeão do LAIC',['Politoed','Mega Swampert','Archalud
 tr:['Trick Room','#8a5cd6','Farigiraf invertendo a velocidade',['Farigiraf','Mega Delphox','Torkoal','Mega Garchomp Z'],
 'Farigiraf monta o Trick Room e Pokémon lentos e fortes atacam primeiro. Pode vir com sol (Torkoal) ou com Charizard Y e Politoed.',
 ['Fake Out e Taunt no Farigiraf antes do Trick Room. O Armor Tail dele bloqueia golpes de prioridade.','Torkoal é lento e fraco a {water}: fora do Trick Room, é um alvo fácil.','Ter uns Pokémon lentos no seu time ajuda a aproveitar o Trick Room do oponente.'],'Trick Room']},
+br:{title:'Brasil no topo',lead:'O LAIC foi em casa e a galera BR respondeu: quatro brasileiros no top 16 da Masters e mais dois no top 32. Bora ver os times.',
+facts:[['4','brasileiros no top 16 do LAIC'],['6','no top 32'],['13','no top 64, pelo menos'],['10º','melhor BR: Gabriel Agati']],
+teams:[[10,'Gabriel Agati','Brasil','rain',['Mega Gengar','Incineroar','Rillaboom','Politoed','Ninetales-Alola','Sneasler']],
+[12,'Pedro Feitosa','Brasil','good',['Mega Salamence','Mega Froslass','Rillaboom','Arcanine-Hisui','Sneasler','Kingambit']],
+[14,'Thiago Barbosa','Brasil','good',['Mega Floette','Mega Delphox','Incineroar','Sinistcha','Sneasler','Kingambit']],
+[16,'Guilherme Queiroz','Brasil','rain',['Mega Swampert','Mega Scovillain','Pelipper','Basculegion','Archaludon','Grimmsnarl']],
+[18,'Daniel dos Santos','Brasil','good',['Mega Floette','Mega Salamence','Incineroar','Rillaboom','Basculegion','Sneasler']],
+[23,'Luiz Lima','Brasil','sand',['Mega Staraptor','Mega Tyranitar','Excadrill','Milotic','Sinistcha','Gholdengo']]],
+more:[['Francisco Leite','3º lugar no Sênior do LAIC, depois de ter feito 3º na Junior do Worlds 2026.'],['Gabriel Cardoso de Oliveira','6º lugar no Júnior do LAIC.'],['João Felipe Leite','4º lugar na Masters do Worlds 2026, o melhor resultado BR no último Mundial.'],['Top 64 do LAIC','Caio Lattanzi, Yan Vianna Sym, João Mário Basso Nunes, Pedro Cadaval, Rodolfo Martins, Thiago Lattanzi e Leonardo Scerni.']],
+play:[['Oak Stadium','Hub de torneios e comunidade VGC no Brasil, com Discord próprio.','https://metavgc.com/pt/torneios/oak-stadium'],['Torneios online BR','Rola torneio online da galera BR com frequência, tipo AMP Break e Champion of Galar. No Pikalytics dá pra ver os recentes: procura os que têm a bandeira do Brasil no nome.','https://www.pikalytics.com/tournaments'],['MetaVGC','Site brasileiro com montador de times, calculadora de dano e fórum.','https://metavgc.com/pt']],
+note:'Colocações da Masters do LAIC pela lista oficial da Pokémon e pelo Nimbasa City Post.'},
 ids:{
 alert:['A M-D começa hoje, 1/12, às 23h (Brasília)','Junto com ela entra um patch que vale pra todas as regulations: Rock Slide fica com 95% de precisão, mas só 20% de chance de fazer recuar (antes era 30%), e a habilidade Stalwart passa a ignorar Substitute. Os Pokémon da M-C continuam valendo, então esses códigos seguem servindo. Mais detalhes na seção da M-D lá em cima.'],
 how:['Abre o Training','Entra em Replica Teams','Toca em Create using Team ID','Cola o código e confere o time antes de confirmar'],
-playNote:'Times que ganharam ou chegaram na final de torneio grande da M-C, um de cada estratégia forte. Só lembrando: você ainda precisa ter ou recrutar os Pokémon com VP.',
+playNote:'Times que ganharam ou chegaram na final de torneio grande da M-C, um de cada arquétipo forte. Só lembrando: você ainda precisa ter ou recrutar os Pokémon com VP.',
 play:[
 {t:'Areia de Varela',tag:['Areia','#b8863b'],p:'Javier Varela · Espanha',r:'Campeão do Regional de Gdańsk (1/11)',c:'1V4XV BR3Y6',m:['Mega Staraptor','Mega Tyranitar','Excadrill','Gholdengo','Milotic','Sinistcha'],w:'<b>Por que jogar:</b> a areia levou 2 dos 3 maiores torneios da M-C. E a mesma lista ainda fez top 4 no Regional de Nice com Simone Sanvito.',top:true},
 {t:'Floette goodstuffs de Jude Lee',tag:['Goodstuffs','#3aa655'],p:'Jude Lee · Singapura',r:'Vice no Regional de Gdańsk (1/11)',c:'C8BN5 AKEH8',m:['Mega Floette','Mega Garchomp','Incineroar','Kingambit','Sneasler','Rillaboom'],w:'<b>Por que jogar:</b> usa o núcleo mais popular do formato. Com quase o mesmo time, o Jude também fez top 4 em Brisbane.'},
 {t:'Sol e chuva de Kiran Singh',tag:['Clima duplo','#e3350d'],p:'Kiran Singh · Austrália',r:'Campeão em Brisbane (26/9) e no VR October Challenge #2 (11/10)',c:'TB0C8 5121Q',m:['Mega Charizard Y','Mega Garchomp Z','Venusaur','Archaludon','Pelipper','Grimmsnarl'],w:'<b>Por que jogar:</b> ganhou dois torneios com o mesmo código. Escolhe entre sol e chuva dependendo do oponente.'},
-{t:'Sol + Tailwind de Livinghouse',tag:['Sol + Tailwind','#f06a2a'],p:'Kyle Livinghouse · EUA',r:'Campeão do Regional de Puebla (25/10)',c:'0QK4A B237U',m:['Mega Charizard Y','Mega Froslass','Sneasler','Kingambit','Whimsicott','Garchomp'],w:'<b>Por que jogar:</b> é a versão campeã da estratégia que lotou o top 8 de Gdańsk, com Mega Froslass de segunda opção de Mega.'},
+{t:'Sol + Tailwind de Livinghouse',tag:['Sol + Tailwind','#f06a2a'],p:'Kyle Livinghouse · EUA',r:'Campeão do Regional de Puebla (25/10)',c:'0QK4A B237U',m:['Mega Charizard Y','Mega Froslass','Sneasler','Kingambit','Whimsicott','Garchomp'],w:'<b>Por que jogar:</b> é a versão campeã do arquétipo que lotou o top 8 de Gdańsk, com Mega Froslass de segunda opção de Mega.'},
 {t:'Garchomp Z + Raichu Y de Rios',tag:['Raichu Y','#d9a800'],p:'Eric Rios · Espanha',r:'Campeão do Regional de Frankfurt (26/9)',c:'9NNN3 N8A4G',m:['Mega Garchomp Z','Mega Raichu Y','Incineroar','Gholdengo','Volcarona','Rillaboom'],w:'<b>Por que jogar:</b> junta a Mega Raichu Y, a ameaça da vez, com a Mega Garchomp Z, e ganhou um Regional.'},
-{t:'Raichu Y + Staraptor de Arce',tag:['Raichu Y','#d9a800'],p:'Lorenzo Arce · EUA',r:'Top 8 no Regional de Baltimore (22/9)',c:'X9L10 UL8JM',m:['Mega Raichu Y','Mega Staraptor','Ceruledge','Gholdengo','Milotic','Rillaboom'],w:'<b>Por que jogar:</b> é o time da moda do LAIC, quase igual aos do Pereira e do Cherfaoui. Massa pra aprender a estratégia.'}],
-watchNote:'Estratégias que tão aparecendo em vários torneios ou no topo da ranqueada. É o que você pode pegar pela frente, então vale testar contra.',
+{t:'Raichu Y + Staraptor de Arce',tag:['Raichu Y','#d9a800'],p:'Lorenzo Arce · EUA',r:'Top 8 no Regional de Baltimore (22/9)',c:'X9L10 UL8JM',m:['Mega Raichu Y','Mega Staraptor','Ceruledge','Gholdengo','Milotic','Rillaboom'],w:'<b>Por que jogar:</b> é o time da moda do LAIC, quase igual aos do Pereira e do Cherfaoui. Massa pra aprender o arquétipo.'}],
+watchNote:'Arquétipos que tão aparecendo em vários torneios ou no topo da ranqueada. É o que você pode pegar pela frente, então vale testar contra.',
 watch:[
 {t:'Charizard Y + Aerodactyl',tag:['Sol','#f06a2a'],p:'Gabriele Karol Lopez · Itália',r:'Top 32 em Gdańsk (1/11)',c:'BKS8L 17LK5',m:['Mega Charizard Y','Mega Aerodactyl','Kingambit','Farigiraf','Sylveon','Garchomp'],w:'<b>De olho:</b> a mesma lista apareceu no top 32 de Louisville com dois jogadores e fez 11-1 no Alpensee Tour. Mas fica ligado: o nerf do Rock Slide pode deixar o Aerodactyl mais fraco.'},
 {t:'Golisopod + Raichu Mega X na chuva',tag:['Chuva','#3d8bff'],p:'Danilo Modugno · Itália',r:'Top 64 em Gdańsk (1/11)',c:'RJWTJ GEJH1',m:['Mega Golisopod','Mega Raichu X','Basculegion','Sneasler','Pelipper','Archaludon'],w:'<b>De olho:</b> a mesma lista apareceu em Gdańsk, em Louisville e no top 4 da liga da Tailândia. E o buff do Stalwart deixa o Archaludon ainda melhor.'},
@@ -621,13 +653,13 @@ others:[
 ['Sela133VII · 11-1 (Alpensee Tour, M-C)','Sol com Aerodactyl.',['Mega Charizard Y','Mega Aerodactyl','Garchomp','Farigiraf','Sylveon','Kingambit']],
 ['Gotou · 10-0 (Glory of Champions #3, M-C)','Sol e chuva no mesmo time.',['Mega Charizard Y','Mega Metagross','Pelipper','Archaludon','Grimmsnarl','Basculegion']]],
 sources:[['Victory Road: Replica Teams (Team IDs)','https://victoryroad.pro/champions-replica/'],['Pokémon Zone: Regulation M-D','https://www.pokemon-zone.com/champions/regulations/m-d/'],['Nintendo Everything: patch de 2/12','https://nintendoeverything.com/?p=929917'],['Vandal: como usar Team IDs','https://vandal.elespanol.com/en/pokemon-champions/pokemon-champions-best-replicated-teams.html'],['Victory Road: LAIC 2027','https://victoryroad.pro/2027-laic/'],['Victory Road: Regional de Baltimore 2027','https://victoryroad.pro/2027-baltimore/'],['Victory Road: Regional de Gdańsk 2027','https://victoryroad.pro/2027-gdansk/'],['Munchstats: uso no LAIC 2027','https://www.munchstats.com/tournaments/'],['Pikalytics: uso geral na M-C','https://www.pikalytics.com/ai/pokedex/gen9championsvgc2026regmc'],['Joking Joystick: destaques do LAIC 2027','https://jokingjoystick.com/news/pokemon/2027-laic-s-biggest-pokemon-moments-perish-song-300-damage-and-a-15-match-pokemon-go-run/'],['PlayNews: Megas Z na M-C','https://www.playnews.gg/en/guides/pokemon-champions-do-the-new-z-mega-evolutions-really-dominate-the-m-c-meta'],['Serebii: calendário 2027','https://serebii.net/playpokemon/2027/regional.shtml'],['Bulbagarden: Worlds 2026','https://bulbagarden.net/threads/2026-pokemon-vgc-world-championships-results-and-teams-takuma-yamazaki-is-your-2026-world-champion.311448/'],['Otia: resultados do Worlds 2026','https://otia.com/2026/08/2026-pokemon-world-championships-results-tcg-vgc-go-unite']],
-caveat:'Os Team IDs foram copiados da lista de Replica Teams do Victory Road. Antes de confirmar, sempre confira se o time que aparece na tela é o esperado. Tier list, contagem de Megas e divisão em estratégias foram calculadas a partir dos 24 times de top 8 listados aqui; a classificação de cada time em uma estratégia é uma análise. O set da Mega Raichu Y reúne os golpes, o item e a habilidade mais citados em torneios online da M-C no Pikalytics. Sets completos (itens, golpes e natures) do top 8 estão nos links vrpastes do Victory Road. As cores dos emblemas seguem os tipos da forma base.'
+caveat:'Os Team IDs foram copiados da lista de Replica Teams do Victory Road. Antes de confirmar, sempre confira se o time que aparece na tela é o esperado. Tier list, contagem de Megas e divisão em arquétipos foram calculadas a partir dos 24 times de top 8 listados aqui; a classificação de cada time em um arquétipo é uma análise. O set da Mega Raichu Y reúne os golpes, o item e a habilidade mais citados em torneios online da M-C no Pikalytics. Sets completos (itens, golpes e natures) do top 8 estão nos links vrpastes do Victory Road. As cores dos emblemas seguem os tipos da forma base.'
 };
 /* ================= fim do DATA ================= */
 
 const TY={normal:['Normal','#9a9a8c'],fire:['Fogo','#f06a2a'],water:['Água','#3d8bff'],grass:['Planta','#3aa655'],electric:['Elétrico','#e3b400'],ice:['Gelo','#3fb8c9'],fighting:['Luta','#c4413a'],poison:['Veneno','#9b4fc0'],ground:['Terra','#b8863b'],flying:['Voador','#7f97e8'],psychic:['Psíquico','#ec5a8c'],bug:['Inseto','#8fae1b'],rock:['Pedra','#a1903f'],ghost:['Fantasma','#6a52a6'],dragon:['Dragão','#5a4ee0'],dark:['Sombrio','#4d4450'],steel:['Aço','#6f8a9c'],fairy:['Fada','#e2629d']};
-const MON={Sneasler:['fighting','poison'],Rillaboom:['grass'],Incineroar:['fire','dark'],Garchomp:['dragon','ground'],Charizard:['fire','flying'],Kingambit:['dark','steel'],Archaludon:['steel','dragon'],Farigiraf:['normal','psychic'],Golisopod:['bug','water'],Basculegion:['water','ghost'],'Indeedee-F':['psychic','normal'],Indeedee:['psychic','normal'],Salamence:['dragon','flying'],Gholdengo:['steel','ghost'],Raichu:['electric'],Pelipper:['water','flying'],Grimmsnarl:['dark','fairy'],Whimsicott:['grass','fairy'],Politoed:['water'],Milotic:['water'],Floette:['fairy'],Gengar:['ghost','poison'],Swampert:['water','ground'],Delphox:['fire','psychic'],Torkoal:['fire'],Venusaur:['grass','poison'],Tyranitar:['rock','dark'],Excadrill:['ground','steel'],Sinistcha:['grass','ghost'],Staraptor:['normal','flying'],'Arcanine-Hisui':['fire','rock'],Volcarona:['bug','fire'],Dragonite:['dragon','flying'],Sylveon:['fairy'],Aerodactyl:['rock','flying'],Metagross:['steel','psychic'],Lucario:['fighting','steel'],Absol:['dark'],Corviknight:['steel','flying'],Vivillon:['bug','flying'],Ceruledge:['fire','ghost'],Froslass:['ice','ghost'],Glimmora:['rock','poison'],Heatran:['fire','steel'],Dondozo:['water'],Tatsugiri:['dragon','water'],Armarouge:['fire','psychic'],Snorlax:['normal'],Scrafty:['dark','fighting'],Primarina:['water','fairy'],Starmie:['water','psychic'],Annihilape:['fighting','ghost'],Kommo:['dragon','fighting'],'Kommo-o':['dragon','fighting'],Hippowdon:['ground'],Pyroar:['fire','normal'],Gardevoir:['psychic','fairy'],Camerupt:['fire','ground'],Mawile:['steel','fairy'],Kangaskhan:['normal'],Grapploct:['fighting'],Baxcalibur:['dragon','ice'],Dragapult:['dragon','ghost'],Altaria:['dragon','flying'],Noivern:['flying','dragon'],Blaziken:['fire','fighting'],Toxapex:['poison','water'],Meowstic:['psychic'],Watchog:['normal']};
-const NICE={'Arcanine-Hisui':'Arcanine de Hisui'};
+const MON={Sneasler:['fighting','poison'],Rillaboom:['grass'],Incineroar:['fire','dark'],Garchomp:['dragon','ground'],Charizard:['fire','flying'],Kingambit:['dark','steel'],Archaludon:['steel','dragon'],Farigiraf:['normal','psychic'],Golisopod:['bug','water'],Basculegion:['water','ghost'],'Indeedee-F':['psychic','normal'],Indeedee:['psychic','normal'],Salamence:['dragon','flying'],Gholdengo:['steel','ghost'],Raichu:['electric'],Pelipper:['water','flying'],Grimmsnarl:['dark','fairy'],Whimsicott:['grass','fairy'],Politoed:['water'],Milotic:['water'],Floette:['fairy'],Gengar:['ghost','poison'],Swampert:['water','ground'],Delphox:['fire','psychic'],Torkoal:['fire'],Venusaur:['grass','poison'],Tyranitar:['rock','dark'],Excadrill:['ground','steel'],Sinistcha:['grass','ghost'],Staraptor:['normal','flying'],'Arcanine-Hisui':['fire','rock'],Volcarona:['bug','fire'],Dragonite:['dragon','flying'],Sylveon:['fairy'],Aerodactyl:['rock','flying'],Metagross:['steel','psychic'],Lucario:['fighting','steel'],Absol:['dark'],Corviknight:['steel','flying'],Vivillon:['bug','flying'],Ceruledge:['fire','ghost'],Froslass:['ice','ghost'],Glimmora:['rock','poison'],Scovillain:['grass','fire'],'Ninetales-Alola':['ice','fairy'],Runerigus:['ground','ghost'],Clefable:['fairy'],Heatran:['fire','steel'],Dondozo:['water'],Tatsugiri:['dragon','water'],Armarouge:['fire','psychic'],Snorlax:['normal'],Scrafty:['dark','fighting'],Primarina:['water','fairy'],Starmie:['water','psychic'],Annihilape:['fighting','ghost'],Kommo:['dragon','fighting'],'Kommo-o':['dragon','fighting'],Hippowdon:['ground'],Pyroar:['fire','normal'],Gardevoir:['psychic','fairy'],Camerupt:['fire','ground'],Mawile:['steel','fairy'],Kangaskhan:['normal'],Grapploct:['fighting'],Baxcalibur:['dragon','ice'],Dragapult:['dragon','ghost'],Altaria:['dragon','flying'],Noivern:['flying','dragon'],Blaziken:['fire','fighting'],Toxapex:['poison','water'],Meowstic:['psychic'],Watchog:['normal']};
+const NICE={'Arcanine-Hisui':'Arcanine de Hisui','Ninetales-Alola':'Ninetales de Alola'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base=n=>n.replace(/^Mega /,'').replace(/ (X|Y|Z)$/,'');
 const dex=b=>'https://serebii.net/pokedex-champions/'+(b==='Kommo-o'?'kommo-o':b.split('-')[0]).toLowerCase().replace(/[^a-z0-9-]/g,'');
@@ -714,6 +746,14 @@ const keys=Object.keys(DATA.arch).sort((a,b)=>(ac[b]||0)-(ac[a]||0));
 $('share').innerHTML=keys.map(k=>`<i style="width:${(ac[k]||0)/all.length*100}%;background:${DATA.arch[k][1]}" title="${esc(DATA.arch[k][0])}"></i>`).join('');
 $('legend').innerHTML=keys.map(k=>`<span><i style="background:${DATA.arch[k][1]}"></i>${esc(DATA.arch[k][0])} · ${ac[k]||0}</span>`).join('');
 $('arch').innerHTML=keys.map((k,i)=>{const a=DATA.arch[k];return `<details${i===0?' open':''}><summary><span class="sw" style="background:${a[1]}"></span><div><h3>${esc(a[0])}</h3><small>${esc(a[2])} · ${ac[k]||0} de ${all.length} times de top 8</small></div><span class="pm" aria-hidden="true">+</span></summary><div class="ab"><div><h4>Peças-chave</h4><div class="keys">${a[3].map(m=>tok(m)).join('')}</div><h4 style="margin-top:14px">Como funciona</h4><p>${esc(a[4])}</p></div><div><h4>Como vencer</h4><ul class="clean">${a[5].map(x=>`<li>${chips(x)}</li>`).join('')}</ul></div></div></details>`}).join('');
+
+/* brasil */
+const BR=DATA.br;
+$('brtitle').textContent=BR.title;$('brlead').textContent=BR.lead;
+$('brfacts').innerHTML=BR.facts.map(f=>`<div class="mdf"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+$('brteams').innerHTML=BR.teams.map(t=>{const a=DATA.arch[t[3]];return `<article class="team"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div></article>`}).join('');
+$('brmore').innerHTML=BR.more.map(m=>`<div class="res"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')+`<p style="color:var(--mute);font-size:13.5px;margin:10px 0 0">${esc(BR.note)}</p>`;
+$('brplay').innerHTML=BR.play.map(m=>`<div class="res"><b><a class="dx" href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[0])}</a></b><span>${esc(m[1])}</span></div>`).join('');
 
 /* team ids */
 const I=DATA.ids;
