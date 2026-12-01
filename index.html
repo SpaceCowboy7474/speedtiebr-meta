@@ -7,6 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Anton';src:url(fonts/anton.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Bungee';src:url(fonts/bungee.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Bowlby One SC';src:url(fonts/bowlby-one-sc.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Permanent Marker';src:url(fonts/permanent-marker.woff2) format('woff2');font-display:swap}
 /* VOICE: esports desk coverage, short punchy lines, built to scan (reader has ADHD, often on a phone)
    IDEA: a tournament broadcast scouting report, the kind a caster keeps on the desk
    PICTURE: the three major champions as type-coloured emblem teams on a dark stage
@@ -22,7 +27,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:Rubik,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(28px,5vw,44px);font-weight:900}
+h2{font:400 clamp(32px,5.6vw,52px)/1.02 'Anton',Rubik,sans-serif;letter-spacing:.01em;text-transform:uppercase}
 h3{font-size:20px;font-weight:800}
 p{margin:.45em 0}
 a{color:inherit}
@@ -30,7 +35,9 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
 .band{padding:clamp(40px,6vw,84px) 0 0}
 .band:last-of-type{padding-bottom:clamp(40px,6vw,84px)}
-.kick{font:700 15px Rubik,sans-serif;color:var(--red);margin-bottom:8px}
+.kick{display:inline-block;font:400 13px 'Bungee',Rubik,sans-serif;color:#fff;background:#000;padding:5px 12px;margin-bottom:12px;transform:rotate(-2deg) skewX(-8deg);box-shadow:4px 4px 0 var(--red)}
+:root[data-theme=dark] .kick{background:#fff;color:#000}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kick{background:#fff;color:#000}}
 .lead{color:var(--mute);max-width:64ch;margin:8px 0 22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,24px)}
 .grid{display:grid;gap:14px}
@@ -38,31 +45,47 @@ button{font:inherit;color:inherit}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 
-/* HERO */
-.hero{background:var(--stage);color:#f3f2ee;position:relative;overflow:hidden;padding:clamp(34px,5vw,72px) 0}
-.hero::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-200px;border-radius:50%;background:radial-gradient(closest-side,rgba(227,53,13,.32),transparent);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
-.brand{display:flex;align-items:center;gap:10px;font:800 16px Rubik,sans-serif;margin-bottom:22px}
-.ball{width:28px;height:28px;border-radius:50%;background:linear-gradient(var(--red) 0 45%,#131317 45% 55%,#f3f2ee 55%);position:relative;box-shadow:0 0 0 3px #131317,0 0 0 4px #3a3a44;flex:none}
-.ball::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#f3f2ee;box-shadow:0 0 0 3px #131317}
-.hero h1{font-size:clamp(38px,6.6vw,68px);font-weight:900}
-.hero h1 span{color:var(--red)}
-.hero .sub{color:#c8c7cf;font-size:18px;max-width:46ch;margin-top:14px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
-.stat{background:var(--stage2);border-radius:16px;padding:14px 16px}
-.stat b{display:block;font:900 clamp(26px,4vw,36px) Rubik,sans-serif;color:#fff;white-space:nowrap}
-.stat span{color:#b4b3bd;font-size:14.5px;line-height:1.35;display:block}
-.date{display:inline-block;margin-top:18px;font-size:13.5px;color:#b4b3bd;border:1px solid #34343d;border-radius:99px;padding:5px 12px}
-.champs{display:grid;gap:10px}
-.champ{background:var(--stage2);border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.champ.big{background:var(--stage3);outline:2px solid var(--red)}
-.champ .ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.champ .ch b{font:800 17px Rubik,sans-serif;color:#fff}
-.champ .ch span{font-size:13.5px;color:#b4b3bd}
+/* HERO: Persona-style red stage, ransom-note title */
+.hero{background:#d7000f;color:#fff;position:relative;overflow:hidden;padding:clamp(34px,5vw,72px) 0 clamp(40px,6vw,84px);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20%;z-index:-2;background:repeating-linear-gradient(-58deg,transparent 0 46px,rgba(0,0,0,.92) 46px 120px,transparent 120px 210px,rgba(0,0,0,.35) 210px 226px);transform:translateX(30%);opacity:.95}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(0,0,0,.28) 1.4px,transparent 1.6px);background-size:9px 9px;-webkit-mask-image:linear-gradient(100deg,#000 0 35%,transparent 70%);mask-image:linear-gradient(100deg,#000 0 35%,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.brand{display:inline-flex;align-items:center;gap:10px;font:400 15px 'Bungee',Rubik,sans-serif;margin-bottom:22px;background:#000;color:#fff;padding:7px 14px 7px 8px;transform:rotate(-2deg) skewX(-8deg);box-shadow:5px 5px 0 #fff}
+.brand>*{transform:skewX(8deg)}
+.ball{width:26px;height:26px;border-radius:50%;background:linear-gradient(#d7000f 0 45%,#000 45% 55%,#fff 55%);position:relative;box-shadow:0 0 0 2px #fff;flex:none}
+.ball::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2.5px #000}
+.ransom{margin:0;display:flex;flex-wrap:wrap;gap:.18em .34em;font-size:clamp(40px,7.4vw,78px);line-height:1;text-wrap:initial}
+.ransom .w{display:inline-flex;gap:.03em;white-space:nowrap}
+.ransom .l{display:inline-block;padding:.06em .1em .02em;line-height:.95;box-shadow:.06em .06em 0 rgba(0,0,0,.85)}
+.ransom .l.b{background:#000;color:#fff}.ransom .l.wt{background:#fff;color:#000}.ransom .l.r{background:#d7000f;color:#fff;outline:.05em solid #000}
+.ransom .w.acc .l{background:#fff;color:#d7000f;box-shadow:.07em .07em 0 #000}
+.ransom .w.acc .l:nth-child(even){background:#000;color:#fff}
+.hero .sub{color:#fff;font-size:18px;max-width:46ch;margin-top:22px;background:#000;padding:12px 16px;box-shadow:6px 6px 0 rgba(0,0,0,.35);clip-path:polygon(0 0,100% 4%,98% 100%,1% 96%)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.stat{background:#fff;color:#000;padding:12px 16px;transform:skewX(-7deg);box-shadow:6px 6px 0 #000}
+.stat>*{transform:skewX(7deg)}
+.stat:nth-child(even){background:#000;color:#fff;box-shadow:6px 6px 0 #fff}
+.stat b{display:block;font:400 clamp(28px,4.4vw,40px)/1.05 'Anton',Rubik,sans-serif;white-space:nowrap}
+.stat span{font-size:14px;line-height:1.3;display:block;font-weight:600}
+.stat:nth-child(even) span{color:#ddd}
+.date{display:inline-block;margin-top:20px;font:400 13px 'Bungee',sans-serif;color:#000;background:#fff;padding:5px 12px;transform:rotate(1.5deg)}
+.champs{display:grid;gap:14px}
+.champ{background:#000;color:#fff;padding:14px 16px;display:grid;gap:10px;clip-path:polygon(0 3%,100% 0,99% 100%,1% 96%);box-shadow:none}
+.champ:nth-child(2){transform:rotate(1.2deg)}.champ:nth-child(3){transform:rotate(-1deg)}
+.champ.big{background:#fff;color:#000;transform:rotate(-1.5deg);clip-path:polygon(1% 0,100% 5%,98% 100%,0 94%)}
+.champ .ch{display:flex;justify-content:space-between;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+.champ .ch b{font:400 19px 'Anton',Rubik,sans-serif;letter-spacing:.02em}
+.champ .ch span{font:400 12px 'Bungee',sans-serif;color:#d7000f;background:#fff;padding:2px 7px}
+.champ.big .ch span{background:#d7000f;color:#fff}
 .champ .row6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .champ .tok a{font-size:11.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 .champ .orb{--s:clamp(38px,6vw,52px)}
 .champ.big .orb{--s:clamp(42px,7vw,60px)}
+.hero .dx{color:inherit;text-decoration-color:#d7000f}
+.hero .orb.mega::after{box-shadow:0 0 0 2px #000}
+.hero .champ.big .orb.mega::after{box-shadow:0 0 0 2px #fff}
+.hero .orb.mega{outline-color:#d7000f}
+.champ.big .tag-champ{font:400 13px 'Bungee',sans-serif}
 
 /* EMBLEM */
 .tok{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:1.2;text-align:center}
@@ -76,14 +99,14 @@ background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);box-shadow:i
 .hero .champ.big .orb.mega::after{box-shadow:0 0 0 2px var(--stage3)}
 .dx{text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--red);text-underline-offset:3px}
 .dx:hover{color:var(--red)}
-.hero .dx{color:#f3f2ee}
+
 
 /* RAIL */
 nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:9px 14px;border-radius:99px;min-height:42px;display:flex;align-items:center;color:var(--mute)}
 nav a:hover{color:var(--ink)}
-nav a.on{background:var(--red);color:#fff}
+nav a.on{background:var(--red);color:#fff;transform:skewX(-8deg);border-radius:4px}
 
 /* TLDR */
 .tl{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
@@ -236,7 +259,7 @@ details[open] .pm{transform:rotate(45deg)}
 footer{background:var(--stage);color:#b4b3bd;font-size:14px;padding:30px 0;margin-top:clamp(40px,6vw,84px)}
 footer b{color:#fff}
 
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero::before{transform:translateX(55%)}}
 @media(max-width:520px){.tier{grid-template-columns:48px minmax(0,1fr)}.tier .tg{font-size:24px}.tier .tok{width:62px}.tier .orb{--s:46px}.ev{grid-template-columns:78px 20px minmax(0,1fr)}.six .orb{--s:46px}}
 </style>
 </head>
@@ -246,7 +269,7 @@ footer b{color:#fff}
 <div class="wrap">
 <div>
 <div class="brand"><span class="ball" aria-hidden="true"></span>Speed Tie BR · Relatório de Meta</div>
-<h1 id="title"></h1>
+<h1 class="ransom" id="title"></h1>
 <p class="sub" id="sub"></p>
 <div class="stats" id="stats"></div>
 <span class="date" id="date"></span>
@@ -256,7 +279,7 @@ footer b{color:#fff}
 </header>
 
 <nav aria-label="Seções"><div class="wrap" id="rail">
-<a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#teamids">Team IDs</a><a href="#estilos">Estilos</a><a href="#agenda">Agenda</a><a href="#time">Seu time</a><a href="#fontes">Fontes</a>
+<a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#teamids">Team IDs</a><a href="#estilos">Estilos</a><a href="#agenda">Agenda</a><a href="#fontes">Fontes</a>
 </div></nav>
 
 <main>
@@ -341,12 +364,6 @@ footer b{color:#fff}
 </div>
 </div></section>
 
-<section class="band" id="time"><div class="wrap">
-<div class="kick">Teambuilding</div>
-<h2>Checklist para o seu time</h2>
-<p class="lead">Toque em cada item para marcar. Use antes de levar um time para a ranqueada ou para as simulações do bot.</p>
-<ul class="check" id="check"></ul>
-</div></section>
 
 <section class="band src" id="fontes"><div class="wrap">
 <div class="card"><div class="kick">Transparência</div><h3>Fontes e notas</h3><ul class="clean" id="sources"></ul><p style="color:var(--mute);font-size:15px" id="caveat"></p></div>
@@ -360,7 +377,7 @@ footer b{color:#fff}
 /* ================= DATA: troque só este bloco a cada novo relatório ================= */
 const DATA={
 date:'01/12/2026',reg:'Regulation M-C',
-title:'O clima <span>manda</span> na M-C',
+title:'O clima *manda* na M-C',
 sub:'Areia venceu dois dos três maiores torneios da regulation, e a chuva levou o LAIC em São Paulo. Veja quem domina, o que está subindo e como bater cada estilo.',
 stats:[['2.491','jogadores nos 3 maiores torneios da M-C'],['24','times de top 8 analisados'],['7 de 24','top 8 com Mega Raichu Y'],['12','Megas com 5%+ de uso no dia 2 do LAIC']],
 tldr:[
@@ -439,7 +456,6 @@ others:[
 ['Brasil no Worlds 2026','João Felipe Leite ficou em 4º na Masters, e Francisco Leite em 3º na Junior.',[]],
 ['Sela133VII · 11-1 (Alpensee Tour, M-C)','Sol com Aerodactyl.',['Mega Charizard Y','Mega Aerodactyl','Garchomp','Farigiraf','Sylveon','Kingambit']],
 ['Gotou · 10-0 (Glory of Champions #3, M-C)','Sol e chuva no mesmo time.',['Mega Charizard Y','Mega Metagross','Pelipper','Archaludon','Grimmsnarl','Basculegion']]],
-check:['Tem um golpe de Terra forte? Pune Raichu Y, Arcanine de Hisui, Gholdengo e Tyranitar.','Consegue trocar o clima? Areia, chuva e sol venceram ou chegaram à final.','Tem resposta para Rillaboom + Incineroar com Fake Out?','Tem resposta para Kingambit e Sneasler juntos?','Consegue parar ou aproveitar o Trick Room?','Seus golpes elétricos ainda funcionam com uma Mega Raichu Y no campo?','Tem cuidado com o Perish Song do Politoed?','Simulou contra os 24 times de top 8 desta página?'],
 sources:[['Victory Road: Replica Teams (Team IDs)','https://victoryroad.pro/champions-replica/'],['Pokémon Zone: Regulation M-D','https://www.pokemon-zone.com/champions/regulations/m-d/'],['Nintendo Everything: patch de 2/12','https://nintendoeverything.com/?p=929917'],['Vandal: como usar Team IDs','https://vandal.elespanol.com/en/pokemon-champions/pokemon-champions-best-replicated-teams.html'],['Victory Road: LAIC 2027','https://victoryroad.pro/2027-laic/'],['Victory Road: Regional de Baltimore 2027','https://victoryroad.pro/2027-baltimore/'],['Victory Road: Regional de Gdańsk 2027','https://victoryroad.pro/2027-gdansk/'],['Munchstats: uso no LAIC 2027','https://www.munchstats.com/tournaments/'],['Pikalytics: uso geral na M-C','https://www.pikalytics.com/ai/pokedex/gen9championsvgc2026regmc'],['Joking Joystick: destaques do LAIC 2027','https://jokingjoystick.com/news/pokemon/2027-laic-s-biggest-pokemon-moments-perish-song-300-damage-and-a-15-match-pokemon-go-run/'],['PlayNews: Megas Z na M-C','https://www.playnews.gg/en/guides/pokemon-champions-do-the-new-z-mega-evolutions-really-dominate-the-m-c-meta'],['Serebii: calendário 2027','https://serebii.net/playpokemon/2027/regional.shtml'],['Bulbagarden: Worlds 2026','https://bulbagarden.net/threads/2026-pokemon-vgc-world-championships-results-and-teams-takuma-yamazaki-is-your-2026-world-champion.311448/'],['Otia: resultados do Worlds 2026','https://otia.com/2026/08/2026-pokemon-world-championships-results-tcg-vgc-go-unite']],
 caveat:'Os Team IDs foram copiados da lista de Replica Teams do Victory Road. Antes de confirmar, sempre confira se o time que aparece na tela é o esperado. Tier list, contagem de Megas e divisão em estilos foram calculadas a partir dos 24 times de top 8 listados aqui; a classificação de cada time em um estilo é uma análise. O set da Mega Raichu Y reúne os golpes, o item e a habilidade mais citados em torneios online da M-C no Pikalytics. Sets completos (itens, golpes e natures) do top 8 estão nos links vrpastes do Victory Road. As cores dos emblemas seguem os tipos da forma base.'
 };
@@ -462,7 +478,9 @@ const $=id=>document.getElementById(id);
 const grow=root=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
 
 /* hero */
-$('title').innerHTML=DATA.title;
+{const fonts=["'Anton'","'Bungee'","'Archivo Black'","'Bowlby One SC'","'Permanent Marker'"],bg=['b','wt','r','wt','b','r','wt'];let k=0;const rnd=i=>{const x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)};
+$('title').setAttribute('aria-label',DATA.title.replace(/\*/g,''));
+$('title').innerHTML=DATA.title.split(' ').map(w=>{const acc=/^\*.*\*$/.test(w);const word=w.replace(/\*/g,'');return `<span class="w${acc?' acc':''}" aria-hidden="true">${[...word].map(ch=>{const i=k++;const f=fonts[Math.floor(rnd(i+3)*fonts.length)];const rot=((rnd(i+7)-.5)*14).toFixed(1);const sc=(0.86+rnd(i+11)*.28).toFixed(2);const up=ch.toUpperCase();return `<span class="l ${bg[i%bg.length]}" style="font-family:${f},Impact,sans-serif;transform:rotate(${rot}deg) scale(${sc})">${esc(up)}</span>`}).join('')}</span>`}).join(' ')}
 $('sub').textContent=DATA.sub;
 $('date').textContent='Atualizado em '+DATA.date+' · '+DATA.reg;
 $('foot').textContent='dados até '+DATA.date;
@@ -538,13 +556,6 @@ document.getElementById('teamids').addEventListener('click',async e=>{const b=e.
 $('tline').innerHTML=DATA.upcoming.map(u=>`<div class="ev${u[3]?' big':''}"><div class="when">${esc(u[0])}</div><div class="dot"></div><div class="what"><b>${esc(u[1])}</b><span>${esc(u[2])}</span></div></div>`).join('');
 $('agnote').textContent=DATA.agendaNote;
 $('others').innerHTML=DATA.others.map(o=>`<div class="res"><b>${esc(o[0])}</b><span>${esc(o[1])}</span>${o[2].length?`<div class="mini">${o[2].map(orbOnly).join('')}</div>`:''}</div>`).join('');
-
-/* checklist com memoria local */
-let done=[];try{done=JSON.parse(localStorage.getItem('vgc-check')||'[]')}catch(e){}
-$('check').innerHTML=DATA.check.map((c,i)=>`<li tabindex="0" role="checkbox" aria-checked="${done.includes(i)}" data-i="${i}" class="${done.includes(i)?'ok':''}">${esc(c)}</li>`).join('');
-const toggle=li=>{const i=+li.dataset.i;li.classList.toggle('ok');const on=li.classList.contains('ok');li.setAttribute('aria-checked',on);done=on?[...done,i]:done.filter(x=>x!==i);try{localStorage.setItem('vgc-check',JSON.stringify(done))}catch(e){}};
-$('check').addEventListener('click',e=>{const li=e.target.closest('li');if(li)toggle(li)});
-$('check').addEventListener('keydown',e=>{const li=e.target.closest('li');if(li&&(e.key===' '||e.key==='Enter')){e.preventDefault();toggle(li)}});
 
 $('sources').innerHTML=DATA.sources.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
 $('caveat').textContent=DATA.caveat;
