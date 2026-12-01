@@ -332,6 +332,47 @@ footer b{color:#fff}
 .p5x::before{background:repeating-linear-gradient(-58deg,transparent 0 60px,rgba(215,0,15,.22) 60px 74px,transparent 74px 160px)}
 footer{margin-top:0!important;background:#000}
 
+/* ===== EMBLEMAS ESTILO PERSONA ===== */
+.ob{position:relative;display:inline-grid;cursor:pointer;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.85));transition:transform .15s}
+.ob:hover{transform:translateY(-2px) rotate(-2deg)}
+.ob:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.orb{border-radius:0!important;clip-path:polygon(10% 0,100% 7%,90% 100%,0 91%);box-shadow:none!important;transform:rotate(-4deg)}
+.orb::before{inset:auto 0 0 0!important;height:42%;border-radius:0!important;background:linear-gradient(transparent,rgba(0,0,0,.28))!important}
+.orb::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 44%,rgba(255,255,255,.95) 44% 48%,transparent 48%)}
+.orb em{font-family:'Anton',Rubik,sans-serif!important;font-weight:400!important;font-size:calc(var(--s,60px)*.42)!important;transform:rotate(4deg) skewX(-6deg);letter-spacing:.02em;z-index:1}
+.orb.mega{outline:none!important}
+.orb.mega::after{display:block!important;content:""!important;width:auto!important;height:auto!important;right:0!important;top:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(115deg,transparent 0 44%,#fff 44% 48%,transparent 48%),linear-gradient(transparent calc(100% - 5px),#d7000f calc(100% - 5px))!important}
+.mb{position:absolute;right:-7px;top:-7px;min-width:20px;height:20px;padding:0 4px;background:#d7000f;color:#fff;font:400 12px/20px 'Anton',sans-serif;text-align:center;transform:rotate(8deg);box-shadow:2px 2px 0 #000;z-index:2}
+/* tamanhos maiores */
+.six .orb{--s:58px}.idc .six .orb{--s:52px}.tier .orb{--s:58px}.keys .orb{--s:50px}.urow .orb,.trow .orb{--s:44px}.mg .orb{--s:48px}
+.champ .orb{--s:clamp(42px,6.6vw,58px)}.champ.big .orb{--s:clamp(46px,7.6vw,66px)}
+@media(max-width:520px){.six .orb{--s:52px}.tier .orb{--s:50px}}
+
+/* ===== CARTÃO DO POKÉMON ===== */
+.pc-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.pc-bg.on{display:flex}
+.pc{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#111;color:#fff;clip-path:polygon(0 0,100% 2%,99% 100%,1% 98%);padding:22px 20px 20px;box-shadow:10px 10px 0 #d7000f}
+.pc::before{content:"";position:absolute;inset:0;background:linear-gradient(-58deg,transparent 0 72%,#d7000f 72% 80%,transparent 80% 83%,rgba(255,255,255,.12) 83% 85%,transparent 85%);pointer-events:none}
+.pc>*{position:relative}
+.pc .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;background:#fff;color:#000;font:400 22px 'Anton',sans-serif;cursor:pointer;transform:rotate(6deg);z-index:2}
+.pc .top{display:flex;gap:16px;align-items:center;margin-bottom:14px;padding-right:48px}
+.pc .top .orb{--s:86px}
+.pc .top .ob{cursor:default}
+.pc h3{font:400 30px/1 'Anton',Rubik,sans-serif;text-transform:uppercase;margin:0 0 8px}
+.pc .tys{display:flex;gap:6px;flex-wrap:wrap}
+.pc .sec{font:400 12px 'Bungee',sans-serif;background:#fff;color:#000;display:inline-block;padding:3px 9px;margin:16px 0 8px;transform:skewX(-8deg)}
+.pc .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pc .num{background:#1f1f1f;padding:10px 12px}
+.pc .num b{display:block;font:400 26px/1 'Anton',sans-serif;color:#ff3b3b}
+.pc .num span{font-size:13px;color:#bbb}
+.pc .mult{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:start;margin:6px 0}
+.pc .mult>b{font:400 18px 'Anton',sans-serif;color:#ff3b3b;text-align:right}
+.pc .mult>div{display:flex;flex-wrap:wrap;gap:5px}
+.pc .who{font-size:14.5px;color:#ddd;line-height:1.5}
+.pc .note{font-size:13px;color:#aaa;margin:12px 0 0;background:none;border:0;padding:0}
+.pc .go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;min-height:50px;background:#d7000f;color:#fff;text-decoration:none;font:400 17px 'Anton',sans-serif;letter-spacing:.04em;text-transform:uppercase;transform:skewX(-8deg);box-shadow:5px 5px 0 #fff}
+.pc .go:hover{background:#ff1a2a}
+
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero::before{transform:translateX(55%)}}
 @media(max-width:520px){.tier{grid-template-columns:48px minmax(0,1fr)}.tier .tg{font-size:24px}.tier .tok{width:62px}.tier .orb{--s:46px}.ev{grid-template-columns:78px 20px minmax(0,1fr)}.six .orb{--s:46px}}
 </style>
@@ -398,7 +439,7 @@ footer{margin-top:0!important;background:#000}
 <section class="band th p1" id="torneios"><div class="wrap">
 <div class="kick">Resultados</div>
 <h2>Top 8 dos maiores torneios da M-C</h2>
-<p class="lead">Toque no nome de um Pokémon para abrir a página dele na Pokédex do Serebii. A Mega de cada time tem o selo M.</p>
+<p class="lead">Toque no emblema de um Pokémon para abrir o cartão dele, ou no nome para ir direto à página do Serebii. A Mega de cada time tem o selo M.</p>
 <div class="tabs" role="tablist" id="etabs"></div>
 <div class="search"><input id="q" type="search" placeholder="Filtrar por Pokémon (ex.: Raichu)" aria-label="Filtrar times por Pokémon" autocomplete="off"></div>
 <div class="evhead" id="evhead"></div>
@@ -443,6 +484,7 @@ footer{margin-top:0!important;background:#000}
 </div></section>
 </main>
 
+<div class="pc-bg" id="pcbg" aria-hidden="true"><div class="pc" role="dialog" aria-modal="true" aria-labelledby="pct" id="pc"></div></div>
 <footer><div class="wrap"><b>Speed Tie BR</b> · Relatório de meta de Pokémon Champions · <span id="foot"></span><br>Pokémon e nomes relacionados são marcas de Nintendo, Game Freak e The Pokémon Company. Os emblemas são originais e usam as cores dos tipos de cada Pokémon.</div></footer>
 
 <script>
@@ -542,7 +584,7 @@ const base=n=>n.replace(/^Mega /,'').replace(/ (X|Y|Z)$/,'');
 const dex=b=>'https://serebii.net/pokedex-champions/'+(b==='Kommo-o'?'kommo-o':b.split('-')[0]).toLowerCase().replace(/[^a-z0-9-]/g,'');
 const nice=n=>{const b=base(n);return n.replace(b,NICE[b]||b)};
 const types=n=>MON[base(n)]||['normal'];
-const orbOnly=n=>{const t=types(n),a=TY[t[0]][1],c=TY[t[1]||t[0]][1];const tip=esc(nice(n)+' · '+t.map(x=>TY[x][0]).join('/'));const ini=base(n).replace(/[^A-Za-z]/g,'').slice(0,2);return `<div class="orb${/^Mega /.test(n)?' mega':''}" style="--a:${a};--b:${c}" role="img" aria-label="${tip}" title="${tip}"><em>${esc(ini)}</em></div>`};
+const orbOnly=n=>{const t=types(n),a=TY[t[0]][1],c=TY[t[1]||t[0]][1];const tip=esc(nice(n)+' · '+t.map(x=>TY[x][0]).join('/'));const ini=base(n).replace(/[^A-Za-z]/g,'').slice(0,2);const mg=/^Mega /.test(n);return `<span class="ob" role="button" tabindex="0" data-mon="${esc(n)}" aria-label="Abrir cartão: ${tip}" title="${tip}"><span class="orb${mg?' mega':''}" style="--a:${a};--b:${c}"><em>${esc(ini)}</em></span>${mg?'<span class="mb">M</span>':''}</span>`};
 const link=(n,short)=>`<a class="dx" href="${dex(base(n))}" target="_blank" rel="noopener">${esc(short?(NICE[base(n)]||base(n)):nice(n))}</a>`;
 const tok=(n,extra='',short)=>`<div class="tok">${orbOnly(n)}${link(n,short)}${extra}</div>`;
 const chips=s=>esc(s).replace(/\{(\w+)\}/g,(m,k)=>TY[k]?`<span class="chip" style="background:${TY[k][1]}">${TY[k][0]}</span>`:m);
@@ -632,6 +674,29 @@ $('others').innerHTML=DATA.others.map(o=>`<div class="res"><b>${esc(o[0])}</b><s
 
 $('sources').innerHTML=DATA.sources.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
 $('caveat').textContent=DATA.caveat;
+
+/* cartão do Pokémon */
+const CH={normal:{rock:.5,ghost:0,steel:.5},fire:{fire:.5,water:.5,grass:2,ice:2,bug:2,rock:.5,dragon:.5,steel:2},water:{fire:2,water:.5,grass:.5,ground:2,rock:2,dragon:.5},electric:{water:2,electric:.5,grass:.5,ground:0,flying:2,dragon:.5},grass:{fire:.5,water:2,grass:.5,poison:.5,ground:2,flying:.5,bug:.5,rock:2,dragon:.5,steel:.5},ice:{fire:.5,water:.5,grass:2,ice:.5,ground:2,flying:2,dragon:2,steel:.5},fighting:{normal:2,ice:2,poison:.5,flying:.5,psychic:.5,bug:.5,rock:2,ghost:0,dark:2,steel:2,fairy:.5},poison:{grass:2,poison:.5,ground:.5,rock:.5,ghost:.5,steel:0,fairy:2},ground:{fire:2,electric:2,grass:.5,poison:2,flying:0,bug:.5,rock:2,steel:2},flying:{electric:.5,grass:2,fighting:2,bug:2,rock:.5,steel:.5},psychic:{fighting:2,poison:2,psychic:.5,dark:0,steel:.5},bug:{fire:.5,grass:2,fighting:.5,poison:.5,flying:.5,psychic:2,ghost:.5,dark:2,steel:.5,fairy:.5},rock:{fire:2,ice:2,fighting:.5,ground:.5,flying:2,bug:2,steel:.5},ghost:{normal:0,psychic:2,ghost:2,dark:.5},dragon:{dragon:2,steel:.5,fairy:0},dark:{fighting:.5,psychic:2,ghost:2,dark:.5,fairy:.5},steel:{fire:.5,water:.5,electric:.5,ice:2,rock:2,steel:.5,fairy:2},fairy:{fire:.5,fighting:2,poison:.5,dragon:2,dark:2,steel:.5}};
+const tchip=k=>`<span class="chip" style="background:${TY[k][1]}">${TY[k][0]}</span>`;
+const pcbg=$('pcbg'),pc=$('pc');let lastFocus=null,byKey=false;
+const openCard=n=>{const b=base(n),t=types(n),mega=/^Mega /.test(n);
+const m={};Object.keys(TY).forEach(a=>{m[a]=t.reduce((x,d)=>x*((CH[a][d]??1)),1)});
+const grp=v=>Object.keys(m).filter(k=>m[k]===v).map(tchip).join('');
+const rows=[[4,'4x'],[2,'2x'],[.5,'½'],[.25,'¼'],[0,'0x']].map(([v,l])=>{const g=grp(v);return g?`<div class="mult"><b>${l}</b><div>${g}</div></div>`:''}).join('');
+const used=all.filter(tm=>tm[4].some(x=>base(x)===b));
+const usage=(DATA.usageSets[0].rows.find(r=>base(r[0])===b)||[])[1];
+const players=[...new Set(used.map(tm=>tm[1]))];
+pc.innerHTML=`<button class="x" type="button" aria-label="Fechar">✕</button><div class="top">${orbOnly(n)}<div><h3 id="pct">${esc(nice(n))}</h3><div class="tys">${t.map(tchip).join('')}</div></div></div>
+<span class="sec">No meta</span><div class="nums"><div class="num"><b>${used.length}<small style="font-size:15px;color:#bbb"> de ${all.length}</small></b><span>times de top 8 com ${esc(NICE[b]||b)}</span></div><div class="num"><b>${usage!=null?pct(usage):'—'}</b><span>${usage!=null?'dos times do LAIC':'fora do top 10 de uso do LAIC'}</span></div></div>
+${players.length?`<span class="sec">Quem usou no top 8</span><div class="who">${players.map(esc).join(' · ')}</div>`:''}
+<span class="sec">Dano que recebe por tipo</span>${rows}
+${mega?'<p class="note">Tipos e fraquezas calculados pela forma base. A Mega pode ter tipo ou habilidade diferente: confira no Serebii.</p>':'<p class="note">Fraquezas calculadas só pelos tipos, sem contar habilidades como Levitate.</p>'}
+<a class="go" href="${dex(b)}" target="_blank" rel="noopener">Ver imagem e status no Serebii ↗</a>`;
+pc.querySelector('.top .ob').removeAttribute('tabindex');pc.querySelector('.top .ob').removeAttribute('role');
+lastFocus=document.activeElement;pcbg.classList.add('on');pcbg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';pc.querySelector('.x').focus()};
+const closeCard=()=>{pcbg.classList.remove('on');pcbg.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&byKey)lastFocus.focus();byKey=false};
+document.addEventListener('click',e=>{if(e.target.closest('.pc .x')||e.target===pcbg){closeCard();return}const o=e.target.closest('.ob[data-mon]');if(o&&!o.closest('.pc'))openCard(o.dataset.mon)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pcbg.classList.contains('on'))closeCard();const o=e.target.closest&&e.target.closest('.ob[data-mon]');if(o&&!o.closest('.pc')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();byKey=true;openCard(o.dataset.mon)}});
 
 /* trilho ativo */
 const links=[...document.querySelectorAll('#rail a')];
