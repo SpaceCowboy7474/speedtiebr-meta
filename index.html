@@ -440,6 +440,7 @@ nav{position:sticky}
 .mpanel a small{color:#9a9aa5;font-weight:500;font-size:13px}
 .mpanel a:hover,.mpanel a.on{color:#ff5a66}
 .mpanel.npanel{left:auto;right:0;box-shadow:-8px 0 0 #d7000f}
+.mpanel .nopt{width:100%;text-align:left;font:inherit;cursor:pointer;overflow-wrap:anywhere}
 .mpanel a.nopt{display:block;padding:12px 14px;border:1px solid #2c2c34;min-height:0}
 .mpanel a.nopt b{font-weight:800}
 .slink{margin-left:10px;vertical-align:middle;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 12px Rubik,sans-serif;padding:5px 10px;border-radius:99px;cursor:pointer;min-height:30px}
@@ -1103,10 +1104,11 @@ const YT='https://www.youtube.com/@speedtiebr?sub_confirmation=1',FEED=ROOT+'fee
 $('npanel').innerHTML=`<div class="mh"><b>Fica ligado</b><button class="mx" type="button" id="nx" aria-label="Fechar">×</button></div><p>O site atualiza depois de cada torneio grande. Escolhe como quer saber:</p>
 <a class="nopt" href="${YT}" target="_blank" rel="noopener"><b>Se inscreve no YouTube do Speed Tie BR</b><span>Ativa o sino que eu aviso dos relatórios novos por lá.</span></a>
 <a class="nopt" href="https://feedly.com/i/subscription/feed/${encodeURIComponent(FEED)}" target="_blank" rel="noopener"><b>Seguir no Feedly</b><span>Chega um aviso no app sempre que sair relatório novo.</span></a>
-<a class="nopt" href="${FEED}" target="_blank" rel="noopener"><b>Feed RSS</b><span>Pra quem usa leitor de notícias: cola <code>${esc(FEED)}</code> no seu app.</span></a>
+<button class="nopt" type="button" id="feedcp"><b>Feed RSS</b><span>Pra quem usa leitor de notícias. Toca aqui pra copiar o link do feed e cola no seu app.</span></button>
 <p style="font-size:13.5px;color:#8d8d97">E quando você voltar aqui, o site mostra uma faixa amarela se tiver relatório novo desde a sua última visita.</p>`;
 let nLast=null;const nOpen=()=>{nLast=document.activeElement;$('nsheet').classList.add('on');document.body.style.overflow='hidden';$('nx').focus()};const nClose=()=>{$('nsheet').classList.remove('on');document.body.style.overflow='';nLast&&nLast.focus&&nLast.focus()};
-$('nbtn').addEventListener('click',nOpen);$('nsheet').addEventListener('click',e=>{if(e.target.id==='nsheet'||e.target.id==='nx')nClose()});
+$('nbtn').addEventListener('click',nOpen);
+$('feedcp').addEventListener('click',async()=>{const sp=$('feedcp').querySelector('span');try{await navigator.clipboard.writeText(FEED);sp.textContent='Link copiado! Agora cola no seu app de notícias.'}catch(e){prompt('Copia o link do feed:',FEED)}});$('nsheet').addEventListener('click',e=>{if(e.target.id==='nsheet'||e.target.id==='nx')nClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nsheet').classList.contains('on'))nClose()});
 try{const seen=localStorage.getItem('stbr_seen');if(seen&&seen!==DATA.date){const nb=$('newbar');nb.innerHTML=`<span>Relatório novo desde a sua última visita (${esc(seen)}).</span><a href="#mudou">Ver o que mudou</a><button type="button" aria-label="Fechar aviso">OK</button>`;nb.hidden=false;nb.querySelector('button').onclick=()=>nb.hidden=true;nb.querySelector('a').onclick=()=>nb.hidden=true}localStorage.setItem('stbr_seen',DATA.date)}catch(e){}
 /* abre o cartão pelo link #pokemon=Nome */
