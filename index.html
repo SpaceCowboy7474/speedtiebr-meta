@@ -635,7 +635,7 @@ footer{margin-top:0!important;background:#000}
 <a href="#resumo">Resumo</a><a href="#mudou">O que mudou</a><a href="#md">M-D</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#teamids">Team IDs</a><a href="#testador">Testador</a><a href="#estilos">Arquétipos</a><a href="#agenda">Agenda</a><a href="#brasil">Brasil</a><a href="#fontes">Fontes</a>
 </div></div><div class="prog" id="prog"></div></nav>
 <div class="newbar" id="newbar" hidden></div>
-<div class="qbar" id="qbar" hidden><span>Modo rápido: só o essencial.</span><button type="button" id="qoff">Ver tudo</button></div>
+<div class="qbar" id="qbar" hidden><span>Modo rápido: só o essencial.</span><button type="button" id="qoff">Modo detalhado</button></div>
 <nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="#tiers" data-g="Meta"><i aria-hidden="true">★</i>Meta</a><a href="#torneios" data-g="Torneios"><i aria-hidden="true">♛</i>Torneios</a><a href="#teamids" data-g="Jogar"><i aria-hidden="true">⚔</i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true">⌕</i>Buscar</button><button type="button" id="mbtn2" data-g="Novidades"><i aria-hidden="true">☰</i>Menu</button></nav>
 <aside class="side" id="side" aria-label="Índice"></aside>
 <div class="toast" id="toast" hidden></div>
@@ -1204,16 +1204,18 @@ clampTeams();$('q').addEventListener('input',clampTeams);$('etabs').addEventList
 /* ===== navegação 2 ===== */
 const SEC=Object.fromEntries(GROUPS.flatMap(g=>g[1].map(i=>[i[0],[i[1],g[0]]])));
 let curSec='';
-const goTo=id=>{const t=document.getElementById(id);if(!t)return;if(document.body.classList.contains('quick')&&getComputedStyle(t).display==='none')setQuick(false);t.scrollIntoView();history.replaceState(history.state,'','#'+id)};
+const goTo=id=>{const t=document.getElementById(id);if(!t)return;if(document.body.classList.contains('quick')&&getComputedStyle(t).display==='none')setQuick(false,false,false);t.scrollIntoView();history.replaceState(history.state,'','#'+id)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('#mpanel'))return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;e.preventDefault();goTo(id)});
 /* modo rápido */
-const setQuick=on=>{document.body.classList.toggle('quick',on);$('qbar').hidden=!on;try{localStorage.setItem('stbr_quick',on?'1':'')}catch(e){};$('qbtn').textContent=on?'Sair do modo rápido':'Modo rápido: o meta em 2 minutos';const qt=$('qtoggle');if(qt)qt.textContent=on?'Sair do modo rápido':'Modo rápido: o meta em 2 minutos';if(on)$('resumo').scrollIntoView()};
+const QL=on=>on?'Modo detalhado: ver tudo':'Modo rápido: o meta em 2 minutos';
+const setQuick=(on,save=true,scroll=true)=>{document.body.classList.toggle('quick',on);$('qbar').hidden=!on;if(save)try{localStorage.setItem('stbr_quick',on?'1':'0')}catch(e){};$('qbtn').textContent=QL(on);const qt=$('qtoggle');if(qt)qt.textContent=QL(on);const qs=$('qside');if(qs)qs.textContent=on?'Modo detalhado':'Modo rápido';if(scroll&&on)$('resumo').scrollIntoView()};
 $('qbtn').addEventListener('click',()=>setQuick(!document.body.classList.contains('quick')));$('qoff').addEventListener('click',()=>setQuick(false));
-try{if(localStorage.getItem('stbr_quick')==='1'&&!location.hash)setQuick(true)}catch(e){}
+
 /* barra de baixo e índice lateral */
 $('mbtn2').addEventListener('click',mOpen);
-$('side').innerHTML=GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}</a>`).join('')).join('')+'<button class="q" type="button" id="qside">Modo rápido</button>';
+$('side').innerHTML=GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}</a>`).join('')).join('')+'<button class="q" type="button" id="qside">Modo detalhado</button>';
 $('qside').addEventListener('click',()=>setQuick(!document.body.classList.contains('quick')));
+{let pref=null;try{pref=localStorage.getItem('stbr_quick')}catch(e){};const h=location.hash;const deep=h&&!/^#pokemon=/.test(h)&&!/^#(resumo|tiers|ameaca|teamids|fontes)$/.test(h);setQuick(pref!=='0'&&!deep,false,false)}
 /* marcas de novo */
 const hsh=o=>{const t=JSON.stringify(o);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
 const SIG={resumo:hsh(DATA.tldr),mudou:hsh([DATA.changes,DATA.history]),md:hsh(DATA.md),tiers:hsh(cnt),uso:hsh([DATA.usageSets,DATA.trend]),megas:hsh([DATA.megaNote,DATA.zmegas]),ameaca:hsh(DATA.spotlight),torneios:hsh(DATA.events),teamids:hsh(DATA.ids),estilos:hsh(DATA.arch),agenda:hsh([DATA.upcoming,DATA.others]),brasil:hsh(DATA.br)};
@@ -1229,7 +1231,7 @@ if(NEWS.has(id)){NEWS.delete(id);saveSig();setTimeout(paintDots,1500)}})},{rootM
 document.querySelectorAll('main section[id]').forEach(x=>io2.observe(x));
 let svT=0;window.addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem('stbr_pos',JSON.stringify({d:DATA.date,id:curSec,y:scrollY}))}catch(e){}},600)},{passive:true});
 const toast=(html,ms)=>{const t=$('toast');t.innerHTML=html;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,ms||9000);return t};
-try{const ps=JSON.parse(localStorage.getItem('stbr_pos')||'null');if(ps&&!location.hash&&ps.y>1200&&SEC[ps.id]&&ps.d===DATA.date&&$('newbar').hidden&&!document.body.classList.contains('quick')){const t=toast(`<span>Continuar em ${esc(SEC[ps.id][0])}?</span><button type="button" class="go2">Continuar</button><button type="button" class="tx" aria-label="Fechar">×</button>`);t.querySelector('.go2').onclick=()=>{t.hidden=true;goTo(ps.id)};t.querySelector('.tx').onclick=()=>t.hidden=true}}catch(e){}
+try{const ps=JSON.parse(localStorage.getItem('stbr_pos')||'null');if(ps&&!location.hash&&ps.y>1200&&SEC[ps.id]&&ps.d===DATA.date&&$('newbar').hidden){const t=toast(`<span>Continuar em ${esc(SEC[ps.id][0])}?</span><button type="button" class="go2">Continuar</button><button type="button" class="tx" aria-label="Fechar">×</button>`);t.querySelector('.go2').onclick=()=>{t.hidden=true;goTo(ps.id)};t.querySelector('.tx').onclick=()=>t.hidden=true}}catch(e){}
 /* arrastar pro lado troca de torneio */
 {let x0=null,y0=0;const box=$('teams');box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 box.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;const n=ev+(dx<0?1:-1);const b=$('etabs').querySelector(`[data-i="${n}"]`);if(b){b.click();$('evhead').scrollIntoView({block:'center'})}},{passive:true});}
@@ -1243,7 +1245,7 @@ const flashEl=el=>{if(!el)return;el.scrollIntoView({block:'center'});el.classLis
 const reveal=(boxId,idx)=>{const box=$(boxId);const el=box.children[idx];if(el&&el.classList.contains('xtra')){const mb=box.nextElementSibling;if(mb&&mb.classList.contains('morebtn'))mb.firstChild.click()}return box.children[idx]};
 DATA.events.forEach((e,ei)=>e.teams.forEach((t,ti)=>IDX.push({k:'Jogador',l:t[1],s:`${t[0]}º no ${e.tab.split(' · ')[0]} · ${t[2]}`,go:()=>{goTo('torneios');$('q').value='';$('etabs').querySelector(`[data-i="${ei}"]`).click();setTimeout(()=>flashEl(reveal('teams',ti)),60)}})));
 DATA.br.teams.forEach((t,ti)=>IDX.push({k:'Brasil',l:t[1],s:`${t[0]}º · ${t[2]}`,go:()=>{goTo('brasil');setTimeout(()=>flashEl(reveal('brteams',ti)),60)}}));
-[['play',DATA.ids.play],['watch',DATA.ids.watch]].forEach(([bx,L])=>L.forEach((d,di)=>IDX.push({k:'Team ID',l:d.t,s:`${d.c} · ${d.p}`,extra:d.c.replace(/\s/g,''),go:()=>{if(document.body.classList.contains('quick'))setQuick(false);goTo('teamids');setTimeout(()=>flashEl(reveal(bx,di)),60)}})));
+[['play',DATA.ids.play],['watch',DATA.ids.watch]].forEach(([bx,L])=>L.forEach((d,di)=>IDX.push({k:'Team ID',l:d.t,s:`${d.c} · ${d.p}`,extra:d.c.replace(/\s/g,''),go:()=>{if(document.body.classList.contains('quick'))setQuick(false,false,false);goTo('teamids');setTimeout(()=>flashEl(reveal(bx,di)),60)}})));
 Object.keys(DATA.arch).forEach(k=>{const a=DATA.arch[k];IDX.push({k:'Arquétipo',l:a[0],s:a[2],extra:k+' '+(a[6]||'')+' '+a[3].join(' '),go:()=>{goTo('estilos');const d=[...document.querySelectorAll('#arch details')].find(x=>x.querySelector('h3').textContent===a[0]);if(d){d.open=true;setTimeout(()=>flashEl(d),60)}}})});
 IDX.forEach(x=>x.n=norm(x.l+' '+x.s+' '+(x.extra||'')));
 let SR=[];
