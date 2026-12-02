@@ -416,6 +416,62 @@ footer b{color:#fff}
 .fix small{display:block;color:var(--mute);font-size:13.5px}
 .abtag{display:block;font-size:11.5px;color:#ffb36b;text-align:center;margin-top:2px}
 
+
+/* navegação 2: barra de baixo, busca, índice lateral, modo rápido */
+.hlinks{display:flex;flex-wrap:wrap;gap:4px 20px}
+.sbtn{margin-left:8px;padding:0 12px}.sbtn i{font-size:18px}
+.bbar{display:none}
+@media(max-width:760px){
+ nav[aria-label="Seções"]{display:none}
+ .bbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;backdrop-filter:none;z-index:45;background:#0d0d10;border-top:3px solid #d7000f;padding-bottom:env(safe-area-inset-bottom)}
+ .bbar a,.bbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#b9b9c2;text-decoration:none;font:700 11.5px Rubik,sans-serif;background:none;border:0;cursor:pointer}
+ .bbar i{font-style:normal;font-size:20px;line-height:1}
+ .bbar .on{color:#fff;background:#d7000f}
+ body{padding-bottom:62px}
+ html{scroll-padding-top:12px;scroll-padding-bottom:72px}
+ .totop{bottom:72px}
+ .newbar,.qbar{top:0}
+ .toast{bottom:72px}
+}
+.bbar .dot,.mpanel .dot,#rail .dot,.side .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffd23f;margin-left:6px;vertical-align:middle;box-shadow:0 0 0 2px #000}
+.bbar .dot{position:absolute;top:8px;right:calc(50% - 18px);margin:0}
+.spanel{width:min(520px,100vw)}
+#sq{width:100%;font:16px Rubik,sans-serif;padding:12px 14px;border:2px solid #fff;background:#000;color:#fff;margin:6px 0 12px;min-height:48px}
+#sres a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;padding:9px 4px;border-bottom:1px solid #26262c;min-height:52px;cursor:pointer}
+#sres a:hover,#sres a:focus{background:#1a1a20;outline:none}
+#sres .orb{--s:36px}#sres .orb::after{display:none}
+#sres .k{flex:none;font:400 10px 'Bungee',sans-serif;background:#d7000f;color:#fff;padding:3px 6px;min-width:64px;text-align:center}
+#sres b{display:block;font-size:16px}#sres small{color:#9a9aa5;font-size:13px}
+#sres p{color:#9a9aa5}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px #ffd23f}100%{box-shadow:0 0 0 0 transparent}}
+.pc .pnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px;font-size:12.5px;color:#aaa}
+.pc .pnav button{border:1px solid #444;background:#1b1b1b;color:#fff;font:700 13px Rubik,sans-serif;padding:8px 10px;min-height:40px;cursor:pointer}
+.pc .pnav button:disabled{opacity:.35;cursor:default}
+.pc{transition:transform .15s}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:44;background:#fff;color:#000;box-shadow:6px 6px 0 #d7000f;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;width:max-content;max-width:calc(100vw - 24px)}
+.toast[hidden]{display:none}
+.toast button{border:0;background:#000;color:#fff;font:700 13px Rubik,sans-serif;padding:8px 12px;cursor:pointer;min-height:38px}
+.toast .tx{background:transparent;color:#000;font-size:18px;padding:4px 6px}
+.side{display:none}
+@media(min-width:1500px){
+ .side{display:block;position:fixed;left:18px;top:96px;width:200px;max-height:calc(100vh - 120px);overflow:auto;z-index:8;background:rgba(13,13,16,.92);padding:14px 14px 10px;box-shadow:6px 6px 0 #d7000f}
+ .side h4{font:400 11px 'Bungee',sans-serif;color:#fff;background:#d7000f;display:inline-block;padding:2px 8px;margin:10px 0 4px;transform:skewX(-8deg)}
+ .side h4:first-child{margin-top:0}
+ .side a{display:block;color:#c9c9d1;text-decoration:none;font-weight:600;font-size:14px;padding:5px 2px}
+ .side a:hover{color:#fff}.side a.on{color:#ff5a66}
+ .side .q{display:block;width:100%;margin-top:10px;border:1px solid #444;background:transparent;color:#fff;font:700 12.5px Rubik,sans-serif;padding:8px;cursor:pointer}
+}
+.qtog{display:block;width:100%;margin:6px 0 4px;border:2px solid #ffd23f;background:transparent;color:#ffd23f;font:400 13px 'Bungee',sans-serif;padding:11px;cursor:pointer;min-height:46px}
+.qbar{position:sticky;top:62px;z-index:8;background:#ffd23f;color:#000;font-weight:700;font-size:15px;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center}
+.qbar[hidden]{display:none}
+.qbar button{border:0;background:#000;color:#fff;font:700 13px Rubik,sans-serif;padding:7px 12px;cursor:pointer;min-height:34px}
+body.quick main>section:not(#resumo):not(#tiers):not(#ameaca):not(#teamids):not(#fontes){display:none}
+body.quick #tierlist>*:nth-child(n+3){display:none}
+body.quick #how,body.quick #watch,body.quick #watchnote,body.quick #teamids h3:has(+ #watchnote),body.quick #watch + .morebtn,body.quick #play + .morebtn{display:none!important}
+body.quick #play>.idc:nth-child(n+3){display:none!important}
+body.quick #play>.idc.xtra:nth-child(-n+2){display:block!important}
+
 /* ===== navegação ===== */
 html{scroll-padding-top:74px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -554,6 +610,8 @@ footer{margin-top:0!important;background:#000}
 
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero::before{transform:translateX(55%)}}
 @media(max-width:520px){.tier{grid-template-columns:48px minmax(0,1fr)}.tier .tg{font-size:24px}.tier .tok{width:62px}.tier .orb{--s:46px}.ev{grid-template-columns:78px 20px minmax(0,1fr)}.six .orb{--s:46px}}
+@media(max-width:760px){.totop{bottom:72px}.toast{bottom:72px}.newbar,.qbar{top:0}}
+.mbtn.sbtn{margin-left:8px}
 </style>
 </head>
 <body>
@@ -567,16 +625,21 @@ footer{margin-top:0!important;background:#000}
 <div class="stats" id="stats"></div>
 <span class="date" id="date"></span>
 <div class="cta"><a href="#tiers"><span>Ver o meta</span></a><a href="#teamids"><span>Pegar um time</span></a><a href="#testador"><span>Testar meu time</span></a></div>
-<button class="notif" id="nbtn" type="button" aria-haspopup="dialog">Me avisa quando atualizar</button>
+<div class="hlinks"><button class="notif" id="nbtn" type="button" aria-haspopup="dialog">Me avisa quando atualizar</button><button class="notif" id="qbtn" type="button">Modo rápido: o meta em 2 minutos</button></div>
 </div>
 <div class="champs" id="champs" aria-label="Campeões dos maiores torneios"></div>
 </div>
 </header>
 
-<nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><div class="wrap" id="rail">
+<nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><div class="wrap" id="rail">
 <a href="#resumo">Resumo</a><a href="#mudou">O que mudou</a><a href="#md">M-D</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#teamids">Team IDs</a><a href="#testador">Testador</a><a href="#estilos">Arquétipos</a><a href="#agenda">Agenda</a><a href="#brasil">Brasil</a><a href="#fontes">Fontes</a>
 </div></div><div class="prog" id="prog"></div></nav>
 <div class="newbar" id="newbar" hidden></div>
+<div class="qbar" id="qbar" hidden><span>Modo rápido: só o essencial.</span><button type="button" id="qoff">Ver tudo</button></div>
+<nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="#tiers" data-g="Meta"><i aria-hidden="true">★</i>Meta</a><a href="#torneios" data-g="Torneios"><i aria-hidden="true">♛</i>Torneios</a><a href="#teamids" data-g="Jogar"><i aria-hidden="true">⚔</i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true">⌕</i>Buscar</button><button type="button" id="mbtn2" data-g="Novidades"><i aria-hidden="true">☰</i>Menu</button></nav>
+<aside class="side" id="side" aria-label="Índice"></aside>
+<div class="toast" id="toast" hidden></div>
+<div class="msheet" id="ssheet"><div class="mpanel spanel" role="dialog" aria-modal="true" aria-label="Buscar no site"><div class="mh"><b>Buscar</b><button class="mx" type="button" id="sx" aria-label="Fechar busca">×</button></div><input id="sq" type="search" autocomplete="off" placeholder="Pokémon, jogador, Team ID, arquétipo…" aria-label="Buscar no site"><div id="sres" role="list"></div></div></div>
 <div class="msheet" id="nsheet"><div class="mpanel npanel" role="dialog" aria-modal="true" aria-label="Como ficar sabendo das atualizações" id="npanel"></div></div>
 <div class="msheet" id="msheet"><div class="mpanel" role="dialog" aria-modal="true" aria-label="Menu do site" id="mpanel"></div></div>
 
@@ -879,6 +942,10 @@ const cnt={};all.forEach(t=>t[4].forEach(m=>{const b=base(m);cnt[b]=(cnt[b]||0)+
 const VAR={};{const f={};all.forEach(t=>t[4].forEach(m=>{const b=base(m);f[b]=f[b]||{};f[b][m]=(f[b][m]||0)+1}));Object.keys(f).forEach(b=>VAR[b]=Object.entries(f[b]).sort((x,y)=>y[1]-x[1])[0][0])}
 const PAIR={};all.forEach(t=>{const bs=[...new Set(t[4].map(base))];bs.forEach(a=>{PAIR[a]=PAIR[a]||{};bs.forEach(b=>{if(a!==b)PAIR[a][b]=(PAIR[a][b]||0)+1})})});
 const ROOT=location.origin+location.pathname.replace(/[^/]*$/,'');
+/* botão voltar do celular fecha cartão, menu e busca antes de sair do site */
+const OV={st:[],after:null,push(fn){this.st.push(fn);history.pushState({ov:this.st.length},'')},back(){if(this.st.length)history.back()}};
+window.addEventListener('popstate',()=>{const fn=OV.st.pop();if(fn)fn();const a=OV.after;OV.after=null;if(a)setTimeout(a,30)});
+const ORDER=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
 const slug=n=>base(n).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 const shareLink=async(url,title,btn,label)=>{try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title,url});return}}catch(e){if(e&&e.name==='AbortError')return}
 let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){prompt('Copia o link:',url)}if(ok&&btn){btn.textContent='Link copiado';setTimeout(()=>btn.textContent=label,1800)}};
@@ -970,7 +1037,7 @@ const rows=[[4,'4x'],[2,'2x'],[.5,'½'],[.25,'¼'],[0,'0x']].map(([v,l])=>{const
 const used=all.filter(tm=>tm[4].some(x=>base(x)===b));
 const usage=(DATA.usageSets[0].rows.find(r=>base(r[0])===b)||[])[1];
 const players=[...new Set(used.map(tm=>tm[1]))];
-pc.innerHTML=`<button class="x" type="button" aria-label="Fechar">✕</button><div class="top">${orbOnly(n)}<div><h3 id="pct">${esc(nice(n))}</h3><div class="tys">${t.map(tchip).join('')}</div></div></div>
+pc.innerHTML=`<button class="x" type="button" aria-label="Fechar">✕</button><div class="top">${orbOnly(n)}<div><h3 id="pct" data-n="${esc(n)}">${esc(nice(n))}</h3><div class="tys">${t.map(tchip).join('')}</div></div></div>${(()=>{const i=ORDER.indexOf(b);if(i<0)return'';return `<div class="pnav"><button type="button" data-step="-1" ${i===0?'disabled':''} aria-label="Pokémon anterior da tier list">‹ Anterior</button><span>${i+1} de ${ORDER.length} na tier list</span><button type="button" data-step="1" ${i===ORDER.length-1?'disabled':''} aria-label="Próximo Pokémon da tier list">Próximo ›</button></div>`})()}
 <span class="sec">No meta</span><div class="nums"><div class="num"><b>${used.length}<small style="font-size:15px;color:#bbb"> de ${all.length}</small></b><span>times de top 8 com ${esc(NICE[b]||b)}</span></div><div class="num"><b>${usage!=null?pct(usage):'—'}</b><span>${usage!=null?'dos times do LAIC':'fora do top 10 de uso do LAIC'}</span></div></div>
 ${players.length?`<span class="sec">Quem usou no top 8</span><div class="who">${players.map(esc).join(' · ')}</div>`:''}
 ${(()=>{const d=dexOf(n);if(!d)return'';const L=['HP','Ataque','Defesa','Atq. Esp.','Def. Esp.','Velocidade'];const st=d[1]?`<span class="sec">Status base</span><div class="bst">${d[1].map((v,i)=>`<div class="bs"><span>${L[i]}</span><b>${v}</b><div class="track"><div class="fill" style="width:${Math.min(100,v/180*100)}%;background:${v>=120?'#3ee08f':v>=80?'#ffd23f':'#ff5a5a'}"></div></div></div>`).join('')}<div class="bs"><span>Total</span><b>${d[1].reduce((a,b)=>a+b,0)}</b><span></span></div></div>`:'<span class="sec">Status base</span><p class="abil">Ainda não divulgados.</p>';return st+(d[2]&&d[2].length?`<p class="abil"><b>Habilidade${d[2].length>1?'s':''}:</b> ${d[2].map(esc).join(' · ')}</p>`:'')})()}
@@ -982,10 +1049,16 @@ ${(()=>{const ids=[...DATA.ids.play,...DATA.ids.watch].filter(d=>d.m.some(x=>bas
 ${mega&&(dexOf(n)||MEGA_T[n])?'<p class="note">Tipos da Mega. Fraquezas calculadas só pelos tipos, sem contar a habilidade.</p>':mega?'<p class="note">Tipos e fraquezas pela forma base. A Mega pode ter tipo ou habilidade diferente: confere no Serebii.</p>':'<p class="note">Fraquezas calculadas só pelos tipos, sem contar habilidade tipo Levitate.</p>'}
 <a class="go" href="${dex(b)}" target="_blank" rel="noopener">Ver imagem e status no Serebii ↗</a><button class="share" type="button" data-share="${esc(slug(n))}">Copiar link deste Pokémon</button>`;
 pc.querySelector('.top .ob').removeAttribute('tabindex');pc.querySelector('.top .ob').removeAttribute('role');
-lastFocus=document.activeElement;pcbg.classList.add('on');pcbg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';pc.querySelector('.x').focus()};
+const wasOpen=pcbg.classList.contains('on');if(!wasOpen)lastFocus=document.activeElement;pcbg.classList.add('on');pcbg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';pc.scrollTop=0;pc.querySelector('.x').focus();
+if(!wasOpen)OV.push(closeCard)};
 const closeCard=()=>{pcbg.classList.remove('on');pcbg.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&byKey)lastFocus.focus();byKey=false};
-document.addEventListener('click',e=>{const sh=e.target.closest('.pc .share');if(sh){shareLink(ROOT+'p/'+sh.dataset.share+'.html',$('pct').textContent+' no meta VGC',sh,'Copiar link deste Pokémon');return}if(e.target.closest('.pc .x')||e.target===pcbg){closeCard();return}const o=e.target.closest('.ob[data-mon]');if(o&&!o.closest('.pc .top'))openCard(o.dataset.mon)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pcbg.classList.contains('on'))closeCard();const o=e.target.closest&&e.target.closest('.ob[data-mon]');if(o&&!o.closest('.pc')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();byKey=true;openCard(o.dataset.mon)}});
+document.addEventListener('click',e=>{const st=e.target.closest('.pc .pnav button');if(st){const i=ORDER.indexOf(base($('pct').dataset.n||''))+(+st.dataset.step);if(ORDER[i])openCard(VAR[ORDER[i]]||ORDER[i]);return}const sh=e.target.closest('.pc .share');if(sh){shareLink(ROOT+'p/'+sh.dataset.share+'.html',$('pct').textContent+' no meta VGC',sh,'Copiar link deste Pokémon');return}if(e.target.closest('.pc .x')||e.target===pcbg){OV.back();return}const o=e.target.closest('.ob[data-mon]');if(o&&!o.closest('.pc .top')&&!o.closest('#sres'))openCard(o.dataset.mon)});
+document.addEventListener('keydown',e=>{if(pcbg.classList.contains('on')){if(e.key==='Escape')OV.back();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const b=pc.querySelector(`.pnav [data-step="${e.key==='ArrowRight'?1:-1}"]`);if(b&&!b.disabled)b.click()}}const o=e.target.closest&&e.target.closest('.ob[data-mon]');if(o&&!o.closest('.pc')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();byKey=true;openCard(o.dataset.mon)}});
+
+/* arrastar o cartão pra baixo fecha */
+{let y0=null,dy=0;pc.addEventListener('touchstart',e=>{y0=pc.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+pc.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0)pc.style.transform=`translateY(${dy}px)`},{passive:true});
+pc.addEventListener('touchend',()=>{if(y0!=null&&dy>110)OV.back();pc.style.transform='';y0=null});}
 
 /* voltar ao topo */
 const tt=$('totop');const onScroll=()=>tt.classList.toggle('on',window.scrollY>700);window.addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -1090,12 +1163,12 @@ const GROUPS=[['Meta',[['resumo','Resumo','5 pontos pra entender tudo'],['mudou'
 ['Torneios',[['torneios','Top 8','times de cada torneio'],['brasil','VGC no Brasil','os brasileiros e onde jogar']]],
 ['Jogar',[['teamids','Team IDs','times prontos pra copiar'],['testador','Testador','seu time contra o meta'],['estilos','Arquétipos','como vencer cada um']]],
 ['Novidades',[['md','M-D','a regulation nova'],['agenda','Agenda','próximos torneios'],['fontes','Fontes','']]]];
-$('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div>`+GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
+$('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button>`+GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
 let mLast=null;
-const mOpen=()=>{mLast=document.activeElement;$('msheet').classList.add('on');document.body.style.overflow='hidden';const cur=links.find(a=>a.classList.contains('on'));$('mpanel').querySelectorAll('a').forEach(a=>a.classList.toggle('on',cur&&a.getAttribute('href')===cur.getAttribute('href')));$('mx').focus()};
-const mClose=()=>{$('msheet').classList.remove('on');document.body.style.overflow='';mLast&&mLast.focus&&mLast.focus()};
+const mOpen=()=>{mLast=document.activeElement;$('msheet').classList.add('on');document.body.style.overflow='hidden';const cur=links.find(a=>a.classList.contains('on'));$('mpanel').querySelectorAll('a').forEach(a=>a.classList.toggle('on',cur&&a.getAttribute('href')===cur.getAttribute('href')));$('mx').focus();OV.push(mCloseReal)};
+const mCloseReal=()=>{$('msheet').classList.remove('on');document.body.style.overflow='';mLast&&mLast.focus&&mLast.focus()};const mClose=()=>OV.back();
 $('mbtn').addEventListener('click',mOpen);
-$('msheet').addEventListener('click',e=>{const a=e.target.closest('#mpanel a');if(a){e.preventDefault();mClose();const t=document.querySelector(a.getAttribute('href'));if(t){t.scrollIntoView();history.replaceState(null,'',a.getAttribute('href'))}return}if(e.target.id==='msheet'||e.target.id==='mx')mClose()});
+$('msheet').addEventListener('click',e=>{const a=e.target.closest('#mpanel a');if(a){e.preventDefault();const h=a.getAttribute('href');OV.after=()=>goTo(h.slice(1));mClose();return}const qb=e.target.closest('#qtoggle');if(qb){OV.after=()=>setQuick(!document.body.classList.contains('quick'));mClose();return}if(e.target.id==='msheet'||e.target.id==='mx')mClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('msheet').classList.contains('on'))mClose()});
 const prog=$('prog');const onProg=()=>{const h=document.documentElement;prog.style.width=Math.min(100,h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'};window.addEventListener('scroll',onProg,{passive:true});onProg();
 document.querySelectorAll('main section[id] h2').forEach(h=>{const id=h.closest('section').id;const b=document.createElement('button');b.type='button';b.className='slink';b.textContent='Copiar link';b.setAttribute('aria-label','Copiar link desta seção');
@@ -1108,7 +1181,7 @@ $('npanel').innerHTML=`<div class="mh"><b>Fica ligado</b><button class="mx" type
 <button class="nopt" type="button" id="feedcp"><b>Feed RSS</b><span>Pra quem usa leitor de notícias. Toca aqui pra copiar o link do feed e cola no seu app.</span></button>
 <button class="nopt" type="button" id="instbtn"><b>Instalar o site no celular</b><span id="insttxt">Fica com ícone na tela inicial e abre até sem internet, com o último relatório salvo.</span></button>
 <p style="font-size:13.5px;color:#8d8d97">E quando você voltar aqui, o site mostra uma faixa amarela se tiver relatório novo desde a sua última visita.</p>`;
-let nLast=null;const nOpen=()=>{nLast=document.activeElement;$('nsheet').classList.add('on');document.body.style.overflow='hidden';$('nx').focus()};const nClose=()=>{$('nsheet').classList.remove('on');document.body.style.overflow='';nLast&&nLast.focus&&nLast.focus()};
+let nLast=null;const nOpen=()=>{nLast=document.activeElement;$('nsheet').classList.add('on');document.body.style.overflow='hidden';$('nx').focus();OV.push(nCloseReal)};const nClose=()=>OV.back();const nCloseReal=()=>{$('nsheet').classList.remove('on');document.body.style.overflow='';nLast&&nLast.focus&&nLast.focus()};
 $('nbtn').addEventListener('click',nOpen);
 /* app instalável e offline */
 let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
@@ -1128,6 +1201,65 @@ w.firstChild.addEventListener('click',()=>{const open=w.firstChild.getAttribute(
 clamp('play',4,'Ver todos os Team IDs');clamp('watch',2,'Ver todos');clamp('brteams',4,'Ver todos os brasileiros');
 const clampTeams=()=>{if($('q').value.trim()){const o=$('teams').nextElementSibling;if(o&&o.classList.contains('morebtn'))o.remove();return}clamp('teams',4,'Ver o top 8 completo')};
 clampTeams();$('q').addEventListener('input',clampTeams);$('etabs').addEventListener('click',()=>setTimeout(clampTeams));
+/* ===== navegação 2 ===== */
+const SEC=Object.fromEntries(GROUPS.flatMap(g=>g[1].map(i=>[i[0],[i[1],g[0]]])));
+let curSec='';
+const goTo=id=>{const t=document.getElementById(id);if(!t)return;if(document.body.classList.contains('quick')&&getComputedStyle(t).display==='none')setQuick(false);t.scrollIntoView();history.replaceState(history.state,'','#'+id)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('#mpanel'))return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;e.preventDefault();goTo(id)});
+/* modo rápido */
+const setQuick=on=>{document.body.classList.toggle('quick',on);$('qbar').hidden=!on;try{localStorage.setItem('stbr_quick',on?'1':'')}catch(e){};$('qbtn').textContent=on?'Sair do modo rápido':'Modo rápido: o meta em 2 minutos';const qt=$('qtoggle');if(qt)qt.textContent=on?'Sair do modo rápido':'Modo rápido: o meta em 2 minutos';if(on)$('resumo').scrollIntoView()};
+$('qbtn').addEventListener('click',()=>setQuick(!document.body.classList.contains('quick')));$('qoff').addEventListener('click',()=>setQuick(false));
+try{if(localStorage.getItem('stbr_quick')==='1'&&!location.hash)setQuick(true)}catch(e){}
+/* barra de baixo e índice lateral */
+$('mbtn2').addEventListener('click',mOpen);
+$('side').innerHTML=GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}</a>`).join('')).join('')+'<button class="q" type="button" id="qside">Modo rápido</button>';
+$('qside').addEventListener('click',()=>setQuick(!document.body.classList.contains('quick')));
+/* marcas de novo */
+const hsh=o=>{const t=JSON.stringify(o);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+const SIG={resumo:hsh(DATA.tldr),mudou:hsh([DATA.changes,DATA.history]),md:hsh(DATA.md),tiers:hsh(cnt),uso:hsh([DATA.usageSets,DATA.trend]),megas:hsh([DATA.megaNote,DATA.zmegas]),ameaca:hsh(DATA.spotlight),torneios:hsh(DATA.events),teamids:hsh(DATA.ids),estilos:hsh(DATA.arch),agenda:hsh([DATA.upcoming,DATA.others]),brasil:hsh(DATA.br)};
+let OLD=null;try{OLD=JSON.parse(localStorage.getItem('stbr_sig')||'null')}catch(e){}
+const NEWS=new Set(OLD?Object.keys(SIG).filter(k=>OLD[k]&&OLD[k]!==SIG[k]):[]);
+const saveSig=()=>{try{const o=Object.assign({},SIG);NEWS.forEach(k=>{if(OLD&&OLD[k])o[k]=OLD[k]});localStorage.setItem('stbr_sig',JSON.stringify(o))}catch(e){}};saveSig();
+const paintDots=()=>{document.querySelectorAll('.dot').forEach(d=>d.remove());NEWS.forEach(id=>{document.querySelectorAll(`#mpanel a[href="#${id}"],#rail a[href="#${id}"],#side a[href="#${id}"]`).forEach(a=>a.insertAdjacentHTML('beforeend','<i class="dot" title="Mudou desde a sua última visita"></i>'))});
+const gs=new Set([...NEWS].map(id=>SEC[id]&&SEC[id][1]));document.querySelectorAll('#bbar [data-g]').forEach(b=>{if(gs.has(b.dataset.g)||(b.id==='mbtn2'&&NEWS.size))b.insertAdjacentHTML('beforeend','<i class="dot"></i>')})};paintDots();
+/* seção atual: barra de baixo, índice, continuar de onde parou */
+const io2=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;curSec=id;const g=SEC[id]&&SEC[id][1];
+document.querySelectorAll('#bbar [data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+if(NEWS.has(id)){NEWS.delete(id);saveSig();setTimeout(paintDots,1500)}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(x=>io2.observe(x));
+let svT=0;window.addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem('stbr_pos',JSON.stringify({d:DATA.date,id:curSec,y:scrollY}))}catch(e){}},600)},{passive:true});
+const toast=(html,ms)=>{const t=$('toast');t.innerHTML=html;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,ms||9000);return t};
+try{const ps=JSON.parse(localStorage.getItem('stbr_pos')||'null');if(ps&&!location.hash&&ps.y>1200&&SEC[ps.id]&&ps.d===DATA.date&&$('newbar').hidden&&!document.body.classList.contains('quick')){const t=toast(`<span>Continuar em ${esc(SEC[ps.id][0])}?</span><button type="button" class="go2">Continuar</button><button type="button" class="tx" aria-label="Fechar">×</button>`);t.querySelector('.go2').onclick=()=>{t.hidden=true;goTo(ps.id)};t.querySelector('.tx').onclick=()=>t.hidden=true}}catch(e){}
+/* arrastar pro lado troca de torneio */
+{let x0=null,y0=0;const box=$('teams');box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+box.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;const n=ev+(dx<0?1:-1);const b=$('etabs').querySelector(`[data-i="${n}"]`);if(b){b.click();$('evhead').scrollIntoView({block:'center'})}},{passive:true});}
+/* busca no site inteiro */
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const IDX=[];
+GROUPS.forEach(g=>g[1].forEach(i=>IDX.push({k:'Seção',l:i[1],s:i[2]||g[0],go:()=>goTo(i[0])})));
+const monSet=new Set([...Object.keys(cnt),...(DATA.md.news||[]).map(n=>base(n[0]))]);
+monSet.forEach(m=>IDX.push({k:'Pokémon',l:nice(m),s:cnt[m]?`em ${cnt[m]} de ${all.length} times de top 8`:'Pokémon da regulation nova',m:VAR[m]||m,go:()=>openCard(VAR[m]||m)}));
+const flashEl=el=>{if(!el)return;el.scrollIntoView({block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
+const reveal=(boxId,idx)=>{const box=$(boxId);const el=box.children[idx];if(el&&el.classList.contains('xtra')){const mb=box.nextElementSibling;if(mb&&mb.classList.contains('morebtn'))mb.firstChild.click()}return box.children[idx]};
+DATA.events.forEach((e,ei)=>e.teams.forEach((t,ti)=>IDX.push({k:'Jogador',l:t[1],s:`${t[0]}º no ${e.tab.split(' · ')[0]} · ${t[2]}`,go:()=>{goTo('torneios');$('q').value='';$('etabs').querySelector(`[data-i="${ei}"]`).click();setTimeout(()=>flashEl(reveal('teams',ti)),60)}})));
+DATA.br.teams.forEach((t,ti)=>IDX.push({k:'Brasil',l:t[1],s:`${t[0]}º · ${t[2]}`,go:()=>{goTo('brasil');setTimeout(()=>flashEl(reveal('brteams',ti)),60)}}));
+[['play',DATA.ids.play],['watch',DATA.ids.watch]].forEach(([bx,L])=>L.forEach((d,di)=>IDX.push({k:'Team ID',l:d.t,s:`${d.c} · ${d.p}`,extra:d.c.replace(/\s/g,''),go:()=>{if(document.body.classList.contains('quick'))setQuick(false);goTo('teamids');setTimeout(()=>flashEl(reveal(bx,di)),60)}})));
+Object.keys(DATA.arch).forEach(k=>{const a=DATA.arch[k];IDX.push({k:'Arquétipo',l:a[0],s:a[2],extra:k+' '+(a[6]||'')+' '+a[3].join(' '),go:()=>{goTo('estilos');const d=[...document.querySelectorAll('#arch details')].find(x=>x.querySelector('h3').textContent===a[0]);if(d){d.open=true;setTimeout(()=>flashEl(d),60)}}})});
+IDX.forEach(x=>x.n=norm(x.l+' '+x.s+' '+(x.extra||'')));
+let SR=[];
+const drawS=()=>{const q=norm($('sq').value.trim());if(!q){$('sres').innerHTML='<p>Digita o nome de um Pokémon, jogador, código de Team ID ou arquétipo.</p>';SR=[];return}
+const words=q.split(/\s+/);SR=IDX.filter(x=>words.every(w=>x.n.includes(w))).sort((a,b)=>(norm(b.l).startsWith(q)-norm(a.l).startsWith(q))).slice(0,25);
+$('sres').innerHTML=SR.length?SR.map((x,i)=>`<a role="listitem" tabindex="0" data-i="${i}">${x.m?orbOnly(x.m).replace(/role="button"|tabindex="0"/g,''):`<span class="k">${x.k}</span>`}<span><b>${esc(x.l)}</b><small>${x.m?'Pokémon · ':''}${esc(x.s)}</small></span></a>`).join(''):'<p>Nada encontrado. Tenta outro nome.</p>'};
+const sCloseReal=()=>{$('ssheet').classList.remove('on');document.body.style.overflow=''};
+const sOpen=()=>{$('ssheet').classList.add('on');document.body.style.overflow='hidden';$('sq').value='';drawS();setTimeout(()=>$('sq').focus(),50);OV.push(sCloseReal)};
+$('sbtn').addEventListener('click',sOpen);$('sbtn2').addEventListener('click',sOpen);
+$('sq').addEventListener('input',drawS);
+$('sq').addEventListener('keydown',e=>{if(e.key==='Enter'&&SR[0]){OV.after=SR[0].go;OV.back()}});
+const pickS=e=>{const a=e.target.closest('#sres a');if(!a)return false;OV.after=SR[+a.dataset.i].go;OV.back();return true};
+$('ssheet').addEventListener('click',e=>{if(pickS(e))return;if(e.target.id==='ssheet'||e.target.id==='sx')OV.back()});
+$('sres').addEventListener('keydown',e=>{if(e.key==='Enter')pickS(e)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ssheet').classList.contains('on'))OV.back();if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)&&!document.querySelector('.msheet.on,.pc-bg.on')){e.preventDefault();sOpen()}});
+
 
 
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const on=links.find(a=>a.classList.contains('on'));if(on){const r=$('rail');r.scrollTo({left:on.offsetLeft-r.clientWidth/2+on.clientWidth/2,behavior:'smooth'})}}})},{rootMargin:'-45% 0px -50% 0px'});
