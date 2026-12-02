@@ -14,6 +14,7 @@
 <meta property="og:url" content="https://spacecowboy7474.github.io/speedtiebr-meta/">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#d7000f"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="alternate" type="application/rss+xml" title="Speed Tie BR · Meta VGC" href="feed.xml">
 <meta name="twitter:image" content="https://spacecowboy7474.github.io/speedtiebr-meta/og.png">
 <meta name="theme-color" content="#d7000f">
@@ -1105,9 +1106,18 @@ $('npanel').innerHTML=`<div class="mh"><b>Fica ligado</b><button class="mx" type
 <a class="nopt" href="${YT}" target="_blank" rel="noopener"><b>Se inscreve no YouTube do Speed Tie BR</b><span>Ativa o sino que eu aviso dos relatórios novos por lá.</span></a>
 <a class="nopt" href="https://feedly.com/i/subscription/feed/${encodeURIComponent(FEED)}" target="_blank" rel="noopener"><b>Seguir no Feedly</b><span>Chega um aviso no app sempre que sair relatório novo.</span></a>
 <button class="nopt" type="button" id="feedcp"><b>Feed RSS</b><span>Pra quem usa leitor de notícias. Toca aqui pra copiar o link do feed e cola no seu app.</span></button>
+<button class="nopt" type="button" id="instbtn"><b>Instalar o site no celular</b><span id="insttxt">Fica com ícone na tela inicial e abre até sem internet, com o último relatório salvo.</span></button>
 <p style="font-size:13.5px;color:#8d8d97">E quando você voltar aqui, o site mostra uma faixa amarela se tiver relatório novo desde a sua última visita.</p>`;
 let nLast=null;const nOpen=()=>{nLast=document.activeElement;$('nsheet').classList.add('on');document.body.style.overflow='hidden';$('nx').focus()};const nClose=()=>{$('nsheet').classList.remove('on');document.body.style.overflow='';nLast&&nLast.focus&&nLast.focus()};
 $('nbtn').addEventListener('click',nOpen);
+/* app instalável e offline */
+let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)$('instbtn').hidden=true;
+$('instbtn').addEventListener('click',async()=>{const t=$('insttxt');if(instEv){instEv.prompt();const r=await instEv.userChoice;instEv=null;t.textContent=r.outcome==='accepted'?'Instalado! Procura o ícone Speed Tie BR na tela inicial.':'Beleza, dá pra instalar depois por aqui.';return}
+t.textContent=/iphone|ipad/i.test(navigator.userAgent)?'No iPhone: toca no botão de compartilhar do Safari e depois em "Adicionar à Tela de Início".':'No menu do navegador (os três pontinhos), toca em "Instalar app" ou "Adicionar à tela inicial".'});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+const offBar=()=>{if(!navigator.onLine){const nb=$('newbar');nb.innerHTML=`<span>Você tá sem internet. Mostrando o relatório salvo de ${esc(DATA.date)}.</span>`;nb.hidden=false}};window.addEventListener('offline',offBar);offBar();window.addEventListener('online',()=>{if($('newbar').textContent.startsWith('Você tá sem internet'))$('newbar').hidden=true});
 $('feedcp').addEventListener('click',async()=>{const sp=$('feedcp').querySelector('span');try{await navigator.clipboard.writeText(FEED);sp.textContent='Link copiado! Agora cola no seu app de notícias.'}catch(e){prompt('Copia o link do feed:',FEED)}});$('nsheet').addEventListener('click',e=>{if(e.target.id==='nsheet'||e.target.id==='nx')nClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nsheet').classList.contains('on'))nClose()});
 try{const seen=localStorage.getItem('stbr_seen');if(seen&&seen!==DATA.date){const nb=$('newbar');nb.innerHTML=`<span>Relatório novo desde a sua última visita (${esc(seen)}).</span><a href="#mudou">Ver o que mudou</a><button type="button" aria-label="Fechar aviso">OK</button>`;nb.hidden=false;nb.querySelector('button').onclick=()=>nb.hidden=true;nb.querySelector('a').onclick=()=>nb.hidden=true}localStorage.setItem('stbr_seen',DATA.date)}catch(e){}
