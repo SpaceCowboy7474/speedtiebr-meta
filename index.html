@@ -65,6 +65,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .hero::before{content:"";position:absolute;inset:-20%;z-index:-2;background:repeating-linear-gradient(-58deg,transparent 0 46px,rgba(0,0,0,.92) 46px 120px,transparent 120px 210px,rgba(0,0,0,.35) 210px 226px);transform:translateX(30%);opacity:.95}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(0,0,0,.28) 1.4px,transparent 1.6px);background-size:9px 9px;-webkit-mask-image:linear-gradient(100deg,#000 0 35%,transparent 70%);mask-image:linear-gradient(100deg,#000 0 35%,transparent 70%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.brand .yt{color:#ff1f2d;text-decoration:none}.brand .yt:hover{text-decoration:underline;text-underline-offset:4px}.brand .yt:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .brand{display:inline-flex;align-items:center;gap:10px;font:400 15px 'Bungee',Rubik,sans-serif;margin-bottom:22px;background:#000;color:#fff;padding:7px 14px 7px 8px;transform:rotate(-2deg) skewX(-8deg);box-shadow:5px 5px 0 #fff}
 .brand>*{transform:skewX(8deg)}
 .ball{width:26px;height:26px;border-radius:50%;background:linear-gradient(#d7000f 0 45%,#000 45% 55%,#fff 55%);position:relative;box-shadow:0 0 0 2px #fff;flex:none}
@@ -558,7 +559,7 @@ footer{margin-top:0!important;background:#000}
 <header class="hero">
 <div class="wrap">
 <div>
-<div class="brand"><span class="ball" aria-hidden="true"></span>Speed Tie BR · Relatório de Meta</div>
+<div class="brand"><span class="ball" aria-hidden="true"></span><a class="yt" href="https://www.youtube.com/@speedtiebr" target="_blank" rel="noopener" aria-label="Speed Tie BR no YouTube">Speed Tie BR</a>· Relatório de Meta</div>
 <h1 class="ransom" id="title"></h1>
 <p class="sub" id="sub"></p>
 <div class="stats" id="stats"></div>
