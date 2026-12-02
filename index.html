@@ -14,6 +14,7 @@
 <meta property="og:url" content="https://spacecowboy7474.github.io/speedtiebr-meta/">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("stbr_theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#d7000f"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="alternate" type="application/rss+xml" title="Speed Tie BR · Meta VGC" href="feed.xml">
 <meta name="twitter:image" content="https://spacecowboy7474.github.io/speedtiebr-meta/og.png">
@@ -660,7 +661,7 @@ footer{margin-top:0!important;background:#000}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero::before{transform:translateX(55%)}}
 @media(max-width:520px){.tier{grid-template-columns:48px minmax(0,1fr)}.tier .tg{font-size:24px}.tier .tok{width:62px}.tier .orb{--s:46px}.ev{grid-template-columns:78px 20px minmax(0,1fr)}.six .orb{--s:46px}}
 @media(max-width:760px){.totop{bottom:72px}.toast{bottom:72px}.newbar,.qbar{top:0}}
-.mbtn.sbtn{margin-left:8px}
+.mbtn.sbtn,.mbtn.thbtn{margin-left:8px}
 .mpanel details.mset{background:transparent;color:#fff;border:1px solid #2c2c34;border-radius:0;overflow:visible}
 .mpanel .mset summary{display:block;min-height:0;padding:10px 0;color:#fff}
 
@@ -698,6 +699,36 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 .p5r .cp{background:#78a6d8;color:#0f1724}
 .p5r .how li::before{background:#78a6d8;color:#0f1724}
 .p5r .idc.top{border:2px solid #78a6d8!important;box-shadow:none!important;outline:0}
+
+/* ===== modo claro: cada seção vira um fundo claro tingido com a cor do seu jogo ===== */
+:root[data-theme=light] .p3r{--red:#1f6fa8;--accent-ink:#1f6fa8;--kbg:#1f6fa8;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p4d{--red:#a2457f;--accent-ink:#a2457f;--kbg:#a2457f;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p4g{--red:#8a6d00;--accent-ink:#8a6d00;--kbg:#8a6d00;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p3p{--red:#b03f72;--accent-ink:#b03f72;--kbg:#b03f72;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p2{--red:#9b1c25;--accent-ink:#9b1c25;--kbg:#9b1c25;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .pq{--red:#a33c7c;--accent-ink:#a33c7c;--kbg:#a33c7c;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p1{--red:#4d7a22;--accent-ink:#4d7a22;--kbg:#4d7a22;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p5r{--red:#2f5f95;--accent-ink:#2f5f95;--kbg:#2f5f95;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p4au{--red:#8a6d00;--accent-ink:#8a6d00;--kbg:#8a6d00;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p3{--red:#1f8a5f;--accent-ink:#1f8a5f;--kbg:#1f8a5f;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p5x{--red:#b0262b;--accent-ink:#b0262b;--kbg:#b0262b;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .pbr{--red:#1f6b3f;--accent-ink:#1f6b3f;--kbg:#1f6b3f;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .pq2{--red:#17867d;--accent-ink:#17867d;--kbg:#17867d;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p5t{--red:#b8283a;--accent-ink:#b8283a;--kbg:#b8283a;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p2ep{--red:#b5601c;--accent-ink:#b5601c;--kbg:#b5601c;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .th{--sbg:color-mix(in srgb,var(--red) 7%,#f7f8fa);--card:#fff;--card2:color-mix(in srgb,var(--red) 6%,#fff);--ink:#1b1f27;--mute:#5b6372;--line:color-mix(in srgb,var(--red) 22%,#e2e5eb);--red2:color-mix(in srgb,var(--red) 12%,#fff);--hink:#11141a;--hmute:#4d5563}
+:root[data-theme=light] .th::before{opacity:.18}
+:root[data-theme=light] .th h2{color:var(--hink)}
+:root[data-theme=light] .brf .mdf{background:#fff;color:#1b1f27;box-shadow:4px 4px 0 var(--red)}:root[data-theme=light] .brf .mdf b{color:var(--red)}
+:root[data-theme=light] .p5r .alert{background:#fff;border:1px solid var(--line)}:root[data-theme=light] .p5r .alert span{color:#4d5563}:root[data-theme=light] .p5r .alert b{color:#11141a}:root[data-theme=light] .p5r .alert .ic{background:var(--red);color:#fff}
+:root[data-theme=light] .p5r .cp,:root[data-theme=light] .p5r .how li::before{background:var(--red);color:#fff}
+:root[data-theme=light] .p5r .idc.top{border-color:var(--red)!important}
+:root[data-theme=light] .up{color:#1a8a4f}:root[data-theme=light] .down{color:#c2412d}
+:root[data-theme=light] .dcell b{color:#c2412d}:root[data-theme=light] .dcell em{color:#1a8a4f}:root[data-theme=light] .dcell.bad{background:#fdecea}
+:root[data-theme=light] #hchart text{fill:#4d5563}:root[data-theme=light] #hchart line{stroke:rgba(0,0,0,.1)}
+:root[data-theme=light] .sprow.me{background:color-mix(in srgb,var(--red) 12%,#fff)}
+:root[data-theme=light] .p4g .tier{border-color:var(--line)}
+.thbtn{margin-left:8px;padding:0 12px}.thbtn i{font-size:16px}
 </style>
 </head>
 <body>
@@ -717,7 +748,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 </div>
 </header>
 
-<nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><div class="wrap" id="rail">
+<nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i>☀</i></button><div class="wrap" id="rail">
 <a href="#resumo">Resumo</a><a href="#mudou">O que mudou</a><a href="#md">M-D</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#teamids">Team IDs</a><a href="#testador">Testador</a><a href="#estilos">Arquétipos</a><a href="#agenda">Agenda</a><a href="#brasil">Brasil</a><a href="#fontes">Fontes</a>
 </div></div><div class="prog" id="prog"></div></nav>
 <div class="newbar" id="newbar" hidden></div>
@@ -1252,7 +1283,7 @@ const GROUPS=[['Meta',[['resumo','Resumo','5 pontos pra entender tudo'],['mudou'
 ['Torneios',[['torneios','Top 8','times de cada torneio'],['brasil','VGC no Brasil','os brasileiros e onde jogar']]],
 ['Jogar',[['teamids','Team IDs','times prontos pra copiar'],['testador','Testador','seu time contra o meta'],['estilos','Arquétipos','como vencer cada um']]],
 ['Novidades',[['md','M-D','a regulation nova'],['agenda','Agenda','próximos torneios'],['fontes','Fontes','']]]];
-$('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
+$('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><button class="qtog thtog" type="button" id="thtog">Modo claro</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
 let mLast=null;
 const mOpen=()=>{if(window.drawSavedX)window.drawSavedX();mLast=document.activeElement;$('msheet').classList.add('on');document.body.style.overflow='hidden';const cur=links.find(a=>a.classList.contains('on'));$('mpanel').querySelectorAll('a').forEach(a=>a.classList.toggle('on',cur&&a.getAttribute('href')===cur.getAttribute('href')));$('mx').focus();OV.push(mCloseReal)};
 const mCloseReal=()=>{$('msheet').classList.remove('on');document.body.style.overflow='';mLast&&mLast.focus&&mLast.focus()};const mClose=()=>OV.back();
@@ -1423,6 +1454,14 @@ let seen=false;try{seen=!!localStorage.getItem('stbr_tour')}catch(e){}
 if(!seen&&!location.hash){let i=0;const t=$('tour');const draw=()=>{t.innerHTML=`<b>${T[i][0]}</b><p>${T[i][1]}</p><div class="tr"><span class="dots">${T.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span><span><button type="button" class="sk">Pular</button><button type="button" class="nx">${i<T.length-1?'Próxima':'Bora'}</button></span></div>`;
 t.querySelector('.sk').onclick=end;t.querySelector('.nx').onclick=()=>{if(i<T.length-1){i++;draw()}else{end();gc('tour-completo','Tour completo')}}};
 const end=()=>{t.hidden=true;try{localStorage.setItem('stbr_tour','1')}catch(e){}};setTimeout(()=>{draw();t.hidden=false},1500)}}
+
+/* ===== modo claro e escuro ===== */
+const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('stbr_theme',t)}catch(e){}const dark=t==='dark';$('thbtn').querySelector('i').textContent=dark?'☀':'☾';$('thbtn').setAttribute('aria-label',dark?'Mudar pro modo claro':'Mudar pro modo escuro');$('thtog').textContent=dark?'Modo claro':'Modo escuro';const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=dark?'#a3141d':'#a3141d';const qs=$('qthside');if(qs)qs.textContent=dark?'Modo claro':'Modo escuro'};
+setTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
+$('thbtn').addEventListener('click',()=>{setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');gc('tema','Trocou o tema')});
+$('mpanel').addEventListener('click',e=>{if(e.target.id==='thtog'){e.stopPropagation();setTheme(document.documentElement.dataset.theme==='light'?'dark':'light')}},true);
+$('side').insertAdjacentHTML('beforeend','<button class="q" type="button" id="qthside">Modo claro</button>');setTheme(document.documentElement.dataset.theme);
+$('qthside').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light'));
 /* eventos de uso */
 $('sbtn').addEventListener('click',()=>gc('busca','Abriu a busca'));$('sbtn2').addEventListener('click',()=>gc('busca','Abriu a busca'));
 $('qoff').addEventListener('click',()=>gc('modo-detalhado','Modo detalhado'));$('mbtn').addEventListener('click',()=>gc('menu','Abriu o menu'));$('mbtn2').addEventListener('click',()=>gc('menu','Abriu o menu'));
