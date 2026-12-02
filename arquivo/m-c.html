@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório M-C (arquivo)</title><meta name="robots" content="noindex">
+<meta name="description" content="O meta de Pokémon Champions (VGC) atualizado toda semana: tier list, top 8, Team IDs prontos e a M-D. Pelo Speed Tie BR.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Speed Tie BR">
+<meta property="og:title" content="Meta de Pokémon Champions | Speed Tie BR">
+<meta property="og:description" content="Tier list, top 8 dos maiores torneios, Team IDs prontos pra copiar e tudo sobre a M-D. Atualizado toda semana.">
+<meta property="og:image" content="https://spacecowboy7474.github.io/speedtiebr-meta/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://spacecowboy7474.github.io/speedtiebr-meta/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("stbr_theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#d7000f"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Speed Tie BR · Meta VGC" href="../feed.xml">
+<meta name="twitter:image" content="https://spacecowboy7474.github.io/speedtiebr-meta/og.png">
+<meta name="theme-color" content="#d7000f">
+<link rel="artifact-thumbnail" href="og.png">
+<script data-goatcounter="https://speedtiebr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Anton';src:url(../fonts/anton.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Bungee';src:url(../fonts/bungee.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Archivo Black';src:url(../fonts/archivo-black.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Bowlby One SC';src:url(../fonts/bowlby-one-sc.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Permanent Marker';src:url(../fonts/permanent-marker.woff2) format('woff2');font-display:swap}
+/* VOICE: esports desk coverage, short punchy lines, built to scan (reader has ADHD, often on a phone)
+   IDEA: a tournament broadcast scouting report, the kind a caster keeps on the desk
+   PICTURE: the three major champions as type-coloured emblem teams on a dark stage
+   COLOUR and TYPE: charcoal stage + Poké red + the 18 type colours; Rubik heavy, Inter body
+   LAYOUT: full-width bands, one strong column up to 1120px, tabs for events, sticky rail with active state */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3ef,#0f0f12);--card:light-dark(#ffffff,#1b1b20);--card2:light-dark(#f8f7f4,#232329);--ink:light-dark(#17171b,#f2f1ec);
+--mute:light-dark(#5b5b66,#a5a4af);--line:light-dark(#e3e1db,#2b2b32);--red:#e3350d;--red2:light-dark(#fde5de,#3a1a13);--good:#1f9d55;--bad:#d63b2f;
+--stage:#131317;--stage2:#1d1d24;--stage3:#272730}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Rubik,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font:400 clamp(32px,5.6vw,52px)/1.02 'Anton',Rubik,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+h3{font-size:20px;font-weight:800}
+p{margin:.45em 0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(40px,6vw,84px) 0 0}
+.band:last-of-type{padding-bottom:clamp(40px,6vw,84px)}
+.kick{display:inline-block;font:400 13px 'Bungee',Rubik,sans-serif;color:#fff;background:#000;padding:5px 12px;margin-bottom:12px;transform:rotate(-2deg) skewX(-8deg);box-shadow:4px 4px 0 var(--red)}
+:root[data-theme=dark] .kick{background:#fff;color:#000}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kick{background:#fff;color:#000}}
+.lead{color:var(--hmute,var(--mute));max-width:64ch;margin:8px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,24px)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* HERO: Persona-style red stage, ransom-note title */
+.hero{background:#d7000f;color:#fff;position:relative;overflow:hidden;padding:clamp(34px,5vw,72px) 0 clamp(40px,6vw,84px);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20%;z-index:-2;background:repeating-linear-gradient(-58deg,transparent 0 46px,rgba(0,0,0,.92) 46px 120px,transparent 120px 210px,rgba(0,0,0,.35) 210px 226px);transform:translateX(30%);opacity:.95}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(0,0,0,.28) 1.4px,transparent 1.6px);background-size:9px 9px;-webkit-mask-image:linear-gradient(100deg,#000 0 35%,transparent 70%);mask-image:linear-gradient(100deg,#000 0 35%,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.brand .yt{color:#ff1f2d;text-decoration:none}.brand .yt:hover{text-decoration:underline;text-underline-offset:4px}.brand .yt:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:400 15px 'Bungee',Rubik,sans-serif;margin-bottom:22px;background:#000;color:#fff;padding:7px 14px 7px 8px;transform:rotate(-2deg) skewX(-8deg);box-shadow:5px 5px 0 #fff}
+.brand>*{transform:skewX(8deg)}
+.ball{width:26px;height:26px;border-radius:50%;background:linear-gradient(#d7000f 0 45%,#000 45% 55%,#fff 55%);position:relative;box-shadow:0 0 0 2px #fff;flex:none}
+.ball::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2.5px #000}
+.ransom{margin:0;display:flex;flex-wrap:wrap;gap:.18em .34em;font-size:clamp(40px,7.4vw,78px);line-height:1;text-wrap:initial}
+.ransom .w{display:inline-flex;gap:.03em;white-space:nowrap}
+.ransom .l{display:inline-block;padding:.06em .1em .02em;line-height:.95;box-shadow:.06em .06em 0 rgba(0,0,0,.85)}
+.ransom .l.b{background:#000;color:#fff}.ransom .l.wt{background:#fff;color:#000}.ransom .l.r{background:#d7000f;color:#fff;outline:.05em solid #000}
+.ransom .w.acc .l{background:#fff;color:#d7000f;box-shadow:.07em .07em 0 #000}
+.ransom .w.acc .l:nth-child(even){background:#000;color:#fff}
+.hero .sub{color:#fff;font-size:18px;max-width:46ch;margin-top:22px;background:#000;padding:12px 16px;box-shadow:6px 6px 0 rgba(0,0,0,.35);clip-path:polygon(0 0,100% 4%,98% 100%,1% 96%)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.stat{background:#fff;color:#000;padding:12px 16px;transform:skewX(-7deg);box-shadow:6px 6px 0 #000}
+.stat>*{transform:skewX(7deg)}
+.stat:nth-child(even){background:#000;color:#fff;box-shadow:6px 6px 0 #fff}
+.stat b{display:block;font:400 clamp(28px,4.4vw,40px)/1.05 'Anton',Rubik,sans-serif;white-space:nowrap}
+.stat span{font-size:14px;line-height:1.3;display:block;font-weight:600}
+.stat:nth-child(even) span{color:#ddd}
+.date{display:inline-block;margin-top:20px;font:400 13px 'Bungee',sans-serif;color:#000;background:#fff;padding:5px 12px;transform:rotate(1.5deg)}
+.champs{display:grid;gap:14px}
+.champ{background:#000;color:#fff;padding:14px 16px;display:grid;gap:10px;clip-path:polygon(0 3%,100% 0,99% 100%,1% 96%);box-shadow:none}
+.champ:nth-child(2){transform:rotate(1.2deg)}.champ:nth-child(3){transform:rotate(-1deg)}
+.champ.big{background:#fff;color:#000;transform:rotate(-1.5deg);clip-path:polygon(1% 0,100% 5%,98% 100%,0 94%)}
+.champ .ch{display:flex;justify-content:space-between;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+.champ .ch b{font:400 19px 'Anton',Rubik,sans-serif;letter-spacing:.02em}
+.champ .ch span{font:400 12px 'Bungee',sans-serif;color:#d7000f;background:#fff;padding:2px 7px}
+.champ.big .ch span{background:#d7000f;color:#fff}
+.champ .row6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.champ .tok a{font-size:11.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.champ .orb{--s:clamp(38px,6vw,52px)}
+.champ.big .orb{--s:clamp(42px,7vw,60px)}
+.hero .dx{color:inherit;text-decoration-color:#d7000f}
+.hero .orb.mega::after{box-shadow:0 0 0 2px #000}
+.hero .champ.big .orb.mega::after{box-shadow:0 0 0 2px #fff}
+.hero .orb.mega{outline-color:#d7000f}
+.champ.big .tag-champ{font:400 13px 'Bungee',sans-serif}
+
+/* EMBLEM */
+.tok{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:1.2;text-align:center}
+.orb{--a:#999;--b:#999;width:var(--s,60px);height:var(--s,60px);border-radius:50%;position:relative;flex:none;
+background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),0 5px 12px rgba(0,0,0,.22);display:grid;place-items:center}
+.orb::before{content:"";position:absolute;inset:15%;border-radius:50%;background:rgba(255,255,255,.17)}
+.orb em{position:relative;font:900 calc(var(--s,60px)*.34) Rubik,sans-serif;font-style:normal;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.orb.mega{outline:3px solid var(--red);outline-offset:2px}
+.orb.mega::after{content:"M";position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font:900 11px/20px Rubik,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--card)}
+.hero .orb.mega::after{box-shadow:0 0 0 2px var(--stage2)}
+.hero .champ.big .orb.mega::after{box-shadow:0 0 0 2px var(--stage3)}
+.dx{text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--red);text-underline-offset:3px}
+.dx:hover{color:var(--red)}
+
+
+/* RAIL */
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:9px 14px;border-radius:99px;min-height:42px;display:flex;align-items:center;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+nav a.on{background:var(--red);color:#fff;transform:skewX(-8deg);border-radius:4px}
+
+/* TLDR */
+.tl{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.tl .n{width:44px;height:44px;border-radius:14px;background:var(--red);color:#fff;font:900 20px Rubik,sans-serif;display:grid;place-items:center}
+.tl b{font:800 18px/1.2 Rubik,sans-serif;display:block}
+.tl span{color:var(--mute);font-size:15.5px}
+
+/* TIERS */
+.tier{display:grid;grid-template-columns:64px minmax(0,1fr);border-top:1px solid var(--line)}
+.tier:first-child{border:0}
+.tier .tg{display:grid;place-items:center;font:900 30px Rubik,sans-serif;color:#fff;border-radius:16px;margin:10px 0}
+.tier .tm{display:flex;flex-wrap:wrap;gap:14px 12px;padding:14px 0 14px 16px;align-items:flex-start}
+.tier .tok{width:72px}
+.tier .orb{--s:52px}
+.cnt{font-size:12px;color:var(--mute);font-weight:500}
+
+/* TABS */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--accent-ink,var(--ink));color:var(--card);border-color:var(--accent-ink,var(--ink))}
+
+/* USAGE */
+.urow{display:grid;grid-template-columns:24px 40px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.urow:last-child{border:0}
+.urow .rk{font:800 15px Rubik,sans-serif;color:var(--mute);text-align:right}
+.urow .orb{--s:40px}
+.urow .orb::after{display:none}
+.nm{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:16px}
+.nm em{font-style:normal;color:var(--mute);font-weight:600;white-space:nowrap}
+.track{height:10px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}
+.fill{height:100%;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.more{margin-top:12px;width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:15px;cursor:pointer}
+.trow{display:grid;grid-template-columns:40px minmax(0,1fr) 70px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border:0}
+.trow .orb{--s:40px}.trow .orb::after{display:none}
+.trow .d{font:800 17px Rubik,sans-serif;text-align:right;white-space:nowrap}
+.up{color:var(--good)}.down{color:var(--bad)}
+.trow small{display:block;color:var(--mute);font-size:13.5px}
+
+/* MEGAS */
+.megas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mg{background:var(--card2);border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px}
+.mg .orb{--s:44px}
+.mg b{font:900 22px Rubik,sans-serif;display:block;line-height:1}
+.mg span{font-size:13.5px;line-height:1.25;display:block}
+
+/* SPOTLIGHT */
+.spot{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.spot .hd{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.spot .hd .orb{--s:84px}
+.bst{display:grid;gap:8px;margin-top:6px}
+.bs{display:grid;grid-template-columns:72px 40px minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px}
+.bs b{text-align:right;font-family:Rubik,sans-serif}
+.bs .track{margin:0;height:12px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{font-size:14px;padding:5px 11px;border-radius:99px;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
+.lbl{font:800 14px Rubik,sans-serif;color:var(--mute);margin:16px 0 4px}
+ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0}
+@media(max-width:760px){.spot{grid-template-columns:minmax(0,1fr)}}
+
+/* EVENTS / TEAMS */
+.evhead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin-bottom:14px;color:var(--mute);font-size:15px}
+.evhead b{color:var(--ink);font:800 20px Rubik,sans-serif}
+.story{background:var(--red2);border-radius:18px;padding:14px 16px;margin-bottom:14px;font-size:15.5px}
+.story b{font-family:Rubik,sans-serif}
+.search{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.search input{flex:1;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:0 14px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.team{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.team.first{border:2px solid var(--red)}
+.team.dim{opacity:.28}
+.thead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pl{font:900 28px Rubik,sans-serif;color:var(--red);min-width:44px}
+.who b{display:block;font:800 17px Rubik,sans-serif}.who span{font-size:14px;color:var(--mute)}
+.tag{margin-left:auto;max-width:46%;overflow:hidden;text-overflow:ellipsis;font:800 12.5px Rubik,sans-serif;color:#fff;border-radius:8px;padding:4px 9px;white-space:nowrap}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}
+.six .orb{--s:50px}
+.empty{color:var(--mute);padding:10px 0;display:none}
+
+/* ARCHETYPES */
+.arch{display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:64px}
+summary::-webkit-details-marker{display:none}
+.sw{width:14px;height:46px;border-radius:7px}
+summary small{display:block;color:var(--mute);font:500 15px Inter,sans-serif;margin-top:4px}
+.pm{width:34px;height:34px;border-radius:50%;background:var(--red2);color:var(--red);display:grid;place-items:center;font:900 20px Rubik,sans-serif;transition:transform .2s}
+details[open] .pm{transform:rotate(45deg)}
+.ab{padding:0 18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.ab h4{font:800 14px Rubik,sans-serif;color:var(--mute);margin:4px 0 6px}
+.keys{display:flex;flex-wrap:wrap;gap:12px}
+.keys .tok{width:70px;font-size:12px}.keys .orb{--s:44px}
+.share{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.share i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.chip{display:inline-block;font:700 13px Inter,sans-serif;color:#fff;border-radius:6px;padding:1px 8px;white-space:nowrap;vertical-align:1px}
+.note{background:var(--card2);border:1px dashed var(--line);border-radius:16px;padding:12px 16px;font-size:15px;margin-bottom:16px;color:var(--mute)}
+
+/* TEAM IDS */
+.alert{background:var(--red);color:#fff;border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;margin-bottom:18px}
+.alert .ic{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font:900 20px Rubik,sans-serif}
+.alert b{font-family:Rubik,sans-serif;font-size:17px;display:block;margin-bottom:2px}
+.alert span{font-size:15px;color:#ffe4dc}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none;counter-reset:h}
+.how li{counter-increment:h;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px 8px 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+.how li::before{content:counter(h);width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 13px Rubik,sans-serif;flex:none}
+.ids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.idc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.idc.top{border:2px solid var(--red)}
+.idc .h{display:flex;gap:10px;align-items:flex-start}
+.idc .h div{flex:1}
+.idc .h b{display:block;font:800 18px/1.2 Rubik,sans-serif}
+.idc .h small{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.code{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px dashed var(--line);border-radius:14px;padding:8px 8px 8px 14px}
+.code kbd{flex:1;font:700 clamp(19px,5vw,23px)/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.cp{min-height:44px;min-width:84px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:14.5px;cursor:pointer}
+.cp.ok{background:var(--good);color:#fff}
+.idc .six{gap:10px 4px}
+.idc .six .orb{--s:44px}
+.idc .six .tok{font-size:12px}
+.why{font-size:15px;color:var(--mute);margin:0}
+.why b{color:var(--ink)}
+.sub2{font:800 22px Rubik,sans-serif;margin:34px 0 6px}
+
+/* TIMELINE */
+.tline{display:grid;gap:0}
+.ev{display:grid;grid-template-columns:96px 20px minmax(0,1fr);gap:12px;align-items:start}
+.ev .when{font:800 15px Rubik,sans-serif;text-align:right;padding-top:2px;white-space:nowrap}
+.ev .dot{position:relative;height:100%;min-height:58px}
+.ev .dot::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--line)}
+.ev .dot::after{content:"";position:absolute;left:3px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
+.ev.big .dot::after{background:var(--red)}
+.ev .what b{display:block}.ev .what span{color:var(--mute);font-size:15px}
+.ev:last-child .dot::before{bottom:auto;height:18px}
+
+/* MISC */
+.res{padding:12px 0;border-top:1px solid var(--line)}
+.res:first-of-type{border:0;padding-top:0}
+.res b{display:block}.res span{font-size:15px;color:var(--mute)}
+.mini{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}.mini .orb{--s:30px}.mini .orb::after{display:none}.mini .orb.mega{outline-width:2px}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.check li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 54px;position:relative;font-weight:600;cursor:pointer;user-select:none;min-height:56px;display:flex;align-items:center}
+.check li::before{content:"";position:absolute;left:16px;top:50%;translate:0 -50%;width:22px;height:22px;border:2.5px solid var(--red);border-radius:7px}
+.check li.ok{color:var(--mute);text-decoration:line-through}
+.check li.ok::before{background:var(--red);box-shadow:inset 0 0 0 4px var(--card)}
+.src a{color:var(--red);font-weight:600}
+.src li{margin:8px 0}
+footer{background:var(--stage);color:#b4b3bd;font-size:14px;padding:30px 0;margin-top:clamp(40px,6vw,84px)}
+footer b{color:#fff}
+
+
+/* ===== SEÇÕES TEMÁTICAS: cada seção com a paleta de um jogo da série ===== */
+.th{position:relative;isolation:isolate;overflow:hidden;background:var(--sbg);color:var(--ink);padding:clamp(56px,8vw,104px) 0 clamp(56px,8vw,104px)!important;clip-path:polygon(0 0,100% 3vw,100% 100%,0 100%);margin-top:-3vw}
+.th::before,.th::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.th h2{color:var(--hink,var(--ink))}
+:root .th.th .kick{background:var(--kbg)!important;color:var(--kfg)!important;box-shadow:4px 4px 0 var(--ksh)}
+.th .cp{background:var(--ink);color:var(--card)}
+.th .cp.ok{background:var(--good);color:#fff}
+.th .how li{background:var(--card);color:var(--ink)}
+.th .how li::before{background:var(--red);color:#fff}
+.th .more{color:var(--ink)}
+.th .code kbd{color:var(--ink)}
+.p3p::before,.p5r::before,.p4au::before{-webkit-mask-image:linear-gradient(90deg,transparent 0 68%,#000 82%);mask-image:linear-gradient(90deg,transparent 0 68%,#000 82%)}
+.th .card,.th details,.th .team,.th .idc,.th .tl,.th .mg{border-radius:4px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.th .team.first,.th .idc.top{box-shadow:inset 0 0 0 2px var(--red)}
+.th .story{background:var(--red2)}
+.th .search input{background:var(--card);color:var(--ink);border-color:var(--line)}
+.th .tab{background:var(--card);color:var(--ink);border-color:var(--line)}
+.th .src a,.th.src a{color:var(--red)}
+/* Persona 4 Dancing All Night: roxo noturno, rosa e amarelo neon */
+.p4d{--sbg:#1a0b2e;--card:#26123f;--card2:#311a52;--ink:#fbf2ff;--mute:#c9b3e6;--line:rgba(255,92,205,.28);--red:#ff5ccd;--red2:rgba(255,92,205,.15);--hink:#fff;--hmute:#d5c2ee;--kbg:#ffe14d;--kfg:#1a0b2e;--ksh:#ff5ccd;--accent-ink:#ff5ccd}
+.p4d::before{background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,92,205,.08) 38px 40px),radial-gradient(ellipse at 80% 0,rgba(255,92,205,.35),transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(255,225,77,.18),transparent 50%)}
+.p4d::after{background:linear-gradient(170deg,transparent 0 86%,#ffe14d 86% 87%,transparent 87%)}
+.p4d h2{font-family:'Bungee',Rubik,sans-serif;text-transform:none;font-size:clamp(34px,6vw,58px);text-shadow:4px 4px 0 #ff5ccd}
+.mdfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.mdf{background:#ffe14d;color:#1a0b2e;padding:12px 16px;transform:skewX(-7deg);box-shadow:5px 5px 0 #ff5ccd}
+.mdf>*{transform:skewX(7deg)}
+.mdf b{display:block;font:400 clamp(28px,4.4vw,38px)/1 'Anton',sans-serif}
+.mdf span{font-size:14px;font-weight:700}
+.mdn{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mdn:first-child{border:0;padding-top:0}
+.mdn .orb{--s:50px}
+.mdn b{display:block}.mdn span{font-size:14.5px;color:var(--mute)}
+.mdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.mdp:first-child{border:0;padding-top:0}
+.mdp span{color:var(--mute)}
+/* Persona 5 Strikers com as cores do Brasil: verde, amarelo e azul */
+.pbr{--sbg:#063d24;--card:#0a4f30;--card2:#0e5e3a;--ink:#f3fff6;--mute:#a9d6b8;--line:rgba(255,223,0,.25);--red:#ffdf00;--red2:rgba(255,223,0,.14);--hink:#fff;--hmute:#c4e8cf;--kbg:#ffdf00;--kfg:#063d24;--ksh:#1e5bd8;--accent-ink:#ffdf00}
+.pbr::before{background:linear-gradient(-58deg,transparent 0 74%,#ffdf00 74% 80%,transparent 80% 82%,#1e5bd8 82% 85%,transparent 85%)}
+.pbr::before{-webkit-mask-image:linear-gradient(90deg,transparent 0 68%,#000 82%);mask-image:linear-gradient(90deg,transparent 0 68%,#000 82%)}
+.pbr::after{background-image:radial-gradient(rgba(255,223,0,.16) 1.5px,transparent 1.8px);background-size:14px 14px;-webkit-mask-image:linear-gradient(110deg,#000 0 30%,transparent 60%);mask-image:linear-gradient(110deg,#000 0 30%,transparent 60%)}
+.pbr h2{font-family:'Bowlby One SC',Rubik,sans-serif;text-transform:none}
+.brf .mdf{background:#ffdf00;color:#063d24;box-shadow:5px 5px 0 #1e5bd8}
+@media(max-width:700px){.pbr::before{display:none}}
+
+/* Persona Q2: azul-noite, verde-água e coral */
+.pq2{--sbg:#0f1d3a;--card:#16294f;--card2:#1c335f;--ink:#eef8ff;--mute:#9fb8d6;--line:rgba(15,214,200,.25);--red:#0fd6c8;--red2:rgba(15,214,200,.14);--hink:#fff;--hmute:#a9c3df;--kbg:#ff6f59;--kfg:#fff;--ksh:#0fd6c8;--accent-ink:#0fd6c8}
+.pq2::before{background-image:radial-gradient(rgba(255,111,89,.5) 2px,transparent 2.5px),radial-gradient(rgba(15,214,200,.35) 2px,transparent 2.5px);background-size:46px 46px,46px 46px;background-position:0 0,23px 23px;-webkit-mask-image:linear-gradient(90deg,transparent 0 60%,#000);mask-image:linear-gradient(90deg,transparent 0 60%,#000)}
+.pq2 h2{font-family:'Bungee',Rubik,sans-serif;text-transform:none}
+.chc h3{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.chc h3 i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;font:400 18px 'Anton',sans-serif;transform:skewX(-8deg)}
+.chr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.chr:first-of-type{border:0}
+.chr .orb{--s:40px}.chr .orb::after{display:none}
+.chr small{display:block;color:var(--mute);font-size:13px}
+.chr b.d{font:400 20px 'Anton',sans-serif;white-space:nowrap}
+.up{color:#3ee08f}.down{color:#ff6f59}
+/* Persona 5 Tactica: preto, vermelho e linhas de velocidade */
+.p5t{--sbg:#0d0d10;--card:#17171c;--card2:#202027;--ink:#fff;--mute:#b3b3bd;--line:#2c2c34;--red:#ff2942;--red2:rgba(255,41,66,.14);--hink:#fff;--hmute:#b9b9c2;--kbg:#fff;--kfg:#0d0d10;--ksh:#ff2942;--accent-ink:#ff2942}
+.p5t::before{background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,41,66,.18) 22px 24px,transparent 24px 61px);-webkit-mask-image:linear-gradient(90deg,transparent 0 55%,#000);mask-image:linear-gradient(90deg,transparent 0 55%,#000)}
+.p5t h2{font-style:italic;transform:skewX(-10deg);transform-origin:left}
+.spbox{margin-top:14px}.spbox h3{margin-bottom:6px}.spn{color:var(--mute);font-size:15px;margin:0 0 12px}
+.spbox .tabs{margin-bottom:12px}
+.sprow.me{background:rgba(255,138,31,.13);margin:0 -10px;padding:6px 10px}
+.sprow .tag{font:400 10px 'Bungee',sans-serif;background:#ff8a1f;color:#141a42;padding:2px 6px;margin-left:8px;vertical-align:2px}
+.spgap{text-align:center;color:var(--mute);letter-spacing:4px;padding:2px 0}
+.sprow{display:grid;grid-template-columns:52px 40px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.sprow:first-child{border:0}
+.sprow .v{font:400 22px 'Anton',sans-serif;text-align:right}
+.sprow .orb{--s:38px}.sprow .orb::after{display:none}
+.sprow .nm{font-size:15px}
+.sprow .track{height:9px;margin-top:5px}
+.spgrp{font:400 12px 'Bungee',sans-serif;color:#141a42;background:#ff8a1f;display:inline-block;padding:3px 9px;margin:14px 0 4px;transform:skewX(-8deg)}
+.spgrp:first-child{margin-top:0}
+/* Persona 2 Eternal Punishment: azul-profundo e laranja */
+.p2ep{--sbg:#141a42;--card:#1d2457;--card2:#252d68;--ink:#f3f4ff;--mute:#aab0de;--line:rgba(255,138,31,.25);--red:#ff8a1f;--red2:rgba(255,138,31,.15);--hink:#fff;--hmute:#b9bfe8;--kbg:#ff8a1f;--kfg:#141a42;--ksh:#fff;--accent-ink:#ff8a1f}
+.p2ep::before{background:radial-gradient(circle at 92% 8%,rgba(255,138,31,.35),transparent 30%),repeating-linear-gradient(135deg,transparent 0 30px,rgba(255,255,255,.025) 30px 32px)}
+.p2ep h2{font-family:'Archivo Black',Rubik,sans-serif}
+#tin{width:100%;min-height:190px;resize:vertical;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:14.5px/1.5 ui-monospace,Consolas,monospace;padding:12px;border-radius:4px}
+.tbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tbtns .cp{min-width:140px;background:var(--red);color:#141a42;font-weight:800}
+.tmsg{margin:10px 0 0;color:var(--mute);font-size:15px;min-height:1em}
+.tmem{display:flex;flex-wrap:wrap;gap:14px 10px}
+.tmem .tok{width:84px}.tmem .orb{--s:52px}
+.dtab{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.dcell{background:var(--card2);padding:8px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:14px;border-left:4px solid transparent}
+.dcell.bad{border-left-color:#ff4d4d;background:rgba(255,77,77,.12)}
+.dcell.ok{border-left-color:#3ee08f}
+.dcell span{white-space:nowrap;color:var(--mute)}
+.dcell b{color:#ff8080}.dcell em{font-style:normal;color:#7ef0b1}
+.thr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.thr:first-child{border:0}
+.thr .orb{--s:42px}.thr .orb::after{display:none}
+.thr small{display:block;color:var(--mute);font-size:13.5px}
+/* status base no cartão */
+.pc .bst{display:grid;gap:6px}
+.pc .bs{display:grid;grid-template-columns:70px 34px minmax(0,1fr);gap:8px;align-items:center;font-size:13.5px}
+.pc .bs b{text-align:right;font-family:'Anton',sans-serif;font-weight:400;font-size:15px}
+.pc .bs .track{height:9px;margin:0;background:#2a2a2a}
+.pc .abil{font-size:14px;color:#ddd;margin-top:8px}
+
+
+
+/* avisos, histórico, página do Pokémon */
+.notif{margin-top:14px;border:0;background:transparent;color:#fff;font:700 15px Rubik,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0;min-height:40px}
+.notif::before{content:'🔔 ';content:'';}
+.notif:hover{color:#ffd23f}
+.newbar{position:sticky;top:62px;z-index:8;background:#ffd23f;color:#000;font-weight:700;font-size:15px;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.newbar[hidden]{display:none}
+.newbar a{color:#000}
+.newbar button{border:0;background:#000;color:#fff;font:700 13px Rubik,sans-serif;padding:6px 10px;cursor:pointer;min-height:32px}
+
+.npanel p{color:#c9c9d1;font-size:15px;margin:4px 0 10px}
+.nopt{display:block;background:#17171c;border:1px solid #2c2c34;padding:12px 14px;margin:10px 0;color:#fff!important;text-decoration:none}
+.nopt b{display:block;font-size:16.5px;margin-bottom:3px}.nopt span{color:#a9a9b3;font-size:14px}
+.nopt:hover{border-color:#ff5a66}
+.nopt code{background:#000;padding:1px 5px;font-size:13px}
+.hleg{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}
+.hleg span{display:flex;align-items:center;gap:6px;font-size:14px}
+.hleg i{width:16px;height:4px;display:inline-block}
+#hchart svg{width:100%;height:auto;display:block}
+.pc .spark{display:flex;gap:6px;align-items:flex-end;height:74px;margin-top:4px}
+.pc .spark div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
+.pc .spark i{display:block;width:100%;max-width:46px;background:#d7000f;min-height:2px}
+.pc .spark small{font-size:11.5px;color:#aaa;text-align:center;line-height:1.2}
+.pc .spark b{font:400 13px 'Anton',sans-serif}
+.pc .pals{display:flex;flex-wrap:wrap;gap:12px 10px}
+.pc .pals .tok{width:76px}.pc .pals .orb{--s:44px}
+.pc .pals small{display:block;color:#aaa;font-size:12px;text-align:center}
+.pc .tlist{font-size:14px;color:#ddd;margin:0;padding:0;list-style:none}
+.pc .tlist li{padding:6px 0;border-top:1px solid #2a2a2a}.pc .tlist li:first-child{border:0}
+.pc .tlist b{color:#fff}
+.pc .tlist kbd{font:600 13px ui-monospace,monospace;background:#000;padding:2px 6px}
+.pc .share{margin-top:10px;width:100%;border:2px solid #fff;background:transparent;color:#fff;font:400 14px 'Bungee',sans-serif;padding:11px;cursor:pointer;min-height:46px}
+.pc .share:hover{background:#fff;color:#000}
+.fix{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.fix:first-of-type{border:0}.fix .orb{--s:42px}.fix .orb::after{display:none}
+.fix small{display:block;color:var(--mute);font-size:13.5px}
+.abtag{display:block;font-size:11.5px;color:#ffb36b;text-align:center;margin-top:2px}
+
+
+
+/* glossário, tour, favoritos, comparar, abas, letra */
+.gl{border-bottom:2px dotted currentColor;cursor:help;background:none;padding:0;font:inherit;color:inherit;text-decoration:none}
+.gpop{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:70;width:min(440px,calc(100vw - 24px));background:#fff;color:#000;padding:16px 18px 14px;box-shadow:8px 8px 0 #d7000f}
+.gpop[hidden]{display:none}
+.gpop b{display:block;font:400 20px 'Anton',sans-serif;margin-bottom:4px;letter-spacing:.02em}
+.gpop p{margin:0;font-size:15.5px;line-height:1.5}
+.gpop button{position:absolute;right:8px;top:8px;border:0;background:#000;color:#fff;width:36px;height:36px;font-size:18px;cursor:pointer}
+.tour{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:71;width:min(420px,calc(100vw - 24px));background:#0d0d10;color:#fff;padding:18px 18px 14px;box-shadow:8px 8px 0 #d7000f;border:2px solid #fff}
+.tour[hidden]{display:none}
+.tour b{display:block;font:400 22px 'Anton',sans-serif;margin-bottom:6px}
+.tour p{margin:0 0 12px;font-size:15.5px;color:#ddd}
+.tour .tr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tour .dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#555;margin-right:5px}.tour .dots i.on{background:#d7000f}
+.tour button{border:0;font:700 14px Rubik,sans-serif;padding:9px 14px;cursor:pointer;min-height:40px}
+.tour .nx{background:#d7000f;color:#fff}.tour .sk{background:transparent;color:#aaa}
+@media(max-width:760px){.gpop,.tour{bottom:76px}}
+.fav{border:0;background:none;color:inherit;font-size:20px;line-height:1;cursor:pointer;padding:0 2px;vertical-align:-2px}
+.fav[aria-pressed="true"]{color:#ffd23f}
+.pc .cbtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.pc .fav.big{border:2px solid #ffd23f;color:#ffd23f;font:400 14px 'Bungee',sans-serif;padding:10px 14px;min-height:46px}
+.pc .fav.big[aria-pressed="true"]{background:#ffd23f;color:#000}
+.pc .cmpl{display:flex;align-items:center;gap:8px;font-size:14px;color:#ddd;flex:1;min-width:200px}
+.pc .cmpl select{flex:1;min-height:44px;background:#000;color:#fff;border:1px solid #555;font:15px Rubik,sans-serif;padding:0 8px}
+.pc .cmp{margin-top:12px;border-top:2px solid #d7000f;padding-top:10px}
+.pc .cmp .ch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;text-align:center}
+.pc .cmp .ch b{font:400 16px 'Anton',sans-serif;display:block}
+.pc .cmp .row{display:grid;grid-template-columns:44px 1fr 74px 1fr 44px;gap:6px;align-items:center;font-size:13px;margin:5px 0}
+.pc .cmp .row b{font:400 15px 'Anton',sans-serif;text-align:center}
+.pc .cmp .row b.w{color:#3ee08f}
+.pc .cmp .row span{text-align:center;color:#bbb}
+.pc .cmp .bar{height:8px;background:#2a2a2a;position:relative}.pc .cmp .bar i{position:absolute;top:0;bottom:0;background:#d7000f}
+.pc .cmp .l i{right:0}.pc .cmp .r i{left:0}
+.pc .cmp p{font-size:13.5px;color:#ccc;margin:8px 0 0}
+.idtabs{margin:18px 0 6px}
+body.quick .idtabs{display:none}
+.tabhide{display:none!important}
+.msaved{margin:6px 0 2px}
+.msaved .empty2{color:#8d8d97;font-size:14px;margin:4px 0}
+.mset{margin:12px 0 0;border:1px solid #2c2c34;padding:8px 12px}
+.mset summary{cursor:pointer;font-weight:700;font-size:15px;padding:6px 0;list-style:none}
+.mset summary::-webkit-details-marker{display:none}
+.mset label{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15px;color:#ddd;min-height:40px}
+.mset input{width:20px;height:20px;accent-color:#d7000f}
+.fsz{display:flex;align-items:center;gap:8px;margin-top:12px}
+.fsz span{flex:1;font-weight:700;font-size:15px}
+.fsz button{border:2px solid #fff;background:transparent;color:#fff;font:700 16px Rubik,sans-serif;width:48px;height:44px;cursor:pointer}
+main{zoom:var(--fz,1)}
+
+/* navegação 2: barra de baixo, busca, índice lateral, modo rápido */
+.hlinks{display:flex;flex-wrap:wrap;gap:4px 20px}
+.sbtn{margin-left:8px;padding:0 12px}.sbtn i{font-size:18px}
+.bbar{display:none}
+@media(max-width:760px){
+ nav[aria-label="Seções"]{display:none}
+ .bbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;backdrop-filter:none;z-index:45;background:#0d0d10;border-top:3px solid #d7000f;padding-bottom:env(safe-area-inset-bottom)}
+ .bbar a,.bbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#b9b9c2;text-decoration:none;font:700 11.5px Rubik,sans-serif;background:none;border:0;cursor:pointer}
+ .bbar i{font-style:normal;font-size:20px;line-height:1}
+ .bbar .on{color:#fff;background:#d7000f}
+ body{padding-bottom:62px}
+ html{scroll-padding-top:12px;scroll-padding-bottom:72px}
+ .totop{bottom:72px}
+ .newbar,.qbar{top:0}
+ .toast{bottom:72px}
+}
+.bbar .dot,.mpanel .dot,#rail .dot,.side .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffd23f;margin-left:6px;vertical-align:middle;box-shadow:0 0 0 2px #000}
+.bbar .dot{position:absolute;top:8px;right:calc(50% - 18px);margin:0}
+.spanel{width:min(520px,100vw)}
+#sq{width:100%;font:16px Rubik,sans-serif;padding:12px 14px;border:2px solid #fff;background:#000;color:#fff;margin:6px 0 12px;min-height:48px}
+#sres a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;padding:9px 4px;border-bottom:1px solid #26262c;min-height:52px;cursor:pointer}
+#sres a:hover,#sres a:focus{background:#1a1a20;outline:none}
+#sres .orb{--s:36px}#sres .orb::after{display:none}
+#sres .k{flex:none;font:400 10px 'Bungee',sans-serif;background:#d7000f;color:#fff;padding:3px 6px;min-width:64px;text-align:center}
+#sres b{display:block;font-size:16px}#sres small{color:#9a9aa5;font-size:13px}
+#sres p{color:#9a9aa5}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px #ffd23f}100%{box-shadow:0 0 0 0 transparent}}
+.pc .pnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px;font-size:12.5px;color:#aaa}
+.pc .pnav button{border:1px solid #444;background:#1b1b1b;color:#fff;font:700 13px Rubik,sans-serif;padding:8px 10px;min-height:40px;cursor:pointer}
+.pc .pnav button:disabled{opacity:.35;cursor:default}
+.pc{transition:transform .15s}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:44;background:#fff;color:#000;box-shadow:6px 6px 0 #d7000f;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;width:max-content;max-width:calc(100vw - 24px)}
+.toast[hidden]{display:none}
+.toast button{border:0;background:#000;color:#fff;font:700 13px Rubik,sans-serif;padding:8px 12px;cursor:pointer;min-height:38px}
+.toast .tx{background:transparent;color:#000;font-size:18px;padding:4px 6px}
+.side{display:none}
+@media(min-width:1500px){
+ .side{display:block;position:fixed;left:18px;top:96px;width:200px;max-height:calc(100vh - 120px);overflow:auto;z-index:8;background:rgba(13,13,16,.92);padding:14px 14px 10px;box-shadow:6px 6px 0 #d7000f}
+ .side h4{font:400 11px 'Bungee',sans-serif;color:#fff;background:#d7000f;display:inline-block;padding:2px 8px;margin:10px 0 4px;transform:skewX(-8deg)}
+ .side h4:first-child{margin-top:0}
+ .side a{display:block;color:#c9c9d1;text-decoration:none;font-weight:600;font-size:14px;padding:5px 2px}
+ .side a:hover{color:#fff}.side a.on{color:#ff5a66}
+ .side .q{display:block;width:100%;margin-top:10px;border:1px solid #444;background:transparent;color:#fff;font:700 12.5px Rubik,sans-serif;padding:8px;cursor:pointer}
+}
+.qtog{display:block;width:100%;margin:6px 0 4px;border:2px solid #ffd23f;background:transparent;color:#ffd23f;font:400 13px 'Bungee',sans-serif;padding:11px;cursor:pointer;min-height:46px}
+.qbar{position:sticky;top:62px;z-index:8;background:#ffd23f;color:#000;font-weight:700;font-size:15px;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center}
+.qbar[hidden]{display:none}
+.qbar button{border:0;background:#000;color:#fff;font:700 13px Rubik,sans-serif;padding:7px 12px;cursor:pointer;min-height:34px}
+body.quick main>section.qhide{display:none}
+body.quick #tierlist>*:nth-child(n+3){display:none}
+body.quick #how,body.quick #watch,body.quick #watchnote,body.quick #teamids h3:has(+ #watchnote),body.quick #watch + .morebtn,body.quick #play + .morebtn{display:none!important}
+body.quick #play>.idc:nth-child(n+3){display:none!important}
+body.quick #play>.idc.xtra:nth-child(-n+2){display:block!important}
+
+/* ===== navegação ===== */
+html{scroll-padding-top:74px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:400 15px 'Bungee',sans-serif;padding:12px 16px;min-height:48px;background:#fff;color:#000;transform:skewX(-8deg);box-shadow:5px 5px 0 #000}
+.cta a:first-child{background:#000;color:#fff;box-shadow:5px 5px 0 #fff}
+.cta a span{display:inline-block;transform:skewX(8deg)}
+.cta a:hover{background:#ffd23f;color:#000}
+.cta a:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+nav{position:sticky}
+.navrow{display:flex;align-items:center}
+.navrow #rail{flex:1;min-width:0}
+.mbtn{flex:none;margin-left:max(12px,calc((100vw - 1180px)/2));display:flex;align-items:center;gap:7px;border:0;background:var(--ink);color:var(--bg);font:400 13px 'Bungee',sans-serif;padding:0 13px;min-height:40px;cursor:pointer;transform:skewX(-8deg)}
+.mbtn i{font-style:normal;transform:skewX(8deg);display:inline-block}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:#d7000f;transition:width .1s linear}
+.msheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:none}
+.msheet.on{display:block}
+.mpanel{position:absolute;left:0;top:0;bottom:0;width:min(360px,88vw);background:#0d0d10;color:#fff;overflow-y:auto;padding:20px 20px 30px;box-shadow:8px 0 0 #d7000f}
+.mpanel .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mpanel .mh b{font:400 22px 'Anton',sans-serif;letter-spacing:.02em}
+.mpanel .mx{border:0;background:#fff;color:#000;font:700 22px/1 sans-serif;width:44px;height:44px;cursor:pointer}
+.mpanel h4{font:400 12px 'Bungee',sans-serif;color:#000;background:#d7000f;color:#fff;display:inline-block;padding:3px 9px;margin:18px 0 6px;transform:skewX(-8deg)}
+.mpanel a{display:flex;justify-content:space-between;align-items:center;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 4px;border-bottom:1px solid #26262c;min-height:46px}
+.mpanel a small{color:#9a9aa5;font-weight:500;font-size:13px}
+.mpanel a:hover,.mpanel a.on{color:#ff5a66}
+.mpanel.npanel{left:auto;right:0;box-shadow:-8px 0 0 #d7000f}
+.mpanel .nopt{width:100%;text-align:left;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.mpanel a.nopt{display:block;padding:12px 14px;border:1px solid #2c2c34;min-height:0}
+.mpanel a.nopt b{font-weight:800}
+.slink{margin-left:10px;vertical-align:middle;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 12px Rubik,sans-serif;padding:5px 10px;border-radius:99px;cursor:pointer;min-height:30px}
+.slink:hover{color:var(--ink);border-color:var(--ink)}
+.xtra{display:none!important}
+.morebtn{display:flex;justify-content:center;margin-top:14px}
+.morebtn button{border:2px solid var(--ink);background:transparent;color:var(--ink);font:400 14px 'Bungee',sans-serif;padding:10px 18px;min-height:46px;cursor:pointer;transform:skewX(-8deg)}
+.morebtn button:hover{background:var(--ink);color:var(--sbg,#000)}
+
+/* Persona 3 Reload: azul-marinho e ciano */
+.p3r{--sbg:#0a1638;--card:#10224f;--card2:#152b60;--ink:#eaf6ff;--mute:#9fc0e4;--line:rgba(0,183,255,.28);--red:#00b7ff;--red2:rgba(0,183,255,.14);--hink:#fff;--hmute:#9fc0e4;--kbg:#00b7ff;--kfg:#06112c;--ksh:#fff}
+.p3r::before{background:linear-gradient(115deg,transparent 0 58%,rgba(0,183,255,.16) 58% 64%,transparent 64% 70%,rgba(0,183,255,.08) 70% 86%,transparent 86%)}
+.p3r::after{background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 6px)}
+.p3r h2{font-style:italic;transform:skewX(-6deg);transform-origin:left}
+/* Persona 4 Golden: amarelo, preto e estática de TV */
+.p4g{--sbg:#ffe100;--card:#111;--card2:#1d1d1d;--ink:#fff;--mute:#c9c9c9;--line:#2c2c2c;--red:#ffe100;--red2:rgba(255,225,0,.14);--hink:#111;--hmute:#3a3200;--kbg:#111;--kfg:#ffe100;--ksh:#c9a227;--accent-ink:#ffe100}
+.p4g::before{background:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(0,0,0,.9) 22px 44px);-webkit-mask-image:linear-gradient(90deg,transparent 0 72%,#000 72%);mask-image:linear-gradient(90deg,transparent 0 72%,#000 72%)}
+.p4g::before{left:auto;width:min(22%,240px);-webkit-mask-image:none;mask-image:none}
+@media(max-width:700px){.p4g::before{width:26px}.p3p::before,.p5r::before,.p4au::before{display:none}.p3r::before{opacity:.5}}
+.p4g::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 2px,transparent 2px 4px)}
+.p4g h2{font-family:'Bowlby One SC',Rubik,sans-serif;text-transform:none}
+/* Persona 3 Portable: rosa e ameixa */
+.p3p{--sbg:#2a0f22;--card:#3b1431;--card2:#4a1a3e;--ink:#fff0f6;--mute:#e5aeca;--line:rgba(255,79,154,.3);--red:#ff4f9a;--red2:rgba(255,79,154,.16);--hink:#fff;--hmute:#e5aeca;--kbg:#ff4f9a;--kfg:#fff;--ksh:#000;--accent-ink:#ff4f9a}
+.p3p::before{background:linear-gradient(-62deg,transparent 0 70%,#ff4f9a 70% 71.5%,transparent 71.5% 74%,rgba(255,79,154,.35) 74% 80%,transparent 80%)}
+.p3p::after{background-image:radial-gradient(rgba(255,79,154,.22) 1.5px,transparent 1.7px);background-size:12px 12px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 60%);mask-image:linear-gradient(180deg,#000,transparent 60%)}
+.p3p h2{font-family:'Archivo Black',Rubik,sans-serif}
+/* Persona 2: vermelho-sangue, osso e preto */
+.p2{--sbg:#120708;--card:#1f0c10;--card2:#2a1116;--ink:#efe6d6;--mute:#bba68e;--line:#4a1a20;--red:#c1121f;--red2:rgba(193,18,31,.18);--hink:#efe6d6;--hmute:#bba68e;--kbg:#efe6d6;--kfg:#9b0f1a;--ksh:#c1121f}
+.p2::before{background:radial-gradient(ellipse at 85% 0,rgba(193,18,31,.45),transparent 60%),radial-gradient(ellipse at 0 100%,rgba(193,18,31,.25),transparent 55%)}
+.p2::after{background:repeating-linear-gradient(90deg,rgba(239,230,214,.04) 0 1px,transparent 1px 28px)}
+.p2 h2{letter-spacing:.06em}
+/* Persona Q: roxo, amarelo e bolinhas */
+.pq{--sbg:#5b2a86;--card:#ffffff;--card2:#f4ecfb;--ink:#2a1340;--mute:#6c5a82;--line:#e2d4ef;--red:#e0218a;--red2:#fde3f1;--hink:#fff;--hmute:#eadcff;--kbg:#ffcc00;--kfg:#2a1340;--ksh:#e0218a}
+.pq::before{background-image:radial-gradient(#ffcc00 3px,transparent 3.5px);background-size:34px 34px;opacity:.28}
+.pq::after{background:linear-gradient(170deg,transparent 0 80%,rgba(255,204,0,.9) 80% 81.5%,transparent 81.5%)}
+.pq h2{font-family:'Bungee',Rubik,sans-serif;text-transform:none}
+/* Persona 1: preto e verde ácido */
+.p1{--sbg:#0a0e0a;--card:#121a12;--card2:#192419;--ink:#e9f6e0;--mute:#9db892;--line:#26401f;--red:#8bd346;--red2:rgba(139,211,70,.13);--hink:#e9f6e0;--hmute:#9db892;--kbg:#8bd346;--kfg:#0a0e0a;--ksh:#e9f6e0;--accent-ink:#8bd346}
+.p1::before{background-image:linear-gradient(rgba(139,211,70,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(139,211,70,.08) 1px,transparent 1px);background-size:32px 32px}
+.p1::after{background:radial-gradient(circle at 90% 10%,rgba(139,211,70,.18),transparent 40%)}
+.p1 h2{font-family:'Archivo Black',Rubik,sans-serif}
+/* Persona 5 Royal: branco, preto e vermelho */
+.p5r{--sbg:#f3f0ea;--card:#fff;--card2:#f6f3ee;--ink:#111;--mute:#555;--line:#ddd6cc;--red:#d7000f;--red2:#fde4e1;--hink:#111;--hmute:#4b4b4b;--kbg:#d7000f;--kfg:#fff;--ksh:#111}
+.p5r::before{background:linear-gradient(-58deg,transparent 0 78%,#111 78% 84%,transparent 84% 86%,#d7000f 86% 88%,transparent 88%)}
+.p5r::after{background-image:radial-gradient(rgba(0,0,0,.12) 1.3px,transparent 1.5px);background-size:9px 9px;-webkit-mask-image:linear-gradient(120deg,#000 0 25%,transparent 55%);mask-image:linear-gradient(120deg,#000 0 25%,transparent 55%)}
+.p5r .idc,.p5r .card{box-shadow:inset 0 0 0 2px #111}
+.p5r .idc.top{box-shadow:inset 0 0 0 3px #d7000f}
+/* Persona 4 Arena Ultimax: grafite, vermelho e raio amarelo */
+.p4au{--sbg:#1b1b1f;--card:#26262c;--card2:#303038;--ink:#fff;--mute:#bdbdc6;--line:#3b3b44;--red:#ffd000;--red2:rgba(255,208,0,.14);--hink:#fff;--hmute:#bdbdc6;--kbg:#e2231a;--kfg:#fff;--ksh:#ffd000;--accent-ink:#ffd000}
+.p4au::before{background:linear-gradient(-70deg,transparent 0 76%,#e2231a 76% 79%,transparent 79% 81%,#ffd000 81% 82.5%,transparent 82.5%)}
+.p4au::after{background:repeating-linear-gradient(-70deg,rgba(255,255,255,.025) 0 8px,transparent 8px 16px)}
+.p4au h2{font-family:'Bowlby One SC',Rubik,sans-serif;text-transform:none}
+/* Persona 3: Hora Sombria, azul profundo e lua esverdeada */
+.p3{--sbg:#06121f;--card:#0c1d2e;--card2:#11263a;--ink:#e6fff1;--mute:#90b9a6;--line:rgba(120,255,190,.18);--red:#3df2a0;--red2:rgba(61,242,160,.12);--hink:#e6fff1;--hmute:#90b9a6;--kbg:#3df2a0;--kfg:#06121f;--ksh:#e6fff1}
+.p3::before{background:radial-gradient(circle at 88% 14%,#e8fff2 0 46px,rgba(200,255,220,.35) 47px,rgba(61,242,160,.12) 120px,transparent 260px)}
+.p3::after{background:linear-gradient(180deg,transparent 60%,rgba(61,242,160,.06))}
+.p3 .ev .dot::after{background:var(--card)}
+.p3 .ev.big .dot::after{background:var(--red)}
+/* Fecho em Persona 5 */
+.p5x{--sbg:#0b0b0b;--card:#161616;--card2:#1f1f1f;--ink:#fff;--mute:#b5b5b5;--line:#2c2c2c;--red:#ff2a2a;--red2:rgba(255,42,42,.15);--hink:#fff;--hmute:#b5b5b5;--kbg:#d7000f;--kfg:#fff;--ksh:#fff}
+.p5x::before{background:repeating-linear-gradient(-58deg,transparent 0 60px,rgba(215,0,15,.22) 60px 74px,transparent 74px 160px)}
+footer{margin-top:0!important;background:#000}
+
+/* ===== EMBLEMAS ESTILO PERSONA ===== */
+.ob{position:relative;display:inline-grid;flex:none;cursor:pointer;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.85));transition:transform .15s}
+.ob:hover{transform:translateY(-2px) rotate(-2deg)}
+.ob:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.orb{border-radius:0!important;clip-path:polygon(10% 0,100% 7%,90% 100%,0 91%);box-shadow:none!important;transform:rotate(-4deg)}
+.orb::before{inset:auto 0 0 0!important;height:42%;border-radius:0!important;background:linear-gradient(transparent,rgba(0,0,0,.28))!important}
+.orb::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 44%,rgba(255,255,255,.95) 44% 48%,transparent 48%)}
+.orb em{font-family:'Anton',Rubik,sans-serif!important;font-weight:400!important;font-size:calc(var(--s,60px)*.42)!important;transform:rotate(4deg) skewX(-6deg);letter-spacing:.02em;z-index:1}
+.orb.mega{outline:none!important}
+.orb.mega::after{display:block!important;content:""!important;width:auto!important;height:auto!important;right:0!important;top:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(115deg,transparent 0 44%,#fff 44% 48%,transparent 48%),linear-gradient(transparent calc(100% - 5px),#d7000f calc(100% - 5px))!important}
+.mb{position:absolute;right:-7px;top:-7px;min-width:20px;height:20px;padding:0 4px;background:#d7000f;color:#fff;font:400 12px/20px 'Anton',sans-serif;text-align:center;transform:rotate(8deg);box-shadow:2px 2px 0 #000;z-index:2}
+/* tamanhos maiores */
+.six .orb{--s:58px}.idc .six .orb{--s:52px}.tier .orb{--s:58px}.keys .orb{--s:50px}.urow .orb,.trow .orb{--s:44px}.mg .orb{--s:48px}
+.champ .orb{--s:clamp(42px,6.6vw,58px)}.champ.big .orb{--s:clamp(46px,7.6vw,66px)}
+@media(max-width:520px){.six .orb{--s:52px}.tier .orb{--s:50px}}
+
+.totop{position:fixed;right:10px;bottom:12px;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:46px;height:46px;opacity:.9;border:0;background:#d7000f;color:#fff;font:400 14px/1 'Anton',sans-serif;cursor:pointer;clip-path:polygon(8% 0,100% 6%,92% 100%,0 92%);filter:drop-shadow(4px 4px 0 #000);opacity:0;transform:translateY(20px) rotate(-4deg);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop span{font:400 9px 'Bungee',sans-serif;margin-top:1px}
+.totop.on{opacity:1;transform:translateY(0) rotate(-4deg);pointer-events:auto}
+.totop:hover{background:#111}
+.totop:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.totop{transition:none}}
+/* ===== CARTÃO DO POKÉMON ===== */
+.pc-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.pc-bg.on{display:flex}
+.pc{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#111;color:#fff;clip-path:polygon(0 0,100% 2%,99% 100%,1% 98%);padding:22px 20px 20px;box-shadow:10px 10px 0 #d7000f}
+.pc::before{content:"";position:absolute;inset:0;background:linear-gradient(-58deg,transparent 0 72%,#d7000f 72% 80%,transparent 80% 83%,rgba(255,255,255,.12) 83% 85%,transparent 85%);pointer-events:none}
+.pc>*{position:relative}
+.pc .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;background:#fff;color:#000;font:400 22px 'Anton',sans-serif;cursor:pointer;transform:rotate(6deg);z-index:2}
+.pc .top{display:flex;gap:16px;align-items:center;margin-bottom:14px;padding-right:48px}
+.pc .top .orb{--s:86px}
+.pc .top .ob{cursor:default}
+.pc h3{font:400 30px/1 'Anton',Rubik,sans-serif;text-transform:uppercase;margin:0 0 8px}
+.pc .tys{display:flex;gap:6px;flex-wrap:wrap}
+.pc .sec{font:400 12px 'Bungee',sans-serif;background:#fff;color:#000;display:inline-block;padding:3px 9px;margin:16px 0 8px;transform:skewX(-8deg)}
+.pc .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pc .num{background:#1f1f1f;padding:10px 12px}
+.pc .num b{display:block;font:400 26px/1 'Anton',sans-serif;color:#ff3b3b}
+.pc .num span{font-size:13px;color:#bbb}
+.pc .mult{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:start;margin:6px 0}
+.pc .mult>b{font:400 18px 'Anton',sans-serif;color:#ff3b3b;text-align:right}
+.pc .mult>div{display:flex;flex-wrap:wrap;gap:5px}
+.pc .who{font-size:14.5px;color:#ddd;line-height:1.5}
+.pc .note{font-size:13px;color:#aaa;margin:12px 0 0;background:none;border:0;padding:0}
+.pc .go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;min-height:50px;background:#d7000f;color:#fff;text-decoration:none;font:400 17px 'Anton',sans-serif;letter-spacing:.04em;text-transform:uppercase;transform:skewX(-8deg);box-shadow:5px 5px 0 #fff}
+.pc .go:hover{background:#ff1a2a}
+
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero::before{transform:translateX(55%)}}
+@media(max-width:520px){.tier{grid-template-columns:48px minmax(0,1fr)}.tier .tg{font-size:24px}.tier .tok{width:62px}.tier .orb{--s:46px}.ev{grid-template-columns:78px 20px minmax(0,1fr)}.six .orb{--s:46px}}
+@media(max-width:760px){.totop{bottom:72px}.toast{bottom:72px}.newbar,.qbar{top:0}}
+.mbtn.sbtn,.mbtn.thbtn{margin-left:8px}
+.mpanel details.mset{background:transparent;color:#fff;border:1px solid #2c2c34;border-radius:0;overflow:visible}
+.mpanel .mset summary{display:block;min-height:0;padding:10px 0;color:#fff}
+
+/* ===== Persona mais suave: fundos escuros e menos saturados, cor forte só nos destaques ===== */
+.hero{background:#a3141d}
+.hero::before{opacity:.55}
+.hero::after{opacity:.6}
+.th::before{opacity:.35}
+.p3r{--sbg:#101a2c;--card:#17243b;--card2:#1c2c47;--mute:#a8bdd6;--line:rgba(95,182,224,.2);--red:#5fb6e0;--red2:rgba(95,182,224,.12);--hmute:#a8bdd6;--kbg:#5fb6e0;--kfg:#0d1626}
+.p4d{--sbg:#1b1524;--card:#251c31;--card2:#2d223b;--mute:#bfb0cf;--line:rgba(214,143,190,.2);--red:#d68fbe;--red2:rgba(214,143,190,.12);--hmute:#c9bbd8;--kbg:#e2cc7e;--kfg:#1b1524;--ksh:#d68fbe;--accent-ink:#d68fbe}
+.p4g{--sbg:#1c1a12;--card:#24221a;--card2:#2c2a20;--ink:#f3efe0;--mute:#bdb6a0;--line:#3a3628;--red:#e2c85a;--red2:rgba(226,200,90,.12);--hink:#f3efe0;--hmute:#bdb6a0;--kbg:#e2c85a;--kfg:#1c1a12;--ksh:#6e6230;--accent-ink:#e2c85a}
+.p3p{--sbg:#22161f;--card:#2d1d29;--card2:#362333;--mute:#d0a9bc;--line:rgba(217,119,159,.22);--red:#d9779f;--red2:rgba(217,119,159,.13);--hmute:#d0a9bc;--kbg:#d9779f;--accent-ink:#d9779f}
+.p2{--red:#b23a42;--red2:rgba(178,58,66,.16);--kfg:#8f2a31;--ksh:#b23a42}
+.pq{--sbg:#231d2e;--card:#2c2539;--card2:#352d44;--ink:#f2ecf8;--mute:#b9add0;--line:#3e3550;--red:#d16aa3;--red2:rgba(209,106,163,.14);--hink:#fff;--hmute:#c7bddb;--kbg:#e2cc7e;--kfg:#231d2e;--ksh:#d16aa3}
+.p1{--red:#9cc36f;--red2:rgba(156,195,111,.12);--kbg:#9cc36f;--accent-ink:#9cc36f}
+.p5r{--red:#b8323a;--red2:#f6e3e1;--kbg:#b8323a}
+.p4au{--red:#e2c85a;--red2:rgba(226,200,90,.12);--kbg:#c0463e;--ksh:#e2c85a;--accent-ink:#e2c85a}
+.p3{--red:#6fd3a6;--red2:rgba(111,211,166,.11);--kbg:#6fd3a6}
+.p5x{--red:#d65050;--red2:rgba(214,80,80,.13);--kbg:#b8323a}
+.pbr{--sbg:#10291d;--card:#163423;--card2:#1b3e2a;--mute:#a8ccb5;--line:rgba(226,200,90,.2);--red:#e2c85a;--red2:rgba(226,200,90,.12);--hmute:#b8d6c2;--kbg:#e2c85a;--kfg:#10291d;--ksh:#4b72c4;--accent-ink:#e2c85a}
+.pq2{--sbg:#121c2e;--card:#192640;--card2:#1f2e4b;--red:#5cc7bd;--red2:rgba(92,199,189,.12);--kbg:#e08876;--ksh:#5cc7bd;--accent-ink:#5cc7bd;--line:rgba(92,199,189,.2)}
+.p5t{--red:#e05563;--red2:rgba(224,85,99,.13);--ksh:#e05563;--accent-ink:#e05563}
+.p2ep{--sbg:#171b36;--card:#1f2445;--card2:#262c52;--red:#e3954f;--red2:rgba(227,149,79,.13);--kbg:#e3954f;--accent-ink:#e3954f;--line:rgba(227,149,79,.22)}
+.p2ep .tbtns .cp{background:#e3954f}
+.spgrp{background:#e3954f}
+.totop{background:#b8323a}
+.bbar{border-top-color:#a3141d}.bbar .on{background:#a3141d}
+button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-shadow:none;border-radius:0;padding:0;margin:0;min-height:0;font:inherit;color:inherit;transform:none}
+.brf .mdf{background:#1b3e2a;color:#f3fff6;box-shadow:4px 4px 0 #e2c85a}
+.brf .mdf b{color:#e2c85a}
+.p5r .alert{background:#2a2a2e}.p5r .alert span{color:#d9d9de}.p5r .alert .ic{background:#b8323a}
+.p5r{--sbg:#172030;--card:#1f2a3c;--card2:#263347;--ink:#e6edf7;--mute:#a3b2c7;--line:#33425b;--red:#78a6d8;--red2:rgba(120,166,216,.14);--hink:#ffffff;--hmute:#b4c2d6;--kbg:#78a6d8;--kfg:#0f1724;--ksh:#0b111b;--accent-ink:#78a6d8}
+.p5r::before{opacity:.2}
+.p5r .alert{background:#223049;border:1px solid #33425b}.p5r .alert .ic{background:#78a6d8;color:#0f1724}
+.p5r .cp{background:#78a6d8;color:#0f1724}
+.p5r .how li::before{background:#78a6d8;color:#0f1724}
+.p5r .idc.top{border:2px solid #78a6d8!important;box-shadow:none!important;outline:0}
+
+/* ===== modo claro: cada seção vira um fundo claro tingido com a cor do seu jogo ===== */
+:root[data-theme=light] .p3r{--red:#1f6fa8;--accent-ink:#1f6fa8;--kbg:#1f6fa8;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p4d{--red:#a2457f;--accent-ink:#a2457f;--kbg:#a2457f;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p4g{--red:#8a6d00;--accent-ink:#8a6d00;--kbg:#8a6d00;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p3p{--red:#b03f72;--accent-ink:#b03f72;--kbg:#b03f72;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p2{--red:#9b1c25;--accent-ink:#9b1c25;--kbg:#9b1c25;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .pq{--red:#a33c7c;--accent-ink:#a33c7c;--kbg:#a33c7c;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p1{--red:#4d7a22;--accent-ink:#4d7a22;--kbg:#4d7a22;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p5r{--red:#2f5f95;--accent-ink:#2f5f95;--kbg:#2f5f95;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p4au{--red:#8a6d00;--accent-ink:#8a6d00;--kbg:#8a6d00;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p3{--red:#1f8a5f;--accent-ink:#1f8a5f;--kbg:#1f8a5f;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p5x{--red:#b0262b;--accent-ink:#b0262b;--kbg:#b0262b;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .pbr{--red:#1f6b3f;--accent-ink:#1f6b3f;--kbg:#1f6b3f;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .pq2{--red:#17867d;--accent-ink:#17867d;--kbg:#17867d;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p5t{--red:#b8283a;--accent-ink:#b8283a;--kbg:#b8283a;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .p2ep{--red:#b5601c;--accent-ink:#b5601c;--kbg:#b5601c;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .th{--sbg:color-mix(in srgb,var(--red) 7%,#f7f8fa);--card:#fff;--card2:color-mix(in srgb,var(--red) 6%,#fff);--ink:#1b1f27;--mute:#5b6372;--line:color-mix(in srgb,var(--red) 22%,#e2e5eb);--red2:color-mix(in srgb,var(--red) 12%,#fff);--hink:#11141a;--hmute:#4d5563}
+:root[data-theme=light] .th::before{opacity:.18}
+:root[data-theme=light] .th h2{color:var(--hink)}
+:root[data-theme=light] .brf .mdf{background:#fff;color:#1b1f27;box-shadow:4px 4px 0 var(--red)}:root[data-theme=light] .brf .mdf b{color:var(--red)}
+:root[data-theme=light] .p5r .alert{background:#fff;border:1px solid var(--line)}:root[data-theme=light] .p5r .alert span{color:#4d5563}:root[data-theme=light] .p5r .alert b{color:#11141a}:root[data-theme=light] .p5r .alert .ic{background:var(--red);color:#fff}
+:root[data-theme=light] .p5r .cp,:root[data-theme=light] .p5r .how li::before{background:var(--red);color:#fff}
+:root[data-theme=light] .p5r .idc.top{border-color:var(--red)!important}
+:root[data-theme=light] .up{color:#1a8a4f}:root[data-theme=light] .down{color:#c2412d}
+:root[data-theme=light] .dcell b{color:#c2412d}:root[data-theme=light] .dcell em{color:#1a8a4f}:root[data-theme=light] .dcell.bad{background:#fdecea}
+:root[data-theme=light] #hchart text{fill:#4d5563}:root[data-theme=light] #hchart line{stroke:rgba(0,0,0,.1)}
+:root[data-theme=light] .sprow.me{background:color-mix(in srgb,var(--red) 12%,#fff)}
+:root[data-theme=light] .p4g .tier{border-color:var(--line)}
+.thbtn{margin-left:8px;padding:0 12px}.thbtn i{font-size:16px}
+</style>
+</head>
+<body>
+<div style="background:#ffd23f;color:#111;font:700 15px/1.4 system-ui,sans-serif;padding:10px 16px;text-align:center;position:relative;z-index:60">Relatório arquivado da Regulation M-C. O meta atual tá na <a href="../" style="color:#a3141d;text-decoration:underline">página principal</a>.</div>
+
+<header class="hero">
+<div class="wrap">
+<div>
+<div class="brand"><span class="ball" aria-hidden="true"></span><a class="yt" href="https://www.youtube.com/@speedtiebr" target="_blank" rel="noopener" aria-label="Speed Tie BR no YouTube">Speed Tie BR</a>· Relatório de Meta</div>
+<h1 class="ransom" id="title"></h1>
+<p class="sub" id="sub"></p>
+<div class="stats" id="stats"></div>
+<span class="date" id="date"></span>
+<div class="cta"><a href="#tiers"><span>Ver o meta</span></a><a href="#teamids"><span>Pegar um time</span></a><a href="#testador"><span>Testar meu time</span></a></div>
+<div class="hlinks"><button class="notif" id="nbtn" type="button" aria-haspopup="dialog">Me avisa quando atualizar</button><button class="notif" id="qbtn" type="button">Modo rápido: o meta em 2 minutos</button></div>
+</div>
+<div class="champs" id="champs" aria-label="Campeões dos maiores torneios"></div>
+</div>
+</header>
+
+<nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i>☀</i></button><div class="wrap" id="rail">
+<a href="#resumo">Resumo</a><a href="#mudou">O que mudou</a><a href="#md">M-D</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#teamids">Team IDs</a><a href="#testador">Testador</a><a href="#estilos">Arquétipos</a><a href="#agenda">Agenda</a><a href="#brasil">Brasil</a><a href="#fontes">Fontes</a>
+</div></div><div class="prog" id="prog"></div></nav>
+<div class="newbar" id="newbar" hidden></div>
+<div class="qbar" id="qbar" hidden><span>Modo rápido: só o essencial.</span><button type="button" id="qoff">Modo detalhado</button></div>
+<nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="#tiers" data-g="Meta"><i aria-hidden="true">★</i>Meta</a><a href="#torneios" data-g="Torneios"><i aria-hidden="true">♛</i>Torneios</a><a href="#teamids" data-g="Jogar"><i aria-hidden="true">⚔</i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true">⌕</i>Buscar</button><button type="button" id="mbtn2" data-g="Novidades"><i aria-hidden="true">☰</i>Menu</button></nav>
+<aside class="side" id="side" aria-label="Índice"></aside>
+<div class="toast" id="toast" hidden></div>
+<div class="gpop" id="gpop" role="dialog" aria-live="polite" hidden></div>
+<div class="tour" id="tour" role="dialog" aria-label="Dicas rápidas" hidden></div>
+<div class="msheet" id="ssheet"><div class="mpanel spanel" role="dialog" aria-modal="true" aria-label="Buscar no site"><div class="mh"><b>Buscar</b><button class="mx" type="button" id="sx" aria-label="Fechar busca">×</button></div><input id="sq" type="search" autocomplete="off" placeholder="Pokémon, jogador, Team ID, arquétipo…" aria-label="Buscar no site"><div id="sres" role="list"></div></div></div>
+<div class="msheet" id="nsheet"><div class="mpanel npanel" role="dialog" aria-modal="true" aria-label="Como ficar sabendo das atualizações" id="npanel"></div></div>
+<div class="msheet" id="msheet"><div class="mpanel" role="dialog" aria-modal="true" aria-label="Menu do site" id="mpanel"></div></div>
+
+<main>
+<section class="band th p3r" id="resumo"><div class="wrap">
+<div class="kick">Em 1 minuto</div>
+<h2>O que você precisa saber</h2>
+<p class="lead">Se for ler uma parte só, lê essa.</p>
+<div class="grid g3" id="tldr"></div>
+</div></section>
+
+<section class="band th pq2" id="mudou"><div class="wrap">
+<div class="kick">Desde o último relatório</div>
+<h2>O que mudou</h2>
+<p class="lead" id="chnote"></p>
+<div class="grid g3" id="chgrid"></div>
+<div class="card" style="margin-top:14px"><h3 style="margin-bottom:4px">Presença no top 8, torneio por torneio</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 10px" id="hnote"></p><div id="hchart"></div><div class="hleg" id="hleg"></div></div>
+</div></section>
+
+<section class="band th p4d" id="md"><div class="wrap">
+<div class="kick">Regulation nova</div>
+<h2 id="mdtitle"></h2>
+<p class="lead" id="mdlead"></p>
+<div class="mdfacts" id="mdfacts"></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h3 style="margin-bottom:4px">Quem chega</h3><p class="lead" style="margin:0 0 12px;font-size:15px" id="mdnewnote"></p><div id="mdnew"></div></div>
+<div class="card"><h3 style="margin-bottom:10px">O patch de 2/12</h3><div id="mdpatch"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">O que isso muda no meta</h3><ul class="clean" id="mdimpact"></ul><p style="color:var(--mute);font-size:14.5px;margin:10px 0 0" id="mdnote"></p></div>
+</div></section>
+
+<section class="band th p4g" id="tiers"><div class="wrap">
+<div class="kick">Tier list</div>
+<h2>Quem mais aparece no topo</h2>
+<p class="lead" id="tiernote"></p>
+<div class="card" id="tierlist"></div>
+</div></section>
+
+<section class="band th p3p" id="uso"><div class="wrap">
+<div class="kick">Uso</div>
+<h2>Os mais usados e quem está subindo</h2>
+<p class="lead">Troca a aba pra comparar o LAIC inteiro com o uso geral da regulation.</p>
+<div class="grid g2">
+<div class="card"><div class="tabs" role="tablist" id="utabs"></div><p class="lead" style="margin:0 0 8px;font-size:15px" id="unote"></p><div id="usage"></div><button class="more" id="more" type="button">Ver top 20</button></div>
+<div class="card"><h3 id="trtitle"></h3><p class="lead" style="margin:6px 0 8px;font-size:15px" id="trnote"></p><div id="trend"></div></div>
+</div>
+</div></section>
+
+<section class="band th p2" id="megas"><div class="wrap">
+<div class="kick">Mega Evolução</div>
+<h2>Quais Megas estão ganhando</h2>
+<p class="lead" id="meganote"></p>
+<div class="grid g2">
+<div class="card"><h3 style="margin-bottom:12px">Megas nos times de top 8</h3><div class="megas" id="megagrid"></div></div>
+<div class="card"><h3 style="margin-bottom:6px">As Megas Z pegaram?</h3><div id="zmegas"></div></div>
+</div>
+</div></section>
+
+<section class="band th pq" id="ameaca"><div class="wrap">
+<div class="kick">Ameaça da vez</div>
+<div class="card spot" id="spot"></div>
+</div></section>
+
+<section class="band th p1" id="torneios"><div class="wrap">
+<div class="kick">Resultados</div>
+<h2>Top 8 dos maiores torneios da M-C</h2>
+<p class="lead">Toca no emblema de um Pokémon pra abrir o cartão dele, ou no nome pra ir direto pro Serebii. A Mega de cada time tem o selo M.</p>
+<div class="tabs" role="tablist" id="etabs"></div>
+<div class="search"><input id="q" type="search" placeholder="Procura um Pokémon (ex.: Raichu)" aria-label="Filtrar times por Pokémon" autocomplete="off"></div>
+<div class="evhead" id="evhead"></div>
+<div id="story"></div>
+<div class="teams" id="teams"></div>
+<p class="empty" id="empty">Nenhum time deste torneio usa esse Pokémon.</p>
+</div></section>
+
+<section class="band th p5r" id="teamids"><div class="wrap">
+<div class="kick">Team IDs</div>
+<h2>Times prontos para copiar no jogo</h2>
+<p class="lead">Códigos de times que foram bem em torneio da M-C. Toca em Copiar e cola na tela de Team ID do jogo.</p>
+<div class="alert" id="alert"></div>
+<ol class="how" id="how"></ol>
+<div class="tabs idtabs" role="tablist" id="idtabs"><button class="tab" role="tab" aria-selected="true" data-t="a">Pra jogar</button><button class="tab" role="tab" aria-selected="false" data-t="b">Pra ficar de olho</button></div>
+<h3 class="sub2">Melhores Team IDs para jogar</h3>
+<p class="lead" style="margin-top:0" id="playnote"></p>
+<div class="ids" id="play"></div>
+<h3 class="sub2">Team IDs para ficar de olho</h3>
+<p class="lead" style="margin-top:0" id="watchnote"></p>
+<div class="ids" id="watch"></div>
+</div></section>
+
+<section class="band th p2ep" id="testador"><div class="wrap">
+<div class="kick">Testador</div>
+<h2>Testa seu time contra o meta</h2>
+<p class="lead">Cola o time no formato do Showdown (do jeito que sai no botão de exportar) e toca em Analisar. Nada sai do seu navegador.</p>
+<div class="card">
+<textarea id="tin" rows="9" spellcheck="false" aria-label="Time no formato do Showdown" placeholder="Rillaboom @ Miracle Seed&#10;Ability: Grassy Surge&#10;- Fake Out&#10;&#10;Incineroar @ Sitrus Berry&#10;..."></textarea>
+<div class="tbtns"><button class="cp" type="button" id="tgo">Analisar</button><button class="tab" type="button" id="tex">Usar time de exemplo</button><button class="tab" type="button" id="tsh" hidden>Compartilhar análise</button></div>
+<p class="tmsg" id="tmsg" role="status"></p>
+</div>
+<div id="tout"></div>
+<div class="card spbox" id="velocidade">
+<h3>Quem é mais rápido</h3>
+<p class="spn" id="spnote"></p>
+<div class="tabs" role="tablist" id="sptabs"><button class="tab" role="tab" aria-selected="true" data-f="all">Todos</button><button class="tab" role="tab" aria-selected="false" data-f="mega">Só Megas</button><button class="tab" role="tab" aria-selected="false" data-f="tr">Trick Room (mais lentos primeiro)</button></div>
+<div id="speed"></div>
+</div>
+</div></section>
+
+<section class="band th p4au" id="estilos"><div class="wrap">
+<div class="kick">Arquétipos</div>
+<h2>Os arquétipos e onde cada um quebra</h2>
+<p class="lead" id="archnote"></p>
+<div class="card" style="margin-bottom:14px"><div class="share" id="share"></div><div class="legend" id="legend"></div></div>
+<div class="note">Os pontos fracos são análise minha de tipos e mecânicas, não dados das fontes. Testa no Showdown antes de confiar.</div>
+<div class="arch" id="arch"></div>
+</div></section>
+
+<section class="band th p3" id="agenda"><div class="wrap">
+<div class="grid g2">
+<div class="card"><div class="kick">Agenda</div><h3 style="margin-bottom:16px">Próximos torneios oficiais</h3><div class="tline" id="tline"></div><p style="color:var(--mute);font-size:14.5px;margin-top:10px" id="agnote"></p></div>
+<div class="card"><div class="kick">Também vale estudar</div><h3 style="margin-bottom:12px">Outros resultados</h3><div id="others"></div></div>
+</div>
+</div></section>
+
+
+<section class="band th pbr" id="brasil"><div class="wrap">
+<div class="kick">Brasil</div>
+<h2 id="brtitle"></h2>
+<p class="lead" id="brlead"></p>
+<div class="mdfacts brf" id="brfacts"></div>
+<h3 class="sub2" style="margin-top:26px">Os brasileiros no top 32 do LAIC</h3>
+<div class="teams" id="brteams" style="margin-top:12px"></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h3 style="margin-bottom:8px">Também mandaram bem</h3><div id="brmore"></div></div>
+<div class="card"><h3 style="margin-bottom:8px">Onde jogar no Brasil</h3><div id="brplay"></div></div>
+</div>
+</div></section>
+
+<section class="band src th p5x" id="fontes"><div class="wrap">
+<div class="card"><div class="kick">Transparência</div><h3>Fontes e notas</h3><ul class="clean" id="sources"></ul><p style="color:var(--mute);font-size:15px" id="caveat"></p></div>
+</div></section>
+</main>
+
+<div class="pc-bg" id="pcbg" aria-hidden="true"><div class="pc" role="dialog" aria-modal="true" aria-labelledby="pct" id="pc"></div></div>
+<button class="totop" id="totop" type="button" aria-label="Voltar ao topo">▲<span>Topo</span></button>
+<footer><div class="wrap"><b>Speed Tie BR</b> · Meta de Pokémon Champions feito pela galera, pra galera · <span id="foot"></span><br>Pokémon e nomes relacionados são marcas de Nintendo, Game Freak e The Pokémon Company. Os emblemas são originais e usam as cores dos tipos de cada Pokémon.</div></footer>
+
+<script>
+{
+/* ================= DATA: troque só este bloco a cada novo relatório ================= */
+const DATA={
+date:'01/12/2026',reg:'Regulation M-C',
+title:'O clima *manda* na M-C',
+sub:'A areia levou dois dos três maiores torneios da regulation e a chuva fechou o LAIC aqui no Brasil. Bora ver quem tá mandando, quem tá subindo e como passar por cima de cada arquétipo.',
+stats:[['2.491','jogadores nos 3 maiores torneios da M-C'],['24','times de top 8 analisados'],['7 de 24','top 8 com Mega Raichu Y'],['12','Megas com 5%+ de uso no dia 2 do LAIC']],
+tldr:[
+['Quem manda é o clima','Areia (Tyranitar + Excadrill) levou Baltimore e Gdańsk. Chuva (Politoed + Swampert) levou o LAIC.'],
+['Rillaboom e Sneasler no topo','Tão em 12 dos 24 times de top 8 e lideram o uso no LAIC, cada um com mais de 40%.'],
+['Kingambit e Basculegion subindo','No LAIC foram os que mais cresceram do dia 1 pro dia 2. Sinal de que tavam ganhando.'],
+['Mega Raichu Y é a ameaça da vez','Apareceu em 7 times de top 8, em 6 deles junto com Mega Staraptor ou Arcanine de Hisui.'],
+['Megas pra todo gosto','Salamence, Raichu Y e Floette empatam como as Megas mais vistas no top 8. Já as Megas Z ficaram meio paia.']],
+/* history: presença no top 8 de cada torneio grande, em ordem de data. Nunca apague; só acrescente o torneio novo no fim. */
+history:[{t:'Baltimore',d:'19–20/9/2026',n:8,c:{Salamence:2,Tyranitar:1,Excadrill:1,Corviknight:1,Sneasler:4,Indeedee:2,Charizard:1,Golisopod:1,Farigiraf:1,Archaludon:2,Politoed:2,Grimmsnarl:1,Gengar:1,Vivillon:1,Incineroar:2,Rillaboom:5,Metagross:1,'Arcanine-Hisui':3,Milotic:2,Raichu:3,Staraptor:2,Ceruledge:1,Gholdengo:2,Froslass:1,Kingambit:2,Sylveon:1,Delphox:1,Floette:1}},{t:'Gdańsk',d:'31/10–1/11/2026',n:8,c:{Staraptor:1,Tyranitar:1,Excadrill:1,Gholdengo:1,Milotic:1,Sinistcha:2,Floette:4,Garchomp:3,Incineroar:2,Kingambit:6,Sneasler:6,Rillaboom:2,Charizard:4,Salamence:3,Basculegion:4,Whimsicott:4,Indeedee:1,Glimmora:1,Delphox:1}},{t:'LAIC',d:'20–22/11/2026',n:8,c:{Gengar:1,Swampert:1,Incineroar:3,Archaludon:1,Politoed:1,Rillaboom:5,Delphox:1,Garchomp:2,Farigiraf:1,Kingambit:2,Torkoal:1,Venusaur:1,Tyranitar:1,Salamence:2,Sneasler:2,Excadrill:1,Milotic:3,Sinistcha:1,Raichu:4,Staraptor:2,'Arcanine-Hisui':2,Gholdengo:2,Floette:2,Basculegion:3,Volcarona:1,Dragonite:1,Sylveon:1}}],
+changes:{label:'Presença no top 8 antes do LAIC (Baltimore + Gdańsk, 16 times) contra agora (com o LAIC, 24 times). Na próxima edição, a comparação é com este relatório.',prevTeams:16,prev:{Sneasler:10,Kingambit:8,Rillaboom:7,Floette:5,Charizard:5,Salamence:5,Incineroar:4,Basculegion:4,Whimsicott:4,Staraptor:3,Gholdengo:3,Milotic:3,Garchomp:3,Indeedee:3,'Arcanine-Hisui':3,Raichu:3,Tyranitar:2,Excadrill:2,Sinistcha:2,Delphox:2,Archaludon:2,Politoed:2,Glimmora:1,Corviknight:1,Golisopod:1,Farigiraf:1,Grimmsnarl:1,Gengar:1,Vivillon:1,Metagross:1,Ceruledge:1,Froslass:1,Sylveon:1}},
+md:{title:'Chegou a M-D',lead:'A regulation nova começa hoje, 1/12, às 23h (Brasília) e vai até 2/3/2027. Tudo que valia na M-C continua valendo, só que agora chega reforço pesado.',
+facts:[['24','Pokémon novos'],['4','Megas novas'],['1º','lendário do jogo: Heatran'],['3 meses','de regulation']],
+newNote:'Até agora, a Pokémon Company só mostrou estes. Os outros 19 ainda não foram revelados.',
+news:[['Mega Heatran','Habilidade Water Compaction: quando toma golpe de Água, a Defesa sobe 2 níveis.'],['Heatran','O primeiro lendário do Champions.'],['Mega Tatsugiri','Habilidade nova que sobe o Ataque Especial em 1 nível quando entra em campo.'],['Tatsugiri','Vem junto com o Dondozo.'],['Dondozo','O parceiro clássico do Tatsugiri.']],
+patch:[['Rock Slide','Precisão 90% → 95%','Chance de recuar 30% → 20%'],['Steel Wing','Precisão 90% → 100%',''],['Metal Sound','Precisão 85% → 100%',''],['Screech','Precisão 85% → 100%',''],['Frost Breath','Precisão 90% → 100%',''],['Stalwart (habilidade)','Agora também ignora Substitute','']],
+impact:['O Rock Slide perdeu o flinch fácil. Time que vivia de Rock Slide recuando o oponente, tipo os de Aerodactyl, sente isso.','Archaludon fica ainda melhor: com o Stalwart nada mais se esconde atrás de Substitute.','Heatran é {fire} e {steel}: amassa Floette e Kingambit, mas toma 4x de {ground}. Garchomp e Excadrill ganham ainda mais valor.','A Mega Heatran transforma golpe de {water} em Defesa extra, então nem a fraqueza a Água é garantida.','Se a dupla Dondozo + Tatsugiri vier com o Commander dos jogos principais, vai ter time inteiro montado em volta dela.'],
+note:'Análise minha com base no que foi anunciado. O site atualiza sozinho assim que rolar o primeiro torneio grande da M-D.'},
+champions:[
+['LAIC 2027 · São Paulo','Masahiro Taoka · Japão','Chuva',['Mega Gengar','Mega Swampert','Incineroar','Archaludon','Politoed','Rillaboom'],true],
+['Regional de Gdańsk','Javier Varela · Espanha','Areia',['Mega Staraptor','Mega Tyranitar','Excadrill','Gholdengo','Milotic','Sinistcha']],
+['Regional de Baltimore','Joseph Ugarte · EUA','Areia',['Mega Salamence','Mega Tyranitar','Excadrill','Corviknight','Sneasler','Indeedee']]],
+tierNote:'Quantas vezes cada Pokémon apareceu nos 24 times de top 8 do LAIC, de Baltimore e de Gdańsk. S é 10 ou mais, A de 6 a 9, B de 3 a 5 e C é 2. Toca no emblema pra ver o cartão.',
+usageSets:[
+{id:'laic',label:'LAIC (652 times)',note:'% dos 652 times do LAIC que levaram cada Pokémon. Fonte: Munchstats.',rows:[['Rillaboom',43.9],['Sneasler',41.6],['Incineroar',38.2],['Kingambit',33.6],['Mega Raichu Y',23.9],['Basculegion',23.9],['Mega Charizard Y',23.6],['Mega Floette',19.2],['Garchomp',18.7],['Gholdengo',17.9]]},
+{id:'geral',label:'Geral M-C',note:'% dos times de torneio da M-C (agregado do Pikalytics).',rows:[['Sneasler',30.3],['Rillaboom',30.2],['Incineroar',27.1],['Garchomp',23.4],['Charizard',21.3],['Kingambit',20.3],['Archaludon',20.1],['Farigiraf',18.7],['Golisopod',17.8],['Basculegion',17.2],['Indeedee-F',15.9],['Salamence',15.7],['Gholdengo',14.1],['Raichu',14.0],['Pelipper',13.3],['Grimmsnarl',12.0],['Whimsicott',11.4],['Politoed',11.3],['Milotic',9.8],['Floette',9.4]]}],
+trend:{title:'Quem subiu no LAIC',note:'Uso no dia 1 (652 times) contra o dia 2 (só os 93 que passaram). Se subiu no dia 2, é porque tava ganhando.',rows:[['Basculegion',23.9,32.3,8.3],['Kingambit',33.6,40.9,7.3],['Mega Salamence',null,23.7,5.9],['Mega Floette',19.2,24.7,5.6],['Sneasler',41.6,46.2,4.7],['Incineroar',38.2,41.9,3.8],['Mega Charizard Y',23.6,23.7,0],['Rillaboom',43.9,39.8,-4.1]]},
+megaNote:'Contei as Megas levadas nos 24 times de top 8 dos três maiores torneios. Lembrando que cada time pode levar mais de uma pedra.',
+zmegas:[['Mega Garchomp Z','Vice no LAIC','Ganhou Levitate e chegou na final com Emilio Forbes, mas só tem uns 6% de uso geral.'],['Mega Lucario Z','Fora do top 25','No papel é sinistro, 164 de Ataque Especial e 151 de Velocidade, mas quase ninguém usa.'],['Mega Absol Z','Fora do top 25','Ainda não achou espaço nos times.']],
+spotlight:{mon:'Mega Raichu Y',title:'Mega Raichu Y',why:'Tá em 7 dos 24 times de top 8 e em quase 1 de cada 4 times do LAIC. É rápida, bate forte demais e, com No Guard, o Zap Cannon dela nunca erra.',
+stats:[['HP',60],['Ataque',100],['Defesa',55],['Atq. Esp.',160],['Def. Esp.',80],['Velocidade',130]],
+set:{item:'Raichunite Y',ability:'No Guard',moves:['Zap Cannon','Focus Blast','Fake Out','Protect']},
+partners:['Mega Staraptor','Arcanine-Hisui','Gholdengo','Rillaboom','Milotic'],
+beat:['Golpe de {ground} entra em cheio: Garchomp e Excadrill respondem muito bem.','Defesa baixa (55) e só 60 de HP: golpe físico com prioridade, tipo Sucker Punch e Aqua Jet, derruba rapidinho.','Com No Guard, o Zap Cannon dela nunca erra e sempre paralisa: não deixa ela bater de graça no turno 1.','Fake Out e Protect no turno 1 quebram o ataque duplo com Staraptor.']},
+events:[
+{id:'laic',tab:'LAIC · São Paulo',name:'LAIC 2027',meta:['20–22/11/2026','652 jogadores (Masters)','Internacional'],
+story:'<b>Como foi a final:</b> Taoka leu a troca do Farigiraf do Emilio Forbes e mandou Perish Song com o Politoed pra fechar o jogo. Jogada de mestre. Antes disso, na semi, Forbes tirou o Yuma Kinugawa com um Low Kick no Tyranitar que tava entrando.',
+teams:[[1,'Masahiro Taoka','Japão','rain',['Mega Gengar','Mega Swampert','Incineroar','Archaludon','Politoed','Rillaboom']],[2,'Emilio Forbes','EUA','tr',['Mega Delphox','Mega Garchomp Z','Farigiraf','Kingambit','Torkoal','Venusaur']],[3,'Yuma Kinugawa','Japão','sand',['Mega Tyranitar','Mega Salamence','Sneasler','Excadrill','Milotic','Sinistcha']],[4,'Samuel Pereira','Espanha','raichu',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo','Milotic','Rillaboom']],[5,'Kandai Nagatome','Japão','good',['Mega Floette','Mega Salamence','Incineroar','Basculegion','Sneasler','Rillaboom']],[6,'Louis Markl','Alemanha','good',['Mega Raichu Y','Mega Floette','Incineroar','Basculegion','Volcarona','Rillaboom']],[7,'Daniel Núñez','México','raichu',['Mega Raichu Y','Mega Dragonite','Basculegion','Kingambit','Sylveon','Garchomp']],[8,'Adam Cherfaoui','França','raichu',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo','Milotic','Rillaboom']]]},
+{id:'gda',tab:'Gdańsk',name:'Regional de Gdańsk',meta:['31/10–1/11/2026','758 jogadores (Masters)','Regional'],story:'',
+teams:[[1,'Javier Varela','Espanha','sand',['Mega Staraptor','Mega Tyranitar','Excadrill','Gholdengo','Milotic','Sinistcha']],[2,'Jude Lee','Singapura','good',['Mega Floette','Mega Garchomp','Incineroar','Kingambit','Sneasler','Rillaboom']],[3,'Michael Kelsch','Alemanha','suntw',['Mega Charizard Y','Mega Salamence','Basculegion','Kingambit','Sneasler','Whimsicott']],[4,'Ko Tsukide','Japão','suntw',['Mega Charizard Y','Garchomp','Basculegion','Kingambit','Sneasler','Whimsicott']],[5,'Liam Chatterjee','Alemanha','suntw',['Mega Charizard Y','Mega Floette','Indeedee','Glimmora','Whimsicott','Garchomp']],[6,'Nikola Zirdum','Luxemburgo','good',['Mega Floette','Mega Salamence','Basculegion','Kingambit','Sneasler','Rillaboom']],[7,'Dennis Komen','Alemanha','suntw',['Mega Charizard Y','Mega Salamence','Basculegion','Kingambit','Sneasler','Whimsicott']],[8,'Alex Soto','Espanha','good',['Mega Delphox','Mega Floette','Incineroar','Kingambit','Sneasler','Sinistcha']]]},
+{id:'bal',tab:'Baltimore',name:'Regional de Baltimore',meta:['19–20/9/2026','1.081 jogadores','Regional · primeiro grande evento da M-C'],story:'',
+teams:[[1,'Joseph Ugarte','EUA','sand',['Mega Salamence','Mega Tyranitar','Excadrill','Corviknight','Sneasler','Indeedee']],[2,'Aditya Subramanian','Índia','tr',['Mega Charizard Y','Mega Golisopod','Farigiraf','Archaludon','Politoed','Grimmsnarl']],[3,'Brady Smith','EUA','rain',['Mega Gengar','Vivillon','Incineroar','Archaludon','Politoed','Rillaboom']],[4,'Blaik Thompson','EUA','good',['Mega Salamence','Mega Metagross','Arcanine-Hisui','Milotic','Sneasler','Indeedee']],[5,'Lorenzo Arce','EUA','raichu',['Mega Raichu Y','Mega Staraptor','Ceruledge','Gholdengo','Milotic','Rillaboom']],[6,'Esa Ishaque','Canadá','raichu',['Mega Raichu Y','Mega Froslass','Arcanine-Hisui','Kingambit','Sneasler','Rillaboom']],[7,'Conner Pietrusinski','EUA','raichu',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo','Sylveon','Rillaboom']],[8,'Cole Basham','EUA','good',['Mega Delphox','Mega Floette','Incineroar','Kingambit','Sneasler','Rillaboom']]]}],
+archNote:'Como os 24 times de top 8 se dividem. Toca em cada arquétipo pra ver como ele funciona e como passar por cima.',
+arch:{
+good:['Goodstuffs com Floette','#3aa655','Pokémon forte sem depender de clima',['Mega Floette','Sneasler','Kingambit','Incineroar'],
+'Mega Floette, Rillaboom, Incineroar, Kingambit, Basculegion e Sneasler: o núcleo mais usado do formato, encara qualquer coisa.',
+['Mega Floette ({fairy}) sofre contra {steel} e {poison}: Kingambit, Gholdengo e Sneasler.','Basculegion só fica forte depois que aliados desmaiam (Last Respects). Intimidate e Protect cortam o impacto dele.','Muitos times usam Rillaboom e Incineroar juntos: Pokémon {flying} e {fire} pressionam essa dupla.'],'Goodstuffs'],
+raichu:['Mega Raichu Y + Mega Staraptor','#d9a800','O time da moda: pancada rápida',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo'],
+'Raichu Y e Staraptor atacam juntos desde o turno 1, com Arcanine de Hisui e Gholdengo de apoio.',
+['Arcanine de Hisui toma 4x de dano de {ground} e de {water}.','Raichu e Gholdengo também sofrem com {ground}: um Earthquake pressiona metade do time.','A Mega Staraptor vira {fighting} e {flying}: toma dano de {electric}, {ice}, {flying}, {psychic} e {fairy}.'],'Raichu Y'],
+suntw:['Sol + Tailwind','#f06a2a','Mega Charizard Y com Whimsicott',['Mega Charizard Y','Whimsicott','Kingambit','Basculegion'],
+'Whimsicott liga o Tailwind e Mega Charizard Y bate com o sol. Kingambit, Basculegion e Sneasler completam.',
+['Trocar o clima (chuva ou areia) corta a força do Charizard.','Charizard toma 4x de dano de {rock}: Rock Slide pune muito.','Taunt ou Fake Out no Whimsicott atrasam o Tailwind.'],'Sol + Tailwind'],
+sand:['Areia','#b8863b','Campeão em Baltimore e Gdańsk',['Mega Tyranitar','Excadrill','Mega Salamence','Sinistcha'],
+'Mega Tyranitar liga a areia e o Excadrill fica muito rápido. Salamence, Staraptor ou Sneasler completam.',
+['Tyranitar é fraco a {fighting}, {water} e {grass}, e pesado: Low Kick acerta forte.','Sem areia, o Excadrill fica lento: trocar o clima desmonta o plano.','Excadrill é fraco a {fire}, {water}, {fighting} e {ground}.'],'Areia'],
+rain:['Chuva','#3d8bff','Campeão do LAIC',['Politoed','Mega Swampert','Archaludon','Mega Gengar'],
+'Politoed liga a chuva. Archaludon e Mega Swampert causam o dano; Rillaboom, Incineroar e Gengar dão suporte e controle.',
+['Troque o clima com Torkoal, Mega Charizard Y ou Mega Tyranitar.','Mega Swampert toma 4x de dano de {grass}.','Pokémon de {ground} são imunes aos golpes {electric} do Archaludon.','Cuidado com o Perish Song do Politoed: foi o golpe que decidiu a final do LAIC.'],'Chuva'],
+tr:['Trick Room','#8a5cd6','Farigiraf invertendo a velocidade',['Farigiraf','Mega Delphox','Torkoal','Mega Garchomp Z'],
+'Farigiraf monta o Trick Room e Pokémon lentos e fortes atacam primeiro. Pode vir com sol (Torkoal) ou com Charizard Y e Politoed.',
+['Fake Out e Taunt no Farigiraf antes do Trick Room. O Armor Tail dele bloqueia golpes de prioridade.','Torkoal é lento e fraco a {water}: fora do Trick Room, é um alvo fácil.','Ter uns Pokémon lentos no seu time ajuda a aproveitar o Trick Room do oponente.'],'Trick Room']},
+br:{title:'VGC no Brasil',lead:'O LAIC foi em casa e a galera BR respondeu: quatro brasileiros no top 16 da Masters e mais dois no top 32. Bora ver os times.',
+facts:[['4','brasileiros no top 16 do LAIC'],['6','no top 32'],['13','no top 64, pelo menos'],['10º','melhor BR: Gabriel Agati']],
+teams:[[10,'Gabriel Agati','Brasil','rain',['Mega Gengar','Incineroar','Rillaboom','Politoed','Ninetales-Alola','Sneasler']],
+[12,'Pedro Feitosa','Brasil','good',['Mega Salamence','Mega Froslass','Rillaboom','Arcanine-Hisui','Sneasler','Kingambit']],
+[14,'Thiago Barbosa','Brasil','good',['Mega Floette','Mega Delphox','Incineroar','Sinistcha','Sneasler','Kingambit']],
+[16,'Guilherme Queiroz','Brasil','rain',['Mega Swampert','Mega Scovillain','Pelipper','Basculegion','Archaludon','Grimmsnarl']],
+[18,'Daniel dos Santos','Brasil','good',['Mega Floette','Mega Salamence','Incineroar','Rillaboom','Basculegion','Sneasler']],
+[23,'Luiz Lima','Brasil','sand',['Mega Staraptor','Mega Tyranitar','Excadrill','Milotic','Sinistcha','Gholdengo']]],
+more:[['Francisco Leite','3º lugar no Sênior do LAIC, depois de ter feito 3º na Junior do Worlds 2026.'],['Gabriel Cardoso de Oliveira','6º lugar no Júnior do LAIC.'],['João Felipe Leite','4º lugar na Masters do Worlds 2026, o melhor resultado BR no último Mundial.'],['Top 64 do LAIC','Caio Lattanzi, Yan Vianna Sym, João Mário Basso Nunes, Pedro Cadaval, Rodolfo Martins, Thiago Lattanzi e Leonardo Scerni.']],
+play:[['Oak Stadium','Hub de torneios e comunidade VGC no Brasil, com Discord próprio.','https://metavgc.com/pt/torneios/oak-stadium'],['Torneios online BR','Rola torneio online da galera BR com frequência, tipo AMP Break e Champion of Galar. No Pikalytics dá pra ver os recentes: procura os que têm a bandeira do Brasil no nome.','https://www.pikalytics.com/tournaments'],['MetaVGC','Site brasileiro com montador de times, calculadora de dano e fórum.','https://metavgc.com/pt']],
+note:'Colocações da Masters do LAIC pela lista oficial da Pokémon e pelo Nimbasa City Post.'},
+ids:{
+alert:['A M-D começa hoje, 1/12, às 23h (Brasília)','Junto com ela entra um patch que vale pra todas as regulations: Rock Slide fica com 95% de precisão, mas só 20% de chance de fazer recuar (antes era 30%), e a habilidade Stalwart passa a ignorar Substitute. Os Pokémon da M-C continuam valendo, então esses códigos seguem servindo. Mais detalhes na seção da M-D lá em cima.'],
+how:['Abre o Training','Entra em Replica Teams','Toca em Create using Team ID','Cola o código e confere o time antes de confirmar'],
+playNote:'Times que ganharam ou chegaram na final de torneio grande da M-C, um de cada arquétipo forte. Só lembrando: você ainda precisa ter ou recrutar os Pokémon com VP.',
+play:[
+{t:'Areia de Varela',tag:['Areia','#b8863b'],p:'Javier Varela · Espanha',r:'Campeão do Regional de Gdańsk (1/11)',c:'1V4XV BR3Y6',m:['Mega Staraptor','Mega Tyranitar','Excadrill','Gholdengo','Milotic','Sinistcha'],w:'<b>Por que jogar:</b> a areia levou 2 dos 3 maiores torneios da M-C. E a mesma lista ainda fez top 4 no Regional de Nice com Simone Sanvito.',top:true},
+{t:'Floette goodstuffs de Jude Lee',tag:['Goodstuffs','#3aa655'],p:'Jude Lee · Singapura',r:'Vice no Regional de Gdańsk (1/11)',c:'C8BN5 AKEH8',m:['Mega Floette','Mega Garchomp','Incineroar','Kingambit','Sneasler','Rillaboom'],w:'<b>Por que jogar:</b> usa o núcleo mais popular do formato. Com quase o mesmo time, o Jude também fez top 4 em Brisbane.'},
+{t:'Sol e chuva de Kiran Singh',tag:['Clima duplo','#e3350d'],p:'Kiran Singh · Austrália',r:'Campeão em Brisbane (26/9) e no VR October Challenge #2 (11/10)',c:'TB0C8 5121Q',m:['Mega Charizard Y','Mega Garchomp Z','Venusaur','Archaludon','Pelipper','Grimmsnarl'],w:'<b>Por que jogar:</b> ganhou dois torneios com o mesmo código. Escolhe entre sol e chuva dependendo do oponente.'},
+{t:'Sol + Tailwind de Livinghouse',tag:['Sol + Tailwind','#f06a2a'],p:'Kyle Livinghouse · EUA',r:'Campeão do Regional de Puebla (25/10)',c:'0QK4A B237U',m:['Mega Charizard Y','Mega Froslass','Sneasler','Kingambit','Whimsicott','Garchomp'],w:'<b>Por que jogar:</b> é a versão campeã do arquétipo que lotou o top 8 de Gdańsk, com Mega Froslass de segunda opção de Mega.'},
+{t:'Garchomp Z + Raichu Y de Rios',tag:['Raichu Y','#d9a800'],p:'Eric Rios · Espanha',r:'Campeão do Regional de Frankfurt (26/9)',c:'9NNN3 N8A4G',m:['Mega Garchomp Z','Mega Raichu Y','Incineroar','Gholdengo','Volcarona','Rillaboom'],w:'<b>Por que jogar:</b> junta a Mega Raichu Y, a ameaça da vez, com a Mega Garchomp Z, e ganhou um Regional.'},
+{t:'Raichu Y + Staraptor de Arce',tag:['Raichu Y','#d9a800'],p:'Lorenzo Arce · EUA',r:'Top 8 no Regional de Baltimore (22/9)',c:'X9L10 UL8JM',m:['Mega Raichu Y','Mega Staraptor','Ceruledge','Gholdengo','Milotic','Rillaboom'],w:'<b>Por que jogar:</b> é o time da moda do LAIC, quase igual aos do Pereira e do Cherfaoui. Massa pra aprender o arquétipo.'}],
+watchNote:'Arquétipos que tão aparecendo em vários torneios ou no topo da ranqueada. É o que você pode pegar pela frente, então vale testar contra.',
+watch:[
+{t:'Charizard Y + Aerodactyl',tag:['Sol','#f06a2a'],p:'Gabriele Karol Lopez · Itália',r:'Top 32 em Gdańsk (1/11)',c:'BKS8L 17LK5',m:['Mega Charizard Y','Mega Aerodactyl','Kingambit','Farigiraf','Sylveon','Garchomp'],w:'<b>De olho:</b> a mesma lista apareceu no top 32 de Louisville com dois jogadores e fez 11-1 no Alpensee Tour. Mas fica ligado: o nerf do Rock Slide pode deixar o Aerodactyl mais fraco.'},
+{t:'Golisopod + Raichu Mega X na chuva',tag:['Chuva','#3d8bff'],p:'Danilo Modugno · Itália',r:'Top 64 em Gdańsk (1/11)',c:'RJWTJ GEJH1',m:['Mega Golisopod','Mega Raichu X','Basculegion','Sneasler','Pelipper','Archaludon'],w:'<b>De olho:</b> a mesma lista apareceu em Gdańsk, em Louisville e no top 4 da liga da Tailândia. E o buff do Stalwart deixa o Archaludon ainda melhor.'},
+{t:'Charizard Y + Floette da ranqueada',tag:['Sol + Tailwind','#f06a2a'],p:'Mariruri · Japão',r:'3º lugar na ranqueada, temporada M-7 (4/11)',c:'F5JQV 16SGQ',m:['Mega Charizard Y','Mega Floette','Whimsicott','Kingambit','Basculegion','Garchomp'],w:'<b>De olho:</b> a Mega Floette tá em 7 dos 11 times do top 41 da temporada M-7 listados pelo Victory Road.'},
+{t:'Mega Glimmora + Salamence',tag:['Nova Mega','#9b4fc0'],p:'Leonardo Bonanomi · Itália',r:'Top 32 em Gdańsk (1/11)',c:'6CNDD NSNSW',m:['Mega Glimmora','Mega Salamence','Kingambit','Volcarona','Garchomp','Rillaboom'],w:'<b>De olho:</b> a Mega Glimmora é nova e já apareceu em Gdańsk, Nice e Frankfurt.'},
+{t:'Froslass + Staraptor',tag:['Nova Mega','#3fb8c9'],p:'Jonne Veenstra · Holanda',r:'Top 32 em Gdańsk (1/11)',c:'MC027 MKNDF',m:['Mega Froslass','Mega Staraptor','Kingambit','Whimsicott','Armarouge','Glimmora'],w:'<b>De olho:</b> a Mega Froslass foi a segunda Mega do time campeão de Puebla e tá aparecendo cada vez mais.'},
+{t:'Garchomp Z no Trick Room',tag:['Trick Room','#8a5cd6'],p:'Sebastian Liu Li · Holanda',r:'Vice no Regional de Frankfurt (26/9)',c:'VE6L0 UD1B2',m:['Mega Garchomp Z','Sylveon','Incineroar','Farigiraf','Sneasler','Torkoal'],w:'<b>De olho:</b> é a mesma ideia do vice do LAIC (Garchomp Z + Farigiraf + Torkoal). Já são duas finais grandes.'}]},
+upcoming:[['4–6/12','Regional de Las Vegas','Estados Unidos',false],['16–17/1','Regional de Sydney','Austrália',false],['23–24/1','Regional de Mérida','México',false],['30–31/1','Regional de Birmingham','Reino Unido',false],['19–21/2','EUIC · Internacional da Europa','Londres, Reino Unido',true],['27–28/2','Regional de Santiago','Chile',false]],
+agendaNote:'O Serebii indica uma mudança de regras para os eventos a partir de 1º/1/2027, ainda sem detalhes.',
+others:[
+['Worlds 2026: Takuma Yamazaki (Japão)','Campeão mundial na M-B, a regulation anterior.',['Mega Floette','Mega Dragonite','Kingambit','Sneasler','Basculegion','Garchomp']],
+['Brasil no Worlds 2026','João Felipe Leite ficou em 4º na Masters, e Francisco Leite em 3º na Junior.',[]],
+['Sela133VII · 11-1 (Alpensee Tour, M-C)','Sol com Aerodactyl.',['Mega Charizard Y','Mega Aerodactyl','Garchomp','Farigiraf','Sylveon','Kingambit']],
+['Gotou · 10-0 (Glory of Champions #3, M-C)','Sol e chuva no mesmo time.',['Mega Charizard Y','Mega Metagross','Pelipper','Archaludon','Grimmsnarl','Basculegion']]],
+sources:[['Victory Road: Replica Teams (Team IDs)','https://victoryroad.pro/champions-replica/'],['Pokémon Zone: Regulation M-D','https://www.pokemon-zone.com/champions/regulations/m-d/'],['Nintendo Everything: patch de 2/12','https://nintendoeverything.com/?p=929917'],['Vandal: como usar Team IDs','https://vandal.elespanol.com/en/pokemon-champions/pokemon-champions-best-replicated-teams.html'],['Victory Road: LAIC 2027','https://victoryroad.pro/2027-laic/'],['Victory Road: Regional de Baltimore 2027','https://victoryroad.pro/2027-baltimore/'],['Victory Road: Regional de Gdańsk 2027','https://victoryroad.pro/2027-gdansk/'],['Munchstats: uso no LAIC 2027','https://www.munchstats.com/tournaments/'],['Pikalytics: uso geral na M-C','https://www.pikalytics.com/ai/pokedex/gen9championsvgc2026regmc'],['Joking Joystick: destaques do LAIC 2027','https://jokingjoystick.com/news/pokemon/2027-laic-s-biggest-pokemon-moments-perish-song-300-damage-and-a-15-match-pokemon-go-run/'],['PlayNews: Megas Z na M-C','https://www.playnews.gg/en/guides/pokemon-champions-do-the-new-z-mega-evolutions-really-dominate-the-m-c-meta'],['Serebii: calendário 2027','https://serebii.net/playpokemon/2027/regional.shtml'],['Bulbagarden: Worlds 2026','https://bulbagarden.net/threads/2026-pokemon-vgc-world-championships-results-and-teams-takuma-yamazaki-is-your-2026-world-champion.311448/'],['Otia: resultados do Worlds 2026','https://otia.com/2026/08/2026-pokemon-world-championships-results-tcg-vgc-go-unite']],
+caveat:'Os Team IDs foram copiados da lista de Replica Teams do Victory Road. Antes de confirmar, sempre confira se o time que aparece na tela é o esperado. Tier list, contagem de Megas e divisão em arquétipos foram calculadas a partir dos 24 times de top 8 listados aqui; a classificação de cada time em um arquétipo é uma análise. O set da Mega Raichu Y reúne os golpes, o item e a habilidade mais citados em torneios online da M-C no Pikalytics. Sets completos (itens, golpes e natures) do top 8 estão nos links vrpastes do Victory Road. As cores dos emblemas seguem os tipos da forma base.'
+};
+/* ================= fim do DATA ================= */
+
+const TY={normal:['Normal','#9a9a8c'],fire:['Fogo','#f06a2a'],water:['Água','#3d8bff'],grass:['Planta','#3aa655'],electric:['Elétrico','#e3b400'],ice:['Gelo','#3fb8c9'],fighting:['Luta','#c4413a'],poison:['Veneno','#9b4fc0'],ground:['Terra','#b8863b'],flying:['Voador','#7f97e8'],psychic:['Psíquico','#ec5a8c'],bug:['Inseto','#8fae1b'],rock:['Pedra','#a1903f'],ghost:['Fantasma','#6a52a6'],dragon:['Dragão','#5a4ee0'],dark:['Sombrio','#4d4450'],steel:['Aço','#6f8a9c'],fairy:['Fada','#e2629d']};
+const MON={Sneasler:['fighting','poison'],Rillaboom:['grass'],Incineroar:['fire','dark'],Garchomp:['dragon','ground'],Charizard:['fire','flying'],Kingambit:['dark','steel'],Archaludon:['steel','dragon'],Farigiraf:['normal','psychic'],Golisopod:['bug','water'],Basculegion:['water','ghost'],'Indeedee-F':['psychic','normal'],Indeedee:['psychic','normal'],Salamence:['dragon','flying'],Gholdengo:['steel','ghost'],Raichu:['electric'],Pelipper:['water','flying'],Grimmsnarl:['dark','fairy'],Whimsicott:['grass','fairy'],Politoed:['water'],Milotic:['water'],Floette:['fairy'],Gengar:['ghost','poison'],Swampert:['water','ground'],Delphox:['fire','psychic'],Torkoal:['fire'],Venusaur:['grass','poison'],Tyranitar:['rock','dark'],Excadrill:['ground','steel'],Sinistcha:['grass','ghost'],Staraptor:['normal','flying'],'Arcanine-Hisui':['fire','rock'],Volcarona:['bug','fire'],Dragonite:['dragon','flying'],Sylveon:['fairy'],Aerodactyl:['rock','flying'],Metagross:['steel','psychic'],Lucario:['fighting','steel'],Absol:['dark'],Corviknight:['steel','flying'],Vivillon:['bug','flying'],Ceruledge:['fire','ghost'],Froslass:['ice','ghost'],Glimmora:['rock','poison'],Scovillain:['grass','fire'],'Ninetales-Alola':['ice','fairy'],Runerigus:['ground','ghost'],Clefable:['fairy'],Heatran:['fire','steel'],Dondozo:['water'],Tatsugiri:['dragon','water'],Armarouge:['fire','psychic'],Snorlax:['normal'],Scrafty:['dark','fighting'],Primarina:['water','fairy'],Starmie:['water','psychic'],Annihilape:['fighting','ghost'],Kommo:['dragon','fighting'],'Kommo-o':['dragon','fighting'],Hippowdon:['ground'],Pyroar:['fire','normal'],Gardevoir:['psychic','fairy'],Camerupt:['fire','ground'],Mawile:['steel','fairy'],Kangaskhan:['normal'],Grapploct:['fighting'],Baxcalibur:['dragon','ice'],Dragapult:['dragon','ghost'],Altaria:['dragon','flying'],Noivern:['flying','dragon'],Blaziken:['fire','fighting'],Toxapex:['poison','water'],Meowstic:['psychic'],Watchog:['normal']};
+const NICE={'Arcanine-Hisui':'Arcanine de Hisui','Ninetales-Alola':'Ninetales de Alola'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base=n=>n.replace(/^Mega /,'').replace(/ (X|Y|Z)$/,'');
+const dex=b=>'https://serebii.net/pokedex-champions/'+(b==='Kommo-o'?'kommo-o':b.split('-')[0]).toLowerCase().replace(/[^a-z0-9-]/g,'');
+const nice=n=>{const b=base(n);return n.replace(b,NICE[b]||b)};
+const MEGA_T={'Mega Golisopod':['bug','steel'],'Mega Garchomp Z':['dragon'],'Mega Absol Z':['dark','ghost'],'Mega Lucario Z':['fighting','steel'],'Mega Heatran':['fire','steel'],'Mega Tatsugiri':['dragon','water']};
+let DEX=null;
+const pid=n=>{let b=n.startsWith('Mega ')?n.slice(5):n;const suf=(b.match(/ ([XYZ])$/)||[])[1];b=b.replace(/ [XYZ]$/,'');let i=b.toLowerCase().replace(/[^a-z0-9]/g,'');if(i==='floette')i='floetteeternal';if(n.startsWith('Mega '))i=(i==='floetteeternal'?'floette':i)+'mega'+(suf?suf.toLowerCase():'');return i};
+const dexOf=n=>DEX&&DEX[pid(n)]||null;
+const types=n=>{const d=dexOf(n);return d?d[0]:(MEGA_T[n]||MON[base(n)]||['normal'])};
+const orbOnly=n=>{const t=types(n),a=TY[t[0]][1],c=TY[t[1]||t[0]][1];const tip=esc(nice(n)+' · '+t.map(x=>TY[x][0]).join('/'));const ini=base(n).replace(/[^A-Za-z]/g,'').slice(0,2);const mg=/^Mega /.test(n);return `<span class="ob" role="button" tabindex="0" data-mon="${esc(n)}" aria-label="Abrir cartão: ${tip}" title="${tip}"><span class="orb${mg?' mega':''}" style="--a:${a};--b:${c}"><em>${esc(ini)}</em></span>${mg?'<span class="mb">M</span>':''}</span>`};
+const link=(n,short)=>`<a class="dx" href="${dex(base(n))}" target="_blank" rel="noopener">${esc(short?(NICE[base(n)]||base(n)):nice(n))}</a>`;
+const tok=(n,extra='',short)=>`<div class="tok">${orbOnly(n)}${link(n,short)}${extra}</div>`;
+const chips=s=>esc(s).replace(/\{(\w+)\}/g,(m,k)=>TY[k]?`<span class="chip" style="background:${TY[k][1]}">${TY[k][0]}</span>`:m);
+const pct=v=>v.toFixed(1).replace('.',',')+'%';
+const $=id=>document.getElementById(id);
+const grow=root=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+
+/* hero */
+{const fonts=["'Anton'","'Bungee'","'Archivo Black'","'Bowlby One SC'","'Permanent Marker'"],bg=['b','wt','r','wt','b','r','wt'];let k=0;const rnd=i=>{const x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)};
+$('title').setAttribute('aria-label',DATA.title.replace(/\*/g,''));
+$('title').innerHTML=DATA.title.split(' ').map(w=>{const acc=/^\*.*\*$/.test(w);const word=w.replace(/\*/g,'');return `<span class="w${acc?' acc':''}" aria-hidden="true">${[...word].map(ch=>{const i=k++;const f=fonts[Math.floor(rnd(i+3)*fonts.length)];const rot=((rnd(i+7)-.5)*14).toFixed(1);const sc=(0.86+rnd(i+11)*.28).toFixed(2);const up=ch.toUpperCase();return `<span class="l ${bg[i%bg.length]}" style="font-family:${f},Impact,sans-serif;transform:rotate(${rot}deg) scale(${sc})">${esc(up)}</span>`}).join('')}</span>`}).join(' ')}
+$('sub').textContent=DATA.sub;
+$('date').textContent='Atualizado em '+DATA.date+' · '+DATA.reg;
+$('foot').textContent='dados até '+DATA.date;
+$('stats').innerHTML=DATA.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
+$('champs').innerHTML=DATA.champions.map(c=>`<div class="champ${c[4]?' big':''}"><div class="ch"><b>${esc(c[1])}</b><span>${esc(c[0])} · ${esc(c[2])}</span></div><div class="row6">${c[3].map(m=>tok(m,'',true)).join('')}</div></div>`).join('');
+$('tldr').innerHTML=DATA.tldr.map((t,i)=>`<div class="card tl"><div class="n">${i+1}</div><div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div></div>`).join('');
+
+/* M-D */
+const MD=DATA.md;
+$('mdtitle').textContent=MD.title;$('mdlead').textContent=MD.lead;$('mdnewnote').textContent=MD.newNote;$('mdnote').textContent=MD.note;
+$('mdfacts').innerHTML=MD.facts.map(f=>`<div class="mdf"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+$('mdnew').innerHTML=MD.news.map(n=>`<div class="mdn">${orbOnly(n[0])}<div><b>${link(n[0])}</b><span>${esc(n[1])}</span></div></div>`).join('');
+$('mdpatch').innerHTML=MD.patch.map(p=>`<div class="mdp"><b>${esc(p[0])}</b><span>${esc(p[1])}${p[2]?'<br>'+esc(p[2]):''}</span></div>`).join('');
+$('mdimpact').innerHTML=MD.impact.map(x=>`<li>${chips(x)}</li>`).join('');
+
+/* tier list, calculada a partir dos top 8 */
+const all=DATA.events.flatMap(e=>e.teams);
+const cnt={};all.forEach(t=>t[4].forEach(m=>{const b=base(m);cnt[b]=(cnt[b]||0)+1}));
+/* forma mais usada de cada Pokémon e parceiros de time */
+const VAR={};{const f={};all.forEach(t=>t[4].forEach(m=>{const b=base(m);f[b]=f[b]||{};f[b][m]=(f[b][m]||0)+1}));Object.keys(f).forEach(b=>VAR[b]=Object.entries(f[b]).sort((x,y)=>y[1]-x[1])[0][0])}
+const PAIR={};all.forEach(t=>{const bs=[...new Set(t[4].map(base))];bs.forEach(a=>{PAIR[a]=PAIR[a]||{};bs.forEach(b=>{if(a!==b)PAIR[a][b]=(PAIR[a][b]||0)+1})})});
+const ROOT=location.origin+location.pathname.replace(/[^/]*$/,'');
+/* botão voltar do celular fecha cartão, menu e busca antes de sair do site */
+const OV={st:[],after:null,push(fn){this.st.push(fn);history.pushState({ov:this.st.length},'')},back(){if(this.st.length)history.back()}};
+window.addEventListener('popstate',()=>{const fn=OV.st.pop();if(fn)fn();const a=OV.after;OV.after=null;if(a)setTimeout(a,30)});
+const ORDER=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+const slug=n=>base(n).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+const shareLink=async(url,title,btn,label)=>{try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){prompt('Copia o link:',url)}if(ok&&btn){btn.textContent='Link copiado';setTimeout(()=>btn.textContent=label,1800)}};
+const tiers=[['S','#e3350d',10,99],['A','#f08a24',6,9],['B','#3aa655',3,5],['C','#6f8a9c',2,2]];
+$('tiernote').textContent=DATA.tierNote;
+$('tierlist').innerHTML=tiers.map(([t,c,lo,hi])=>{const ms=Object.entries(cnt).filter(([,v])=>v>=lo&&v<=hi).sort((a,b)=>b[1]-a[1]);if(!ms.length)return'';return `<div class="tier"><div class="tg" style="background:${c}">${t}</div><div class="tm">${ms.map(([m,v])=>tok(m,`<span class="cnt">${v} de ${all.length}</span>`)).join('')}</div></div>`}).join('');
+
+/* uso */
+let uset=0,shown=10;
+const drawUsage=()=>{const s=DATA.usageSets[uset],max=s.rows[0][1];$('unote').textContent=s.note;
+$('usage').innerHTML=s.rows.slice(0,shown).map((u,i)=>`<div class="urow"><div class="rk">${i+1}</div>${orbOnly(u[0])}<div><div class="nm">${link(u[0])}<em>${pct(u[1])}</em></div><div class="track"><div class="fill" data-w="${u[1]/max*100}" style="background:${i<3?'#e3350d':i<7?'#f08a24':'#9a9aa6'}"></div></div></div></div>`).join('');
+$('more').style.display=s.rows.length>10?'':'none';$('more').textContent=shown===10?'Ver top '+s.rows.length:'Mostrar só o top 10';grow($('usage'))};
+$('utabs').innerHTML=DATA.usageSets.map((s,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(s.label)}</button>`).join('');
+$('utabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;uset=+b.dataset.i;shown=10;$('utabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawUsage()});
+$('more').addEventListener('click',()=>{shown=shown===10?99:10;drawUsage()});
+drawUsage();
+$('trtitle').textContent=DATA.trend.title;$('trnote').textContent=DATA.trend.note;
+$('trend').innerHTML=DATA.trend.rows.map(r=>{const d=r[3]!=null?r[3]:r[2]-r[1];const cls=d>0.05?'up':d<-0.05?'down':'';const sign=d>0.05?'+':'';const from=r[1]!=null?pct(r[1])+' → ':'';return `<div class="trow">${orbOnly(r[0])}<div>${link(r[0])}<small>${from}${pct(r[2])} no dia 2</small></div><div class="d ${cls}">${sign}${d.toFixed(1).replace('.',',')}</div></div>`}).join('');
+
+/* megas */
+$('meganote').textContent=DATA.megaNote;
+const mc={};all.forEach(t=>t[4].filter(m=>/^Mega /.test(m)).forEach(m=>mc[m]=(mc[m]||0)+1));
+$('megagrid').innerHTML=Object.entries(mc).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<div class="mg">${orbOnly(m)}<div><b>${v}</b><span>${link(m,true)}${/ [XYZ]$/.test(m)?' '+m.slice(-1):''}</span></div></div>`).join('');
+$('zmegas').innerHTML=DATA.zmegas.map(z=>`<div class="res" style="display:flex;gap:14px;align-items:center">${orbOnly(z[0])}<div><b>${link(z[0])} · ${esc(z[1])}</b><span>${esc(z[2])}</span></div></div>`).join('');
+
+/* ameaca */
+const sp=DATA.spotlight;
+$('spot').innerHTML=`<div><div class="hd">${orbOnly(sp.mon)}<div><h2 style="font-size:clamp(28px,4.4vw,40px)">${esc(sp.title)}</h2><div class="pills">${types(sp.mon).map(t=>`<span class="chip" style="background:${TY[t][1]}">${TY[t][0]}</span>`).join(' ')}</div></div></div><p>${esc(sp.why)}</p><div class="lbl">Status base</div><div class="bst">${sp.stats.map(([k,v])=>`<div class="bs"><span>${esc(k)}</span><b>${v}</b><div class="track"><div class="fill" data-w="${Math.min(100,v/180*100)}" style="background:${v>=130?'#1f9d55':v>=90?'#e3b400':'#e3350d'}"></div></div></div>`).join('')}</div></div>
+<div><div class="lbl" style="margin-top:0">Set mais comum</div><div class="pills"><span class="pill"><b>Item:</b> ${esc(sp.set.item)}</span><span class="pill"><b>Habilidade:</b> ${esc(sp.set.ability)}</span></div><div class="pills">${sp.set.moves.map(m=>`<span class="pill">${esc(m)}</span>`).join('')}</div>
+<div class="lbl">Parceiros frequentes</div><div class="keys">${sp.partners.map(m=>tok(m)).join('')}</div>
+<div class="lbl">Como vencer</div><ul class="clean">${sp.beat.map(b=>`<li>${chips(b)}</li>`).join('')}</ul></div>`;
+grow($('spot'));
+
+/* torneios */
+let ev=0;
+const drawEvent=()=>{const e=DATA.events[ev],q=$('q').value.trim().toLowerCase();
+$('evhead').innerHTML=`<b>${esc(e.name)}</b>${e.meta.map(m=>`<span>${esc(m)}</span>`).join('')}`;
+$('story').innerHTML=e.story?`<div class="story">${e.story}</div>`:'';
+let shownN=0;
+$('teams').innerHTML=e.teams.map(t=>{const a=DATA.arch[t[3]];const hit=!q||t[4].some(m=>nice(m).toLowerCase().includes(q)||m.toLowerCase().includes(q));if(hit)shownN++;return `<article class="team${t[0]===1?' first':''}${hit?'':' dim'}"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div></article>`}).join('');
+$('empty').style.display=q&&!shownN?'block':'none'};
+$('etabs').innerHTML=DATA.events.map((e,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(e.tab)}</button>`).join('');
+$('etabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;ev=+b.dataset.i;$('etabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawEvent()});
+$('q').addEventListener('input',drawEvent);
+drawEvent();
+
+/* estilos */
+$('archnote').textContent=DATA.archNote;
+const ac={};all.forEach(t=>ac[t[3]]=(ac[t[3]]||0)+1);
+const keys=Object.keys(DATA.arch).sort((a,b)=>(ac[b]||0)-(ac[a]||0));
+$('share').innerHTML=keys.map(k=>`<i style="width:${(ac[k]||0)/all.length*100}%;background:${DATA.arch[k][1]}" title="${esc(DATA.arch[k][0])}"></i>`).join('');
+$('legend').innerHTML=keys.map(k=>`<span><i style="background:${DATA.arch[k][1]}"></i>${esc(DATA.arch[k][0])} · ${ac[k]||0}</span>`).join('');
+$('arch').innerHTML=keys.map((k,i)=>{const a=DATA.arch[k];return `<details${i===0?' open':''}><summary><span class="sw" style="background:${a[1]}"></span><div><h3>${esc(a[0])}</h3><small>${esc(a[2])} · ${ac[k]||0} de ${all.length} times de top 8</small></div><span class="pm" aria-hidden="true">+</span></summary><div class="ab"><div><h4>Peças-chave</h4><div class="keys">${a[3].map(m=>tok(m)).join('')}</div><h4 style="margin-top:14px">Como funciona</h4><p>${esc(a[4])}</p></div><div><h4>Como vencer</h4><ul class="clean">${a[5].map(x=>`<li>${chips(x)}</li>`).join('')}</ul></div></div></details>`}).join('');
+
+/* brasil */
+const BR=DATA.br;
+$('brtitle').textContent=BR.title;$('brlead').textContent=BR.lead;
+$('brfacts').innerHTML=BR.facts.map(f=>`<div class="mdf"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+$('brteams').innerHTML=BR.teams.map(t=>{const a=DATA.arch[t[3]];return `<article class="team"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div></article>`}).join('');
+$('brmore').innerHTML=BR.more.map(m=>`<div class="res"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')+`<p style="color:var(--mute);font-size:13.5px;margin:10px 0 0">${esc(BR.note)}</p>`;
+$('brplay').innerHTML=BR.play.map(m=>`<div class="res"><b><a class="dx" href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[0])}</a></b><span>${esc(m[1])}</span></div>`).join('');
+
+/* team ids */
+const I=DATA.ids;
+$('alert').innerHTML=`<div class="ic" aria-hidden="true">!</div><div><b>${esc(I.alert[0])}</b><span>${esc(I.alert[1])}</span></div>`;
+$('how').innerHTML=I.how.map(h=>`<li>${esc(h)}</li>`).join('');
+$('playnote').textContent=I.playNote;$('watchnote').textContent=I.watchNote;
+const idCard=d=>`<article class="idc${d.top?' top':''}" data-code="${esc(d.c)}"><div class="h"><div><b><button class="fav" type="button" data-fav="id" data-v="${esc(d.c)}" aria-label="Salvar Team ID" aria-pressed="false">☆</button> ${esc(d.t)}</b><small>${esc(d.p)} · ${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div><div class="code"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c.replace(/\s/g,''))}" aria-label="Copiar código ${esc(d.c)}">Copiar</button></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`;
+$('play').innerHTML=I.play.map(idCard).join('');
+$('watch').innerHTML=I.watch.map(idCard).join('');
+document.getElementById('teamids').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const c=b.dataset.c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(err){try{const r=document.createRange();const k=b.previousElementSibling;r.selectNodeContents(k);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}b.textContent=ok?'Copiado':'Selecione';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1800)});
+
+/* agenda e outros */
+$('tline').innerHTML=DATA.upcoming.map(u=>`<div class="ev${u[3]?' big':''}"><div class="when">${esc(u[0])}</div><div class="dot"></div><div class="what"><b>${esc(u[1])}</b><span>${esc(u[2])}</span></div></div>`).join('');
+$('agnote').textContent=DATA.agendaNote;
+$('others').innerHTML=DATA.others.map(o=>`<div class="res"><b>${esc(o[0])}</b><span>${esc(o[1])}</span>${o[2].length?`<div class="mini">${o[2].map(orbOnly).join('')}</div>`:''}</div>`).join('');
+
+$('sources').innerHTML=DATA.sources.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
+$('caveat').textContent=DATA.caveat;
+
+/* cartão do Pokémon */
+const CH={normal:{rock:.5,ghost:0,steel:.5},fire:{fire:.5,water:.5,grass:2,ice:2,bug:2,rock:.5,dragon:.5,steel:2},water:{fire:2,water:.5,grass:.5,ground:2,rock:2,dragon:.5},electric:{water:2,electric:.5,grass:.5,ground:0,flying:2,dragon:.5},grass:{fire:.5,water:2,grass:.5,poison:.5,ground:2,flying:.5,bug:.5,rock:2,dragon:.5,steel:.5},ice:{fire:.5,water:.5,grass:2,ice:.5,ground:2,flying:2,dragon:2,steel:.5},fighting:{normal:2,ice:2,poison:.5,flying:.5,psychic:.5,bug:.5,rock:2,ghost:0,dark:2,steel:2,fairy:.5},poison:{grass:2,poison:.5,ground:.5,rock:.5,ghost:.5,steel:0,fairy:2},ground:{fire:2,electric:2,grass:.5,poison:2,flying:0,bug:.5,rock:2,steel:2},flying:{electric:.5,grass:2,fighting:2,bug:2,rock:.5,steel:.5},psychic:{fighting:2,poison:2,psychic:.5,dark:0,steel:.5},bug:{fire:.5,grass:2,fighting:.5,poison:.5,flying:.5,psychic:2,ghost:.5,dark:2,steel:.5,fairy:.5},rock:{fire:2,ice:2,fighting:.5,ground:.5,flying:2,bug:2,steel:.5},ghost:{normal:0,psychic:2,ghost:2,dark:.5},dragon:{dragon:2,steel:.5,fairy:0},dark:{fighting:.5,psychic:2,ghost:2,dark:.5,fairy:.5},steel:{fire:.5,water:.5,electric:.5,ice:2,rock:2,steel:.5,fairy:2},fairy:{fire:.5,fighting:2,poison:.5,dragon:2,dark:2,steel:.5}};
+const tchip=k=>`<span class="chip" style="background:${TY[k][1]}">${TY[k][0]}</span>`;
+const pcbg=$('pcbg'),pc=$('pc');let lastFocus=null,byKey=false;
+const openCard=n=>{const b=base(n),t=types(n),mega=/^Mega /.test(n);
+const m={};Object.keys(TY).forEach(a=>{m[a]=t.reduce((x,d)=>x*((CH[a][d]??1)),1)});
+const grp=v=>Object.keys(m).filter(k=>m[k]===v).map(tchip).join('');
+const rows=[[4,'4x'],[2,'2x'],[.5,'½'],[.25,'¼'],[0,'0x']].map(([v,l])=>{const g=grp(v);return g?`<div class="mult"><b>${l}</b><div>${g}</div></div>`:''}).join('');
+const used=all.filter(tm=>tm[4].some(x=>base(x)===b));
+const usage=(DATA.usageSets[0].rows.find(r=>base(r[0])===b)||[])[1];
+const players=[...new Set(used.map(tm=>tm[1]))];
+pc.innerHTML=`<button class="x" type="button" aria-label="Fechar">✕</button><div class="top">${orbOnly(n)}<div><h3 id="pct" data-n="${esc(n)}">${esc(nice(n))}</h3><div class="tys">${t.map(tchip).join('')}</div></div></div>${(()=>{const i=ORDER.indexOf(b);if(i<0)return'';return `<div class="pnav"><button type="button" data-step="-1" ${i===0?'disabled':''} aria-label="Pokémon anterior da tier list">‹ Anterior</button><span>${i+1} de ${ORDER.length} na tier list</span><button type="button" data-step="1" ${i===ORDER.length-1?'disabled':''} aria-label="Próximo Pokémon da tier list">Próximo ›</button></div>`})()}
+<span class="sec">No meta</span><div class="nums"><div class="num"><b>${used.length}<small style="font-size:15px;color:#bbb"> de ${all.length}</small></b><span>times de top 8 com ${esc(NICE[b]||b)}</span></div><div class="num"><b>${usage!=null?pct(usage):'—'}</b><span>${usage!=null?'dos times do LAIC':'fora do top 10 de uso do LAIC'}</span></div></div>
+${players.length?`<span class="sec">Quem usou no top 8</span><div class="who">${players.map(esc).join(' · ')}</div>`:''}
+${(()=>{const d=dexOf(n);if(!d)return'';const L=['HP','Ataque','Defesa','Atq. Esp.','Def. Esp.','Velocidade'];const st=d[1]?`<span class="sec">Status base</span><div class="bst">${d[1].map((v,i)=>`<div class="bs"><span>${L[i]}</span><b>${v}</b><div class="track"><div class="fill" style="width:${Math.min(100,v/180*100)}%;background:${v>=120?'#3ee08f':v>=80?'#ffd23f':'#ff5a5a'}"></div></div></div>`).join('')}<div class="bs"><span>Total</span><b>${d[1].reduce((a,b)=>a+b,0)}</b><span></span></div></div>`:'<span class="sec">Status base</span><p class="abil">Ainda não divulgados.</p>';return st+(d[2]&&d[2].length?`<p class="abil"><b>Habilidade${d[2].length>1?'s':''}:</b> ${d[2].map(esc).join(' · ')}</p>`:'')})()}
+${(()=>{const H=DATA.history||[];if(!H.length)return'';return `<span class="sec">Presença no top 8 por torneio</span><div class="spark">${H.map(h=>{const v=Math.round((h.c[b]||0)/h.n*100);return `<div><b>${v}%</b><i style="height:${Math.max(2,v*.55)}px"></i><small>${esc(h.t)}</small></div>`}).join('')}</div>`})()}
+${(()=>{const P=Object.entries(PAIR[b]||{}).sort((x,y)=>y[1]-x[1]).slice(0,5);return P.length?`<span class="sec">Parceiros mais comuns</span><div class="pals">${P.map(([k,v])=>`<div>${tok(VAR[k]||k)}<small>${v} ${v===1?'time':'times'} juntos</small></div>`).join('')}</div>`:''})()}
+${used.length?`<span class="sec">Times de top 8 com ${esc(NICE[b]||b)}</span><ul class="tlist">${DATA.events.flatMap(e=>e.teams.filter(tm=>tm[4].some(x=>base(x)===b)).map(tm=>`<li><b>${tm[0]}º ${esc(e.tab.split(' · ')[0])}</b> · ${esc(tm[1])} · ${tm[4].filter(x=>base(x)!==b).map(x=>esc(nice(x))).join(', ')}</li>`)).join('')}</ul>`:''}
+${(()=>{const ids=[...DATA.ids.play,...DATA.ids.watch].filter(d=>d.m.some(x=>base(x)===b));return ids.length?`<span class="sec">Team IDs com ${esc(NICE[b]||b)}</span><ul class="tlist">${ids.map(d=>`<li><kbd>${esc(d.c)}</kbd> ${esc(d.t)} · ${esc(d.p)}</li>`).join('')}</ul>`:''})()}
+<span class="sec">Dano que recebe por tipo</span>${rows}
+${mega&&(dexOf(n)||MEGA_T[n])?'<p class="note">Tipos da Mega. Fraquezas calculadas só pelos tipos, sem contar a habilidade.</p>':mega?'<p class="note">Tipos e fraquezas pela forma base. A Mega pode ter tipo ou habilidade diferente: confere no Serebii.</p>':'<p class="note">Fraquezas calculadas só pelos tipos, sem contar habilidade tipo Levitate.</p>'}
+<a class="go" href="${dex(b)}" target="_blank" rel="noopener">Ver imagem e status no Serebii ↗</a><button class="share" type="button" data-share="${esc(slug(n))}">Copiar link deste Pokémon</button><div class="cbtns"><button class="fav big" type="button" data-fav="mon" data-v="${esc(base(n))}" aria-pressed="false">☆ Salvar</button><label class="cmpl">Comparar com <select id="cmpsel"><option value="">escolhe…</option>${ORDER.filter(x=>x!==b).map(x=>`<option value="${esc(x)}">${esc(nice(x))}</option>`).join('')}</select></label></div><div id="cmpout"></div>`;if(window.paintFav)paintFav();
+pc.querySelector('.top .ob').removeAttribute('tabindex');pc.querySelector('.top .ob').removeAttribute('role');
+const wasOpen=pcbg.classList.contains('on');if(!wasOpen)lastFocus=document.activeElement;pcbg.classList.add('on');pcbg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';pc.scrollTop=0;pc.querySelector('.x').focus();
+if(!wasOpen)OV.push(closeCard);try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'pokemon/'+slug(n),title:'Cartão: '+nice(n),event:true})}catch(e){}};
+const closeCard=()=>{pcbg.classList.remove('on');pcbg.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&byKey)lastFocus.focus();byKey=false};
+document.addEventListener('click',e=>{const st=e.target.closest('.pc .pnav button');if(st){const i=ORDER.indexOf(base($('pct').dataset.n||''))+(+st.dataset.step);if(ORDER[i])openCard(VAR[ORDER[i]]||ORDER[i]);return}const sh=e.target.closest('.pc .share');if(sh){shareLink(ROOT+'p/'+sh.dataset.share+'.html',$('pct').textContent+' no meta VGC',sh,'Copiar link deste Pokémon');return}if(e.target.closest('.pc .x')||e.target===pcbg){OV.back();return}const o=e.target.closest('.ob[data-mon]');if(o&&!o.closest('.pc .top')&&!o.closest('#sres'))openCard(o.dataset.mon)});
+document.addEventListener('keydown',e=>{if(pcbg.classList.contains('on')){if(e.key==='Escape')OV.back();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const b=pc.querySelector(`.pnav [data-step="${e.key==='ArrowRight'?1:-1}"]`);if(b&&!b.disabled)b.click()}}const o=e.target.closest&&e.target.closest('.ob[data-mon]');if(o&&!o.closest('.pc')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();byKey=true;openCard(o.dataset.mon)}});
+
+/* arrastar o cartão pra baixo fecha */
+{let y0=null,dy=0;pc.addEventListener('touchstart',e=>{y0=pc.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+pc.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0)pc.style.transform=`translateY(${dy}px)`},{passive:true});
+pc.addEventListener('touchend',()=>{if(y0!=null&&dy>110)OV.back();pc.style.transform='';y0=null});}
+
+/* voltar ao topo */
+const tt=$('totop');const onScroll=()=>tt.classList.toggle('on',window.scrollY>700);window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+tt.addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const f=document.querySelector('.brand');});
+
+/* ===== o que mudou ===== */
+{const C=DATA.changes;$('chnote').textContent=C.label;
+const nowN=all.length,prevN=C.prevTeams;const keys=new Set([...Object.keys(cnt),...Object.keys(C.prev)]);
+const rows=[...keys].map(k=>{const a=(C.prev[k]||0)/prevN*100,b=(cnt[k]||0)/nowN*100;return {k,a,b,d:b-a,isNew:!C.prev[k]&&cnt[k],gone:C.prev[k]&&!cnt[k]}});
+const fmt=v=>Math.round(v)+'%';
+const row=r=>`<div class="chr">${orbOnly(r.k)}<div>${link(r.k)}<small>${fmt(r.a)} → ${fmt(r.b)} dos times de top 8</small></div><b class="d ${r.d>0?'up':'down'}">${r.d>0?'+':''}${Math.round(r.d)}</b></div>`;
+const up=rows.filter(r=>r.d>=4&&!r.isNew).sort((x,y)=>y.d-x.d).slice(0,6),dn=rows.filter(r=>r.d<=-4&&!r.gone).sort((x,y)=>x.d-y.d).slice(0,6),nw=rows.filter(r=>r.isNew).sort((x,y)=>y.b-x.b).slice(0,6);
+const box=(t,ic,col,list,empty)=>`<div class="card chc"><h3><i style="background:${col};color:#0f1d3a">${ic}</i>${t}</h3>${list.length?list.map(row).join(''):`<p style="color:var(--mute);margin:0">${empty}</p>`}</div>`;
+{const H=DATA.history||[];if(H.length>=2){const tot={};H.forEach(h=>Object.entries(h.c).forEach(([k,v])=>tot[k]=(tot[k]||0)+v/h.n));const top=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]).slice(0,6);
+const COL=['#0fd6c8','#ff6f59','#ffd23f','#b48cff','#3ee08f','#5aa9ff'];const W=600,Hh=250,L=48,R=48,T=14,B=46;const X=i=>L+(W-L-R)*(H.length===1?.5:i/(H.length-1));const mx=Math.max(50,...top.flatMap(k=>H.map(h=>(h.c[k]||0)/h.n*100)));const Y=v=>T+(Hh-T-B)*(1-v/mx);
+let g='';[0,25,50,75,100].filter(v=>v<=mx).forEach(v=>g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.12)"/><text x="${L-6}" y="${Y(v)+4}" fill="#9fb8d6" font-size="12" text-anchor="end">${v}%</text>`);
+H.forEach((h,i)=>g+=`<text x="${X(i)}" y="${Hh-B+20}" fill="#cfe0f2" font-size="12.5" text-anchor="middle">${esc(h.t)}</text><text x="${X(i)}" y="${Hh-B+36}" fill="#9fb8d6" font-size="11" text-anchor="middle">${esc(h.d)}</text>`);
+top.forEach((k,j)=>{const pts=H.map((h,i)=>[X(i),Y((h.c[k]||0)/h.n*100)]);g+=`<polyline fill="none" stroke="${COL[j]}" stroke-width="3" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${COL[j]}"/>`).join('')});
+$('hchart').innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Presença dos 6 Pokémon mais usados em cada torneio">${g}</svg>`;
+$('hleg').innerHTML=top.map((k,j)=>`<span><i style="background:${COL[j]}"></i>${esc(nice(k))}</span>`).join('');
+$('hnote').textContent='Os 6 Pokémon mais presentes, em % dos times de top 8 de cada torneio. A cada torneio grande novo, entra mais um ponto no gráfico.'}else{$('hchart').closest('.card').hidden=true}}
+$('chgrid').innerHTML=box('Subiram','▲','#3ee08f',up,'Ninguém subiu muito.')+box('Caíram','▼','#ff6f59',dn,'Ninguém caiu muito.')+box('Chegaram no top 8','+','#0fd6c8',nw,'Nenhum Pokémon novo no top 8.');}
+
+/* ===== velocidade (precisa do DEX) ===== */
+let MYTEAM=[];
+const SPMONS=()=>{const set=new Set(MYTEAM);all.forEach(t=>t[4].forEach(m=>set.add(m)));DATA.md.news.forEach(n=>set.add(n[0]));return [...set].filter(m=>{const d=dexOf(m);return d&&d[1]})};
+let spf='all',spAll=false;
+const drawSpeed=()=>{if(!DEX){$('speed').innerHTML='<p style="color:var(--mute);margin:0">Carregando os status…</p>';return}
+let L=SPMONS().map(m=>({m,v:dexOf(m)[1][5],me:MYTEAM.includes(m)}));if(spf==='mega')L=L.filter(x=>/^Mega /.test(x.m)||x.me);
+L.sort((a,b)=>spf==='tr'?a.v-b.v:b.v-a.v);
+const grp=v=>v>=120?'Muito rápidos (120+)':v>=100?'Rápidos (100–119)':v>=80?'Médios (80–99)':v>=60?'Lentos (60–79)':'Bem lentos (menos de 60)';
+let keep=null;if(!spAll){keep=new Set();if(MYTEAM.length){L.forEach((x,i)=>{if(x.me)for(let k=i-2;k<=i+2;k++)keep.add(k)})}else{for(let k=0;k<10;k++)keep.add(k)}}
+let last='',h='',prevI=-2;L.forEach((x,i)=>{if(keep&&!keep.has(i))return;if(keep&&prevI>=0&&i>prevI+1)h+='<div class="spgap">⋯</div>';prevI=i;const g=grp(x.v);if(g!==last){h+=`<span class="spgrp">${g}</span>`;last=g}h+=`<div class="sprow${x.me?' me':''}"><div class="v">${x.v}</div>${orbOnly(x.m)}<div><div class="nm">${link(x.m)}${x.me?'<span class="tag">seu time</span>':''}</div><div class="track"><div class="fill" style="width:${Math.min(100,x.v/160*100)}%;background:${x.me?'#ff8a1f':'#6f78c4'}"></div></div></div></div>`});
+$('speed').innerHTML=h+(keep?`<div class="morebtn"><button type="button" id="spmore">Ver a lista completa (${L.length})</button></div>`:`<div class="morebtn"><button type="button" id="spmore">Mostrar só ${MYTEAM.length?'perto do seu time':'os mais rápidos'}</button></div>`);$('spmore').onclick=()=>{spAll=!spAll;drawSpeed()};};
+$('spnote').textContent='Velocidade base dos Pokémon do top 8 e dos novos da M-D. Depois de analisar, os Pokémon do seu time aparecem em laranja, junto com quem tá logo acima e logo abaixo deles na velocidade. Quem tem mais age primeiro, a não ser que tenha Trick Room (inverte a ordem) ou Tailwind (dobra a velocidade do seu lado). A velocidade final ainda depende dos pontos de status de cada set.';
+$('sptabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;spf=b.dataset.f;$('sptabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawSpeed()});
+
+/* ===== testador de time ===== */
+const EX=`Gengar @ Gengarite
+Ability: Cursed Body
+
+Swampert @ Swampertite
+Ability: Torrent
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+
+Archaludon @ Assault Vest
+Ability: Stamina
+
+Politoed @ Damp Rock
+Ability: Drizzle
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge`;
+const normSp=sp=>{sp=sp.trim();const map={'Floette-Eternal':'Floette','Basculegion-F':'Basculegion','Basculegion-M':'Basculegion','Indeedee-M':'Indeedee','Tatsugiri-Curly':'Tatsugiri','Tatsugiri-Droopy':'Tatsugiri','Tatsugiri-Stretchy':'Tatsugiri'};return map[sp]||sp};
+const parseTeam=txt=>txt.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const first=b.split('\n')[0];let [left,item]=first.split(' @ ');left=left.replace(/\((M|F)\)/g,'').trim();const par=left.match(/\(([^)]+)\)\s*$/);let sp=normSp(par?par[1]:left);item=(item||'').trim();const st=item.match(/^([A-Z][a-z]+)ite(?: ([XYZ]))?$/);let name=sp;if(st){const cand='Mega '+sp+(st[2]?' '+st[2]:'');if(DEX&&DEX[pid(cand)])name=cand}const ab=(b.match(/^Ability:\s*(.+)$/m)||[])[1];return {n:name,ab:ab?ab.trim():''}}).filter(o=>o.n.length<40).slice(0,6);
+const mult=(atk,ts)=>ts.reduce((x,d)=>x*((CH[atk][d]??1)),1);
+const ABI={'Levitate':{ground:0},'Earth Eater':{ground:0},'Water Absorb':{water:0},'Storm Drain':{water:0},'Dry Skin':{water:0},'Volt Absorb':{electric:0},'Lightning Rod':{electric:0},'Motor Drive':{electric:0},'Flash Fire':{fire:0},'Well-Baked Body':{fire:0},'Sap Sipper':{grass:0},'Thick Fat':{fire:.5,ice:.5},'Heatproof':{fire:.5},'Water Bubble':{fire:.5},'Purifying Salt':{ghost:.5}};
+const mt=(a,x)=>mult(a,x.t)*((ABI[x.ab]||{})[a]??1);
+const runTest=()=>{const txt=$('tin').value;if(!DEX){$('tmsg').textContent='Ainda carregando os dados dos Pokémon, tenta de novo em um segundo.';return}
+const team=parseTeam(txt);if(!team.length){$('tmsg').textContent='Não achei nenhum Pokémon. Cola o time exportado do Showdown.';$('tout').innerHTML='';return}
+const unknown=team.filter(o=>!dexOf(o.n)).map(o=>o.n);const okO=team.filter(o=>dexOf(o.n));const ok=okO.map(o=>o.n);
+$('tmsg').textContent=`Analisando ${ok.length} Pokémon${unknown.length?` (não reconheci: ${unknown.join(', ')})`:''}.`;
+const T=okO.map(o=>{const d=dexOf(o.n);const one=d[2]&&d[2].length===1?d[2][0]:'';const ab=/^Mega /.test(o.n)&&one?one:(o.ab||one);return {n:o.n,t:types(o.n),ab}});MYTEAM=ok;drawSpeed();LASTTEAM=ok;$('tsh').hidden=false;$('tsh').textContent='Compartilhar análise';
+const cells=Object.keys(TY).map(a=>{const ms=T.map(x=>mt(a,x));const w=ms.filter(v=>v>1).length,r=ms.filter(v=>v<1).length;const bad=w>=3||(w>=2&&r===0);return {a,w,r,bad}});
+const dt=cells.map(c=>`<div class="dcell ${c.bad?'bad':c.r>=2&&c.w===0?'ok':''}">${tchip(c.a)}<span><b>${c.w}</b> ${c.w===1?'fraco':'fracos'} · <em>${c.r}</em> ${c.r===1?'resiste':'resistem'}</span></div>`).join('');
+const probs=cells.filter(c=>c.bad).map(c=>TY[c.a][0]);
+const meta=Object.entries(cnt).filter(([,v])=>v>=3).map(([k])=>k);
+const thr=meta.map(k=>{const st=types(k);const hit=T.filter(x=>st.some(a=>mt(a,x)>1)).map(x=>x.n);const ans=T.filter(x=>x.t.some(a=>mult(a,st)>1)).map(x=>x.n);return {k,hit,ans,p:cnt[k]}}).sort((a,b)=>b.hit.length-a.hit.length||b.p-a.p);
+const top=thr.slice(0,6),noans=thr.filter(x=>!x.ans.length).sort((a,b)=>b.p-a.p);
+const badT=cells.filter(c=>c.bad).map(c=>c.a);const mine=new Set(T.map(x=>base(x.n)));
+const fixes=badT.length?Object.entries(cnt).filter(([k,v])=>v>=2&&!mine.has(k)).map(([k,v])=>{const f=VAR[k]||k,ts=types(f),d=dexOf(f),ab=d&&d[2]&&d[2].length===1?d[2][0]:'';const o={t:ts,ab};const res=badT.filter(a=>mt(a,o)<1),weak=badT.filter(a=>mt(a,o)>1);return {k:f,v,res,weak}}).filter(x=>x.res.length&&!x.weak.length).sort((a,b)=>b.res.length-a.res.length||b.v-a.v).slice(0,3):[];
+const abUsed=T.filter(x=>ABI[x.ab]);
+$('tout').innerHTML=`<div class="card" style="margin-top:14px"><h3 style="margin-bottom:12px">Seu time</h3><div class="tmem">${T.map(x=>`<div>${tok(x.n)}${x.ab?`<span class="abtag">${esc(x.ab)}</span>`:''}</div>`).join('')}</div>${abUsed.length?`<p style="color:var(--mute);font-size:14px;margin:12px 0 0">Habilidade que muda fraqueza entrou na conta: ${abUsed.map(x=>esc(nice(x.n))+' com '+esc(x.ab)).join(', ')}.</p>`:''}</div>
+<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">Fraquezas por tipo</h3><p class="lead" style="margin:0 0 12px;font-size:15px">${probs.length?'Fica ligado: o time tem buraco contra '+probs.join(', ')+'.':'Nenhum buraco grande de tipo. Massa.'}</p><div class="dtab">${dt}</div>${fixes.length?`<h3 style="margin:18px 0 4px">Quem do meta pode tapar o buraco</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 6px">Pokémon que aparecem no top 8, resistem ao que te pega e não são fracos a nenhum desses tipos. É sugestão por tipo: confere se encaixa no seu plano de jogo.</p>${fixes.map(x=>`<div class="fix">${orbOnly(x.k)}<div>${link(x.k)}<small>Resiste a ${x.res.map(a=>TY[a][0]).join(', ')}. Tá em ${x.v} de ${all.length} times de top 8.</small></div></div>`).join('')}`:''}</div>
+<div class="grid g2" style="margin-top:14px"><div class="card"><h3 style="margin-bottom:8px">Quem do meta mais te ameaça</h3>${top.map(x=>`<div class="thr">${orbOnly(x.k)}<div>${link(x.k)}<small>O STAB dele acerta super efetivo ${x.hit.length} do seu time${x.hit.length?': '+x.hit.map(nice).join(', '):''}. Tá em ${x.p} de ${all.length} times de top 8.</small></div></div>`).join('')}</div>
+<div class="card"><h3 style="margin-bottom:8px">Sem resposta com STAB</h3>${noans.length?noans.slice(0,6).map(x=>`<div class="thr">${orbOnly(x.k)}<div>${link(x.k)}<small>Ninguém do seu time acerta ele super efetivo com o próprio tipo. Vai precisar de golpe de cobertura.</small></div></div>`).join(''):'<p style="color:var(--mute);margin:0">Seu time tem golpe de mesmo tipo super efetivo contra todos os Pokémon mais usados do top 8.</p>'}</div></div>
+<p style="color:var(--hmute);font-size:14px;margin-top:12px">Análise por tipos, STAB (golpe do mesmo tipo do Pokémon) e habilidades que dão imunidade ou resistência, tipo Levitate e Flash Fire. Não conta golpes de cobertura nem itens. Se o paste não tiver a linha Ability, uso a habilidade quando o Pokémon só tem uma. Mega entra com a habilidade da Mega. Megas entram com o tipo da Mega quando a pedra tá no item.</p>`;
+try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'testador-usado',title:'Testador usado',event:true})}catch(e){};if(window.glossify)window.glossify($('tout'))};
+$('tgo').addEventListener('click',runTest);
+let LASTTEAM=[];
+const shareURL=()=>location.origin+location.pathname+'#time='+LASTTEAM.map(encodeURIComponent).join(',');
+$('tsh').addEventListener('click',async()=>{if(!LASTTEAM.length)return;const url=shareURL(),txt='Meu time contra o meta do VGC: '+LASTTEAM.map(nice).join(', ');
+try{if(navigator.share){await navigator.share({title:'Testador de time · Speed Tie BR',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+try{await navigator.clipboard.writeText(url);$('tsh').textContent='Link copiado'}catch(e){prompt('Copia o link:',url)}
+try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'testador-compartilhado',title:'Testador compartilhado',event:true})}catch(e){}});
+const toPaste=list=>list.map(n=>{const m=n.match(/^Mega (.+?)( [XYZ])?$/);if(!m)return n;const b=m[1];return b+' @ '+(b==='Floette'?'Floett':b.replace(/[^A-Za-z]/g,''))+'ite'+(m[2]||'')}).join('\n\n');
+const fromHash=()=>{const h=location.hash.match(/^#time=(.+)$/);if(!h)return false;const list=h[1].split(',').map(decodeURIComponent).filter(x=>x&&x.length<40).slice(0,6);if(!list.length)return false;$('tin').value=toPaste(list);return true};
+$('tex').addEventListener('click',()=>{$('tin').value=EX;runTest()});
+
+/* ===== carrega o Pokédex compacto ===== */
+fetch('../dex.json').then(r=>r.json()).then(d=>{DEX=d;drawSpeed();if(fromHash()){runTest();setTimeout(()=>$('testador').scrollIntoView({behavior:'smooth'}),300)}
+document.querySelectorAll('.ob[data-mon]').forEach(o=>{if(o.closest('.pc'))return;const n=o.dataset.mon,t=types(n),orb=o.querySelector('.orb');orb.style.setProperty('--a',TY[t[0]][1]);orb.style.setProperty('--b',TY[t[1]||t[0]][1])});
+}).catch(()=>{$('speed').innerHTML='<p style="color:var(--mute);margin:0">Não consegui carregar os status agora.</p>'});
+drawSpeed();
+
+/* trilho ativo */
+const links=[...document.querySelectorAll('#rail a')];
+/* ===== navegação: menu, progresso, links de seção, ver mais ===== */
+const GROUPS=[['Meta',[['resumo','Resumo','5 pontos pra entender tudo'],['mudou','O que mudou','quem subiu e quem caiu'],['tiers','Tier list',''],['uso','Uso',''],['megas','Megas',''],['ameaca','Ameaça da vez','']]],
+['Torneios',[['torneios','Top 8','times de cada torneio'],['brasil','VGC no Brasil','os brasileiros e onde jogar']]],
+['Jogar',[['teamids','Team IDs','times prontos pra copiar'],['testador','Testador','seu time contra o meta'],['estilos','Arquétipos','como vencer cada um']]],
+['Novidades',[['md','M-D','a regulation nova'],['agenda','Agenda','próximos torneios'],['fontes','Fontes','']]]];
+$('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><button class="qtog thtog" type="button" id="thtog">Modo claro</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
+let mLast=null;
+const mOpen=()=>{if(window.drawSavedX)window.drawSavedX();mLast=document.activeElement;$('msheet').classList.add('on');document.body.style.overflow='hidden';const cur=links.find(a=>a.classList.contains('on'));$('mpanel').querySelectorAll('a').forEach(a=>a.classList.toggle('on',cur&&a.getAttribute('href')===cur.getAttribute('href')));$('mx').focus();OV.push(mCloseReal)};
+const mCloseReal=()=>{$('msheet').classList.remove('on');document.body.style.overflow='';mLast&&mLast.focus&&mLast.focus()};const mClose=()=>OV.back();
+$('mbtn').addEventListener('click',mOpen);
+$('msheet').addEventListener('click',e=>{const a=e.target.closest('#mpanel a');if(a){e.preventDefault();const h=a.getAttribute('href');OV.after=()=>goTo(h.slice(1));mClose();return}const qb=e.target.closest('#qtoggle');if(qb){OV.after=()=>setQuick(!document.body.classList.contains('quick'));mClose();return}if(e.target.id==='msheet'||e.target.id==='mx')mClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('msheet').classList.contains('on'))mClose()});
+const prog=$('prog');const onProg=()=>{const h=document.documentElement;prog.style.width=Math.min(100,h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'};window.addEventListener('scroll',onProg,{passive:true});onProg();
+document.querySelectorAll('main section[id] h2').forEach(h=>{const id=h.closest('section').id;const b=document.createElement('button');b.type='button';b.className='slink';b.textContent='Copiar link';b.setAttribute('aria-label','Copiar link desta seção');
+b.addEventListener('click',()=>shareLink(ROOT+'s/'+id+'.html',h.firstChild.textContent,b,'Copiar link'));h.appendChild(b)});
+/* avisos */
+const YT='https://www.youtube.com/@speedtiebr?sub_confirmation=1',FEED=ROOT+'../feed.xml';
+$('npanel').innerHTML=`<div class="mh"><b>Fica ligado</b><button class="mx" type="button" id="nx" aria-label="Fechar">×</button></div><p>O site atualiza depois de cada torneio grande. Escolhe como quer saber:</p>
+<a class="nopt" href="${YT}" target="_blank" rel="noopener"><b>Se inscreve no YouTube do Speed Tie BR</b><span>Ativa o sino que eu aviso dos relatórios novos por lá.</span></a>
+<a class="nopt" href="https://feedly.com/i/subscription/feed/${encodeURIComponent(FEED)}" target="_blank" rel="noopener"><b>Seguir no Feedly</b><span>Chega um aviso no app sempre que sair relatório novo.</span></a>
+<button class="nopt" type="button" id="feedcp"><b>Feed RSS</b><span>Pra quem usa leitor de notícias. Toca aqui pra copiar o link do feed e cola no seu app.</span></button>
+<button class="nopt" type="button" id="instbtn"><b>Instalar o site no celular</b><span id="insttxt">Fica com ícone na tela inicial e abre até sem internet, com o último relatório salvo.</span></button>
+<p style="font-size:13.5px;color:#8d8d97">E quando você voltar aqui, o site mostra uma faixa amarela se tiver relatório novo desde a sua última visita.</p>`;
+let nLast=null;const nOpen=()=>{nLast=document.activeElement;$('nsheet').classList.add('on');document.body.style.overflow='hidden';$('nx').focus();OV.push(nCloseReal)};const nClose=()=>OV.back();const nCloseReal=()=>{$('nsheet').classList.remove('on');document.body.style.overflow='';nLast&&nLast.focus&&nLast.focus()};
+$('nbtn').addEventListener('click',nOpen);
+/* app instalável e offline */
+let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)$('instbtn').hidden=true;
+$('instbtn').addEventListener('click',async()=>{const t=$('insttxt');if(instEv){instEv.prompt();const r=await instEv.userChoice;instEv=null;t.textContent=r.outcome==='accepted'?'Instalado! Procura o ícone Speed Tie BR na tela inicial.':'Beleza, dá pra instalar depois por aqui.';return}
+t.textContent=/iphone|ipad/i.test(navigator.userAgent)?'No iPhone: toca no botão de compartilhar do Safari e depois em "Adicionar à Tela de Início".':'No menu do navegador (os três pontinhos), toca em "Instalar app" ou "Adicionar à tela inicial".'});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io')){window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}))}
+const offBar=()=>{if(!navigator.onLine){const nb=$('newbar');nb.innerHTML=`<span>Você tá sem internet. Mostrando o relatório salvo de ${esc(DATA.date)}.</span>`;nb.hidden=false}};window.addEventListener('offline',offBar);offBar();window.addEventListener('online',()=>{if($('newbar').textContent.startsWith('Você tá sem internet'))$('newbar').hidden=true});
+$('feedcp').addEventListener('click',async()=>{const sp=$('feedcp').querySelector('span');try{await navigator.clipboard.writeText(FEED);sp.textContent='Link copiado! Agora cola no seu app de notícias.'}catch(e){prompt('Copia o link do feed:',FEED)}});$('nsheet').addEventListener('click',e=>{if(e.target.id==='nsheet'||e.target.id==='nx')nClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nsheet').classList.contains('on'))nClose()});
+try{const seen=localStorage.getItem('stbr_seen');if(seen&&seen!==DATA.date){const nb=$('newbar');nb.innerHTML=`<span>Relatório novo desde a sua última visita (${esc(seen)}).</span><a href="#mudou">Ver o que mudou</a><button type="button" aria-label="Fechar aviso">OK</button>`;nb.hidden=false;nb.querySelector('button').onclick=()=>nb.hidden=true;nb.querySelector('a').onclick=()=>nb.hidden=true}0}catch(e){}
+/* abre o cartão pelo link #pokemon=Nome */
+{const m=location.hash.match(/^#pokemon=(.+)$/);if(m){const q=decodeURIComponent(m[1]).toLowerCase().replace(/[^a-z0-9]/g,'');const k=Object.keys(cnt).find(x=>slug(x)===q)||Object.keys(MON).find(x=>slug(x)===q);if(k)setTimeout(()=>{$('tiers').scrollIntoView();openCard(VAR[k]||k)},400)}}
+const clamp=(id,n,label)=>{const box=$(id);if(!box)return;const kids=[...box.children];const old=box.nextElementSibling;if(old&&old.classList.contains('morebtn'))old.remove();if(kids.length<=n)return;kids.slice(n).forEach(k=>k.classList.add('xtra'));const w=document.createElement('div');w.className='morebtn';w.innerHTML=`<button type="button" aria-expanded="false">${label} (${kids.length})</button>`;box.after(w);
+w.firstChild.addEventListener('click',()=>{const open=w.firstChild.getAttribute('aria-expanded')==='true';kids.slice(n).forEach(k=>k.classList.toggle('xtra',open));w.firstChild.setAttribute('aria-expanded',!open);w.firstChild.textContent=open?`${label} (${kids.length})`:'Mostrar menos';if(open)box.scrollIntoView({block:'start'})})};
+clamp('play',4,'Ver todos os Team IDs');clamp('watch',2,'Ver todos');clamp('brteams',4,'Ver todos os brasileiros');
+const clampTeams=()=>{if($('q').value.trim()){const o=$('teams').nextElementSibling;if(o&&o.classList.contains('morebtn'))o.remove();return}clamp('teams',4,'Ver o top 8 completo')};
+clampTeams();$('q').addEventListener('input',clampTeams);$('etabs').addEventListener('click',()=>setTimeout(clampTeams));
+/* ===== navegação 2 ===== */
+const SEC=Object.fromEntries(GROUPS.flatMap(g=>g[1].map(i=>[i[0],[i[1],g[0]]])));
+let curSec='';
+const goTo=id=>{const t=document.getElementById(id);if(!t)return;if(document.body.classList.contains('quick')&&getComputedStyle(t).display==='none')setQuick(false,false,false);t.scrollIntoView();history.replaceState(history.state,'','#'+id)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('#mpanel'))return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;e.preventDefault();goTo(id)});
+/* modo rápido */
+const QL=on=>on?'Modo detalhado: ver tudo':'Modo rápido: o meta em 2 minutos';
+const QDEF=['resumo','tiers','ameaca','teamids'];let QSEC=QDEF;try{const q=JSON.parse(localStorage.getItem('stbr_qsec')||'null');if(Array.isArray(q)&&q.length)QSEC=q}catch(e){}
+const applyQ=()=>document.querySelectorAll('main>section[id]').forEach(x=>x.classList.toggle('qhide',x.id!=='fontes'&&!QSEC.includes(x.id)));applyQ();
+const setQuick=(on,save=true,scroll=true)=>{document.body.classList.toggle('quick',on);$('qbar').hidden=!on;if(save)try{localStorage.setItem('stbr_quick',on?'1':'0')}catch(e){};$('qbtn').textContent=QL(on);const qt=$('qtoggle');if(qt)qt.textContent=QL(on);const qs=$('qside');if(qs)qs.textContent=on?'Modo detalhado':'Modo rápido';if(scroll&&on){const f=document.querySelector('main>section:not(.qhide)');f&&f.scrollIntoView()}};
+$('qbtn').addEventListener('click',()=>setQuick(!document.body.classList.contains('quick')));$('qoff').addEventListener('click',()=>setQuick(false));
+
+/* barra de baixo e índice lateral */
+$('mbtn2').addEventListener('click',mOpen);
+$('side').innerHTML=GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}</a>`).join('')).join('')+'<button class="q" type="button" id="qside">Modo detalhado</button>';
+$('qside').addEventListener('click',()=>setQuick(!document.body.classList.contains('quick')));
+{let pref=null;try{pref=localStorage.getItem('stbr_quick')}catch(e){};const h=location.hash;const deep=h&&!/^#pokemon=/.test(h)&&!(h.length>1&&(QSEC.includes(h.slice(1))||h==='#fontes'));setQuick(pref!=='0'&&!deep,false,false)}
+/* marcas de novo */
+const hsh=o=>{const t=JSON.stringify(o);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+const SIG={resumo:hsh(DATA.tldr),mudou:hsh([DATA.changes,DATA.history]),md:hsh(DATA.md),tiers:hsh(cnt),uso:hsh([DATA.usageSets,DATA.trend]),megas:hsh([DATA.megaNote,DATA.zmegas]),ameaca:hsh(DATA.spotlight),torneios:hsh(DATA.events),teamids:hsh(DATA.ids),estilos:hsh(DATA.arch),agenda:hsh([DATA.upcoming,DATA.others]),brasil:hsh(DATA.br)};
+let OLD=null;try{OLD=JSON.parse(localStorage.getItem('stbr_sig')||'null')}catch(e){}
+const NEWS=new Set(OLD?Object.keys(SIG).filter(k=>OLD[k]&&OLD[k]!==SIG[k]):[]);
+const saveSig=()=>{try{const o=Object.assign({},SIG);NEWS.forEach(k=>{if(OLD&&OLD[k])o[k]=OLD[k]});localStorage.setItem('stbr_sig',JSON.stringify(o))}catch(e){}};saveSig();
+const paintDots=()=>{document.querySelectorAll('.dot').forEach(d=>d.remove());NEWS.forEach(id=>{document.querySelectorAll(`#mpanel a[href="#${id}"],#rail a[href="#${id}"],#side a[href="#${id}"]`).forEach(a=>a.insertAdjacentHTML('beforeend','<i class="dot" title="Mudou desde a sua última visita"></i>'))});
+const gs=new Set([...NEWS].map(id=>SEC[id]&&SEC[id][1]));document.querySelectorAll('#bbar [data-g]').forEach(b=>{if(gs.has(b.dataset.g)||(b.id==='mbtn2'&&NEWS.size))b.insertAdjacentHTML('beforeend','<i class="dot"></i>')})};paintDots();
+/* seção atual: barra de baixo, índice, continuar de onde parou */
+const io2=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;curSec=id;const g=SEC[id]&&SEC[id][1];
+document.querySelectorAll('#bbar [data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+if(NEWS.has(id)){NEWS.delete(id);saveSig();setTimeout(paintDots,1500)}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(x=>io2.observe(x));
+let svT=0;window.addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem('stbr_pos',JSON.stringify({d:DATA.date,id:curSec,y:scrollY}))}catch(e){}},600)},{passive:true});
+const toast=(html,ms)=>{const t=$('toast');t.innerHTML=html;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,ms||9000);return t};
+try{const ps=JSON.parse(localStorage.getItem('stbr_pos')||'null');if(ps&&!location.hash&&ps.y>1200&&SEC[ps.id]&&ps.d===DATA.date&&$('newbar').hidden){const t=toast(`<span>Continuar em ${esc(SEC[ps.id][0])}?</span><button type="button" class="go2">Continuar</button><button type="button" class="tx" aria-label="Fechar">×</button>`);t.querySelector('.go2').onclick=()=>{t.hidden=true;goTo(ps.id)};t.querySelector('.tx').onclick=()=>t.hidden=true}}catch(e){}
+/* arrastar pro lado troca de torneio */
+{let x0=null,y0=0;const box=$('teams');box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+box.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;const n=ev+(dx<0?1:-1);const b=$('etabs').querySelector(`[data-i="${n}"]`);if(b){b.click();$('evhead').scrollIntoView({block:'center'})}},{passive:true});}
+/* busca no site inteiro */
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const IDX=[];
+GROUPS.forEach(g=>g[1].forEach(i=>IDX.push({k:'Seção',l:i[1],s:i[2]||g[0],go:()=>goTo(i[0])})));
+const monSet=new Set([...Object.keys(cnt),...(DATA.md.news||[]).map(n=>base(n[0]))]);
+monSet.forEach(m=>IDX.push({k:'Pokémon',l:nice(m),s:cnt[m]?`em ${cnt[m]} de ${all.length} times de top 8`:'Pokémon da regulation nova',m:VAR[m]||m,go:()=>openCard(VAR[m]||m)}));
+const flashEl=el=>{if(!el)return;el.scrollIntoView({block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
+const reveal=(boxId,idx)=>{const box=$(boxId);const el=box.children[idx];if(el&&el.classList.contains('xtra')){const mb=box.nextElementSibling;if(mb&&mb.classList.contains('morebtn'))mb.firstChild.click()}return box.children[idx]};
+DATA.events.forEach((e,ei)=>e.teams.forEach((t,ti)=>IDX.push({k:'Jogador',l:t[1],s:`${t[0]}º no ${e.tab.split(' · ')[0]} · ${t[2]}`,go:()=>{goTo('torneios');$('q').value='';$('etabs').querySelector(`[data-i="${ei}"]`).click();setTimeout(()=>flashEl(reveal('teams',ti)),60)}})));
+DATA.br.teams.forEach((t,ti)=>IDX.push({k:'Brasil',l:t[1],s:`${t[0]}º · ${t[2]}`,go:()=>{goTo('brasil');setTimeout(()=>flashEl(reveal('brteams',ti)),60)}}));
+[['play',DATA.ids.play],['watch',DATA.ids.watch]].forEach(([bx,L])=>L.forEach((d,di)=>IDX.push({k:'Team ID',l:d.t,s:`${d.c} · ${d.p}`,extra:d.c.replace(/\s/g,''),go:()=>{if(document.body.classList.contains('quick'))setQuick(false,false,false);goTo('teamids');idTab(bx==='play'?'a':'b');setTimeout(()=>flashEl(reveal(bx,di)),60)}})));
+Object.keys(DATA.arch).forEach(k=>{const a=DATA.arch[k];IDX.push({k:'Arquétipo',l:a[0],s:a[2],extra:k+' '+(a[6]||'')+' '+a[3].join(' '),go:()=>{goTo('estilos');const d=[...document.querySelectorAll('#arch details')].find(x=>x.querySelector('h3').textContent===a[0]);if(d){d.open=true;setTimeout(()=>flashEl(d),60)}}})});
+IDX.forEach(x=>x.n=norm(x.l+' '+x.s+' '+(x.extra||'')));
+let SR=[];
+const drawS=()=>{const q=norm($('sq').value.trim());if(!q){$('sres').innerHTML='<p>Digita o nome de um Pokémon, jogador, código de Team ID ou arquétipo.</p>';SR=[];return}
+const words=q.split(/\s+/);SR=IDX.filter(x=>words.every(w=>x.n.includes(w))).sort((a,b)=>(norm(b.l).startsWith(q)-norm(a.l).startsWith(q))).slice(0,25);
+$('sres').innerHTML=SR.length?SR.map((x,i)=>`<a role="listitem" tabindex="0" data-i="${i}">${x.m?orbOnly(x.m).replace(/role="button"|tabindex="0"/g,''):`<span class="k">${x.k}</span>`}<span><b>${esc(x.l)}</b><small>${x.m?'Pokémon · ':''}${esc(x.s)}</small></span></a>`).join(''):'<p>Nada encontrado. Tenta outro nome.</p>'};
+const sCloseReal=()=>{$('ssheet').classList.remove('on');document.body.style.overflow=''};
+const sOpen=()=>{$('ssheet').classList.add('on');document.body.style.overflow='hidden';$('sq').value='';drawS();setTimeout(()=>$('sq').focus(),50);OV.push(sCloseReal)};
+$('sbtn').addEventListener('click',sOpen);$('sbtn2').addEventListener('click',sOpen);
+$('sq').addEventListener('input',drawS);
+$('sq').addEventListener('keydown',e=>{if(e.key==='Enter'&&SR[0]){OV.after=SR[0].go;OV.back()}});
+const pickS=e=>{const a=e.target.closest('#sres a');if(!a)return false;OV.after=SR[+a.dataset.i].go;OV.back();return true};
+$('ssheet').addEventListener('click',e=>{if(pickS(e))return;if(e.target.id==='ssheet'||e.target.id==='sx')OV.back()});
+$('sres').addEventListener('keydown',e=>{if(e.key==='Enter')pickS(e)});
+
+/* ===== glossário ===== */
+const GLOSS={'STAB':'Same Type Attack Bonus. Golpe do mesmo tipo do Pokémon bate 50% mais forte.',
+'Tailwind':'Dobra a velocidade do seu lado do campo por 4 turnos, contando o turno em que foi usado.',
+'Trick Room':'Inverte a ordem de velocidade por 5 turnos: os mais lentos agem primeiro.',
+'Fake Out':'Golpe com prioridade +3 que faz o alvo recuar. Só funciona no primeiro turno do Pokémon em campo.',
+'Intimidate':'Habilidade que baixa 1 nível do Ataque dos dois oponentes quando o Pokémon entra em campo.',
+'Protect':'Bloqueia quase todo golpe naquele turno. Se usar em seguida, a chance de falhar aumenta.',
+'Perish Song':'Todo Pokémon em campo quando o golpe é usado desmaia depois de 3 turnos, a não ser que saia do campo antes.',
+'Follow Me':'Puxa pra quem usou os golpes de alvo único do oponente naquele turno.',
+'Rage Powder':'Igual ao Follow Me, puxa os golpes de alvo único, mas não funciona em Pokémon de Planta.',
+'Commander':'Habilidade do Tatsugiri: ele entra na boca do Dondozo, que ganha +2 em todos os status.',
+'Team ID':'Código de um time pronto. Você cola no jogo (Training, Replica Teams) e joga com o time.',
+'Team IDs':'Códigos de times prontos. Você cola no jogo (Training, Replica Teams) e joga com o time.',
+'top 8':'Os 8 melhores colocados do torneio.',
+'dia 2':'Segundo dia do torneio. Só joga quem passou do corte do dia 1.',
+'Masters':'Divisão principal dos torneios oficiais, a dos adultos.',
+'arquétipo':'O plano de jogo do time, tipo chuva, areia ou Trick Room. Times do mesmo arquétipo jogam parecido.',
+'arquétipos':'Os planos de jogo dos times, tipo chuva, areia ou Trick Room. Times do mesmo arquétipo jogam parecido.',
+'cobertura':'Golpe de tipo diferente do Pokémon, levado pra acertar quem resiste ao STAB dele.',
+'Regional':'Torneio oficial grande, que dá pontos pro Mundial.',
+'Internacional':'Um dos 4 maiores torneios do ano antes do Mundial: LAIC, EUIC, NAIC e OCIC.'};
+const GKEYS=Object.keys(GLOSS).sort((a,b)=>b.length-a.length);
+const GRX=new RegExp('(^|[^A-Za-zÀ-ÿ])('+GKEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-zÀ-ÿ])','i');
+const GONCE=new Set(['top 8','dia 2','team id','team ids','arquétipo','arquétipos','masters','regional','internacional','cobertura']);const GSEEN=new Set();
+const glossify=window.glossify=root=>{const seen=new Set();const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,h1,h2,h3,h4,kbd,code,textarea,input,select,label,.gl,.chip,.tag,.k,svg,.ob,.tok,.kick,.tabs,summary,.spgrp')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+nodes.forEach(n=>{const m=n.nodeValue.match(GRX);if(!m)return;const key=GKEYS.find(k=>k.toLowerCase()===m[2].toLowerCase());const kl=key&&key.toLowerCase();if(!key||seen.has(kl)||(GONCE.has(kl)&&GSEEN.has(kl)))return;seen.add(kl);GSEEN.add(kl);const i=m.index+m[1].length;const after=n.splitText(i);after.nodeValue=after.nodeValue.slice(m[2].length);const b=document.createElement('button');b.type='button';b.className='gl';b.dataset.g=key;b.textContent=m[2];n.parentNode.insertBefore(b,after)})};
+document.querySelectorAll('main section[id]').forEach(glossify);
+const gShow=key=>{const g=$('gpop');g.innerHTML=`<button type="button" aria-label="Fechar">×</button><b>${esc(key)}</b><p>${esc(GLOSS[key])}</p>`;g.hidden=false;g.querySelector('button').onclick=()=>g.hidden=true;clearTimeout(g._t);g._t=setTimeout(()=>g.hidden=true,12000);gc('glossario/'+slug(key),'Glossário: '+key)};
+document.addEventListener('click',e=>{const b=e.target.closest('.gl');if(b){e.preventDefault();gShow(b.dataset.g);return}if(!e.target.closest('#gpop'))$('gpop').hidden=true});
+Object.keys(GLOSS).forEach(k=>{const x={k:'Termo',l:k,s:GLOSS[k],go:()=>gShow(k)};x.n=norm(k+' '+GLOSS[k]);IDX.push(x)});
+/* ===== contador de uso (GoatCounter) ===== */
+function gc(path,title){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(e){}}
+/* ===== favoritos ===== */
+let FAV={mon:[],id:[]};try{const f=JSON.parse(localStorage.getItem('stbr_fav')||'null');if(f&&f.mon&&f.id)FAV=f}catch(e){}
+const saveFav=()=>{try{localStorage.setItem('stbr_fav',JSON.stringify(FAV))}catch(e){}};
+window.paintFav=()=>{document.querySelectorAll('.fav[data-fav]').forEach(b=>{const on=FAV[b.dataset.fav].includes(b.dataset.v);b.setAttribute('aria-pressed',on);if(b.classList.contains('big'))b.textContent=on?'★ Salvo':'☆ Salvar';else b.textContent=on?'★':'☆'})};
+const drawSaved=()=>{const ids=[...DATA.ids.play,...DATA.ids.watch];const h=[...FAV.mon.map(m=>`<a href="#" data-sm="${esc(m)}">${esc(nice(m))}<small>Pokémon</small></a>`),...FAV.id.map(c=>{const d=ids.find(x=>x.c===c);return d?`<a href="#" data-si="${esc(c)}">${esc(d.t)}<small>${esc(c)}</small></a>`:''})].join('');$('msaved').innerHTML=h||'<p class="empty2">Toca na estrela de um Pokémon ou Team ID pra salvar aqui.</p>'};
+document.addEventListener('click',e=>{const b=e.target.closest('.fav[data-fav]');if(!b)return;e.preventDefault();e.stopPropagation();const L=FAV[b.dataset.fav],v=b.dataset.v,i=L.indexOf(v);if(i<0){L.push(v);gc('favorito','Salvou favorito')}else L.splice(i,1);saveFav();paintFav();drawSaved()},true);
+$('msaved').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();e.stopPropagation();if(a.dataset.sm){const m=a.dataset.sm;OV.after=()=>openCard(VAR[m]||m)}else{const c=a.dataset.si;OV.after=()=>{const bx=DATA.ids.play.some(x=>x.c===c)?'play':'watch';const L=bx==='play'?DATA.ids.play:DATA.ids.watch;if(document.body.classList.contains('quick'))setQuick(false,false,false);goTo('teamids');idTab(bx==='play'?'a':'b');setTimeout(()=>flashEl(reveal(bx,L.findIndex(x=>x.c===c))),60)}}mClose()});
+drawSaved();paintFav();window.drawSavedX=drawSaved;
+/* ===== abas dos Team IDs ===== */
+const idGroup=t=>{const h3=[...document.querySelectorAll('#teamids h3.sub2')];const box=$(t==='a'?'play':'watch');const mb=box.nextElementSibling&&box.nextElementSibling.classList.contains('morebtn')?box.nextElementSibling:null;return [h3[t==='a'?0:1],$(t==='a'?'playnote':'watchnote'),box,mb].filter(Boolean)};
+const idTab=t=>{['a','b'].forEach(k=>idGroup(k).forEach(el=>el.classList.toggle('tabhide',k!==t)));$('idtabs').querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))};
+$('idtabs').querySelectorAll('.tab')[0].textContent=`Pra jogar (${DATA.ids.play.length})`;$('idtabs').querySelectorAll('.tab')[1].textContent=`Pra ficar de olho (${DATA.ids.watch.length})`;
+$('idtabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)idTab(b.dataset.t)});idTab('a');
+/* ===== comparar dois Pokémon ===== */
+document.addEventListener('change',e=>{if(e.target.id!=='cmpsel')return;const k=e.target.value,out=$('cmpout');if(!k){out.innerHTML='';return}
+const A=$('pct').dataset.n,B=VAR[k]||k;const da=dexOf(A),db=dexOf(B);const L=['HP','Ataque','Defesa','Atq. Esp.','Def. Esp.','Velocidade'];
+const wk=n=>{const t=types(n);return Object.keys(TY).filter(a=>t.reduce((x,d)=>x*((CH[a][d]??1)),1)>1).map(a=>TY[a][0])};
+let rows='';if(da&&db&&da[1]&&db[1]){rows=L.map((l,i)=>{const x=da[1][i],y=db[1][i];return `<div class="row"><b class="${x>y?'w':''}">${x}</b><div class="bar l"><i style="width:${Math.min(100,x/180*100)}%"></i></div><span>${l}</span><div class="bar r"><i style="width:${Math.min(100,y/180*100)}%"></i></div><b class="${y>x?'w':''}">${y}</b></div>`}).join('')+`<div class="row"><b class="${da[1].reduce((a,b)=>a+b,0)>db[1].reduce((a,b)=>a+b,0)?'w':''}">${da[1].reduce((a,b)=>a+b,0)}</b><div></div><span>Total</span><div></div><b class="${db[1].reduce((a,b)=>a+b,0)>da[1].reduce((a,b)=>a+b,0)?'w':''}">${db[1].reduce((a,b)=>a+b,0)}</b></div>`;
+const sa=da[1][5],sb=db[1][5];rows+=`<p>${sa===sb?'Mesma velocidade base: dá speed tie se os pontos forem iguais.':`${esc(nice(sa>sb?A:B))} é mais rápido na base (${Math.max(sa,sb)} contra ${Math.min(sa,sb)}). No Trick Room, ${esc(nice(sa>sb?B:A))} age primeiro.`}</p>`}
+else rows='<p>Status ainda não divulgados pra um dos dois.</p>';
+out.innerHTML=`<div class="cmp"><div class="ch"><div><b>${esc(nice(A))}</b>${types(A).map(tchip).join(' ')}</div><div><b>${esc(nice(B))}</b>${types(B).map(tchip).join(' ')}</div></div>${rows}<p><b>Fraquezas:</b> ${esc(nice(A))}: ${wk(A).join(', ')||'nenhuma'}. ${esc(nice(B))}: ${wk(B).join(', ')||'nenhuma'}.</p><p><b>Times juntos no top 8:</b> ${(PAIR[base(A)]||{})[base(B)]||0}.</p></div>`;
+out.scrollIntoView({block:'nearest'});gc('comparar','Comparou Pokémon')});
+/* ===== menu: modo rápido do seu jeito e tamanho da letra ===== */
+{const mp=$('mpanel');const st=document.createElement('div');
+st.innerHTML=`<details class="mset"><summary>Escolher o que aparece no modo rápido ▾</summary>${GROUPS.flatMap(g=>g[1]).filter(i=>i[0]!=='fontes').map(i=>`<label><input type="checkbox" value="${i[0]}" ${QSEC.includes(i[0])?'checked':''}>${i[1]}</label>`).join('')}</details><div class="fsz"><span>Tamanho da letra</span><button type="button" data-z="-1" aria-label="Diminuir letra">A−</button><button type="button" data-z="1" aria-label="Aumentar letra">A+</button></div>`;
+mp.insertBefore(st,mp.querySelector('#qtoggle').nextSibling);
+st.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;QSEC=[...st.querySelectorAll('input:checked')].map(x=>x.value);if(!QSEC.length){QSEC=['resumo'];st.querySelector('input[value="resumo"]').checked=true}try{localStorage.setItem('stbr_qsec',JSON.stringify(QSEC))}catch(e){}applyQ()});
+const Z=[.9,1,1.12,1.25,1.4];let zi=1;try{const z=+localStorage.getItem('stbr_fz');if(Z.includes(z))zi=Z.indexOf(z)}catch(e){}
+const setZ=()=>{document.documentElement.style.setProperty('--fz',Z[zi]);try{localStorage.setItem('stbr_fz',Z[zi])}catch(e){}};setZ();
+st.querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();zi=Math.max(0,Math.min(Z.length-1,zi+(+b.dataset.z)));setZ()}));}
+/* ===== tour na primeira visita ===== */
+{const T=[['Bem-vindo ao Speed Tie BR','Aqui tem o meta de Pokémon Champions atualizado depois de cada torneio grande. O site abre no modo rápido, só com o essencial.'],
+['Toca nos emblemas','Cada quadradinho com as iniciais é um Pokémon. Tocando, abre o cartão com status, parceiros, times e Team IDs dele.'],
+['Busca e modo detalhado','A lupa acha Pokémon, jogador, Team ID e termo. E o botão Modo detalhado mostra o site completo. Termo sublinhado com pontinhos tem explicação: é só tocar.']];
+let seen=false;try{seen=!!localStorage.getItem('stbr_tour')}catch(e){}
+if(!seen&&!location.hash){let i=0;const t=$('tour');const draw=()=>{t.innerHTML=`<b>${T[i][0]}</b><p>${T[i][1]}</p><div class="tr"><span class="dots">${T.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span><span><button type="button" class="sk">Pular</button><button type="button" class="nx">${i<T.length-1?'Próxima':'Bora'}</button></span></div>`;
+t.querySelector('.sk').onclick=end;t.querySelector('.nx').onclick=()=>{if(i<T.length-1){i++;draw()}else{end();gc('tour-completo','Tour completo')}}};
+const end=()=>{t.hidden=true;try{localStorage.setItem('stbr_tour','1')}catch(e){}};setTimeout(()=>{draw();t.hidden=false},1500)}}
+
+/* ===== modo claro e escuro ===== */
+const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('stbr_theme',t)}catch(e){}const dark=t==='dark';$('thbtn').querySelector('i').textContent=dark?'☀':'☾';$('thbtn').setAttribute('aria-label',dark?'Mudar pro modo claro':'Mudar pro modo escuro');$('thtog').textContent=dark?'Modo claro':'Modo escuro';const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=dark?'#a3141d':'#a3141d';const qs=$('qthside');if(qs)qs.textContent=dark?'Modo claro':'Modo escuro'};
+setTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
+$('thbtn').addEventListener('click',()=>{setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');gc('tema','Trocou o tema')});
+$('mpanel').addEventListener('click',e=>{if(e.target.id==='thtog'){e.stopPropagation();setTheme(document.documentElement.dataset.theme==='light'?'dark':'light')}},true);
+$('side').insertAdjacentHTML('beforeend','<button class="q" type="button" id="qthside">Modo claro</button>');setTheme(document.documentElement.dataset.theme);
+$('qthside').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light'));
+/* eventos de uso */
+$('sbtn').addEventListener('click',()=>gc('busca','Abriu a busca'));$('sbtn2').addEventListener('click',()=>gc('busca','Abriu a busca'));
+$('qoff').addEventListener('click',()=>gc('modo-detalhado','Modo detalhado'));$('mbtn').addEventListener('click',()=>gc('menu','Abriu o menu'));$('mbtn2').addEventListener('click',()=>gc('menu','Abriu o menu'));
+document.getElementById('teamids').addEventListener('click',e=>{if(e.target.closest('.cp'))gc('teamid-copiado','Copiou Team ID')});
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ssheet').classList.contains('on'))OV.back();if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)&&!document.querySelector('.msheet.on,.pc-bg.on')){e.preventDefault();sOpen()}});
+
+
+
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const on=links.find(a=>a.classList.contains('on'));if(on){const r=$('rail');r.scrollTo({left:on.offsetLeft-r.clientWidth/2+on.clientWidth/2,behavior:'smooth'})}}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>

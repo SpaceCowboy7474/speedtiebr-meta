@@ -47,7 +47,7 @@ S.forEach(([id,t,d])=>{const img=fs.existsSync(path.join(dir,'og',id+'.png'))?'o
 const mons=new Set(Object.keys(cnt));(DATA.md&&DATA.md.news||[]).forEach(n=>mons.add(base(n[0])));
 const keep=new Set();
 [...mons].forEach(k=>{const s=slug(k);if(!s)return;keep.add(s+'.html');const c=cnt[k]||0;
-const d=c?`${nice(k)} tá em ${c} de ${all.length} times de top 8 dos maiores torneios (${reg}). Parceiros, times, Team IDs, status e fraquezas.`:`${nice(k)} no Pokémon Champions: status, fraquezas e o que esperar dele no meta.`;
+const d=c?`${nice(k)} tá em ${c} de ${all.length} times de top 8 dos maiores torneios (${DATA.statsReg||reg}). Parceiros, times, Team IDs, status e fraquezas.`:`${nice(k)} no Pokémon Champions: status, fraquezas e o que esperar dele no meta.`;
 page(path.join(dir,'p',s+'.html'),`${nice(k)} no meta VGC | Speed Tie BR`,d,'og.png','#pokemon='+encodeURIComponent(k));urls.push(ROOT+'p/'+s+'.html')});
 // remove páginas de Pokémon que saíram do meta? Não: links antigos continuam abrindo o site.
 // sitemap
