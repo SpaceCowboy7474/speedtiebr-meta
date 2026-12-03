@@ -1,0 +1,68 @@
+# Toda segunda de manhã (e quando você mandar rodar na aba Actions),
+# o Claude pesquisa o meta e abre um Pull Request com o site atualizado.
+# Nada vai pro ar sem você aprovar o Pull Request.
+
+name: Atualizar meta
+
+on:
+  schedule:
+    - cron: "46 12 * * 1"   # segunda, 9h46 em Brasília
+  workflow_dispatch:         # botão "Run workflow" na aba Actions
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar a biblioteca do Claude
+        run: pip install anthropic
+
+      - name: Pesquisar o meta e atualizar o site
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RESUMO_PATH: ${{ runner.temp }}/resumo.md
+        run: |
+          python tools/atualizar_meta.py
+          if [ -f "$RESUMO_PATH" ]; then cat "$RESUMO_PATH" >> "$GITHUB_STEP_SUMMARY"; fi
+          echo "RESUMO_PATH=$RESUMO_PATH" >> "$GITHUB_ENV"
+
+      - name: Preparar a descrição do Pull Request
+        id: resumo
+        run: |
+          {
+            echo "texto<<FIM"
+            if [ -f "$RESUMO_PATH" ]; then cat "$RESUMO_PATH"; fi
+            echo
+            echo "Abre a prévia, confere os números e os nomes antes de aprovar."
+            echo "FIM"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Abrir Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: atualizacao-meta
+          delete-branch: true
+          commit-message: "Atualização automática do meta"
+          title: "Atualização do meta (automática)"
+          body: ${{ steps.resumo.outputs.texto }}
+          add-paths: |
+            index.html
+            sitemap.xml
+            feed.xml
+            s/**
+            p/**
+            arquivo/**
