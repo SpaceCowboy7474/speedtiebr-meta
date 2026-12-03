@@ -910,115 +910,1788 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 {
 /* ================= DATA: troque só este bloco a cada novo relatório ================= */
 const DATA={
-date:'02/12/2026',reg:'Regulation M-D',statsReg:'dados da Regulation M-C',
-title:'A M-D *chegou*',
-sub:'São 24 Pokémon novos, 4 Megas novas e o primeiro patch de balanceamento do jogo. Ainda não rolou nenhum torneio grande na M-D, então bora ver o que chegou, o que muda e o que da M-C continua valendo.',
-stats:[['24','Pokémon novos na M-D'],['4','Megas novas: Heatran, Latias, Latios e Tatsugiri'],['0','torneios grandes jogados na M-D até agora'],['16–17/1','primeiros Regionais na M-D: Atlanta e Sydney']],
-tldr:[
-['Chegou reforço pesado','24 Pokémon novos, com 12 lendários: os Regis, Latias, Latios, Heatran e o trio Cobalion, Terrakion e Virizion.'],
-['4 Megas novas','Mega Heatran, Mega Latias, Mega Latios e Mega Tatsugiri. Só pode uma Mega por batalha, igual antes.'],
-['O patch já tá valendo','Rock Slide agora tem 95% de precisão, mas só 20% de chance de fazer recuar. Flash Fire e Stalwart mudaram também.'],
-['Dondozo + Tatsugiri voltaram','O Tatsugiri tem Commander no Champions. Entrou do lado do Dondozo, o Dondozo ganha +2 em todos os status.'],
-['Os primeiros times da M-D já saíram','No primeiro dia, o MetaVGC já tinha times de M-D com Dondozo (31), Mega Heatran (23) e Tatsugiri (20), a maioria do torneio online ApexVGC REG MD TOUR-1. Torneio grande na M-D, só em 16–17/1, com Atlanta e Sydney.']],
-/* history: presença no top 8 de cada torneio grande, em ordem de data. Nunca apague; só acrescente o torneio novo no fim. */
-history:[{t:'Baltimore',d:'19–20/9/2026',n:8,c:{Salamence:2,Tyranitar:1,Excadrill:1,Corviknight:1,Sneasler:4,Indeedee:2,Charizard:1,Golisopod:1,Farigiraf:1,Archaludon:2,Politoed:2,Grimmsnarl:1,Gengar:1,Vivillon:1,Incineroar:2,Rillaboom:5,Metagross:1,'Arcanine-Hisui':3,Milotic:2,Raichu:3,Staraptor:2,Ceruledge:1,Gholdengo:2,Froslass:1,Kingambit:2,Sylveon:1,Delphox:1,Floette:1}},{t:'Gdańsk',d:'31/10–1/11/2026',n:8,c:{Staraptor:1,Tyranitar:1,Excadrill:1,Gholdengo:1,Milotic:1,Sinistcha:2,Floette:4,Garchomp:3,Incineroar:2,Kingambit:6,Sneasler:6,Rillaboom:2,Charizard:4,Salamence:3,Basculegion:4,Whimsicott:4,Indeedee:1,Glimmora:1,Delphox:1}},{t:'LAIC',d:'20–22/11/2026',n:8,c:{Gengar:1,Swampert:1,Incineroar:3,Archaludon:1,Politoed:1,Rillaboom:5,Delphox:1,Garchomp:2,Farigiraf:1,Kingambit:2,Torkoal:1,Venusaur:1,Tyranitar:1,Salamence:2,Sneasler:2,Excadrill:1,Milotic:3,Sinistcha:1,Raichu:4,Staraptor:2,'Arcanine-Hisui':2,Gholdengo:2,Floette:2,Basculegion:3,Volcarona:1,Dragonite:1,Sylveon:1}}],
-changes:{label:'Presença no top 8 antes do LAIC (Baltimore + Gdańsk, 16 times) contra agora (com o LAIC, 24 times). Na próxima edição, a comparação é com este relatório.',prevTeams:16,prev:{Sneasler:10,Kingambit:8,Rillaboom:7,Floette:5,Charizard:5,Salamence:5,Incineroar:4,Basculegion:4,Whimsicott:4,Staraptor:3,Gholdengo:3,Milotic:3,Garchomp:3,Indeedee:3,'Arcanine-Hisui':3,Raichu:3,Tyranitar:2,Excadrill:2,Sinistcha:2,Delphox:2,Archaludon:2,Politoed:2,Glimmora:1,Corviknight:1,Golisopod:1,Farigiraf:1,Grimmsnarl:1,Gengar:1,Vivillon:1,Metagross:1,Ceruledge:1,Froslass:1,Sylveon:1}},
-md:{title:'O que chegou na M-D',lead:'A M-D começou às 23h de 1/12 (Brasília) e vai até 2/3/2027. Tudo que valia na M-C continua valendo, e agora entram 24 Pokémon novos e 4 Megas novas. Junto veio a versão 1.3.0 do jogo, com o primeiro patch de balanceamento.',
-facts:[['24','Pokémon novos'],['4','Megas novas'],['12','lendários entre os novos'],['1','Mega por batalha, igual antes']],
-newNote:'Lista oficial da versão 1.3.0. As 4 Megas primeiro, depois os 24 Pokémon novos. Toca no emblema pra ver status e fraquezas.',
-news:[['Mega Heatran','Fogo e Aço. Habilidade Water Compaction: tomou golpe de Água, a Defesa sobe 2 níveis. 175 de Ataque Especial.'],['Mega Latias','Dragão e Psíquico, com Levitate. Defesa 120 e Defesa Especial 150: aguenta muita pancada.'],['Mega Latios','Dragão e Psíquico, com Levitate. 160 de Ataque Especial e 110 de Velocidade.'],['Mega Tatsugiri','Dragão e Água. Habilidade nova que sobe o Ataque Especial em 1 nível toda vez que entra em campo. Status: 68 de HP, 90 de Defesa, 135 de Ataque Especial, 125 de Defesa Especial e 92 de Velocidade.'],
-['Heatran','Fogo e Aço, com Flash Fire. O primeiro lendário do Champions. Toma 4x de Terra.'],['Dondozo','Água, com 150 de HP. Habilidades Unaware, Oblivious e Water Veil.'],['Tatsugiri','Dragão e Água. Tem Commander: entra na boca do Dondozo aliado e dá +2 em todos os status dele.'],['Latias','Dragão e Psíquico, com Levitate.'],['Latios','Dragão e Psíquico, com Levitate.'],
-['Regieleki','Elétrico, com 200 de Velocidade e Transistor.'],['Regidrago','Dragão, com 200 de HP e Dragon\'s Maw.'],['Regigigas','Normal, com Slow Start: fica fraco nos 5 primeiros turnos.'],['Regirock','Pedra, com 200 de Defesa.'],['Regice','Gelo, com 200 de Defesa Especial.'],['Registeel','Aço, com 150 de Defesa e 150 de Defesa Especial.'],
-['Cobalion','Aço e Lutador, com Justified.'],['Terrakion','Pedra e Lutador, com Justified e 129 de Ataque.'],['Virizion','Planta e Lutador, com Justified.'],
-['Greninja','Água e Sombrio. A versão com Battle Bond vem num recrutamento especial por tempo limitado: depois de nocautear, sobe Ataque, Ataque Especial e Velocidade uma vez por batalha.'],['Grafaiai','Veneno e Normal. Pode ter Prankster.'],['Flamigo','Voador e Lutador. Pode ter Scrappy ou Costar.'],
-['Porygon-Z','Normal, com Adaptability.'],['Flygon','Terra e Dragão, com Levitate.'],['Zangoose','Normal. Toxic Boost com Toxic Orb.'],['Seviper','Veneno.'],['Kecleon','Normal, com Color Change ou Protean.'],['Cryogonal','Gelo, com Levitate e 135 de Defesa Especial.'],['Grumpig','Psíquico, com Thick Fat.']],
-patch:[['Rock Slide','Precisão 90% → 95%','Chance de recuar 30% → 20%'],['Steel Wing','Precisão 90% → 100%',''],['Metal Sound','Precisão 85% → 100%',''],['Screech','Precisão 85% → 100%',''],['Frost Breath','Precisão 90% → 100%',''],['Flash Fire (habilidade)','Agora dá o status Fire Boost, que continua depois de Mega Evoluir',''],['Stalwart (habilidade)','Agora também ignora Substitute',''],['Golpes novos','Psych Up pra 22 Pokémon (todos os Rotom inclusos), Play Rough pras 7 evoluções do Eevee, Roost pro Beedrill e Hydreigon, Tailwind pro Emolga, Slack Off pro Emboar e Wonder Room pro Umbreon','']],
-impact:['O Heatran ativa o Flash Fire, Mega Evolui e segura o boost de {fire}, agora com Water Compaction. Fogo turbinado com 175 de Ataque Especial é sinistro.','Heatran é {fire} e {steel}: amassa Floette, Kingambit e Gholdengo, mas toma 4x de {ground}. Garchomp e Excadrill, que já tavam em alta, ganham ainda mais valor.','Dondozo + Tatsugiri com Commander: Dondozo com +2 em tudo e 150 de HP. Com o Commander ativo o Dondozo não pode trocar, então Perish Song e Haze (que zera os status) são as respostas mais limpas.','Latias e Latios têm Levitate: são imunes a {ground} e seguram a areia do Excadrill. Mas são {dragon}, e Floette, Sylveon e Grimmsnarl batem neles super efetivo.','Regieleki, com 200 de Velocidade, ataca antes de quase todo mundo mesmo sem Tailwind. Do outro lado, o Archaludon com Stalwart ignora Follow Me e agora Substitute também.','Rock Slide recuando menos deixa o Aerodactyl e o Terrakion menos assustadores. Já Screech e Metal Sound com 100% podem aparecer em time de Trick Room.'],
-note:'Dado: lista oficial da versão 1.3.0, tipos, habilidades e status pelo Serebii e notícias. Análise: tudo em "O que isso muda no meta" é palpite meu antes do primeiro torneio. Status da Mega Heatran pela forma de Legends Z-A.'},
-champions:[
-['LAIC 2027 · M-C','Masahiro Taoka · Japão','Chuva',['Mega Gengar','Mega Swampert','Incineroar','Archaludon','Politoed','Rillaboom'],true],
-['Gdańsk · M-C','Javier Varela · Espanha','Areia',['Mega Staraptor','Mega Tyranitar','Excadrill','Gholdengo','Milotic','Sinistcha']],
-['Baltimore · M-C','Joseph Ugarte · EUA','Areia',['Mega Salamence','Mega Tyranitar','Excadrill','Corviknight','Sneasler','Indeedee']]],
-tierNote:'Ainda não rolou torneio grande na M-D, então a base é a M-C: quantas vezes cada Pokémon apareceu nos 24 times de top 8 do LAIC, de Baltimore e de Gdańsk. Todos eles continuam valendo na M-D. S é 10 ou mais, A de 6 a 9, B de 3 a 5 e C é 2. Toca no emblema pra ver o cartão.',
-usageSets:[
-{id:'laic',label:'LAIC (652 times)',note:'Dado da M-C: % dos 652 times do LAIC que levaram cada Pokémon. Fonte: Munchstats. Ainda não tem dado de uso da M-D.',rows:[['Rillaboom',43.9],['Sneasler',41.6],['Incineroar',38.2],['Kingambit',33.6],['Mega Raichu Y',23.9],['Basculegion',23.9],['Mega Charizard Y',23.6],['Mega Floette',19.2],['Garchomp',18.7],['Gholdengo',17.9]]},
-{id:'geral',label:'Geral M-C',note:'Dado da M-C: % dos times de torneio da regulation passada (agregado do Pikalytics). É a base pro começo da M-D.',rows:[['Sneasler',30.3],['Rillaboom',30.2],['Incineroar',27.1],['Garchomp',23.4],['Charizard',21.3],['Kingambit',20.3],['Archaludon',20.1],['Farigiraf',18.7],['Golisopod',17.8],['Basculegion',17.2],['Indeedee-F',15.9],['Salamence',15.7],['Gholdengo',14.1],['Raichu',14.0],['Pelipper',13.3],['Grimmsnarl',12.0],['Whimsicott',11.4],['Politoed',11.3],['Milotic',9.8],['Floette',9.4]]}],
-trend:{title:'Quem subiu no LAIC (M-C)',note:'Uso no dia 1 (652 times) contra o dia 2 (só os 93 que passaram). Se subiu no dia 2, é porque tava ganhando.',rows:[['Basculegion',23.9,32.3,8.3],['Kingambit',33.6,40.9,7.3],['Mega Salamence',null,23.7,5.9],['Mega Floette',19.2,24.7,5.6],['Sneasler',41.6,46.2,4.7],['Incineroar',38.2,41.9,3.8],['Mega Charizard Y',23.6,23.7,0],['Rillaboom',43.9,39.8,-4.1]]},
-megaNote:'Dado da M-C: contei as Megas levadas nos 24 times de top 8 dos três maiores torneios. As 4 Megas novas da M-D tão lá na seção da M-D. Lembrando que cada time pode levar mais de uma pedra.',
-zmegas:[['Mega Garchomp Z','Vice no LAIC','Ganhou Levitate e chegou na final com Emilio Forbes, mas só tem uns 6% de uso geral.'],['Mega Lucario Z','Fora do top 25','Na M-C, no papel era sinistro, 164 de Ataque Especial e 151 de Velocidade, mas quase ninguém usou.'],['Mega Absol Z','Fora do top 25','Não achou espaço nos times da M-C. Como é Sombrio e Fantasma, fica imune ao golpe Psíquico do Latias e do Latios: análise minha, pode ganhar uma chance.']],
-spotlight:{mon:'Mega Heatran',title:'Mega Heatran',setLabel:'Set dos primeiros times da M-D (MetaVGC)',why:'Logo no primeiro dia ele já apareceu em 23 times de M-D no MetaVGC. É o primeiro lendário do jogo, tem 175 de Ataque Especial e, com o patch, o boost do Flash Fire fica depois de Mega Evoluir. Ameaça direta pra Floette, Kingambit e Gholdengo, que tão entre os mais usados da M-C.',
-stats:[['HP',91],['Ataque',120],['Defesa',106],['Atq. Esp.',175],['Def. Esp.',141],['Velocidade',67]],
-set:{item:'Heatranite',ability:'Flash Fire → Water Compaction',moves:['Heat Wave','Flash Cannon','Earth Power','Protect']},
-partners:['Regidrago','Indeedee','Rillaboom','Whimsicott','Floette'],
-beat:['Toma 4x de {ground}: Garchomp e Excadrill com Earthquake resolvem, e Mega Swampert também.','Golpe de {water} especial ainda pega 2x. O Water Compaction só sobe a Defesa, não a Defesa Especial.','{fighting} também é super efetivo, e o Heatran é pesado: Low Kick de Incineroar ou Kingambit bate com força total.','Com 67 de Velocidade, ele sofre fora do Trick Room. Fake Out ou Taunt no Farigiraf tira o plano dele.']},
-events:[
-{id:'laic',tab:'LAIC · São Paulo',name:'LAIC 2027',meta:['20–22/11/2026','652 jogadores (Masters)','Internacional'],
-story:'<b>Como foi a final:</b> Taoka leu a troca do Farigiraf do Emilio Forbes e mandou Perish Song com o Politoed pra fechar o jogo. Jogada de mestre. Antes disso, na semi, Forbes tirou o Yuma Kinugawa com um Low Kick no Tyranitar que tava entrando.',
-teams:[[1,'Masahiro Taoka','Japão','rain',['Mega Gengar','Mega Swampert','Incineroar','Archaludon','Politoed','Rillaboom']],[2,'Emilio Forbes','EUA','tr',['Mega Delphox','Mega Garchomp Z','Farigiraf','Kingambit','Torkoal','Venusaur']],[3,'Yuma Kinugawa','Japão','sand',['Mega Tyranitar','Mega Salamence','Sneasler','Excadrill','Milotic','Sinistcha']],[4,'Samuel Pereira','Espanha','raichu',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo','Milotic','Rillaboom']],[5,'Kandai Nagatome','Japão','good',['Mega Floette','Mega Salamence','Incineroar','Basculegion','Sneasler','Rillaboom']],[6,'Louis Markl','Alemanha','good',['Mega Raichu Y','Mega Floette','Incineroar','Basculegion','Volcarona','Rillaboom']],[7,'Daniel Núñez','México','raichu',['Mega Raichu Y','Mega Dragonite','Basculegion','Kingambit','Sylveon','Garchomp']],[8,'Adam Cherfaoui','França','raichu',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo','Milotic','Rillaboom']]]},
-{id:'gda',tab:'Gdańsk',name:'Regional de Gdańsk',meta:['31/10–1/11/2026','758 jogadores (Masters)','Regional'],story:'',
-teams:[[1,'Javier Varela','Espanha','sand',['Mega Staraptor','Mega Tyranitar','Excadrill','Gholdengo','Milotic','Sinistcha']],[2,'Jude Lee','Singapura','good',['Mega Floette','Mega Garchomp','Incineroar','Kingambit','Sneasler','Rillaboom']],[3,'Michael Kelsch','Alemanha','suntw',['Mega Charizard Y','Mega Salamence','Basculegion','Kingambit','Sneasler','Whimsicott']],[4,'Ko Tsukide','Japão','suntw',['Mega Charizard Y','Garchomp','Basculegion','Kingambit','Sneasler','Whimsicott']],[5,'Liam Chatterjee','Alemanha','suntw',['Mega Charizard Y','Mega Floette','Indeedee','Glimmora','Whimsicott','Garchomp']],[6,'Nikola Zirdum','Luxemburgo','good',['Mega Floette','Mega Salamence','Basculegion','Kingambit','Sneasler','Rillaboom']],[7,'Dennis Komen','Alemanha','suntw',['Mega Charizard Y','Mega Salamence','Basculegion','Kingambit','Sneasler','Whimsicott']],[8,'Alex Soto','Espanha','good',['Mega Delphox','Mega Floette','Incineroar','Kingambit','Sneasler','Sinistcha']]]},
-{id:'bal',tab:'Baltimore',name:'Regional de Baltimore',meta:['19–20/9/2026','1.081 jogadores','Regional · primeiro grande evento da M-C'],story:'',
-teams:[[1,'Joseph Ugarte','EUA','sand',['Mega Salamence','Mega Tyranitar','Excadrill','Corviknight','Sneasler','Indeedee']],[2,'Aditya Subramanian','Índia','tr',['Mega Charizard Y','Mega Golisopod','Farigiraf','Archaludon','Politoed','Grimmsnarl']],[3,'Brady Smith','EUA','rain',['Mega Gengar','Vivillon','Incineroar','Archaludon','Politoed','Rillaboom']],[4,'Blaik Thompson','EUA','good',['Mega Salamence','Mega Metagross','Arcanine-Hisui','Milotic','Sneasler','Indeedee']],[5,'Lorenzo Arce','EUA','raichu',['Mega Raichu Y','Mega Staraptor','Ceruledge','Gholdengo','Milotic','Rillaboom']],[6,'Esa Ishaque','Canadá','raichu',['Mega Raichu Y','Mega Froslass','Arcanine-Hisui','Kingambit','Sneasler','Rillaboom']],[7,'Conner Pietrusinski','EUA','raichu',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo','Sylveon','Rillaboom']],[8,'Cole Basham','EUA','good',['Mega Delphox','Mega Floette','Incineroar','Kingambit','Sneasler','Rillaboom']]]}],
-archNote:'Como os 24 times de top 8 da M-C se dividem. Esses arquétipos são a base do começo da M-D, até sair o primeiro torneio grande. Toca em cada arquétipo pra ver como ele funciona e como passar por cima.',
-arch:{
-good:['Goodstuffs com Floette','#3aa655','Pokémon forte sem depender de clima',['Mega Floette','Sneasler','Kingambit','Incineroar'],
-'Mega Floette, Rillaboom, Incineroar, Kingambit, Basculegion e Sneasler: o núcleo mais usado do formato, encara qualquer coisa.',
-['Mega Floette ({fairy}) sofre contra {steel} e {poison}: Kingambit, Gholdengo e Sneasler.','Basculegion só fica forte depois que aliados desmaiam (Last Respects). Intimidate e Protect cortam o impacto dele.','Muitos times usam Rillaboom e Incineroar juntos: Pokémon {flying} e {fire} pressionam essa dupla.'],'Goodstuffs'],
-raichu:['Mega Raichu Y + Mega Staraptor','#d9a800','O time da moda: pancada rápida',['Mega Raichu Y','Mega Staraptor','Arcanine-Hisui','Gholdengo'],
-'Raichu Y e Staraptor atacam juntos desde o turno 1, com Arcanine de Hisui e Gholdengo de apoio.',
-['Arcanine de Hisui toma 4x de dano de {ground} e de {water}.','Raichu e Gholdengo também sofrem com {ground}: um Earthquake pressiona metade do time.','A Mega Staraptor vira {fighting} e {flying}: toma dano de {electric}, {ice}, {flying}, {psychic} e {fairy}.'],'Raichu Y'],
-suntw:['Sol + Tailwind','#f06a2a','Mega Charizard Y com Whimsicott',['Mega Charizard Y','Whimsicott','Kingambit','Basculegion'],
-'Whimsicott liga o Tailwind e Mega Charizard Y bate com o sol. Kingambit, Basculegion e Sneasler completam.',
-['Trocar o clima (chuva ou areia) corta a força do Charizard.','Charizard toma 4x de dano de {rock}: Rock Slide pune muito.','Taunt ou Fake Out no Whimsicott atrasam o Tailwind.'],'Sol + Tailwind'],
-sand:['Areia','#b8863b','Campeão em Baltimore e Gdańsk',['Mega Tyranitar','Excadrill','Mega Salamence','Sinistcha'],
-'Mega Tyranitar liga a areia e o Excadrill fica muito rápido. Salamence, Staraptor ou Sneasler completam.',
-['Tyranitar é fraco a {fighting}, {water} e {grass}, e pesado: Low Kick acerta forte.','Sem areia, o Excadrill fica lento: trocar o clima desmonta o plano.','Excadrill é fraco a {fire}, {water}, {fighting} e {ground}.'],'Areia'],
-rain:['Chuva','#3d8bff','Campeão do LAIC',['Politoed','Mega Swampert','Archaludon','Mega Gengar'],
-'Politoed liga a chuva. Archaludon e Mega Swampert causam o dano; Rillaboom, Incineroar e Gengar dão suporte e controle.',
-['Troque o clima com Torkoal, Mega Charizard Y ou Mega Tyranitar.','Mega Swampert toma 4x de dano de {grass}.','Pokémon de {ground} são imunes aos golpes {electric} do Archaludon.','Cuidado com o Perish Song do Politoed: foi o golpe que decidiu a final do LAIC.'],'Chuva'],
-tr:['Trick Room','#8a5cd6','Farigiraf invertendo a velocidade',['Farigiraf','Mega Delphox','Torkoal','Mega Garchomp Z'],
-'Farigiraf monta o Trick Room e Pokémon lentos e fortes atacam primeiro. Pode vir com sol (Torkoal) ou com Charizard Y e Politoed.',
-['Fake Out e Taunt no Farigiraf antes do Trick Room. O Armor Tail dele bloqueia golpes de prioridade.','Torkoal é lento e fraco a {water}: fora do Trick Room, é um alvo fácil.','Ter uns Pokémon lentos no seu time ajuda a aproveitar o Trick Room do oponente.'],'Trick Room']},
-br:{title:'VGC no Brasil',lead:'O LAIC foi em casa e a galera BR respondeu: quatro brasileiros no top 16 da Masters e mais dois no top 32. E fica ligado: tem Regional no Rio de Janeiro em 6–7/3/2027, no Riocentro. Bora ver os times.',
-facts:[['4','brasileiros no top 16 do LAIC'],['6','no top 32'],['13','no top 64, pelo menos'],['10º','melhor BR: Gabriel Agati']],
-teams:[[10,'Gabriel Agati','Brasil','rain',['Mega Gengar','Incineroar','Rillaboom','Politoed','Ninetales-Alola','Sneasler']],
-[12,'Pedro Feitosa','Brasil','good',['Mega Salamence','Mega Froslass','Rillaboom','Arcanine-Hisui','Sneasler','Kingambit']],
-[14,'Thiago Barbosa','Brasil','good',['Mega Floette','Mega Delphox','Incineroar','Sinistcha','Sneasler','Kingambit']],
-[16,'Guilherme Queiroz','Brasil','rain',['Mega Swampert','Mega Scovillain','Pelipper','Basculegion','Archaludon','Grimmsnarl']],
-[18,'Daniel dos Santos','Brasil','good',['Mega Floette','Mega Salamence','Incineroar','Rillaboom','Basculegion','Sneasler']],
-[23,'Luiz Lima','Brasil','sand',['Mega Staraptor','Mega Tyranitar','Excadrill','Milotic','Sinistcha','Gholdengo']]],
-more:[['Francisco Leite','3º lugar no Sênior do LAIC, depois de ter feito 3º na Junior do Worlds 2026.'],['Gabriel Cardoso de Oliveira','6º lugar no Júnior do LAIC.'],['João Felipe Leite','4º lugar na Masters do Worlds 2026, o melhor resultado BR no último Mundial.'],['Top 64 do LAIC','Caio Lattanzi, Yan Vianna Sym, João Mário Basso Nunes, Pedro Cadaval, Rodolfo Martins, Thiago Lattanzi e Leonardo Scerni.']],
-play:[['Oak Stadium','Hub de torneios e comunidade VGC no Brasil, com Discord próprio.','https://metavgc.com/pt/torneios/oak-stadium'],['Torneios online BR','Rola torneio online da galera BR com frequência, tipo AMP Break e Champion of Galar. No Pikalytics dá pra ver os recentes: procura os que têm a bandeira do Brasil no nome.','https://www.pikalytics.com/tournaments'],['MetaVGC','Site brasileiro com montador de times, calculadora de dano e fórum.','https://metavgc.com/pt']],
-note:'Colocações da Masters do LAIC pela lista oficial da Pokémon e pelo Nimbasa City Post.'},
-ids:{
-alert:['A M-D já começou, e o patch tá valendo','Desde as 23h de 1/12 (Brasília) a ranqueada é na M-D, com a versão 1.3.0. O patch vale pra todas as regulations: Rock Slide agora tem 95% de precisão e só 20% de chance de fazer recuar, Flash Fire segura o boost depois de Mega Evoluir e Stalwart ignora Substitute. Os Pokémon da M-C continuam valendo, então esses códigos seguem servindo. O Regional de Las Vegas (5–6/12) ainda é na M-C, mas já com o patch.'],
-how:['Abre o Training','Entra em Replica Teams','Toca em Create using Team ID','Cola o código e confere o time antes de confirmar'],
-playNote:'Times que ganharam ou chegaram na final de torneio grande da M-C, um de cada arquétipo forte. Continuam valendo na M-D. Ainda não tem Team ID da M-D na lista do Victory Road: assim que aparecer, entra aqui. Só lembrando: você ainda precisa ter ou recrutar os Pokémon com VP.',
-play:[
-{t:'Areia de Varela',tag:['Areia','#b8863b'],p:'Javier Varela · Espanha',r:'Campeão do Regional de Gdańsk (1/11)',c:'1V4XV BR3Y6',m:['Mega Staraptor','Mega Tyranitar','Excadrill','Gholdengo','Milotic','Sinistcha'],w:'<b>Por que jogar:</b> a areia levou 2 dos 3 maiores torneios da M-C. E a mesma lista ainda fez top 4 no Regional de Nice com Simone Sanvito.',top:true},
-{t:'Floette goodstuffs de Jude Lee',tag:['Goodstuffs','#3aa655'],p:'Jude Lee · Singapura',r:'Vice no Regional de Gdańsk (1/11)',c:'C8BN5 AKEH8',m:['Mega Floette','Mega Garchomp','Incineroar','Kingambit','Sneasler','Rillaboom'],w:'<b>Por que jogar:</b> usa o núcleo mais popular do formato. Com quase o mesmo time, o Jude também fez top 4 em Brisbane.'},
-{t:'Sol e chuva de Kiran Singh',tag:['Clima duplo','#e3350d'],p:'Kiran Singh · Austrália',r:'Campeão em Brisbane (26/9) e no VR October Challenge #2 (11/10)',c:'TB0C8 5121Q',m:['Mega Charizard Y','Mega Garchomp Z','Venusaur','Archaludon','Pelipper','Grimmsnarl'],w:'<b>Por que jogar:</b> ganhou dois torneios com o mesmo código. Escolhe entre sol e chuva dependendo do oponente.'},
-{t:'Sol + Tailwind de Livinghouse',tag:['Sol + Tailwind','#f06a2a'],p:'Kyle Livinghouse · EUA',r:'Campeão do Regional de Puebla (25/10)',c:'0QK4A B237U',m:['Mega Charizard Y','Mega Froslass','Sneasler','Kingambit','Whimsicott','Garchomp'],w:'<b>Por que jogar:</b> é a versão campeã do arquétipo que lotou o top 8 de Gdańsk, com Mega Froslass de segunda opção de Mega.'},
-{t:'Garchomp Z + Raichu Y de Rios',tag:['Raichu Y','#d9a800'],p:'Eric Rios · Espanha',r:'Campeão do Regional de Frankfurt (26/9)',c:'9NNN3 N8A4G',m:['Mega Garchomp Z','Mega Raichu Y','Incineroar','Gholdengo','Volcarona','Rillaboom'],w:'<b>Por que jogar:</b> junta a Mega Raichu Y, a ameaça da vez, com a Mega Garchomp Z, e ganhou um Regional.'},
-{t:'Raichu Y + Staraptor de Arce',tag:['Raichu Y','#d9a800'],p:'Lorenzo Arce · EUA',r:'Top 8 no Regional de Baltimore (22/9)',c:'X9L10 UL8JM',m:['Mega Raichu Y','Mega Staraptor','Ceruledge','Gholdengo','Milotic','Rillaboom'],w:'<b>Por que jogar:</b> é o time da moda do LAIC, quase igual aos do Pereira e do Cherfaoui. Massa pra aprender o arquétipo.'}],
-watchNote:'Arquétipos da M-C que tão aparecendo em vários torneios ou no topo da ranqueada. É o que você pode pegar pela frente, então vale testar contra.',
-watch:[
-{t:'Charizard Y + Aerodactyl',tag:['Sol','#f06a2a'],p:'Gabriele Karol Lopez · Itália',r:'Top 32 em Gdańsk (1/11)',c:'BKS8L 17LK5',m:['Mega Charizard Y','Mega Aerodactyl','Kingambit','Farigiraf','Sylveon','Garchomp'],w:'<b>De olho:</b> a mesma lista apareceu no top 32 de Louisville com dois jogadores e fez 11-1 no Alpensee Tour. Mas fica ligado: o nerf do Rock Slide pode deixar o Aerodactyl mais fraco.'},
-{t:'Golisopod + Raichu Mega X na chuva',tag:['Chuva','#3d8bff'],p:'Danilo Modugno · Itália',r:'Top 64 em Gdańsk (1/11)',c:'RJWTJ GEJH1',m:['Mega Golisopod','Mega Raichu X','Basculegion','Sneasler','Pelipper','Archaludon'],w:'<b>De olho:</b> a mesma lista apareceu em Gdańsk, em Louisville e no top 4 da liga da Tailândia. E o buff do Stalwart deixa o Archaludon ainda melhor.'},
-{t:'Charizard Y + Floette da ranqueada',tag:['Sol + Tailwind','#f06a2a'],p:'Mariruri · Japão',r:'3º lugar na ranqueada, temporada M-7 (4/11)',c:'F5JQV 16SGQ',m:['Mega Charizard Y','Mega Floette','Whimsicott','Kingambit','Basculegion','Garchomp'],w:'<b>De olho:</b> a Mega Floette tá em 7 dos 11 times do top 41 da temporada M-7 listados pelo Victory Road.'},
-{t:'Mega Glimmora + Salamence',tag:['Nova Mega','#9b4fc0'],p:'Leonardo Bonanomi · Itália',r:'Top 32 em Gdańsk (1/11)',c:'6CNDD NSNSW',m:['Mega Glimmora','Mega Salamence','Kingambit','Volcarona','Garchomp','Rillaboom'],w:'<b>De olho:</b> a Mega Glimmora é nova e já apareceu em Gdańsk, Nice e Frankfurt.'},
-{t:'Froslass + Staraptor',tag:['Nova Mega','#3fb8c9'],p:'Jonne Veenstra · Holanda',r:'Top 32 em Gdańsk (1/11)',c:'MC027 MKNDF',m:['Mega Froslass','Mega Staraptor','Kingambit','Whimsicott','Armarouge','Glimmora'],w:'<b>De olho:</b> a Mega Froslass foi a segunda Mega do time campeão de Puebla e tá aparecendo cada vez mais.'},
-{t:'Garchomp Z no Trick Room',tag:['Trick Room','#8a5cd6'],p:'Sebastian Liu Li · Holanda',r:'Vice no Regional de Frankfurt (26/9)',c:'VE6L0 UD1B2',m:['Mega Garchomp Z','Sylveon','Incineroar','Farigiraf','Sneasler','Torkoal'],w:'<b>De olho:</b> é a mesma ideia do vice do LAIC (Garchomp Z + Farigiraf + Torkoal). Já são duas finais grandes.'}]},
-upcoming:[['5–6/12','Regional de Las Vegas','Estados Unidos · ainda na M-C',false],['16–17/1','Regional de Atlanta','Estados Unidos · primeiro Regional na M-D',false],['16–17/1','Regional de Sydney','Austrália · M-D',false],['23–24/1','Regional de Mérida','México · M-D',false],['30–31/1','Regional de Birmingham','Reino Unido · M-D',false],['6–7/2','Regional de Seattle','Estados Unidos · M-D',false],['19–21/2','EUIC · Internacional da Europa','Londres, Reino Unido · M-D',true],['27–28/2','Regional de Santiago','Chile · M-D',false],['27–28/2','Regional de San Antonio','Estados Unidos · M-D',false],['6–7/3','Regional do Rio de Janeiro','Riocentro, Brasil · regulation ainda não confirmada',true]],
-agendaNote:'A Play! Pokémon confirmou que Las Vegas ainda é na M-C, já com as mudanças da versão 1.3.0. Online, a World Cup of Pokémon VGC (torneio por equipes) começou já na M-D, e o Victory Road lista o Global Challenge III em dezembro, ainda sem data fechada.',
-others:[
-['Worlds 2026: Takuma Yamazaki (Japão)','Campeão mundial na M-B, a regulation anterior.',['Mega Floette','Mega Dragonite','Kingambit','Sneasler','Basculegion','Garchomp']],
-['Brasil no Worlds 2026','João Felipe Leite ficou em 4º na Masters, e Francisco Leite em 3º na Junior.',[]],
-['Primeiros torneios da M-D','Até 2/12 não achei nenhum torneio online da M-D com resultado no Pikalytics nem no Victory Road. Os torneios mais recentes listados ainda são da M-C.',[]],
-['Sela133VII · 11-1 (Alpensee Tour, M-C)','Sol com Aerodactyl.',['Mega Charizard Y','Mega Aerodactyl','Garchomp','Farigiraf','Sylveon','Kingambit']],
-['Gotou · 10-0 (Glory of Champions #3, M-C)','Sol e chuva no mesmo time.',['Mega Charizard Y','Mega Metagross','Pelipper','Archaludon','Grimmsnarl','Basculegion']]],
-sources:[['Nintendo Everything: os 24 Pokémon novos da M-D','https://nintendoeverything.com/list-of-every-new-pokemon-just-added-to-pokemon-champions-for-1-3-0-update-and-regulation-m-d/'],['Pro-Gamer: versão 1.3.0, as 4 Megas e o patch','https://pro-gamer.gg/pokemon-champions-version-1-3-0-mega-latias-mega-latios-all-24-new-pokemon/'],['Nintendo Life: versão 1.3.0 no ar','https://www.nintendolife.com/news/2026/12/pokemon-champions-version-1-3-0-update-now-live-heres-every-pokemon-included'],['Serebii: patch de balanceamento de 2/12','https://www.serebii.net/news/2026/18-November-2026.shtml'],['Serebii: Latias e Mega Latias no Champions','https://www.serebii.net/pokedex-champions/latias/'],['GameWith: Regulation M-D explicada','https://gamewith.ai/pokemon-champions/en/articles/regulation-md'],['Siliconera: Mega Heatran e Mega Tatsugiri','https://www.siliconera.com/mega-heatran-and-mega-tatsugiri-announced-for-pokemon-champions/'],['MetaVGC: Tatsugiri no Champions (Commander)','https://metavgc.com/pokemon/tatsugiri'],['MetaVGC: times de M-D com Heatran','https://metavgc.com/teams/with/heatran'],['MetaVGC: times de M-D com Dondozo','https://metavgc.com/teams/with/dondozo'],['MetaVGC: times de M-D com Tatsugiri','https://metavgc.com/teams/with/tatsugiri'],['PokéOS: datas da M-D','https://www.pokeos.com/db/games/champions/ranked-battles/regulation-m-d'],['Play! Pokémon: Las Vegas ainda na M-C','https://x.com/playpokemon/status/2123114010635620418'],['Victory Road: calendário 2027','https://victoryroad.pro/2027-season-calendar/'],['Serebii: Regional do Rio de Janeiro 2027','https://serebii.net/playpokemon/2027/riodejaneiroregionalchampionships.shtml'],['Pikalytics: torneios recentes','https://pikalytics.com/tournaments?page=1'],['Victory Road: Replica Teams (Team IDs)','https://victoryroad.pro/champions-replica/'],['Victory Road: LAIC 2027','https://victoryroad.pro/2027-laic/'],['Victory Road: Regional de Baltimore 2027','https://victoryroad.pro/2027-baltimore/'],['Victory Road: Regional de Gdańsk 2027','https://victoryroad.pro/2027-gdansk/'],['Munchstats: uso no LAIC 2027','https://www.munchstats.com/tournaments/'],['Pikalytics: uso geral na M-C','https://www.pikalytics.com/ai/pokedex/gen9championsvgc2026regmc'],['Joking Joystick: destaques do LAIC 2027','https://jokingjoystick.com/news/pokemon/2027-laic-s-biggest-pokemon-moments-perish-song-300-damage-and-a-15-match-pokemon-go-run/'],['PlayNews: Megas Z na M-C','https://www.playnews.gg/en/guides/pokemon-champions-do-the-new-z-mega-evolutions-really-dominate-the-m-c-meta'],['Vandal: como usar Team IDs','https://vandal.elespanol.com/en/pokemon-champions/pokemon-champions-best-replicated-teams.html'],['Bulbagarden: Worlds 2026','https://bulbagarden.net/threads/2026-pokemon-vgc-world-championships-results-and-teams-takuma-yamazaki-is-your-2026-world-champion.311448/'],['Otia: resultados do Worlds 2026','https://otia.com/2026/08/2026-pokemon-world-championships-results-tcg-vgc-go-unite']],
-caveat:'Até 2/12 não teve torneio grande da M-D, e o primeiro torneio online (ApexVGC REG MD TOUR-1) ainda não tinha colocação final, então tier list, uso, Megas, top 8 e arquétipos são da M-C e servem de base pro começo da M-D. Tudo na seção da M-D marcado como análise, e a Ameaça da vez (Mega Heatran), é palpite meu antes de qualquer resultado; o set dela é provável, não medido. Os status da Mega Heatran e da Mega Tatsugiri são os do Champions, pela GameWith; o nome em inglês da habilidade da Mega Tatsugiri ainda não tá confirmado (em japonês é Tokujou). O set e os parceiros da Ameaça da vez vêm de times de M-D publicados no MetaVGC no primeiro dia, ainda sem colocação final: é tendência, não resultado. Os Team IDs foram copiados da lista de Replica Teams do Victory Road: antes de confirmar, sempre confere se o time na tela é o esperado. A classificação de cada time em um arquétipo é uma análise. As cores dos emblemas seguem os tipos de cada Pokémon.'
+ "date": "02/12/2026",
+ "reg": "Regulation M-D",
+ "statsReg": "dados da Regulation M-C",
+ "title": "A M-D *chegou*",
+ "sub": "São 24 Pokémon novos, 4 Megas novas e o primeiro patch de balanceamento do jogo. Ainda não rolou nenhum torneio grande na M-D, então bora ver o que chegou, o que muda e o que da M-C continua valendo.",
+ "stats": [
+  [
+   "24",
+   "Pokémon novos na M-D"
+  ],
+  [
+   "4",
+   "Megas novas: Heatran, Latias, Latios e Tatsugiri"
+  ],
+  [
+   "0",
+   "torneios grandes jogados na M-D até agora"
+  ],
+  [
+   "16–17/1",
+   "primeiros Regionais na M-D: Atlanta e Sydney"
+  ]
+ ],
+ "tldr": [
+  [
+   "Chegou reforço pesado",
+   "24 Pokémon novos, com 12 lendários: os Regis, Latias, Latios, Heatran e o trio Cobalion, Terrakion e Virizion."
+  ],
+  [
+   "4 Megas novas",
+   "Mega Heatran, Mega Latias, Mega Latios e Mega Tatsugiri. Só pode uma Mega por batalha, igual antes."
+  ],
+  [
+   "O patch já tá valendo",
+   "Rock Slide agora tem 95% de precisão, mas só 20% de chance de fazer recuar. Flash Fire e Stalwart mudaram também."
+  ],
+  [
+   "Dondozo + Tatsugiri voltaram",
+   "O Tatsugiri tem Commander no Champions. Entrou do lado do Dondozo, o Dondozo ganha +2 em todos os status."
+  ],
+  [
+   "Os primeiros times da M-D já saíram",
+   "No primeiro dia, o MetaVGC já tinha times de M-D com Dondozo (31), Mega Heatran (23) e Tatsugiri (20), a maioria do torneio online ApexVGC REG MD TOUR-1. Torneio grande na M-D, só em 16–17/1, com Atlanta e Sydney."
+  ]
+ ],
+ "history": [
+  {
+   "t": "Baltimore",
+   "d": "19–20/9/2026",
+   "n": 8,
+   "c": {
+    "Salamence": 2,
+    "Tyranitar": 1,
+    "Excadrill": 1,
+    "Corviknight": 1,
+    "Sneasler": 4,
+    "Indeedee": 2,
+    "Charizard": 1,
+    "Golisopod": 1,
+    "Farigiraf": 1,
+    "Archaludon": 2,
+    "Politoed": 2,
+    "Grimmsnarl": 1,
+    "Gengar": 1,
+    "Vivillon": 1,
+    "Incineroar": 2,
+    "Rillaboom": 5,
+    "Metagross": 1,
+    "Arcanine-Hisui": 3,
+    "Milotic": 2,
+    "Raichu": 3,
+    "Staraptor": 2,
+    "Ceruledge": 1,
+    "Gholdengo": 2,
+    "Froslass": 1,
+    "Kingambit": 2,
+    "Sylveon": 1,
+    "Delphox": 1,
+    "Floette": 1
+   }
+  },
+  {
+   "t": "Gdańsk",
+   "d": "31/10–1/11/2026",
+   "n": 8,
+   "c": {
+    "Staraptor": 1,
+    "Tyranitar": 1,
+    "Excadrill": 1,
+    "Gholdengo": 1,
+    "Milotic": 1,
+    "Sinistcha": 2,
+    "Floette": 4,
+    "Garchomp": 3,
+    "Incineroar": 2,
+    "Kingambit": 6,
+    "Sneasler": 6,
+    "Rillaboom": 2,
+    "Charizard": 4,
+    "Salamence": 3,
+    "Basculegion": 4,
+    "Whimsicott": 4,
+    "Indeedee": 1,
+    "Glimmora": 1,
+    "Delphox": 1
+   }
+  },
+  {
+   "t": "LAIC",
+   "d": "20–22/11/2026",
+   "n": 8,
+   "c": {
+    "Gengar": 1,
+    "Swampert": 1,
+    "Incineroar": 3,
+    "Archaludon": 1,
+    "Politoed": 1,
+    "Rillaboom": 5,
+    "Delphox": 1,
+    "Garchomp": 2,
+    "Farigiraf": 1,
+    "Kingambit": 2,
+    "Torkoal": 1,
+    "Venusaur": 1,
+    "Tyranitar": 1,
+    "Salamence": 2,
+    "Sneasler": 2,
+    "Excadrill": 1,
+    "Milotic": 3,
+    "Sinistcha": 1,
+    "Raichu": 4,
+    "Staraptor": 2,
+    "Arcanine-Hisui": 2,
+    "Gholdengo": 2,
+    "Floette": 2,
+    "Basculegion": 3,
+    "Volcarona": 1,
+    "Dragonite": 1,
+    "Sylveon": 1
+   }
+  }
+ ],
+ "changes": {
+  "label": "Presença no top 8 antes do LAIC (Baltimore + Gdańsk, 16 times) contra agora (com o LAIC, 24 times). Na próxima edição, a comparação é com este relatório.",
+  "prevTeams": 16,
+  "prev": {
+   "Sneasler": 10,
+   "Kingambit": 8,
+   "Rillaboom": 7,
+   "Floette": 5,
+   "Charizard": 5,
+   "Salamence": 5,
+   "Incineroar": 4,
+   "Basculegion": 4,
+   "Whimsicott": 4,
+   "Staraptor": 3,
+   "Gholdengo": 3,
+   "Milotic": 3,
+   "Garchomp": 3,
+   "Indeedee": 3,
+   "Arcanine-Hisui": 3,
+   "Raichu": 3,
+   "Tyranitar": 2,
+   "Excadrill": 2,
+   "Sinistcha": 2,
+   "Delphox": 2,
+   "Archaludon": 2,
+   "Politoed": 2,
+   "Glimmora": 1,
+   "Corviknight": 1,
+   "Golisopod": 1,
+   "Farigiraf": 1,
+   "Grimmsnarl": 1,
+   "Gengar": 1,
+   "Vivillon": 1,
+   "Metagross": 1,
+   "Ceruledge": 1,
+   "Froslass": 1,
+   "Sylveon": 1
+  }
+ },
+ "md": {
+  "title": "O que chegou na M-D",
+  "lead": "A M-D começou às 23h de 1/12 (Brasília) e vai até 2/3/2027. Tudo que valia na M-C continua valendo, e agora entram 24 Pokémon novos e 4 Megas novas. Junto veio a versão 1.3.0 do jogo, com o primeiro patch de balanceamento.",
+  "facts": [
+   [
+    "24",
+    "Pokémon novos"
+   ],
+   [
+    "4",
+    "Megas novas"
+   ],
+   [
+    "12",
+    "lendários entre os novos"
+   ],
+   [
+    "1",
+    "Mega por batalha, igual antes"
+   ]
+  ],
+  "newNote": "Lista oficial da versão 1.3.0. As 4 Megas primeiro, depois os 24 Pokémon novos. Toca no emblema pra ver status e fraquezas.",
+  "news": [
+   [
+    "Mega Heatran",
+    "Fogo e Aço. Habilidade Water Compaction: tomou golpe de Água, a Defesa sobe 2 níveis. 175 de Ataque Especial."
+   ],
+   [
+    "Mega Latias",
+    "Dragão e Psíquico, com Levitate. Defesa 120 e Defesa Especial 150: aguenta muita pancada."
+   ],
+   [
+    "Mega Latios",
+    "Dragão e Psíquico, com Levitate. 160 de Ataque Especial e 110 de Velocidade."
+   ],
+   [
+    "Mega Tatsugiri",
+    "Dragão e Água. Habilidade nova que sobe o Ataque Especial em 1 nível toda vez que entra em campo. Status: 68 de HP, 90 de Defesa, 135 de Ataque Especial, 125 de Defesa Especial e 92 de Velocidade."
+   ],
+   [
+    "Heatran",
+    "Fogo e Aço, com Flash Fire. O primeiro lendário do Champions. Toma 4x de Terra."
+   ],
+   [
+    "Dondozo",
+    "Água, com 150 de HP. Habilidades Unaware, Oblivious e Water Veil."
+   ],
+   [
+    "Tatsugiri",
+    "Dragão e Água. Tem Commander: entra na boca do Dondozo aliado e dá +2 em todos os status dele."
+   ],
+   [
+    "Latias",
+    "Dragão e Psíquico, com Levitate."
+   ],
+   [
+    "Latios",
+    "Dragão e Psíquico, com Levitate."
+   ],
+   [
+    "Regieleki",
+    "Elétrico, com 200 de Velocidade e Transistor."
+   ],
+   [
+    "Regidrago",
+    "Dragão, com 200 de HP e Dragon's Maw."
+   ],
+   [
+    "Regigigas",
+    "Normal, com Slow Start: fica fraco nos 5 primeiros turnos."
+   ],
+   [
+    "Regirock",
+    "Pedra, com 200 de Defesa."
+   ],
+   [
+    "Regice",
+    "Gelo, com 200 de Defesa Especial."
+   ],
+   [
+    "Registeel",
+    "Aço, com 150 de Defesa e 150 de Defesa Especial."
+   ],
+   [
+    "Cobalion",
+    "Aço e Lutador, com Justified."
+   ],
+   [
+    "Terrakion",
+    "Pedra e Lutador, com Justified e 129 de Ataque."
+   ],
+   [
+    "Virizion",
+    "Planta e Lutador, com Justified."
+   ],
+   [
+    "Greninja",
+    "Água e Sombrio. A versão com Battle Bond vem num recrutamento especial por tempo limitado: depois de nocautear, sobe Ataque, Ataque Especial e Velocidade uma vez por batalha."
+   ],
+   [
+    "Grafaiai",
+    "Veneno e Normal. Pode ter Prankster."
+   ],
+   [
+    "Flamigo",
+    "Voador e Lutador. Pode ter Scrappy ou Costar."
+   ],
+   [
+    "Porygon-Z",
+    "Normal, com Adaptability."
+   ],
+   [
+    "Flygon",
+    "Terra e Dragão, com Levitate."
+   ],
+   [
+    "Zangoose",
+    "Normal. Toxic Boost com Toxic Orb."
+   ],
+   [
+    "Seviper",
+    "Veneno."
+   ],
+   [
+    "Kecleon",
+    "Normal, com Color Change ou Protean."
+   ],
+   [
+    "Cryogonal",
+    "Gelo, com Levitate e 135 de Defesa Especial."
+   ],
+   [
+    "Grumpig",
+    "Psíquico, com Thick Fat."
+   ]
+  ],
+  "patch": [
+   [
+    "Rock Slide",
+    "Precisão 90% → 95%",
+    "Chance de recuar 30% → 20%"
+   ],
+   [
+    "Steel Wing",
+    "Precisão 90% → 100%",
+    ""
+   ],
+   [
+    "Metal Sound",
+    "Precisão 85% → 100%",
+    ""
+   ],
+   [
+    "Screech",
+    "Precisão 85% → 100%",
+    ""
+   ],
+   [
+    "Frost Breath",
+    "Precisão 90% → 100%",
+    ""
+   ],
+   [
+    "Flash Fire (habilidade)",
+    "Agora dá o status Fire Boost, que continua depois de Mega Evoluir",
+    ""
+   ],
+   [
+    "Stalwart (habilidade)",
+    "Agora também ignora Substitute",
+    ""
+   ],
+   [
+    "Golpes novos",
+    "Psych Up pra 22 Pokémon (todos os Rotom inclusos), Play Rough pras 7 evoluções do Eevee, Roost pro Beedrill e Hydreigon, Tailwind pro Emolga, Slack Off pro Emboar e Wonder Room pro Umbreon",
+    ""
+   ],
+   [
+    "Itens novos (8)",
+    "Choice Band, Choice Specs, Assault Vest, Weakness Policy, Mirror Herb, Toxic Orb, Flame Orb e Adrenaline Orb",
+    ""
+   ]
+  ],
+  "impact": [
+   "O Heatran ativa o Flash Fire, Mega Evolui e segura o boost de {fire}, agora com Water Compaction. Fogo turbinado com 175 de Ataque Especial é sinistro.",
+   "Heatran é {fire} e {steel}: amassa Floette, Kingambit e Gholdengo, mas toma 4x de {ground}. Garchomp e Excadrill, que já tavam em alta, ganham ainda mais valor.",
+   "Dondozo + Tatsugiri com Commander: Dondozo com +2 em tudo e 150 de HP. Com o Commander ativo o Dondozo não pode trocar, então Perish Song e Haze (que zera os status) são as respostas mais limpas.",
+   "Latias e Latios têm Levitate: são imunes a {ground} e seguram a areia do Excadrill. Mas são {dragon}, e Floette, Sylveon e Grimmsnarl batem neles super efetivo.",
+   "Regieleki, com 200 de Velocidade, ataca antes de quase todo mundo mesmo sem Tailwind. Do outro lado, o Archaludon com Stalwart ignora Follow Me e agora Substitute também.",
+   "Rock Slide recuando menos deixa o Aerodactyl e o Terrakion menos assustadores. Já Screech e Metal Sound com 100% podem aparecer em time de Trick Room."
+  ],
+  "note": "Dado: lista oficial da versão 1.3.0, tipos, habilidades e status pelo Serebii e notícias. Itens novos pela lista do Nintendo Life. Análise: tudo em \"O que isso muda no meta\" é palpite meu antes do primeiro torneio. Status da Mega Heatran pela forma de Legends Z-A."
+ },
+ "champions": [
+  [
+   "LAIC 2027 · M-C",
+   "Masahiro Taoka · Japão",
+   "Chuva",
+   [
+    "Mega Gengar",
+    "Mega Swampert",
+    "Incineroar",
+    "Archaludon",
+    "Politoed",
+    "Rillaboom"
+   ],
+   true
+  ],
+  [
+   "Gdańsk · M-C",
+   "Javier Varela · Espanha",
+   "Areia",
+   [
+    "Mega Staraptor",
+    "Mega Tyranitar",
+    "Excadrill",
+    "Gholdengo",
+    "Milotic",
+    "Sinistcha"
+   ]
+  ],
+  [
+   "Baltimore · M-C",
+   "Joseph Ugarte · EUA",
+   "Areia",
+   [
+    "Mega Salamence",
+    "Mega Tyranitar",
+    "Excadrill",
+    "Corviknight",
+    "Sneasler",
+    "Indeedee"
+   ]
+  ]
+ ],
+ "tierNote": "Ainda não rolou torneio grande na M-D, então a base é a M-C: quantas vezes cada Pokémon apareceu nos 24 times de top 8 do LAIC, de Baltimore e de Gdańsk. Todos eles continuam valendo na M-D. S é 10 ou mais, A de 6 a 9, B de 3 a 5 e C é 2. Toca no emblema pra ver o cartão.",
+ "usageSets": [
+  {
+   "id": "laic",
+   "label": "LAIC (652 times)",
+   "note": "Dado da M-C: % dos 652 times do LAIC que levaram cada Pokémon. Fonte: Munchstats. Ainda não tem dado de uso da M-D.",
+   "rows": [
+    [
+     "Rillaboom",
+     43.9
+    ],
+    [
+     "Sneasler",
+     41.6
+    ],
+    [
+     "Incineroar",
+     38.2
+    ],
+    [
+     "Kingambit",
+     33.6
+    ],
+    [
+     "Mega Raichu Y",
+     23.9
+    ],
+    [
+     "Basculegion",
+     23.9
+    ],
+    [
+     "Mega Charizard Y",
+     23.6
+    ],
+    [
+     "Mega Floette",
+     19.2
+    ],
+    [
+     "Garchomp",
+     18.7
+    ],
+    [
+     "Gholdengo",
+     17.9
+    ]
+   ]
+  },
+  {
+   "id": "geral",
+   "label": "Geral M-C",
+   "note": "Dado da M-C: % dos times de torneio da regulation passada (agregado do Pikalytics). É a base pro começo da M-D.",
+   "rows": [
+    [
+     "Sneasler",
+     30.3
+    ],
+    [
+     "Rillaboom",
+     30.2
+    ],
+    [
+     "Incineroar",
+     27.1
+    ],
+    [
+     "Garchomp",
+     23.4
+    ],
+    [
+     "Charizard",
+     21.3
+    ],
+    [
+     "Kingambit",
+     20.3
+    ],
+    [
+     "Archaludon",
+     20.1
+    ],
+    [
+     "Farigiraf",
+     18.7
+    ],
+    [
+     "Golisopod",
+     17.8
+    ],
+    [
+     "Basculegion",
+     17.2
+    ],
+    [
+     "Indeedee-F",
+     15.9
+    ],
+    [
+     "Salamence",
+     15.7
+    ],
+    [
+     "Gholdengo",
+     14.1
+    ],
+    [
+     "Raichu",
+     14
+    ],
+    [
+     "Pelipper",
+     13.3
+    ],
+    [
+     "Grimmsnarl",
+     12
+    ],
+    [
+     "Whimsicott",
+     11.4
+    ],
+    [
+     "Politoed",
+     11.3
+    ],
+    [
+     "Milotic",
+     9.8
+    ],
+    [
+     "Floette",
+     9.4
+    ]
+   ]
+  }
+ ],
+ "trend": {
+  "title": "Quem subiu no LAIC (M-C)",
+  "note": "Uso no dia 1 (652 times) contra o dia 2 (só os 93 que passaram). Se subiu no dia 2, é porque tava ganhando.",
+  "rows": [
+   [
+    "Basculegion",
+    23.9,
+    32.3,
+    8.3
+   ],
+   [
+    "Kingambit",
+    33.6,
+    40.9,
+    7.3
+   ],
+   [
+    "Mega Salamence",
+    null,
+    23.7,
+    5.9
+   ],
+   [
+    "Mega Floette",
+    19.2,
+    24.7,
+    5.6
+   ],
+   [
+    "Sneasler",
+    41.6,
+    46.2,
+    4.7
+   ],
+   [
+    "Incineroar",
+    38.2,
+    41.9,
+    3.8
+   ],
+   [
+    "Mega Charizard Y",
+    23.6,
+    23.7,
+    0
+   ],
+   [
+    "Rillaboom",
+    43.9,
+    39.8,
+    -4.1
+   ]
+  ]
+ },
+ "megaNote": "Dado da M-C: contei as Megas levadas nos 24 times de top 8 dos três maiores torneios. As 4 Megas novas da M-D tão lá na seção da M-D. Lembrando que cada time pode levar mais de uma pedra.",
+ "zmegas": [
+  [
+   "Mega Garchomp Z",
+   "Vice no LAIC",
+   "Ganhou Levitate e chegou na final com Emilio Forbes, mas só tem uns 6% de uso geral."
+  ],
+  [
+   "Mega Lucario Z",
+   "Fora do top 25",
+   "Na M-C, no papel era sinistro, 164 de Ataque Especial e 151 de Velocidade, mas quase ninguém usou."
+  ],
+  [
+   "Mega Absol Z",
+   "Fora do top 25",
+   "Não achou espaço nos times da M-C. Como é Sombrio e Fantasma, fica imune ao golpe Psíquico do Latias e do Latios: análise minha, pode ganhar uma chance."
+  ]
+ ],
+ "spotlight": {
+  "mon": "Mega Heatran",
+  "title": "Mega Heatran",
+  "setLabel": "Set dos primeiros times da M-D (MetaVGC)",
+  "why": "Logo no primeiro dia ele já apareceu em 23 times de M-D no MetaVGC. É o primeiro lendário do jogo, tem 175 de Ataque Especial e, com o patch, o boost do Flash Fire fica depois de Mega Evoluir. Ameaça direta pra Floette, Kingambit e Gholdengo, que tão entre os mais usados da M-C.",
+  "stats": [
+   [
+    "HP",
+    91
+   ],
+   [
+    "Ataque",
+    120
+   ],
+   [
+    "Defesa",
+    106
+   ],
+   [
+    "Atq. Esp.",
+    175
+   ],
+   [
+    "Def. Esp.",
+    141
+   ],
+   [
+    "Velocidade",
+    67
+   ]
+  ],
+  "set": {
+   "item": "Heatranite",
+   "ability": "Flash Fire → Water Compaction",
+   "moves": [
+    "Heat Wave",
+    "Flash Cannon",
+    "Earth Power",
+    "Protect"
+   ]
+  },
+  "partners": [
+   "Regidrago",
+   "Indeedee",
+   "Rillaboom",
+   "Whimsicott",
+   "Floette"
+  ],
+  "beat": [
+   "Toma 4x de {ground}: Garchomp e Excadrill com Earthquake resolvem, e Mega Swampert também.",
+   "Golpe de {water} especial ainda pega 2x. O Water Compaction só sobe a Defesa, não a Defesa Especial.",
+   "{fighting} também é super efetivo, e o Heatran é pesado: Low Kick de Incineroar ou Kingambit bate com força total.",
+   "Com 67 de Velocidade, ele sofre fora do Trick Room. Fake Out ou Taunt no Farigiraf tira o plano dele."
+  ]
+ },
+ "events": [
+  {
+   "id": "laic",
+   "tab": "LAIC · São Paulo",
+   "name": "LAIC 2027",
+   "meta": [
+    "20–22/11/2026",
+    "652 jogadores (Masters)",
+    "Internacional"
+   ],
+   "story": "<b>Como foi a final:<\/b> Taoka leu a troca do Farigiraf do Emilio Forbes e mandou Perish Song com o Politoed pra fechar o jogo. Jogada de mestre. Antes disso, na semi, Forbes tirou o Yuma Kinugawa com um Low Kick no Tyranitar que tava entrando.",
+   "teams": [
+    [
+     1,
+     "Masahiro Taoka",
+     "Japão",
+     "rain",
+     [
+      "Mega Gengar",
+      "Mega Swampert",
+      "Incineroar",
+      "Archaludon",
+      "Politoed",
+      "Rillaboom"
+     ]
+    ],
+    [
+     2,
+     "Emilio Forbes",
+     "EUA",
+     "tr",
+     [
+      "Mega Delphox",
+      "Mega Garchomp Z",
+      "Farigiraf",
+      "Kingambit",
+      "Torkoal",
+      "Venusaur"
+     ]
+    ],
+    [
+     3,
+     "Yuma Kinugawa",
+     "Japão",
+     "sand",
+     [
+      "Mega Tyranitar",
+      "Mega Salamence",
+      "Sneasler",
+      "Excadrill",
+      "Milotic",
+      "Sinistcha"
+     ]
+    ],
+    [
+     4,
+     "Samuel Pereira",
+     "Espanha",
+     "raichu",
+     [
+      "Mega Raichu Y",
+      "Mega Staraptor",
+      "Arcanine-Hisui",
+      "Gholdengo",
+      "Milotic",
+      "Rillaboom"
+     ]
+    ],
+    [
+     5,
+     "Kandai Nagatome",
+     "Japão",
+     "good",
+     [
+      "Mega Floette",
+      "Mega Salamence",
+      "Incineroar",
+      "Basculegion",
+      "Sneasler",
+      "Rillaboom"
+     ]
+    ],
+    [
+     6,
+     "Louis Markl",
+     "Alemanha",
+     "good",
+     [
+      "Mega Raichu Y",
+      "Mega Floette",
+      "Incineroar",
+      "Basculegion",
+      "Volcarona",
+      "Rillaboom"
+     ]
+    ],
+    [
+     7,
+     "Daniel Núñez",
+     "México",
+     "raichu",
+     [
+      "Mega Raichu Y",
+      "Mega Dragonite",
+      "Basculegion",
+      "Kingambit",
+      "Sylveon",
+      "Garchomp"
+     ]
+    ],
+    [
+     8,
+     "Adam Cherfaoui",
+     "França",
+     "raichu",
+     [
+      "Mega Raichu Y",
+      "Mega Staraptor",
+      "Arcanine-Hisui",
+      "Gholdengo",
+      "Milotic",
+      "Rillaboom"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "gda",
+   "tab": "Gdańsk",
+   "name": "Regional de Gdańsk",
+   "meta": [
+    "31/10–1/11/2026",
+    "758 jogadores (Masters)",
+    "Regional"
+   ],
+   "story": "",
+   "teams": [
+    [
+     1,
+     "Javier Varela",
+     "Espanha",
+     "sand",
+     [
+      "Mega Staraptor",
+      "Mega Tyranitar",
+      "Excadrill",
+      "Gholdengo",
+      "Milotic",
+      "Sinistcha"
+     ]
+    ],
+    [
+     2,
+     "Jude Lee",
+     "Singapura",
+     "good",
+     [
+      "Mega Floette",
+      "Mega Garchomp",
+      "Incineroar",
+      "Kingambit",
+      "Sneasler",
+      "Rillaboom"
+     ]
+    ],
+    [
+     3,
+     "Michael Kelsch",
+     "Alemanha",
+     "suntw",
+     [
+      "Mega Charizard Y",
+      "Mega Salamence",
+      "Basculegion",
+      "Kingambit",
+      "Sneasler",
+      "Whimsicott"
+     ]
+    ],
+    [
+     4,
+     "Ko Tsukide",
+     "Japão",
+     "suntw",
+     [
+      "Mega Charizard Y",
+      "Garchomp",
+      "Basculegion",
+      "Kingambit",
+      "Sneasler",
+      "Whimsicott"
+     ]
+    ],
+    [
+     5,
+     "Liam Chatterjee",
+     "Alemanha",
+     "suntw",
+     [
+      "Mega Charizard Y",
+      "Mega Floette",
+      "Indeedee",
+      "Glimmora",
+      "Whimsicott",
+      "Garchomp"
+     ]
+    ],
+    [
+     6,
+     "Nikola Zirdum",
+     "Luxemburgo",
+     "good",
+     [
+      "Mega Floette",
+      "Mega Salamence",
+      "Basculegion",
+      "Kingambit",
+      "Sneasler",
+      "Rillaboom"
+     ]
+    ],
+    [
+     7,
+     "Dennis Komen",
+     "Alemanha",
+     "suntw",
+     [
+      "Mega Charizard Y",
+      "Mega Salamence",
+      "Basculegion",
+      "Kingambit",
+      "Sneasler",
+      "Whimsicott"
+     ]
+    ],
+    [
+     8,
+     "Alex Soto",
+     "Espanha",
+     "good",
+     [
+      "Mega Delphox",
+      "Mega Floette",
+      "Incineroar",
+      "Kingambit",
+      "Sneasler",
+      "Sinistcha"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bal",
+   "tab": "Baltimore",
+   "name": "Regional de Baltimore",
+   "meta": [
+    "19–20/9/2026",
+    "1.081 jogadores",
+    "Regional · primeiro grande evento da M-C"
+   ],
+   "story": "",
+   "teams": [
+    [
+     1,
+     "Joseph Ugarte",
+     "EUA",
+     "sand",
+     [
+      "Mega Salamence",
+      "Mega Tyranitar",
+      "Excadrill",
+      "Corviknight",
+      "Sneasler",
+      "Indeedee"
+     ]
+    ],
+    [
+     2,
+     "Aditya Subramanian",
+     "Índia",
+     "tr",
+     [
+      "Mega Charizard Y",
+      "Mega Golisopod",
+      "Farigiraf",
+      "Archaludon",
+      "Politoed",
+      "Grimmsnarl"
+     ]
+    ],
+    [
+     3,
+     "Brady Smith",
+     "EUA",
+     "rain",
+     [
+      "Mega Gengar",
+      "Vivillon",
+      "Incineroar",
+      "Archaludon",
+      "Politoed",
+      "Rillaboom"
+     ]
+    ],
+    [
+     4,
+     "Blaik Thompson",
+     "EUA",
+     "good",
+     [
+      "Mega Salamence",
+      "Mega Metagross",
+      "Arcanine-Hisui",
+      "Milotic",
+      "Sneasler",
+      "Indeedee"
+     ]
+    ],
+    [
+     5,
+     "Lorenzo Arce",
+     "EUA",
+     "raichu",
+     [
+      "Mega Raichu Y",
+      "Mega Staraptor",
+      "Ceruledge",
+      "Gholdengo",
+      "Milotic",
+      "Rillaboom"
+     ]
+    ],
+    [
+     6,
+     "Esa Ishaque",
+     "Canadá",
+     "raichu",
+     [
+      "Mega Raichu Y",
+      "Mega Froslass",
+      "Arcanine-Hisui",
+      "Kingambit",
+      "Sneasler",
+      "Rillaboom"
+     ]
+    ],
+    [
+     7,
+     "Conner Pietrusinski",
+     "EUA",
+     "raichu",
+     [
+      "Mega Raichu Y",
+      "Mega Staraptor",
+      "Arcanine-Hisui",
+      "Gholdengo",
+      "Sylveon",
+      "Rillaboom"
+     ]
+    ],
+    [
+     8,
+     "Cole Basham",
+     "EUA",
+     "good",
+     [
+      "Mega Delphox",
+      "Mega Floette",
+      "Incineroar",
+      "Kingambit",
+      "Sneasler",
+      "Rillaboom"
+     ]
+    ]
+   ]
+  }
+ ],
+ "archNote": "Como os 24 times de top 8 da M-C se dividem. Esses arquétipos são a base do começo da M-D, até sair o primeiro torneio grande. Toca em cada arquétipo pra ver como ele funciona e como passar por cima.",
+ "arch": {
+  "good": [
+   "Goodstuffs com Floette",
+   "#3aa655",
+   "Pokémon forte sem depender de clima",
+   [
+    "Mega Floette",
+    "Sneasler",
+    "Kingambit",
+    "Incineroar"
+   ],
+   "Mega Floette, Rillaboom, Incineroar, Kingambit, Basculegion e Sneasler: o núcleo mais usado do formato, encara qualquer coisa.",
+   [
+    "Mega Floette ({fairy}) sofre contra {steel} e {poison}: Kingambit, Gholdengo e Sneasler.",
+    "Basculegion só fica forte depois que aliados desmaiam (Last Respects). Intimidate e Protect cortam o impacto dele.",
+    "Muitos times usam Rillaboom e Incineroar juntos: Pokémon {flying} e {fire} pressionam essa dupla."
+   ],
+   "Goodstuffs"
+  ],
+  "raichu": [
+   "Mega Raichu Y + Mega Staraptor",
+   "#d9a800",
+   "O time da moda: pancada rápida",
+   [
+    "Mega Raichu Y",
+    "Mega Staraptor",
+    "Arcanine-Hisui",
+    "Gholdengo"
+   ],
+   "Raichu Y e Staraptor atacam juntos desde o turno 1, com Arcanine de Hisui e Gholdengo de apoio.",
+   [
+    "Arcanine de Hisui toma 4x de dano de {ground} e de {water}.",
+    "Raichu e Gholdengo também sofrem com {ground}: um Earthquake pressiona metade do time.",
+    "A Mega Staraptor vira {fighting} e {flying}: toma dano de {electric}, {ice}, {flying}, {psychic} e {fairy}."
+   ],
+   "Raichu Y"
+  ],
+  "suntw": [
+   "Sol + Tailwind",
+   "#f06a2a",
+   "Mega Charizard Y com Whimsicott",
+   [
+    "Mega Charizard Y",
+    "Whimsicott",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "Whimsicott liga o Tailwind e Mega Charizard Y bate com o sol. Kingambit, Basculegion e Sneasler completam.",
+   [
+    "Trocar o clima (chuva ou areia) corta a força do Charizard.",
+    "Charizard toma 4x de dano de {rock}: Rock Slide pune muito.",
+    "Taunt ou Fake Out no Whimsicott atrasam o Tailwind."
+   ],
+   "Sol + Tailwind"
+  ],
+  "sand": [
+   "Areia",
+   "#b8863b",
+   "Campeão em Baltimore e Gdańsk",
+   [
+    "Mega Tyranitar",
+    "Excadrill",
+    "Mega Salamence",
+    "Sinistcha"
+   ],
+   "Mega Tyranitar liga a areia e o Excadrill fica muito rápido. Salamence, Staraptor ou Sneasler completam.",
+   [
+    "Tyranitar é fraco a {fighting}, {water} e {grass}, e pesado: Low Kick acerta forte.",
+    "Sem areia, o Excadrill fica lento: trocar o clima desmonta o plano.",
+    "Excadrill é fraco a {fire}, {water}, {fighting} e {ground}."
+   ],
+   "Areia"
+  ],
+  "rain": [
+   "Chuva",
+   "#3d8bff",
+   "Campeão do LAIC",
+   [
+    "Politoed",
+    "Mega Swampert",
+    "Archaludon",
+    "Mega Gengar"
+   ],
+   "Politoed liga a chuva. Archaludon e Mega Swampert causam o dano; Rillaboom, Incineroar e Gengar dão suporte e controle.",
+   [
+    "Troque o clima com Torkoal, Mega Charizard Y ou Mega Tyranitar.",
+    "Mega Swampert toma 4x de dano de {grass}.",
+    "Pokémon de {ground} são imunes aos golpes {electric} do Archaludon.",
+    "Cuidado com o Perish Song do Politoed: foi o golpe que decidiu a final do LAIC."
+   ],
+   "Chuva"
+  ],
+  "tr": [
+   "Trick Room",
+   "#8a5cd6",
+   "Farigiraf invertendo a velocidade",
+   [
+    "Farigiraf",
+    "Mega Delphox",
+    "Torkoal",
+    "Mega Garchomp Z"
+   ],
+   "Farigiraf monta o Trick Room e Pokémon lentos e fortes atacam primeiro. Pode vir com sol (Torkoal) ou com Charizard Y e Politoed.",
+   [
+    "Fake Out e Taunt no Farigiraf antes do Trick Room. O Armor Tail dele bloqueia golpes de prioridade.",
+    "Torkoal é lento e fraco a {water}: fora do Trick Room, é um alvo fácil.",
+    "Ter uns Pokémon lentos no seu time ajuda a aproveitar o Trick Room do oponente."
+   ],
+   "Trick Room"
+  ]
+ },
+ "br": {
+  "title": "VGC no Brasil",
+  "lead": "O LAIC foi em casa e a galera BR respondeu: quatro brasileiros no top 16 da Masters e mais dois no top 32. E fica ligado: tem Regional no Rio de Janeiro em 6–7/3/2027, no Riocentro. Bora ver os times.",
+  "facts": [
+   [
+    "4",
+    "brasileiros no top 16 do LAIC"
+   ],
+   [
+    "6",
+    "no top 32"
+   ],
+   [
+    "13",
+    "no top 64, pelo menos"
+   ],
+   [
+    "10º",
+    "melhor BR: Gabriel Agati"
+   ]
+  ],
+  "teams": [
+   [
+    10,
+    "Gabriel Agati",
+    "Brasil",
+    "rain",
+    [
+     "Mega Gengar",
+     "Incineroar",
+     "Rillaboom",
+     "Politoed",
+     "Ninetales-Alola",
+     "Sneasler"
+    ]
+   ],
+   [
+    12,
+    "Pedro Feitosa",
+    "Brasil",
+    "good",
+    [
+     "Mega Salamence",
+     "Mega Froslass",
+     "Rillaboom",
+     "Arcanine-Hisui",
+     "Sneasler",
+     "Kingambit"
+    ]
+   ],
+   [
+    14,
+    "Thiago Barbosa",
+    "Brasil",
+    "good",
+    [
+     "Mega Floette",
+     "Mega Delphox",
+     "Incineroar",
+     "Sinistcha",
+     "Sneasler",
+     "Kingambit"
+    ]
+   ],
+   [
+    16,
+    "Guilherme Queiroz",
+    "Brasil",
+    "rain",
+    [
+     "Mega Swampert",
+     "Mega Scovillain",
+     "Pelipper",
+     "Basculegion",
+     "Archaludon",
+     "Grimmsnarl"
+    ]
+   ],
+   [
+    18,
+    "Daniel dos Santos",
+    "Brasil",
+    "good",
+    [
+     "Mega Floette",
+     "Mega Salamence",
+     "Incineroar",
+     "Rillaboom",
+     "Basculegion",
+     "Sneasler"
+    ]
+   ],
+   [
+    23,
+    "Luiz Lima",
+    "Brasil",
+    "sand",
+    [
+     "Mega Staraptor",
+     "Mega Tyranitar",
+     "Excadrill",
+     "Milotic",
+     "Sinistcha",
+     "Gholdengo"
+    ]
+   ]
+  ],
+  "more": [
+   [
+    "Francisco Leite",
+    "3º lugar no Sênior do LAIC, depois de ter feito 3º na Junior do Worlds 2026."
+   ],
+   [
+    "Gabriel Cardoso de Oliveira",
+    "6º lugar no Júnior do LAIC."
+   ],
+   [
+    "João Felipe Leite",
+    "4º lugar na Masters do Worlds 2026, o melhor resultado BR no último Mundial."
+   ],
+   [
+    "Top 64 do LAIC",
+    "Caio Lattanzi, Yan Vianna Sym, João Mário Basso Nunes, Pedro Cadaval, Rodolfo Martins, Thiago Lattanzi e Leonardo Scerni."
+   ]
+  ],
+  "play": [
+   [
+    "Oak Stadium",
+    "Hub de torneios e comunidade VGC no Brasil, com Discord próprio.",
+    "https://metavgc.com/pt/torneios/oak-stadium"
+   ],
+   [
+    "Torneios online BR",
+    "Rola torneio online da galera BR com frequência, tipo AMP Break e Champion of Galar. No Pikalytics dá pra ver os recentes: procura os que têm a bandeira do Brasil no nome.",
+    "https://www.pikalytics.com/tournaments"
+   ],
+   [
+    "MetaVGC",
+    "Site brasileiro com montador de times, calculadora de dano e fórum.",
+    "https://metavgc.com/pt"
+   ]
+  ],
+  "note": "Colocações da Masters do LAIC pela lista oficial da Pokémon e pelo Nimbasa City Post."
+ },
+ "ids": {
+  "alert": [
+   "A M-D já começou, e o patch tá valendo",
+   "Desde as 23h de 1/12 (Brasília) a ranqueada é na M-D, com a versão 1.3.0. O patch vale pra todas as regulations: Rock Slide agora tem 95% de precisão e só 20% de chance de fazer recuar, Flash Fire segura o boost depois de Mega Evoluir e Stalwart ignora Substitute. Os Pokémon da M-C continuam valendo, então esses códigos seguem servindo. O Regional de Las Vegas (5–6/12) ainda é na M-C, mas já com o patch."
+  ],
+  "how": [
+   "Abre o Training",
+   "Entra em Replica Teams",
+   "Toca em Create using Team ID",
+   "Cola o código e confere o time antes de confirmar"
+  ],
+  "playNote": "Times que ganharam ou chegaram na final de torneio grande da M-C, um de cada arquétipo forte. Continuam valendo na M-D. Ainda não tem Team ID da M-D na lista do Victory Road: assim que aparecer, entra aqui. Só lembrando: você ainda precisa ter ou recrutar os Pokémon com VP.",
+  "play": [
+   {
+    "t": "Areia de Varela",
+    "tag": [
+     "Areia",
+     "#b8863b"
+    ],
+    "p": "Javier Varela · Espanha",
+    "r": "Campeão do Regional de Gdańsk (1/11)",
+    "c": "1V4XV BR3Y6",
+    "m": [
+     "Mega Staraptor",
+     "Mega Tyranitar",
+     "Excadrill",
+     "Gholdengo",
+     "Milotic",
+     "Sinistcha"
+    ],
+    "w": "<b>Por que jogar:<\/b> a areia levou 2 dos 3 maiores torneios da M-C. E a mesma lista ainda fez top 4 no Regional de Nice com Simone Sanvito.",
+    "top": true
+   },
+   {
+    "t": "Floette goodstuffs de Jude Lee",
+    "tag": [
+     "Goodstuffs",
+     "#3aa655"
+    ],
+    "p": "Jude Lee · Singapura",
+    "r": "Vice no Regional de Gdańsk (1/11)",
+    "c": "C8BN5 AKEH8",
+    "m": [
+     "Mega Floette",
+     "Mega Garchomp",
+     "Incineroar",
+     "Kingambit",
+     "Sneasler",
+     "Rillaboom"
+    ],
+    "w": "<b>Por que jogar:<\/b> usa o núcleo mais popular do formato. Com quase o mesmo time, o Jude também fez top 4 em Brisbane."
+   },
+   {
+    "t": "Sol e chuva de Kiran Singh",
+    "tag": [
+     "Clima duplo",
+     "#e3350d"
+    ],
+    "p": "Kiran Singh · Austrália",
+    "r": "Campeão em Brisbane (26/9) e no VR October Challenge #2 (11/10)",
+    "c": "TB0C8 5121Q",
+    "m": [
+     "Mega Charizard Y",
+     "Mega Garchomp Z",
+     "Venusaur",
+     "Archaludon",
+     "Pelipper",
+     "Grimmsnarl"
+    ],
+    "w": "<b>Por que jogar:<\/b> ganhou dois torneios com o mesmo código. Escolhe entre sol e chuva dependendo do oponente."
+   },
+   {
+    "t": "Sol + Tailwind de Livinghouse",
+    "tag": [
+     "Sol + Tailwind",
+     "#f06a2a"
+    ],
+    "p": "Kyle Livinghouse · EUA",
+    "r": "Campeão do Regional de Puebla (25/10)",
+    "c": "0QK4A B237U",
+    "m": [
+     "Mega Charizard Y",
+     "Mega Froslass",
+     "Sneasler",
+     "Kingambit",
+     "Whimsicott",
+     "Garchomp"
+    ],
+    "w": "<b>Por que jogar:<\/b> é a versão campeã do arquétipo que lotou o top 8 de Gdańsk, com Mega Froslass de segunda opção de Mega."
+   },
+   {
+    "t": "Garchomp Z + Raichu Y de Rios",
+    "tag": [
+     "Raichu Y",
+     "#d9a800"
+    ],
+    "p": "Eric Rios · Espanha",
+    "r": "Campeão do Regional de Frankfurt (26/9)",
+    "c": "9NNN3 N8A4G",
+    "m": [
+     "Mega Garchomp Z",
+     "Mega Raichu Y",
+     "Incineroar",
+     "Gholdengo",
+     "Volcarona",
+     "Rillaboom"
+    ],
+    "w": "<b>Por que jogar:<\/b> junta a Mega Raichu Y, a ameaça da vez, com a Mega Garchomp Z, e ganhou um Regional."
+   },
+   {
+    "t": "Raichu Y + Staraptor de Arce",
+    "tag": [
+     "Raichu Y",
+     "#d9a800"
+    ],
+    "p": "Lorenzo Arce · EUA",
+    "r": "Top 8 no Regional de Baltimore (22/9)",
+    "c": "X9L10 UL8JM",
+    "m": [
+     "Mega Raichu Y",
+     "Mega Staraptor",
+     "Ceruledge",
+     "Gholdengo",
+     "Milotic",
+     "Rillaboom"
+    ],
+    "w": "<b>Por que jogar:<\/b> é o time da moda do LAIC, quase igual aos do Pereira e do Cherfaoui. Massa pra aprender o arquétipo."
+   }
+  ],
+  "watchNote": "Arquétipos da M-C que tão aparecendo em vários torneios ou no topo da ranqueada. É o que você pode pegar pela frente, então vale testar contra.",
+  "watch": [
+   {
+    "t": "Charizard Y + Aerodactyl",
+    "tag": [
+     "Sol",
+     "#f06a2a"
+    ],
+    "p": "Gabriele Karol Lopez · Itália",
+    "r": "Top 32 em Gdańsk (1/11)",
+    "c": "BKS8L 17LK5",
+    "m": [
+     "Mega Charizard Y",
+     "Mega Aerodactyl",
+     "Kingambit",
+     "Farigiraf",
+     "Sylveon",
+     "Garchomp"
+    ],
+    "w": "<b>De olho:<\/b> a mesma lista apareceu no top 32 de Louisville com dois jogadores e fez 11-1 no Alpensee Tour. Mas fica ligado: o nerf do Rock Slide pode deixar o Aerodactyl mais fraco."
+   },
+   {
+    "t": "Golisopod + Raichu Mega X na chuva",
+    "tag": [
+     "Chuva",
+     "#3d8bff"
+    ],
+    "p": "Danilo Modugno · Itália",
+    "r": "Top 64 em Gdańsk (1/11)",
+    "c": "RJWTJ GEJH1",
+    "m": [
+     "Mega Golisopod",
+     "Mega Raichu X",
+     "Basculegion",
+     "Sneasler",
+     "Pelipper",
+     "Archaludon"
+    ],
+    "w": "<b>De olho:<\/b> a mesma lista apareceu em Gdańsk, em Louisville e no top 4 da liga da Tailândia. E o buff do Stalwart deixa o Archaludon ainda melhor."
+   },
+   {
+    "t": "Charizard Y + Floette da ranqueada",
+    "tag": [
+     "Sol + Tailwind",
+     "#f06a2a"
+    ],
+    "p": "Mariruri · Japão",
+    "r": "3º lugar na ranqueada, temporada M-7 (4/11)",
+    "c": "F5JQV 16SGQ",
+    "m": [
+     "Mega Charizard Y",
+     "Mega Floette",
+     "Whimsicott",
+     "Kingambit",
+     "Basculegion",
+     "Garchomp"
+    ],
+    "w": "<b>De olho:<\/b> a Mega Floette tá em 7 dos 11 times do top 41 da temporada M-7 listados pelo Victory Road."
+   },
+   {
+    "t": "Mega Glimmora + Salamence",
+    "tag": [
+     "Nova Mega",
+     "#9b4fc0"
+    ],
+    "p": "Leonardo Bonanomi · Itália",
+    "r": "Top 32 em Gdańsk (1/11)",
+    "c": "6CNDD NSNSW",
+    "m": [
+     "Mega Glimmora",
+     "Mega Salamence",
+     "Kingambit",
+     "Volcarona",
+     "Garchomp",
+     "Rillaboom"
+    ],
+    "w": "<b>De olho:<\/b> a Mega Glimmora é nova e já apareceu em Gdańsk, Nice e Frankfurt."
+   },
+   {
+    "t": "Froslass + Staraptor",
+    "tag": [
+     "Nova Mega",
+     "#3fb8c9"
+    ],
+    "p": "Jonne Veenstra · Holanda",
+    "r": "Top 32 em Gdańsk (1/11)",
+    "c": "MC027 MKNDF",
+    "m": [
+     "Mega Froslass",
+     "Mega Staraptor",
+     "Kingambit",
+     "Whimsicott",
+     "Armarouge",
+     "Glimmora"
+    ],
+    "w": "<b>De olho:<\/b> a Mega Froslass foi a segunda Mega do time campeão de Puebla e tá aparecendo cada vez mais."
+   },
+   {
+    "t": "Garchomp Z no Trick Room",
+    "tag": [
+     "Trick Room",
+     "#8a5cd6"
+    ],
+    "p": "Sebastian Liu Li · Holanda",
+    "r": "Vice no Regional de Frankfurt (26/9)",
+    "c": "VE6L0 UD1B2",
+    "m": [
+     "Mega Garchomp Z",
+     "Sylveon",
+     "Incineroar",
+     "Farigiraf",
+     "Sneasler",
+     "Torkoal"
+    ],
+    "w": "<b>De olho:<\/b> é a mesma ideia do vice do LAIC (Garchomp Z + Farigiraf + Torkoal). Já são duas finais grandes."
+   }
+  ]
+ },
+ "upcoming": [
+  [
+   "5–6/12",
+   "Regional de Las Vegas",
+   "Estados Unidos · ainda na M-C",
+   false
+  ],
+  [
+   "16–17/1",
+   "Regional de Atlanta",
+   "Estados Unidos · primeiro Regional na M-D",
+   false
+  ],
+  [
+   "16–17/1",
+   "Regional de Sydney",
+   "Austrália · M-D",
+   false
+  ],
+  [
+   "23–24/1",
+   "Regional de Mérida",
+   "México · M-D",
+   false
+  ],
+  [
+   "30–31/1",
+   "Regional de Birmingham",
+   "Reino Unido · M-D",
+   false
+  ],
+  [
+   "6–7/2",
+   "Regional de Seattle",
+   "Estados Unidos · M-D",
+   false
+  ],
+  [
+   "19–21/2",
+   "EUIC · Internacional da Europa",
+   "Londres, Reino Unido · M-D",
+   true
+  ],
+  [
+   "27–28/2",
+   "Regional de Santiago",
+   "Chile · M-D",
+   false
+  ],
+  [
+   "27–28/2",
+   "Regional de San Antonio",
+   "Estados Unidos · M-D",
+   false
+  ],
+  [
+   "6–7/3",
+   "Regional do Rio de Janeiro",
+   "Riocentro, Brasil · regulation ainda não confirmada",
+   true
+  ]
+ ],
+ "agendaNote": "A Play! Pokémon confirmou que Las Vegas ainda é na M-C, já com as mudanças da versão 1.3.0. Online, a World Cup of Pokémon VGC (torneio por equipes) começou já na M-D, e o Victory Road lista o Global Challenge III em dezembro, ainda sem data fechada.",
+ "others": [
+  [
+   "Worlds 2026: Takuma Yamazaki (Japão)",
+   "Campeão mundial na M-B, a regulation anterior.",
+   [
+    "Mega Floette",
+    "Mega Dragonite",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Garchomp"
+   ]
+  ],
+  [
+   "Brasil no Worlds 2026",
+   "João Felipe Leite ficou em 4º na Masters, e Francisco Leite em 3º na Junior.",
+   []
+  ],
+  [
+   "Primeiros torneios da M-D",
+   "Até 2/12 não achei nenhum torneio online da M-D com resultado no Pikalytics nem no Victory Road. Os torneios mais recentes listados ainda são da M-C.",
+   []
+  ],
+  [
+   "Sela133VII · 11-1 (Alpensee Tour, M-C)",
+   "Sol com Aerodactyl.",
+   [
+    "Mega Charizard Y",
+    "Mega Aerodactyl",
+    "Garchomp",
+    "Farigiraf",
+    "Sylveon",
+    "Kingambit"
+   ]
+  ],
+  [
+   "Gotou · 10-0 (Glory of Champions #3, M-C)",
+   "Sol e chuva no mesmo time.",
+   [
+    "Mega Charizard Y",
+    "Mega Metagross",
+    "Pelipper",
+    "Archaludon",
+    "Grimmsnarl",
+    "Basculegion"
+   ]
+  ]
+ ],
+ "sources": [
+  [
+   "Nintendo Everything: os 24 Pokémon novos da M-D",
+   "https://nintendoeverything.com/list-of-every-new-pokemon-just-added-to-pokemon-champions-for-1-3-0-update-and-regulation-m-d/"
+  ],
+  [
+   "Pro-Gamer: versão 1.3.0, as 4 Megas e o patch",
+   "https://pro-gamer.gg/pokemon-champions-version-1-3-0-mega-latias-mega-latios-all-24-new-pokemon/"
+  ],
+  [
+   "Nintendo Life: versão 1.3.0 no ar",
+   "https://www.nintendolife.com/news/2026/12/pokemon-champions-version-1-3-0-update-now-live-heres-every-pokemon-included"
+  ],
+  [
+   "Serebii: patch de balanceamento de 2/12",
+   "https://www.serebii.net/news/2026/18-November-2026.shtml"
+  ],
+  [
+   "Serebii: Latias e Mega Latias no Champions",
+   "https://www.serebii.net/pokedex-champions/latias/"
+  ],
+  [
+   "GameWith: Regulation M-D explicada",
+   "https://gamewith.ai/pokemon-champions/en/articles/regulation-md"
+  ],
+  [
+   "Siliconera: Mega Heatran e Mega Tatsugiri",
+   "https://www.siliconera.com/mega-heatran-and-mega-tatsugiri-announced-for-pokemon-champions/"
+  ],
+  [
+   "MetaVGC: Tatsugiri no Champions (Commander)",
+   "https://metavgc.com/pokemon/tatsugiri"
+  ],
+  [
+   "MetaVGC: times de M-D com Heatran",
+   "https://metavgc.com/teams/with/heatran"
+  ],
+  [
+   "MetaVGC: times de M-D com Dondozo",
+   "https://metavgc.com/teams/with/dondozo"
+  ],
+  [
+   "MetaVGC: times de M-D com Tatsugiri",
+   "https://metavgc.com/teams/with/tatsugiri"
+  ],
+  [
+   "PokéOS: datas da M-D",
+   "https://www.pokeos.com/db/games/champions/ranked-battles/regulation-m-d"
+  ],
+  [
+   "Play! Pokémon: Las Vegas ainda na M-C",
+   "https://x.com/playpokemon/status/2123114010635620418"
+  ],
+  [
+   "Victory Road: calendário 2027",
+   "https://victoryroad.pro/2027-season-calendar/"
+  ],
+  [
+   "Serebii: Regional do Rio de Janeiro 2027",
+   "https://serebii.net/playpokemon/2027/riodejaneiroregionalchampionships.shtml"
+  ],
+  [
+   "Pikalytics: torneios recentes",
+   "https://pikalytics.com/tournaments?page=1"
+  ],
+  [
+   "Victory Road: Replica Teams (Team IDs)",
+   "https://victoryroad.pro/champions-replica/"
+  ],
+  [
+   "Victory Road: LAIC 2027",
+   "https://victoryroad.pro/2027-laic/"
+  ],
+  [
+   "Victory Road: Regional de Baltimore 2027",
+   "https://victoryroad.pro/2027-baltimore/"
+  ],
+  [
+   "Victory Road: Regional de Gdańsk 2027",
+   "https://victoryroad.pro/2027-gdansk/"
+  ],
+  [
+   "Munchstats: uso no LAIC 2027",
+   "https://www.munchstats.com/tournaments/"
+  ],
+  [
+   "Pikalytics: uso geral na M-C",
+   "https://www.pikalytics.com/ai/pokedex/gen9championsvgc2026regmc"
+  ],
+  [
+   "Joking Joystick: destaques do LAIC 2027",
+   "https://jokingjoystick.com/news/pokemon/2027-laic-s-biggest-pokemon-moments-perish-song-300-damage-and-a-15-match-pokemon-go-run/"
+  ],
+  [
+   "PlayNews: Megas Z na M-C",
+   "https://www.playnews.gg/en/guides/pokemon-champions-do-the-new-z-mega-evolutions-really-dominate-the-m-c-meta"
+  ],
+  [
+   "Vandal: como usar Team IDs",
+   "https://vandal.elespanol.com/en/pokemon-champions/pokemon-champions-best-replicated-teams.html"
+  ],
+  [
+   "Bulbagarden: Worlds 2026",
+   "https://bulbagarden.net/threads/2026-pokemon-vgc-world-championships-results-and-teams-takuma-yamazaki-is-your-2026-world-champion.311448/"
+  ],
+  [
+   "Otia: resultados do Worlds 2026",
+   "https://otia.com/2026/08/2026-pokemon-world-championships-results-tcg-vgc-go-unite"
+  ]
+ ],
+ "caveat": "Até 2/12 não teve torneio grande da M-D, e o primeiro torneio online (ApexVGC REG MD TOUR-1) ainda não tinha colocação final, então tier list, uso, Megas, top 8 e arquétipos são da M-C e servem de base pro começo da M-D. Tudo na seção da M-D marcado como análise, e a Ameaça da vez (Mega Heatran), é palpite meu antes de qualquer resultado; o set dela é provável, não medido. Os status da Mega Heatran e da Mega Tatsugiri são os do Champions, pela GameWith; o nome em inglês da habilidade da Mega Tatsugiri ainda não tá confirmado (em japonês é Tokujou). O set e os parceiros da Ameaça da vez vêm de times de M-D publicados no MetaVGC no primeiro dia, ainda sem colocação final: é tendência, não resultado. Os Team IDs foram copiados da lista de Replica Teams do Victory Road: antes de confirmar, sempre confere se o time na tela é o esperado. A classificação de cada time em um arquétipo é uma análise. As cores dos emblemas seguem os tipos de cada Pokémon."
 };
 /* ================= fim do DATA ================= */
 
