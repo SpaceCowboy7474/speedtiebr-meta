@@ -729,6 +729,17 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 :root[data-theme=light] .sprow.me{background:color-mix(in srgb,var(--red) 12%,#fff)}
 :root[data-theme=light] .p4g .tier{border-color:var(--line)}
 .thbtn{margin-left:8px;padding:0 12px}.thbtn i{font-size:16px}
+
+/* páginas por URL (?p=meta, ?p=torneios, ?p=jogar, ?p=novidades) */
+.pghide{display:none!important}
+.pgbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#0d0d10;color:#fff;padding:10px 16px;border-bottom:3px solid #a3141d}
+.pgbar[hidden]{display:none}
+.pgbar a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;min-height:36px;display:inline-flex;align-items:center}
+.pgbar b{font:400 22px 'Anton',sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.pgbar #pgnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pgbar #pgnav a{font-size:13px;border:1px solid #444;padding:4px 10px;min-height:32px}
+.pgbar #pgnav a.on{background:#a3141d;border-color:#a3141d}
+@media(max-width:760px){.pgbar #pgnav{display:none}}
 </style>
 </head>
 <body>
@@ -753,7 +764,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 </div></div><div class="prog" id="prog"></div></nav>
 <div class="newbar" id="newbar" hidden></div>
 <div class="qbar" id="qbar" hidden><span>Modo rápido: só o essencial.</span><button type="button" id="qoff">Modo detalhado</button></div>
-<nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="#tiers" data-g="Meta"><i aria-hidden="true">★</i>Meta</a><a href="#torneios" data-g="Torneios"><i aria-hidden="true">♛</i>Torneios</a><a href="#teamids" data-g="Jogar"><i aria-hidden="true">⚔</i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true">⌕</i>Buscar</button><button type="button" id="mbtn2" data-g="Novidades"><i aria-hidden="true">☰</i>Menu</button></nav>
+<nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="?p=meta" data-p="meta" data-g="Meta"><i aria-hidden="true">★</i>Meta</a><a href="?p=torneios" data-p="torneios" data-g="Torneios"><i aria-hidden="true">♛</i>Torneios</a><a href="?p=jogar" data-p="jogar" data-g="Jogar"><i aria-hidden="true">⚔</i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true">⌕</i>Buscar</button><button type="button" id="mbtn2" data-g="Novidades"><i aria-hidden="true">☰</i>Menu</button></nav>
 <aside class="side" id="side" aria-label="Índice"></aside>
 <div class="toast" id="toast" hidden></div>
 <div class="gpop" id="gpop" role="dialog" aria-live="polite" hidden></div>
@@ -762,6 +773,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 <div class="msheet" id="nsheet"><div class="mpanel npanel" role="dialog" aria-modal="true" aria-label="Como ficar sabendo das atualizações" id="npanel"></div></div>
 <div class="msheet" id="msheet"><div class="mpanel" role="dialog" aria-modal="true" aria-label="Menu do site" id="mpanel"></div></div>
 
+<div class="pgbar" id="pgbar" hidden><a href="./" id="pghome">← Início</a><b id="pgname"></b><span id="pgnav"></span></div>
 <main>
 <section class="band th p3r" id="resumo"><div class="wrap">
 <div class="kick">Em 1 minuto</div>
@@ -3003,7 +3015,7 @@ clampTeams();$('q').addEventListener('input',clampTeams);$('etabs').addEventList
 /* ===== navegação 2 ===== */
 const SEC=Object.fromEntries(GROUPS.flatMap(g=>g[1].map(i=>[i[0],[i[1],g[0]]])));
 let curSec='';
-const goTo=id=>{const t=document.getElementById(id);if(!t)return;if(document.body.classList.contains('quick')&&getComputedStyle(t).display==='none')setQuick(false,false,false);t.scrollIntoView();history.replaceState(history.state,'','#'+id)};
+const goTo=id=>{const t=document.getElementById(id);if(!t)return;if(typeof PAGE!=='undefined'&&PAGE&&pageOf(id)&&pageOf(id)!==PAGE)setPage(pageOf(id),true);if(document.body.classList.contains('quick')&&getComputedStyle(t).display==='none')setQuick(false,false,false);t.scrollIntoView();history.replaceState(history.state,'','#'+id)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('#mpanel'))return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;e.preventDefault();goTo(id)});
 /* modo rápido */
 const QL=on=>on?'Modo detalhado: ver tudo':'Modo rápido: o meta em 2 minutos';
@@ -3017,6 +3029,32 @@ $('mbtn2').addEventListener('click',mOpen);
 $('side').innerHTML=GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}</a>`).join('')).join('')+'<button class="q" type="button" id="qside">Modo detalhado</button>';
 $('qside').addEventListener('click',()=>setQuick(!document.body.classList.contains('quick')));
 {let pref=null;try{pref=localStorage.getItem('stbr_quick')}catch(e){};const h=location.hash;const deep=h&&!/^#pokemon=/.test(h)&&!(h.length>1&&(QSEC.includes(h.slice(1))||h==='#fontes'));setQuick(pref!=='0'&&!deep,false,false)}
+
+/* ===== páginas por URL: a barra de baixo abre uma página por grupo ===== */
+const PAGES={meta:'Meta',torneios:'Torneios',jogar:'Jogar',novidades:'Novidades'};
+const pageOf=id=>{const g=SEC[id]&&SEC[id][1];return Object.keys(PAGES).find(k=>PAGES[k]===g)||null};
+var PAGE=null,QBEFORE=null;
+$('pgnav').innerHTML=Object.keys(PAGES).map(k=>`<a href="?p=${k}" data-p="${k}">${PAGES[k]}</a>`).join('');
+const pageURL=pg=>{const u=new URL(location.href);if(pg)u.searchParams.set('p',pg);else u.searchParams.delete('p');u.hash='';return u.pathname+u.search};
+const setPage=(pg,push)=>{pg=PAGES[pg]?pg:null;const was=PAGE;PAGE=pg;
+ if(pg&&!was){QBEFORE=document.body.classList.contains('quick');if(QBEFORE)setQuick(false,false,false)}
+ if(!pg&&was&&QBEFORE){setQuick(true,false,false)}
+ document.body.classList.toggle('paged',!!pg);
+ document.querySelector('header.hero').classList.toggle('pghide',!!pg);
+ document.querySelectorAll('main>section[id]').forEach(x=>x.classList.toggle('pghide',!!pg&&pageOf(x.id)!==pg));
+ $('pgbar').hidden=!pg;$('pgname').textContent=pg?PAGES[pg]:'';
+ $('pgnav').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.p===pg));
+ document.querySelectorAll('#bbar [data-g]').forEach(b=>b.classList.toggle('on',!!pg&&b.dataset.g===PAGES[pg]));
+ document.title=(pg?PAGES[pg]+' · ':'')+DOC_TITLE;
+ if(push)history.pushState({pg},'',pageURL(pg));
+ if(pg!==was)scrollTo(0,0);
+ try{window.goatcounter&&window.goatcounter.count&&pg&&push&&window.goatcounter.count({path:'pagina/'+pg,title:'Página: '+PAGES[pg],event:true})}catch(e){}};
+const DOC_TITLE=document.title;
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(!a)return;if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();setPage(a.dataset.p,PAGE!==a.dataset.p)});
+$('pghome').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();setPage(null,true)});
+window.addEventListener('popstate',()=>{const pg=new URLSearchParams(location.search).get('p');if((pg||null)!==PAGE)setPage(pg,false)});
+{const pg=new URLSearchParams(location.search).get('p');if(pg)setPage(pg,false)}
+
 /* marcas de novo */
 const hsh=o=>{const t=JSON.stringify(o);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
 const SIG={resumo:hsh(DATA.tldr),mudou:hsh([DATA.changes,DATA.history]),md:hsh(DATA.md),tiers:hsh(cnt),uso:hsh([DATA.usageSets,DATA.trend]),megas:hsh([DATA.megaNote,DATA.zmegas]),ameaca:hsh(DATA.spotlight),torneios:hsh(DATA.events),teamids:hsh(DATA.ids),estilos:hsh(DATA.arch),agenda:hsh([DATA.upcoming,DATA.others]),brasil:hsh(DATA.br)};
@@ -3027,7 +3065,7 @@ const paintDots=()=>{document.querySelectorAll('.dot').forEach(d=>d.remove());NE
 const gs=new Set([...NEWS].map(id=>SEC[id]&&SEC[id][1]));document.querySelectorAll('#bbar [data-g]').forEach(b=>{if(gs.has(b.dataset.g)||(b.id==='mbtn2'&&NEWS.size))b.insertAdjacentHTML('beforeend','<i class="dot"></i>')})};paintDots();
 /* seção atual: barra de baixo, índice, continuar de onde parou */
 const io2=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;curSec=id;const g=SEC[id]&&SEC[id][1];
-document.querySelectorAll('#bbar [data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+if(!document.body.classList.contains('paged'))document.querySelectorAll('#bbar [data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
 if(NEWS.has(id)){NEWS.delete(id);saveSig();setTimeout(paintDots,1500)}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(x=>io2.observe(x));
 let svT=0;window.addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem('stbr_pos',JSON.stringify({d:DATA.date,id:curSec,y:scrollY}))}catch(e){}},600)},{passive:true});
