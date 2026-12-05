@@ -740,6 +740,10 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 .pgbar #pgnav a{font-size:13px;border:1px solid #444;padding:4px 10px;min-height:32px}
 .pgbar #pgnav a.on{background:#a3141d;border-color:#a3141d}
 @media(max-width:760px){.pgbar #pgnav{display:none}}
+.cteam{border-top:1px solid var(--line);padding:12px 0}.cteam:first-of-type{border:0}
+.cteam h4{margin:0;font-size:16px}.cteam small{display:block;color:var(--mute);font-size:13.5px;margin:2px 0 8px}
+.cteam .tmem{gap:10px 8px}.cteam .tok{width:72px}.cteam .orb{--s:44px}
+.cteam p{margin:8px 0 0;font-size:14.5px}.cteam a.cl{font-weight:700;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -800,6 +804,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 <div class="card"><h3 style="margin-bottom:10px">O patch de 2/12</h3><div id="mdpatch"></div></div>
 </div>
 <div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">O que isso muda no meta</h3><ul class="clean" id="mdimpact"></ul><p style="color:var(--mute);font-size:14.5px;margin:10px 0 0" id="mdnote"></p></div>
+<div class="card" style="margin-top:14px" id="mdcomm" hidden></div>
 </div></section>
 
 <section class="band th p4g" id="tiers"><div class="wrap">
@@ -1286,6 +1291,7 @@ const DATA={
     ""
    ]
   ],
+  "community": {"title": "O que a galera tá testando", "note": "Análise de comunidade, não estatística de torneio. Fonte: canais públicos do Wolfey Sub Server (Discord) e o post do Ren no X, de 3 a 5/12. Os times são de quem postou, linkados do jeito que postaram.", "trends": ["Heatran + Rillaboom é a dupla que mais aparece nos times postados: Rillaboom de Assault Vest e Heatran de Shuca Berry pra segurar golpe de {ground}.", "No chat o núcleo Froslass, Heatran, Rillaboom e Regieleki tá sendo muito comentado.", "O Big 6 da M-C segue de pé, agora com os itens novos, tipo Basculegion de Choice Band e Kingambit de Assault Vest.", "Mega Raichu Y e Regieleki tão em todo canto. Tem gente levando Sceptile com Lightning Rod só pra puxar os golpes {electric} deles.", "Dondozo + Tatsugiri aparece em vários times, quase sempre com Rillaboom e Incineroar pra enfraquecer as ameaças antes da dupla entrar."], "teams": [{"t": "#1 da ladder da M-D", "by": "Ren (@R3nVGC), 3/12", "url": "https://www.vrpastes.com/1Aw1E4z1", "src": "https://x.com/R3nVGC/status/2128412861940797809", "m": ["Charizard", "Garchomp", "Floette", "Basculegion"], "note": "Primeiro lugar da ranqueada da M-D no dia 3/12. No print dá pra ver esses 4, o time completo tá no link."}, {"t": "Top 8 em torneio online", "by": "Eric12, 3/12", "url": "https://pokepast.es/57ded1678f85f1cd", "m": ["Mega Raichu Y", "Heatran", "Sneasler", "Rillaboom", "Basculegion", "Floette"], "note": "Balance de Floette e Raichu Y com Heatran e Basculegion. Ele mesmo avisa que sofre contra Charizard Y ofensivo."}, {"t": "M-D Floette Balance", "by": "Skylar, 4/12", "url": "https://pokepast.es/512992fbfec71739", "m": ["Mega Floette", "Heatran", "Latias", "Whimsicott", "Rillaboom", "Sneasler"], "note": "Segundo ele, 12 vitórias seguidas na ranqueada. Leva Floettite e Latiasite, então escolhe a Mega na hora."}]},
   "impact": [
    "O Heatran ativa o Flash Fire, Mega Evolui e segura o boost de {fire}, agora com Water Compaction. Fogo turbinado com 175 de Ataque Especial é sinistro.",
    "Heatran é {fire} e {steel}: amassa Floette, Kingambit e Gholdengo, mas toma 4x de {ground}. Garchomp e Excadrill, que já tavam em alta, ganham ainda mais valor.",
@@ -2740,7 +2746,7 @@ $('tldr').innerHTML=DATA.tldr.map((t,i)=>`<div class="card tl"><div class="n">${
 
 /* M-D */
 const MD=DATA.md;
-$('mdtitle').textContent=MD.title;$('mdlead').textContent=MD.lead;$('mdnewnote').textContent=MD.newNote;$('mdnote').textContent=MD.note;
+$('mdtitle').textContent=MD.title; /* M-D: o que a galera tá testando */ {const C=MD.community;if(C){const el=$('mdcomm');el.hidden=false; el.innerHTML=`<h3 style="margin-bottom:4px">${esc(C.title)}</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 10px">${esc(C.note)}</p><ul class="clean">${C.trends.map(t=>`<li>${chips(t)}</li>`).join('')}</ul><h3 style="margin:16px 0 4px">Times postados</h3>${C.teams.map(t=>`<div class="cteam"><h4>${esc(t.t)}</h4><small>${esc(t.by)}</small><div class="tmem">${t.m.map(x=>tok(x)).join('')}</div><p>${esc(t.note)} <a class="cl" href="${esc(t.url)}" target="_blank" rel="noopener">Ver o time ↗</a>${t.src?` · <a href="${esc(t.src)}" target="_blank" rel="noopener">Post original ↗</a>`:''}</p></div>`).join('')}`;}} ;$('mdlead').textContent=MD.lead;$('mdnewnote').textContent=MD.newNote;$('mdnote').textContent=MD.note;
 $('mdfacts').innerHTML=MD.facts.map(f=>`<div class="mdf"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
 $('mdnew').innerHTML=MD.news.map(n=>`<div class="mdn">${orbOnly(n[0])}<div><b>${link(n[0])}</b><span>${esc(n[1])}</span></div></div>`).join('');
 $('mdpatch').innerHTML=MD.patch.map(p=>`<div class="mdp"><b>${esc(p[0])}</b><span>${esc(p[1])}${p[2]?'<br>'+esc(p[2]):''}</span></div>`).join('');
