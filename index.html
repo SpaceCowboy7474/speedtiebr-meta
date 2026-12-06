@@ -817,7 +817,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 <section class="band th p3p" id="uso"><div class="wrap">
 <div class="kick">Uso</div>
 <h2>Os mais usados e quem está subindo</h2>
-<p class="lead">Troca a aba pra comparar o LAIC inteiro com o uso geral da regulation.</p>
+<p class="lead">A primeira aba já é da M-D, com os primeiros torneios online. As outras mostram o LAIC e o uso geral da M-C, pra comparar.</p>
 <div class="grid g2">
 <div class="card"><div class="tabs" role="tablist" id="utabs"></div><p class="lead" style="margin:0 0 8px;font-size:15px" id="unote"></p><div id="usage"></div><button class="more" id="more" type="button">Ver top 20</button></div>
 <div class="card"><h3 id="trtitle"></h3><p class="lead" style="margin:6px 0 8px;font-size:15px" id="trnote"></p><div id="trend"></div></div>
@@ -927,11 +927,11 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 {
 /* ================= DATA: troque só este bloco a cada novo relatório ================= */
 const DATA={
- "date": "02/12/2026",
+ "date": "06/12/2026",
  "reg": "Regulation M-D",
  "statsReg": "dados da Regulation M-C",
  "title": "A M-D *chegou*",
- "sub": "São 24 Pokémon novos, 4 Megas novas e o primeiro patch de balanceamento do jogo. Ainda não rolou nenhum torneio grande na M-D, então bora ver o que chegou, o que muda e o que da M-C continua valendo.",
+ "sub": "São 24 Pokémon novos, 4 Megas novas e o primeiro patch de balanceamento do jogo. Ainda não rolou torneio grande na M-D, mas os primeiros torneios online já mostram pra onde o meta tá indo: Rillaboom, Heatran e Sneasler em metade dos top 8. Bora ver o que chegou, o que muda e o que da M-C continua valendo.",
  "stats": [
   [
    "24",
@@ -968,8 +968,8 @@ const DATA={
    "O Tatsugiri tem Commander no Champions. Entrou do lado do Dondozo, o Dondozo ganha +2 em todos os status."
   ],
   [
-   "Os primeiros times da M-D já saíram",
-   "No primeiro dia, o MetaVGC já tinha times de M-D com Dondozo (31), Mega Heatran (23) e Tatsugiri (20), a maioria do torneio online ApexVGC REG MD TOUR-1. Torneio grande na M-D, só em 16–17/1, com Atlanta e Sydney."
+   "Os primeiros torneios online da M-D já rolaram",
+   "No top 8 de 5 torneios online do Limitless (2 a 4/12), Rillaboom apareceu em 68% dos times, Heatran em 50% e Sneasler em 48%. 3 dos 5 campeões levaram Froslass + Heatran + Rillaboom + Sneasler. Torneio grande na M-D, só em 16–17/1, com Atlanta e Sydney."
   ]
  ],
  "history": [
@@ -1345,7 +1345,7 @@ const DATA={
   ]
  ],
  "tierNote": "Ainda não rolou torneio grande na M-D, então a base é a M-C: quantas vezes cada Pokémon apareceu nos 24 times de top 8 do LAIC, de Baltimore e de Gdańsk. Todos eles continuam valendo na M-D. S é 10 ou mais, A de 6 a 9, B de 3 a 5 e C é 2. Toca no emblema pra ver o cartão.",
- "usageSets": [
+ "usageSets": [{"id": "md1", "label": "M-D: primeiros dias (40 times)", "note": "Dado da M-D: % dos 40 times que ficaram no top 8 de 5 torneios online do Limitless jogados de 2 a 4/12 (Friday Fight Night 84, Sitrus-Series #85, Alpensee Tour #86, Crown Fight #93 e Tenki's Cart #129, de 66 a 176 jogadores). É torneio online pequeno: serve de sinal, não de veredito.", "rows": [["Rillaboom", 67.5], ["Heatran", 50], ["Sneasler", 47.5], ["Froslass", 27.5], ["Garchomp", 25], ["Regieleki", 22.5], ["Regidrago", 22.5], ["Whimsicott", 22.5], ["Raichu", 22.5], ["Farigiraf", 22.5], ["Primarina", 22.5], ["Basculegion", 20], ["Incineroar", 17.5], ["Charizard", 15], ["Floette", 15]]},
   {
    "id": "laic",
    "label": "LAIC (652 times)",
@@ -1557,7 +1557,7 @@ const DATA={
   "mon": "Mega Heatran",
   "title": "Mega Heatran",
   "setLabel": "Set dos primeiros times da M-D (MetaVGC)",
-  "why": "Logo no primeiro dia ele já apareceu em 23 times de M-D no MetaVGC. É o primeiro lendário do jogo, tem 175 de Ataque Especial e, com o patch, o boost do Flash Fire fica depois de Mega Evoluir. Ameaça direta pra Floette, Kingambit e Gholdengo, que tão entre os mais usados da M-C.",
+  "why": "Nos primeiros torneios online da M-D (2 a 4/12), Heatran tava em 50% dos top 8, só atrás do Rillaboom. Logo no primeiro dia ele já apareceu em 23 times de M-D no MetaVGC. É o primeiro lendário do jogo, tem 175 de Ataque Especial e, com o patch, o boost do Flash Fire fica depois de Mega Evoluir. Ameaça direta pra Floette, Kingambit e Gholdengo, que tão entre os mais usados da M-C.",
   "stats": [
    [
     "HP",
@@ -2599,7 +2599,7 @@ const DATA={
    ]
   ]
  ],
- "sources": [
+ "sources": [["Limitless: Friday Fight Night 84 (M-D, 4/12)", "https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/standings"],["Limitless: Sitrus-Series #85 (M-D, 2/12)", "https://play.limitlesstcg.com/tournament/6aff0e979c256f7bbd23ff05/standings"],["Limitless: Alpensee Tour #86 (M-D, 2/12)", "https://play.limitlesstcg.com/tournament/6ad8f1978a8383117e3f0c28/standings"],["Limitless: Crown Fight Bo3 #93 (M-D, 4/12)", "https://play.limitlesstcg.com/tournament/6ac968ba115c12b73a5a00f5/standings"],["Limitless: Tenki's Cart Weekly #129 (M-D, 3/12)", "https://play.limitlesstcg.com/tournament/6b08bec1e0b5cca158bbe43f/standings"],
   [
    "Nintendo Everything: os 24 Pokémon novos da M-D",
    "https://nintendoeverything.com/list-of-every-new-pokemon-just-added-to-pokemon-champions-for-1-3-0-update-and-regulation-m-d/"
