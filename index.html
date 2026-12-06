@@ -3081,7 +3081,7 @@ const drawPgExtras=()=>{const box=$('pgsecs'),ft=$('pgfoot');if(!PAGE){box.inner
  ft.innerHTML=(pv?`<a href="?p=${pv}" data-p="${pv}"><small>← Anterior</small><b>${PAGES[pv]}</b></a>`:`<a href="./" id="pgfhome"><small>← Voltar pro</small><b>Início</b></a>`)+(nx?`<a class="nx" href="?p=${nx}" data-p="${nx}"><small>Próxima →</small><b>${PAGES[nx]}</b></a>`:'');
  ft.hidden=false;const h=$('pgfhome');if(h)h.onclick=e=>{e.preventDefault();setPage(null,true)}};
 {const _sp=setPage;window.setPageX=_sp}
-const ioPg=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting||!PAGE)return;$('pgsecs').querySelectorAll('a').forEach(a=>{const on=a.dataset.sec===en.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})})})},{rootMargin:'-40% 0px -55% 0px'});
+const ioPg=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting||!PAGE)return;$('pgsecs').querySelectorAll('a').forEach(a=>{const on=a.dataset.sec===en.target.id;a.classList.toggle('on',on);if(on){const bx=$('pgsecs');bx.scrollLeft=a.offsetLeft-bx.clientWidth/2+a.offsetWidth/2}})})},{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('main>section[id]').forEach(x=>ioPg.observe(x));
 new MutationObserver(drawPgExtras).observe(document.body,{attributes:true,attributeFilter:['class']});drawPgExtras();
 {let x0=null,y0=0,ok=false;const main=document.querySelector('main');
