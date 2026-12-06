@@ -744,6 +744,16 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 .cteam h4{margin:0;font-size:16px}.cteam small{display:block;color:var(--mute);font-size:13.5px;margin:2px 0 8px}
 .cteam .tmem{gap:10px 8px}.cteam .tok{width:72px}.cteam .orb{--s:44px}
 .cteam p{margin:8px 0 0;font-size:14.5px}.cteam a.cl{font-weight:700;font-size:14.5px}
+.mpanel h4 a.pgl{color:#fff;text-decoration:none;display:inline;min-height:0;padding:0;border:0;font:inherit}
+.pgsecs{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:2px -16px -4px;padding:0 16px 4px}
+.pgsecs::-webkit-scrollbar{display:none}
+.pgsecs a{flex:none;color:#cfcfd6;text-decoration:none;font:600 13px Rubik,sans-serif;border:1px solid #3a3a42;padding:6px 11px;border-radius:99px;min-height:32px;display:inline-flex;align-items:center}
+.pgsecs a.on{background:#fff;color:#000;border-color:#fff}
+.pgfoot{display:flex;justify-content:space-between;gap:10px;padding:18px 16px 26px;background:#0d0d10;max-width:none}
+.pgfoot[hidden]{display:none}
+.pgfoot a{flex:1;max-width:48%;color:#fff;text-decoration:none;border:2px solid #3a3a42;padding:12px 14px;min-height:56px;display:flex;flex-direction:column;justify-content:center}
+.pgfoot a small{color:#9a9aa5;font-size:12px}.pgfoot a b{font:400 18px 'Anton',sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.pgfoot a.nx{text-align:right;margin-left:auto}.pgfoot a:hover{border-color:#a3141d}
 </style>
 </head>
 <body>
@@ -777,7 +787,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 <div class="msheet" id="nsheet"><div class="mpanel npanel" role="dialog" aria-modal="true" aria-label="Como ficar sabendo das atualizações" id="npanel"></div></div>
 <div class="msheet" id="msheet"><div class="mpanel" role="dialog" aria-modal="true" aria-label="Menu do site" id="mpanel"></div></div>
 
-<div class="pgbar" id="pgbar" hidden><a href="./" id="pghome">← Início</a><b id="pgname"></b><span id="pgnav"></span></div>
+<div class="pgbar" id="pgbar" hidden><a href="./" id="pghome">← Início</a><b id="pgname"></b><span id="pgnav"></span><div class="pgsecs" id="pgsecs"></div></div>
 <main>
 <section class="band th p3r" id="resumo"><div class="wrap">
 <div class="kick">Em 1 minuto</div>
@@ -918,6 +928,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 <div class="card"><div class="kick">Transparência</div><h3>Fontes e notas</h3><ul class="clean" id="sources"></ul><p style="color:var(--mute);font-size:15px" id="caveat"></p></div>
 </div></section>
 </main>
+<div class="pgfoot" id="pgfoot" hidden></div>
 
 <div class="pc-bg" id="pcbg" aria-hidden="true"><div class="pc" role="dialog" aria-modal="true" aria-labelledby="pct" id="pc"></div></div>
 <button class="totop" id="totop" type="button" aria-label="Voltar ao topo">▲<span>Topo</span></button>
@@ -2980,12 +2991,12 @@ const GROUPS=[['Meta',[['resumo','Resumo','5 pontos pra entender tudo'],['mudou'
 ['Torneios',[['torneios','Top 8','times de cada torneio'],['brasil','VGC no Brasil','os brasileiros e onde jogar']]],
 ['Jogar',[['teamids','Team IDs','times prontos pra copiar'],['testador','Testador','seu time contra o meta'],['estilos','Arquétipos','como vencer cada um']]],
 ['Novidades',[['md','M-D','a regulation nova'],['agenda','Agenda','próximos torneios'],['fontes','Fontes','']]]];
-$('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><button class="qtog thtog" type="button" id="thtog">Modo claro</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
+$('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><button class="qtog thtog" type="button" id="thtog">Modo claro</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4><a class="pgl" href="?p=${g[0].toLowerCase()}" data-p="${g[0].toLowerCase()}">${g[0]} ›</a></h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
 let mLast=null;
 const mOpen=()=>{if(window.drawSavedX)window.drawSavedX();mLast=document.activeElement;$('msheet').classList.add('on');document.body.style.overflow='hidden';const cur=links.find(a=>a.classList.contains('on'));$('mpanel').querySelectorAll('a').forEach(a=>a.classList.toggle('on',cur&&a.getAttribute('href')===cur.getAttribute('href')));$('mx').focus();OV.push(mCloseReal)};
 const mCloseReal=()=>{$('msheet').classList.remove('on');document.body.style.overflow='';mLast&&mLast.focus&&mLast.focus()};const mClose=()=>OV.back();
 $('mbtn').addEventListener('click',mOpen);
-$('msheet').addEventListener('click',e=>{const a=e.target.closest('#mpanel a');if(a){e.preventDefault();const h=a.getAttribute('href');OV.after=()=>goTo(h.slice(1));mClose();return}const qb=e.target.closest('#qtoggle');if(qb){OV.after=()=>setQuick(!document.body.classList.contains('quick'));mClose();return}if(e.target.id==='msheet'||e.target.id==='mx')mClose()});
+$('msheet').addEventListener('click',e=>{const a=e.target.closest('#mpanel a');if(a&&a.dataset.p){e.preventDefault();e.stopPropagation();const pg=a.dataset.p;OV.after=()=>setPage(pg,true);mClose();return}if(a){e.preventDefault();const h=a.getAttribute('href');OV.after=()=>goTo(h.slice(1));mClose();return}const qb=e.target.closest('#qtoggle');if(qb){OV.after=()=>setQuick(!document.body.classList.contains('quick'));mClose();return}if(e.target.id==='msheet'||e.target.id==='mx')mClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('msheet').classList.contains('on'))mClose()});
 const prog=$('prog');const onProg=()=>{const h=document.documentElement;prog.style.width=Math.min(100,h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'};window.addEventListener('scroll',onProg,{passive:true});onProg();
 document.querySelectorAll('main section[id] h2').forEach(h=>{const id=h.closest('section').id;const b=document.createElement('button');b.type='button';b.className='slink';b.textContent='Copiar link';b.setAttribute('aria-label','Copiar link desta seção');
@@ -3060,6 +3071,23 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(!
 $('pghome').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();setPage(null,true)});
 window.addEventListener('popstate',()=>{const pg=new URLSearchParams(location.search).get('p');if((pg||null)!==PAGE)setPage(pg,false)});
 {const pg=new URLSearchParams(location.search).get('p');if(pg)setPage(pg,false)}
+
+/* ===== navegação dentro das páginas: atalhos das seções, anterior/próxima e arrastar ===== */
+const PORDER=['meta','torneios','jogar','novidades'];
+const pgSecs=pg=>[...document.querySelectorAll('main>section[id]')].filter(x=>pageOf(x.id)===pg).map(x=>x.id);
+const drawPgExtras=()=>{const box=$('pgsecs'),ft=$('pgfoot');if(!PAGE){box.innerHTML='';ft.hidden=true;return}
+ box.innerHTML=pgSecs(PAGE).map(id=>`<a href="#${id}" data-sec="${id}">${esc((SEC[id]||[id])[0])}</a>`).join('');
+ const i=PORDER.indexOf(PAGE),pv=PORDER[i-1],nx=PORDER[i+1];
+ ft.innerHTML=(pv?`<a href="?p=${pv}" data-p="${pv}"><small>← Anterior</small><b>${PAGES[pv]}</b></a>`:`<a href="./" id="pgfhome"><small>← Voltar pro</small><b>Início</b></a>`)+(nx?`<a class="nx" href="?p=${nx}" data-p="${nx}"><small>Próxima →</small><b>${PAGES[nx]}</b></a>`:'');
+ ft.hidden=false;const h=$('pgfhome');if(h)h.onclick=e=>{e.preventDefault();setPage(null,true)}};
+{const _sp=setPage;window.setPageX=_sp}
+const ioPg=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting||!PAGE)return;$('pgsecs').querySelectorAll('a').forEach(a=>{const on=a.dataset.sec===en.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})})})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main>section[id]').forEach(x=>ioPg.observe(x));
+new MutationObserver(drawPgExtras).observe(document.body,{attributes:true,attributeFilter:['class']});drawPgExtras();
+{let x0=null,y0=0,ok=false;const main=document.querySelector('main');
+ main.addEventListener('touchstart',e=>{ok=!!PAGE&&!e.target.closest('.tabs,#teams,.dtab,.pgsecs,input,textarea,select,table,.tmem,#speed,svg');x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ main.addEventListener('touchend',e=>{if(!ok||x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<110||Math.abs(dx)<Math.abs(dy)*2.2)return;const i=PORDER.indexOf(PAGE),n=PORDER[i+(dx<0?1:-1)];if(n)setPage(n,true)},{passive:true});}
+
 
 /* marcas de novo */
 const hsh=o=>{const t=JSON.stringify(o);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
