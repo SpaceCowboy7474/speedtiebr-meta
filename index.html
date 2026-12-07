@@ -903,11 +903,6 @@ body.paged main>section h2{margin-top:4px}
 .tidf:focus-visible,.tidb :focus-visible{outline:3px solid #e3350d;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.tid>*{transition:none}}
 /* barra do canal no fim de cada aba */
-.ytbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:1040px;margin:8px auto 0;padding:14px 16px;background:#111;color:#fff;border-left:6px solid #e3350d}
-.ytbar div{display:flex;flex-direction:column;gap:2px}
-.ytbar b{font:800 16px Rubik,sans-serif}.ytbar span{font-size:14px;color:#c9c9cf}
-.ytbar a{background:#e3350d;color:#fff;text-decoration:none;font:700 14px Rubik,sans-serif;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
-.ytbar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1124,7 +1119,6 @@ body.paged main>section h2{margin-top:4px}
 <div class="card"><div class="kick">Transparência</div><h3>Fontes e notas</h3><ul class="clean" id="sources"></ul><p style="color:var(--mute);font-size:15px" id="caveat"></p></div>
 </div></section>
 </main>
-<aside class="ytbar" id="ytbar" hidden><div><b>Bora pro canal?</b><span>Vídeo de time, ladder e torneio toda semana no Speed Tie BR.</span></div><a href="https://www.youtube.com/@speedtiebr?sub_confirmation=1" target="_blank" rel="noopener" id="ytgo">Se inscrever no canal</a></aside>
 <div class="pgfoot" id="pgfoot" hidden></div>
 
 <div class="pc-bg" id="pcbg" aria-hidden="true"><div class="pc" role="dialog" aria-modal="true" aria-labelledby="pct" id="pc"></div></div>
@@ -7242,7 +7236,7 @@ const setPage=(pg,push)=>{pg=PAGES[pg]?pg:null;const was=PAGE;PAGE=pg;
  document.body.classList.toggle('paged',!!pg);
  document.querySelector('header.hero').classList.toggle('pghide',!!pg);
  document.querySelectorAll('main>section[id]').forEach(x=>x.classList.toggle('pghide',!!pg&&pageOf(x.id)!==pg));
- $('pgbar').hidden=!pg;{const y=document.getElementById('ytbar');if(y)y.hidden=!pg}$('pgname').textContent=pg?PAGES[pg]:'';
+ $('pgbar').hidden=!pg;$('pgname').textContent=pg?PAGES[pg]:'';
  $('pgnav').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.p===pg));
  document.querySelectorAll('#bbar [data-g]').forEach(b=>b.classList.toggle('on',!!pg&&b.dataset.g===PAGES[pg]));
  document.title=(pg?PAGES[pg]+' · ':'')+DOC_TITLE;
@@ -7269,8 +7263,6 @@ const drawPgFoot=()=>{const ft=$('pgfoot');if(!PAGE){ft.hidden=true;return}
  const right=k<L.length-1?`<a class="nx" href="#${L[k+1]}"><small>Próxima →</small><b>${nm(L[k+1])}</b></a>`:nx?`<a class="nx" href="?p=${nx}" data-p="${nx}"><small>Próxima página →</small><b>${PAGES[nx]}</b></a>`:'';
  ft.innerHTML=left+right;ft.hidden=false;const h=$('pgfhome');if(h)h.onclick=e=>{e.preventDefault();setPage(null,true)}};
 window.drawPgFoot=drawPgFoot;
-const _dpf=drawPgFoot;window.drawPgFoot=()=>{_dpf();const y=$('ytbar');if(y)y.hidden=!PAGE};
-$('ytgo').addEventListener('click',()=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'canal/'+(PAGE||'capa')+'/'+(SECT||''),title:'Clique no canal',event:true})}catch(e){}});
 const drawPgExtras=()=>{const box=$('pgsecs');if(!PAGE){box.innerHTML='';drawPgFoot();return}
  const html=pgSecs(PAGE).map(id=>`<a href="#${id}" data-sec="${id}" role="tab">${esc((SEC[id]||[id])[0])}</a>`).join('');if(box.innerHTML!==html){box.innerHTML=html;box.setAttribute('role','tablist')}markTabs();drawPgFoot()};
 {const _sp=setPage;window.setPageX=_sp}
