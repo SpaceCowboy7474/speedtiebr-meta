@@ -6807,8 +6807,8 @@ const VAR={};{const f={};all.forEach(t=>t[4].forEach(m=>{const b=base(m);f[b]=f[
 const PAIR={};all.forEach(t=>{const bs=[...new Set(t[4].map(base))];bs.forEach(a=>{PAIR[a]=PAIR[a]||{};bs.forEach(b=>{if(a!==b)PAIR[a][b]=(PAIR[a][b]||0)+1})})});
 const ROOT=location.origin+location.pathname.replace(/[^/]*$/,'');
 /* botão voltar do celular fecha cartão, menu e busca antes de sair do site */
-const OV={st:[],after:null,push(fn){this.st.push(fn);history.pushState({ov:this.st.length},'')},back(){if(this.st.length)history.back()}};
-window.addEventListener('popstate',()=>{const fn=OV.st.pop();if(fn)fn();const a=OV.after;OV.after=null;if(a)setTimeout(a,30)});
+const OV={st:[],after:null,push(fn,url){this.st.push(fn);history.pushState({ov:this.st.length},'',url||location.href)},back(){if(this.st.length)history.back()}};
+window.addEventListener('popstate',()=>{const fn=OV.st.pop();window.__ovpop=!!fn;if(fn)fn();const a=OV.after;OV.after=null;if(a)setTimeout(a,30)});
 const ORDER=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
 const slug=n=>base(n).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 const shareLink=async(url,title,btn,label)=>{try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title,url});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -6860,10 +6860,11 @@ $('teams').innerHTML=e.teams.map((t,ti)=>{const a=DATA.arch[t[3]];const SS=(DATA
 $('empty').style.display=(q||AF)&&!shownN?'block':'none';syncTop()};
 /* estado do top 8 no link: ?p=torneios&t=torneio&a=arquétipo&q=busca */
 const topURL=()=>{const u=new URL(location.href);['t','a','q'].forEach(k=>u.searchParams.delete(k));u.searchParams.set('p','torneios');u.hash='';if(ev>0)u.searchParams.set('t',DATA.events[ev].id);if(AF)u.searchParams.set('a',AF);const q=$('q').value.trim();if(q)u.searchParams.set('q',q);return u};
-const syncTop=()=>{if(typeof PAGE==='undefined'||PAGE!=='torneios')return;const u=topURL();if(u.href!==location.href)history.replaceState(history.state,'',u.pathname+u.search)};
-$('afil').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;AF=b.dataset.a;drawEvent();clampTeams()});
+let TOPPUSH=false,TOPRESTORE=false;const syncTop=()=>{if(typeof PAGE==='undefined'||PAGE!=='torneios'||TOPRESTORE)return;const u=topURL();const h=/^#pokemon=/.test(location.hash)?'':location.hash;const url=u.pathname+u.search+h;if(url!==location.pathname+location.search+location.hash){if(TOPPUSH)history.pushState({top:1},'',url);else history.replaceState(history.state,'',url)}TOPPUSH=false};
+window.topFromURL=()=>{const sp=new URLSearchParams(location.search);const ti=Math.max(0,DATA.events.findIndex(e=>e.id===sp.get('t')));const a=sp.get('a')&&DATA.arch[sp.get('a')]?sp.get('a'):'';const q=sp.get('q')||'';if(ti===ev&&a===AF&&q===$('q').value)return;ev=ti;AF=a;$('q').value=q;$('etabs').querySelectorAll('.tab').forEach((x,i)=>x.setAttribute('aria-selected',i===ti));TOPRESTORE=true;drawEvent();TOPRESTORE=false;try{clampTeams()}catch(e){}};
+$('afil').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;AF=b.dataset.a;TOPPUSH=true;drawEvent();clampTeams()});
 $('etabs').innerHTML=DATA.events.map((e,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(e.tab)}</button>`).join('');
-$('etabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;ev=+b.dataset.i;$('etabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawEvent()});
+$('etabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;ev=+b.dataset.i;$('etabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));TOPPUSH=true;drawEvent()});
 $('q').addEventListener('input',drawEvent);
 {const sp=new URLSearchParams(location.search);const ti=DATA.events.findIndex(e=>e.id===sp.get('t'));if(ti>0){ev=ti;$('etabs').querySelectorAll('.tab').forEach((x,i)=>x.setAttribute('aria-selected',i===ti))}if(sp.get('a')&&DATA.arch[sp.get('a')])AF=sp.get('a');if(sp.get('q'))$('q').value=sp.get('q').slice(0,40)}
 drawEvent();
@@ -6937,7 +6938,7 @@ ${mega&&(dexOf(n)||MEGA_T[n])?'<p class="note">Tipos da Mega. Fraquezas calculad
 <a class="go" href="${dex(b)}" target="_blank" rel="noopener">Abrir no Serebii ↗</a><button class="share" type="button" data-share="${esc(slug(n))}">Copiar link deste Pokémon</button><div class="cbtns"><button class="fav big" type="button" data-fav="mon" data-v="${esc(base(n))}" aria-pressed="false">☆ Salvar</button><label class="cmpl">Comparar com <select id="cmpsel"><option value="">escolhe…</option>${ORDER.filter(x=>x!==b).map(x=>`<option value="${esc(x)}">${esc(nice(x))}</option>`).join('')}</select></label></div><div id="cmpout"></div>`;if(window.paintFav)paintFav();
 pc.querySelector('.top .ob').removeAttribute('tabindex');pc.querySelector('.top .ob').removeAttribute('role');
 const wasOpen=pcbg.classList.contains('on');if(!wasOpen)lastFocus=document.activeElement;pcbg.classList.add('on');pcbg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';pc.scrollTop=0;pc.querySelector('.x').focus();
-if(!wasOpen)OV.push(closeCard);try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'pokemon/'+slug(n),title:'Cartão: '+nice(n),event:true})}catch(e){}};
+{const cu=location.pathname+location.search+'#pokemon='+encodeURIComponent(slug(n));if(!wasOpen)OV.push(closeCard,cu);else history.replaceState(history.state,'',cu)}try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'pokemon/'+slug(n),title:'Cartão: '+nice(n),event:true})}catch(e){}};
 const closeCard=()=>{pcbg.classList.remove('on');pcbg.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&byKey)lastFocus.focus();byKey=false};
 document.addEventListener('click',e=>{const st=e.target.closest('.pc .pnav button');if(st){const i=ORDER.indexOf(base($('pct').dataset.n||''))+(+st.dataset.step);if(ORDER[i])openCard(VAR[ORDER[i]]||ORDER[i]);return}const sh=e.target.closest('.pc .share');if(sh){shareLink(ROOT+'p/'+sh.dataset.share+'.html',$('pct').textContent+' no meta VGC',sh,'Copiar link deste Pokémon');return}if(e.target.closest('.pc .x')||e.target===pcbg){OV.back();return}const o=e.target.closest('.ob[data-mon],a.dx[data-mon]');if(o&&!o.closest('.pc .top')&&!o.closest('#sres')){if(o.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button===1)return;e.preventDefault()}openCard(o.dataset.mon)}});
 document.addEventListener('keydown',e=>{if(pcbg.classList.contains('on')){if(e.key==='Escape')OV.back();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const b=pc.querySelector(`.pnav [data-step="${e.key==='ArrowRight'?1:-1}"]`);if(b&&!b.disabled)b.click()}}const o=e.target.closest&&e.target.closest('.ob[data-mon]');if(o&&!o.closest('.pc')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();byKey=true;openCard(o.dataset.mon)}});
@@ -7144,7 +7145,7 @@ clampTeams();$('q').addEventListener('input',clampTeams);$('etabs').addEventList
 /* ===== navegação 2 ===== */
 const SEC=Object.fromEntries(GROUPS.flatMap(g=>g[1].map(i=>[i[0],[i[1],g[0]]])));
 let curSec='';
-const goTo=id=>{const t=document.getElementById(id);if(!t)return;if(typeof PAGE!=='undefined'&&PAGE&&pageOf(id)&&pageOf(id)!==PAGE)setPage(pageOf(id),true);if(document.body.classList.contains('quick')&&getComputedStyle(t).display==='none')setQuick(false,false,false);t.scrollIntoView();history.replaceState(history.state,'','#'+id)};
+const goTo=(id,push=true)=>{const t=document.getElementById(id);if(!t)return;let pg=typeof PAGE!=='undefined'?PAGE:null;if(pg&&pageOf(id)&&pageOf(id)!==pg){pg=pageOf(id);setPage(pg,false)}if(document.body.classList.contains('quick')&&getComputedStyle(t).display==='none')setQuick(false,false,false);t.scrollIntoView();const u=pageURL(pg)+'#'+id;if(push&&location.pathname+location.search+location.hash!==u)history.pushState({sec:id,pg},'',u);else history.replaceState(history.state,'',u)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('#mpanel'))return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;e.preventDefault();goTo(id)});
 /* modo rápido */
 const QL=on=>on?'Modo detalhado: ver tudo':'Modo rápido: o meta em 2 minutos';
@@ -7182,7 +7183,7 @@ const setPage=(pg,push)=>{pg=PAGES[pg]?pg:null;const was=PAGE;PAGE=pg;
 const DOC_TITLE=document.title;
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(!a)return;if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();setPage(a.dataset.p,PAGE!==a.dataset.p)});
 $('pghome').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();setPage(null,true)});
-window.addEventListener('popstate',()=>{const pg=new URLSearchParams(location.search).get('p');if((pg||null)!==PAGE)setPage(pg,false)});
+window.addEventListener('popstate',()=>{const ov=window.__ovpop;window.__ovpop=false;const sp=new URLSearchParams(location.search),pg=sp.get('p');if((pg||null)!==PAGE)setPage(pg,false);if(ov)return;if(PAGE==='torneios'&&window.topFromURL)window.topFromURL();const h=decodeURIComponent(location.hash.slice(1));if(h&&!h.startsWith('pokemon=')){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView(),30)}});
 {const pg=new URLSearchParams(location.search).get('p');if(pg)setPage(pg,false)}
 
 /* ===== navegação dentro das páginas: atalhos das seções, anterior/próxima e arrastar ===== */
@@ -7201,7 +7202,7 @@ new MutationObserver(drawPgExtras).observe(document.body,{attributes:true,attrib
 $('pgdate').textContent='atualizado '+DATA.date.slice(0,5);
 if($('mcsum'))$('mcsum').textContent=`Team IDs da M-C que ainda valem (${DATA.ids.play.length})`;
 document.querySelectorAll('main>section .wrap>p.lead,main>section .hdest>p.lead').forEach(p=>{if(p.id==='brlead'||p.textContent.trim().length<70)return;const d=document.createElement('details');d.className='howto';d.innerHTML='<summary>Como funciona</summary>';p.before(d);d.appendChild(p)});
-document.querySelectorAll('.cta [data-cta]').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();const id=a.dataset.cta;if(id==='meta'){setPage('meta',true)}else{setPage(pageOf(id),true);setTimeout(()=>goTo(id),60)}}));
+document.querySelectorAll('.cta [data-cta]').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();const id=a.dataset.cta;if(id==='meta'){setPage('meta',true)}else{setPage(pageOf(id),false);setTimeout(()=>goTo(id),60)}}));
 {let x0=null,y0=0,ok=false;const main=document.querySelector('main');
  main.addEventListener('touchstart',e=>{ok=!!PAGE&&!e.target.closest('.tabs,#teams,.dtab,.pgsecs,input,textarea,select,table,.tmem,#speed,svg');x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  main.addEventListener('touchend',e=>{if(!ok||x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<110||Math.abs(dx)<Math.abs(dy)*2.2)return;const i=PORDER.indexOf(PAGE),n=PORDER[i+(dx<0?1:-1)];if(n)setPage(n,true)},{passive:true});}
