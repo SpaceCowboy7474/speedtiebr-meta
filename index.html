@@ -848,6 +848,7 @@ h2{font-size:clamp(28px,6.4vw,50px)}
 @media(prefers-reduced-motion:reduce){.pc-bg.on .pc,.tsets,#tout>.card,#dmout>*,.skel i{animation:none}}
 #fshare{display:inline-flex;align-items:center;height:auto;min-height:40px;overflow:visible;border-radius:99px;padding:8px 14px;line-height:1.3;white-space:normal;text-align:left}
 .ev .what{grid-column:-2/-1;min-width:0;padding-bottom:14px;line-height:1.35}
+.idc .srcs{font-size:13px;color:var(--mute);margin:6px 0 0}.idc .srcs a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -3278,8 +3279,13 @@ const DATA={
      "Raichunite Y"
     ],
     "c": "XQ1HYPTF0X",
-    "u2": "https://www.youtube.com/watch?v=zxw1k0GohBs",
-    "top": true
+    "top": true,
+    "src": [
+     [
+      "Vídeo do TheBattleRoom",
+      "https://www.youtube.com/watch?v=zxw1k0GohBs"
+     ]
+    ]
    },
    {
     "t": "Tailwind com Regidrago e Mega Metagross de Shohei Kimura",
@@ -3333,7 +3339,7 @@ const DATA={
      "#b8863b"
     ],
     "p": "Aaron Zheng (Cybertron) · EUA",
-    "r": "Time do Seanef (chegou no 1º da ranqueada), jogado no vídeo de 5/12",
+    "r": "Time do Seanef, que tava em 2º na ladder Bo3 em 2/12, jogado pelo Cybertron no vídeo de 5/12",
     "c": "KW3TK46M5P",
     "u": "https://www.youtube.com/watch?v=LYVq1xFuZ7M",
     "pro": true,
@@ -3346,7 +3352,13 @@ const DATA={
      "Milotic"
     ],
     "paste": "Salamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Hyper Voice\n- Tailwind\n- Protect\n\nTyranitar @ Tyranitarite\nAbility: Sand Stream\nLevel: 50\nEVs: 18 HP / 16 Atk / 32 Spe\nJolly Nature\n- Rock Slide\n- Knock Off\n- Dragon Dance\n- Protect\n\nExcadrill @ Focus Sash\nAbility: Sand Rush\nLevel: 50\nEVs: 32 Atk / 2 Def / 32 Spe\nJolly Nature\n- Iron Head\n- High Horsepower\n- Rock Slide\n- Protect\n\nZangoose @ Toxic Orb\nAbility: Toxic Boost\nLevel: 50\nEVs: 29 HP / 25 Atk / 8 Def / 4 Spe\nAdamant Nature\n- Fake Out\n- Facade\n- Close Combat\n- Knock Off\n\nHeatran @ Life Orb\nAbility: Flash Fire\nLevel: 50\nEVs: 17 HP / 30 SpA / 19 Spe\nModest Nature\n- Heat Wave\n- Flash Cannon\n- Earth Power\n- Protect\n\nMilotic @ Rindo Berry\nAbility: Competitive\nLevel: 50\nEVs: 30 HP / 27 Def / 5 SpA / 4 Spe\nCalm Nature\n- Scald\n- Ice Beam\n- Icy Wind\n- Protect",
-    "w": "<b>Por que jogar:</b> Zangoose ficou forte na M-D. Agora tem Fake Out, e com Toxic Orb o Toxic Boost dobra o dano. Entra no time de areia com Salamence e Tyranitar e aproveita o Tailwind. Duas Megas pra escolher."
+    "w": "<b>Por que jogar:</b> Zangoose ficou forte na M-D. Agora tem Fake Out, e com Toxic Orb o Toxic Boost dobra o dano. Entra no time de areia com Salamence e Tyranitar e aproveita o Tailwind. Duas Megas pra escolher.",
+    "src": [
+     [
+      "Post do Seanef no X",
+      "https://x.com/Seanefy/status/2128223360786239708"
+     ]
+    ]
    },
    {
     "t": "Froslass + Heatran + Rillaboom de trashstarqueen",
@@ -6857,7 +6869,7 @@ $('how').innerHTML=I.how.map(h=>`<li>${esc(h)}</li>`).join('');
 $('playnote').textContent=I.playNote;$('watchnote').textContent=I.watchNote;
 const idCard=d=>`<article class="idc${d.top?' top':''}" data-code="${esc(d.c)}"><div class="h"><div><b><button class="fav" type="button" data-fav="id" data-v="${esc(d.c)}" aria-label="Salvar Team ID" aria-pressed="false">☆</button> ${esc(d.t)}</b><small>${esc(d.p)} · ${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div><div class="code"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c.replace(/\s/g,''))}" aria-label="Copiar código ${esc(d.c)}">Copiar</button></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`;
 $('mdnote').textContent=I.mdNote||'';
-$('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar Team ID ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar o time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':/x\.com/.test(d.u)?'Ver o post':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`).join('');
+$('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar Team ID ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar o time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':/x\.com/.test(d.u)?'Ver o post':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p>${(d.src||[]).length?`<p class="srcs">Fonte original: ${d.src.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join(' · ')}</p>`:''}</article>`).join('');
 $('play').innerHTML=I.play.map(idCard).join('');
 $('watch').innerHTML=I.watch.map(idCard).join('');
 document.getElementById('teamids').addEventListener('click',async e=>{const tb=e.target.closest('[data-test]');if(tb){const d=I.mdplay[+tb.dataset.test];$('tin').value=d.paste;goTo('testador');setTimeout(()=>$('tgo').click(),350);return}const b=e.target.closest('.cp');if(!b||b.tagName==='A')return;const c=b.dataset.c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(err){try{const r=document.createRange();const k=b.previousElementSibling;r.selectNodeContents(k);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}b.dataset.l0=b.dataset.l0||b.textContent;b.textContent=ok?'Copiado':'Selecione';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent=b.dataset.l0||'Copiar';b.classList.remove('ok')},1800)});
