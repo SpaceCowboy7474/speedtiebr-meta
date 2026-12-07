@@ -754,7 +754,10 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 .pgfoot a{flex:1;max-width:48%;color:#fff;text-decoration:none;border:2px solid #3a3a42;padding:12px 14px;min-height:56px;display:flex;flex-direction:column;justify-content:center}
 .pgfoot a small{color:#9a9aa5;font-size:12px}.pgfoot a b{font:400 18px 'Anton',sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .pgfoot a.nx{text-align:right;margin-left:auto}.pgfoot a:hover{border-color:#a3141d}
-.idc .code a.cp{text-decoration:none;display:inline-block;color:inherit}
+.sprw{display:inline-flex;flex-direction:column;align-items:center;flex:0 0 auto}.sprw .spr{display:none}.sprw.ok .spr{display:block;width:96px;height:96px;object-fit:contain}.sprw.ok>:first-child{display:none}.sprw small{display:none}.sprw.ok small{display:block;font-size:11px;color:var(--mute);margin-top:2px}
+.idc .acts{display:flex;flex-wrap:nowrap;gap:6px}.idc .acts .cp{flex:1 1 0;text-align:center;text-decoration:none;color:inherit;padding:9px 4px;font-size:13px;white-space:nowrap;margin:0}
+.orb img.osp{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:rotate(4deg) scale(1.22);z-index:2;image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35));opacity:0;transition:opacity .2s}
+.orb.sp img.osp{opacity:1}.orb.sp em{opacity:0}
 </style>
 </head>
 <body>
@@ -944,7 +947,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 
 <div class="pc-bg" id="pcbg" aria-hidden="true"><div class="pc" role="dialog" aria-modal="true" aria-labelledby="pct" id="pc"></div></div>
 <button class="totop" id="totop" type="button" aria-label="Voltar ao topo">▲<span>Topo</span></button>
-<footer><div class="wrap"><b>Speed Tie BR</b> · Meta de Pokémon Champions feito pela galera, pra galera · <span id="foot"></span> · Relatórios anteriores: <a href="arquivo/m-c.html" style="color:#ffd23f">M-C</a><br>Pokémon e nomes relacionados são marcas de Nintendo, Game Freak e The Pokémon Company. Os emblemas são originais e usam as cores dos tipos de cada Pokémon.</div></footer>
+<footer><div class="wrap"><b>Speed Tie BR</b> · Meta de Pokémon Champions feito pela galera, pra galera · <span id="foot"></span> · Relatórios anteriores: <a href="arquivo/m-c.html" style="color:#ffd23f">M-C</a><br>Pokémon e nomes relacionados são marcas de Nintendo, Game Freak e The Pokémon Company. Os emblemas são originais e usam as cores dos tipos de cada Pokémon. As imagens no cartão de cada Pokémon são carregadas do projeto PokeAPI e pertencem a Nintendo, Game Freak e The Pokémon Company.</div></footer>
 
 <script>
 {
@@ -2858,27 +2861,52 @@ const DATA={
     "w": "<b>De olho:</b> é a mesma ideia do vice do LAIC (Garchomp Z + Farigiraf + Torkoal). Já são duas finais grandes."
    }
   ],
-  "mdNote": "Um time por arquétipo que tá ganhando na M-D, tirado dos torneios online da primeira semana. Ainda não tem Team ID da M-D no Victory Road, então o botão abre o time no Limitless: lá tem item, golpes e o botão Copy to Clipboard, que copia no formato do Showdown.",
+  "mdNote": "Os 3 primeiros têm Team ID conferido na descrição do vídeo de quem jogou: Wolfe Glick (campeão mundial), James Baek e o time campeão do Alpensee #86. Os outros são de top 8 de torneio online e ainda não têm Team ID: toca em Copiar time pra levar pro Showdown ou em Testar. Os Team IDs conferidos têm os pontos de status certos; nos outros, ajusta você mesmo.",
   "mdplay": [
    {
-    "t": "Froslass + Heatran + Rillaboom de trashstarqueen",
+    "t": "Neve com Mega Heatran do Wolfe Glick",
     "tag": [
-     "Froslass core",
-     "#5aa9ff"
+     "Neve",
+     "#7fb8d8"
     ],
-    "p": "trashstarqueen",
-    "r": "Campeã do Friday Fight Night 84 (4/12, 176 jogadores, 11-2)",
-    "u": "https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/player/trashstarqueen/teamlist",
+    "p": "Wolfe Glick",
+    "r": "Time novo dele pra M-D, mostrado na ladder pelo TheBattleRoom (6/12)",
+    "c": "NEJCP4RNTU",
+    "u": "https://www.youtube.com/watch?v=yOC5YgLJTt0",
+    "pro": true,
     "m": [
-     "Froslass",
-     "Latias",
-     "Regieleki",
-     "Sneasler",
-     "Heatran",
-     "Rillaboom"
+     "Mega Heatran",
+     "Rillaboom",
+     "Ninetales-Alola",
+     "Basculegion",
+     "Garchomp",
+     "Regieleki"
     ],
-    "w": "<b>Por que jogar:</b> é o núcleo que mais ganhou na primeira semana, e esse time levou o maior dos cinco torneios. Tem Froslassite e Latiasite, então escolhe a Mega de acordo com o oponente.",
+    "paste": "Heatran @ Heatranite\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 23 Def / 5 SpA / 1 SpD / 5 Spe\nModest Nature\n- Protect\n- Heat Wave\n- Earth Power\n- Magma Storm\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 5 Atk / 3 Def / 18 SpD / 8 Spe\nAdamant Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- U-turn\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 1 Def / 1 SpA / 32 Spe\nTimid Nature\n- Protect\n- Blizzard\n- Aurora Veil\n- Encore\n\nBasculegion @ Choice Scarf\nAbility: Adaptability\nLevel: 50\nEVs: 21 Atk / 13 Def / 32 Spe\nJolly Nature\n- Wave Crash\n- Aqua Jet\n- Last Respects\n- Flip Turn\n\nGarchomp @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Earth Power\n- Draco Meteor\n- Power Gem\n\nRegieleki @ Life Orb\nAbility: Transistor\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nRash Nature\n- Protect\n- Thunderbolt\n- Volt Switch\n- Wild Charge",
+    "w": "<b>Por que jogar:</b> campeão mundial testando o núcleo do momento (Heatran + Rillaboom) com Aurora Veil da Ninetales. Duas Megas pra escolher: Heatran e Garchomp Z.",
     "top": true
+   },
+   {
+    "t": "Mega Tatsugiri do James Baek",
+    "tag": [
+     "Tatsugiri",
+     "#5cc7bd"
+    ],
+    "p": "James Baek",
+    "r": "Vídeo no canal dele (6/12). 3º no Mundial de 2019 e de 2022",
+    "c": "30Q3R5G3MF",
+    "u": "https://www.youtube.com/watch?v=DssWwQr7db8",
+    "pro": true,
+    "m": [
+     "Dondozo",
+     "Mega Tatsugiri",
+     "Talonflame",
+     "Garchomp",
+     "Glimmora",
+     "Gholdengo"
+    ],
+    "paste": "Dondozo @ Leftovers\nAbility: Oblivious\nLevel: 50\nEVs: 23 Atk / 1 Def / 22 SpD / 20 Spe\nAdamant Nature\n- Wave Crash\n- Order Up\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Tatsugirinite\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 5 Def / 32 SpA / 27 Spe\nModest Nature\n- Muddy Water\n- Draco Meteor\n- Taunt\n- Protect\n\nTalonflame @ Life Orb\nAbility: Gale Wings\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Brave Bird\n- Flare Blitz\n- Tailwind\n- Protect\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Dragon Claw\n- Rock Slide\n- Stomping Tantrum\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nModest Nature\n- Sludge Bomb\n- Power Gem\n- Earth Power\n- Spiky Shield\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Make It Rain\n- Shadow Ball\n- Power Gem\n- Steel Beam",
+    "w": "<b>Por que jogar:</b> a Mega nova mais diferente da M-D, montada por um dos melhores do mundo. Talonflame liga o Tailwind com prioridade."
    },
    {
     "t": "Balance de Floette de Magic_rana",
@@ -2897,7 +2925,48 @@ const DATA={
      "Basculegion",
      "Raichu"
     ],
-    "w": "<b>Por que jogar:</b> é o caminho pra quem jogava o Goodstuffs da M-C. Floette e Raichu no mesmo time dão duas opções de Mega."
+    "w": "<b>Por que jogar:</b> campeão do Alpensee #86 e o mesmo time que o TheBattleRoom subiu na ladder, com crédito pro MattyiVGC. Floette e Raichu dão duas opções de Mega.",
+    "paste": "Regirock @ Grassy Seed\nAbility: Clear Body\nLevel: 50\nEVs: 25 HP / 30 Def / 10 SpD / 1 Spe\nImpish Nature\n- Rock Slide\n- Body Press\n- Protect\n- Iron Defense\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 10 SpD / 9 Spe\nAdamant Nature\n- Fake Out\n- U-turn\n- Grassy Glide\n- Wood Hammer\n\nFloette-Eternal @ Floettite\nAbility: Flower Veil\nLevel: 50\nEVs: 28 HP / 14 Def / 15 SpA / 9 Spe\nModest Nature\n- Moonblast\n- Draining Kiss\n- Calm Mind\n- Protect\n\nIncineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 30 HP / 14 Def / 18 SpD / 2 Spe\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Last Respects\n- Liquidation\n- Aqua Jet\n- Protect\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 26 HP / 14 Def / 26 Spe\nTimid Nature\n- Zap Cannon\n- Fake Out\n- Focus Blast\n- Protect",
+    "items": [
+     "Grassy Seed",
+     "Assault Vest",
+     "Floettite",
+     "Sitrus Berry",
+     "Focus Sash",
+     "Raichunite Y"
+    ],
+    "c": "XQ1HYPTF0X",
+    "u2": "https://www.youtube.com/watch?v=zxw1k0GohBs",
+    "top": true
+   },
+   {
+    "t": "Froslass + Heatran + Rillaboom de trashstarqueen",
+    "tag": [
+     "Froslass core",
+     "#5aa9ff"
+    ],
+    "p": "trashstarqueen",
+    "r": "Campeã do Friday Fight Night 84 (4/12, 176 jogadores, 11-2)",
+    "u": "https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/player/trashstarqueen/teamlist",
+    "m": [
+     "Froslass",
+     "Latias",
+     "Regieleki",
+     "Sneasler",
+     "Heatran",
+     "Rillaboom"
+    ],
+    "w": "<b>Por que jogar:</b> é o núcleo que mais ganhou na primeira semana, e esse time levou o maior dos cinco torneios. Tem Froslassite e Latiasite, então escolhe a Mega de acordo com o oponente.",
+    "top": false,
+    "paste": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nTimid Nature\n- Protect\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n\nLatias @ Latiasite\nAbility: Levitate\nLevel: 50\nTimid Nature\n- Protect\n- Dragon Pulse\n- Mist Ball\n- Calm Mind\n\nRegieleki @ Focus Sash\nAbility: Transistor\nLevel: 50\nTimid Nature\n- Protect\n- Thunderbolt\n- Electroweb\n- Volt Switch\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nAdamant Nature\n- Protect\n- Close Combat\n- Gunk Shot\n- Acrobatics\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nModest Nature\n- Protect\n- Heat Wave\n- Flash Cannon\n- Earth Power\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nAdamant Nature\n- Fake Out\n- Wood Hammer\n- High Horsepower\n- Grassy Glide",
+    "items": [
+     "Froslassite",
+     "Latiasite",
+     "Focus Sash",
+     "Grassy Seed",
+     "Shuca Berry",
+     "Assault Vest"
+    ]
    },
    {
     "t": "Tailwind com Regidrago de Zach K",
@@ -2916,7 +2985,16 @@ const DATA={
      "Rillaboom",
      "Regidrago"
     ],
-    "w": "<b>Por que jogar:</b> Tailwind no turno 1 e muito dano. Bom pra quem gosta de jogar no ataque."
+    "w": "<b>Por que jogar:</b> Tailwind no turno 1 e muito dano. Bom pra quem gosta de jogar no ataque.",
+    "paste": "Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nModest Nature\n- Heat Wave\n- Weather Ball\n- Solar Beam\n- Protect\n\nWhimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nTimid Nature\n- Moonblast\n- Tailwind\n- Encore\n- Protect\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\nLevel: 50\nModest Nature\n- Make It Rain\n- Shadow Ball\n- Power Gem\n- Trick\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nAdamant Nature\n- Gunk Shot\n- Close Combat\n- Rock Tomb\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n- Fake Out\n\nRegidrago @ Life Orb\nAbility: Dragon's Maw\nLevel: 50\nTimid Nature\n- Dragon Energy\n- Draco Meteor\n- Earth Power\n- Protect",
+    "items": [
+     "Charizardite Y",
+     "Focus Sash",
+     "Choice Specs",
+     "White Herb",
+     "Assault Vest",
+     "Life Orb"
+    ]
    },
    {
     "t": "Balance de Heatran de ash",
@@ -2935,7 +3013,16 @@ const DATA={
      "Regidrago",
      "Farigiraf"
     ],
-    "w": "<b>Por que jogar:</b> fogo, água e planta se cobrindo, com Farigiraf de plano B no Trick Room."
+    "w": "<b>Por que jogar:</b> fogo, água e planta se cobrindo, com Farigiraf de plano B no Trick Room. Leva Heatranite e Staraptite, então dá pra escolher entre Mega Heatran e Mega Staraptor.",
+    "paste": "Staraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nJolly Nature\n- Close Combat\n- Brave Bird\n- Tailwind\n- Protect\n\nHeatran @ Heatranite\nAbility: Flash Fire\nLevel: 50\nModest Nature\n- Flash Cannon\n- Earth Power\n- Heat Wave\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nAdamant Nature\n- Fake Out\n- Wood Hammer\n- U-turn\n- Grassy Glide\n\nPrimarina @ Life Orb\nAbility: Liquid Voice\nLevel: 50\nModest Nature\n- Protect\n- Hyper Voice\n- Moonblast\n- Aqua Jet\n\nRegidrago @ Dragon Fang\nAbility: Dragon's Maw\nLevel: 50\nModest Nature\n- Protect\n- Earth Power\n- Dragon Energy\n- Draco Meteor\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nCalm Nature\n- Psychic\n- Protect\n- Trick Room\n- Helping Hand",
+    "items": [
+     "Staraptite",
+     "Heatranite",
+     "Assault Vest",
+     "Life Orb",
+     "Dragon Fang",
+     "Sitrus Berry"
+    ]
    },
    {
     "t": "Tatsugiri de Great Papayaman",
@@ -2954,7 +3041,16 @@ const DATA={
      "Kingambit",
      "Froslass"
     ],
-    "w": "<b>Por que jogar:</b> o único time com Commander que chegou no top 8 dos cinco torneios. Pede prática, mas pega muita gente desprevenida."
+    "w": "<b>Por que jogar:</b> o único time com Commander que chegou no top 8 dos cinco torneios. Pede prática, mas pega muita gente desprevenida.",
+    "paste": "Tatsugiri-Droopy @ Tatsugirinite\nAbility: Commander\nLevel: 50\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Taunt\n- Protect\n\nDondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nImpish Nature\n- Wave Crash\n- Body Press\n- Order Up\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nAdamant Nature\n- Grassy Glide\n- Fake Out\n- High Horsepower\n- Wood Hammer\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nKingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nAdamant Nature\n- Kowtow Cleave\n- Protect\n- Swords Dance\n- Sucker Punch\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect",
+    "items": [
+     "Tatsugirinite",
+     "Leftovers",
+     "Assault Vest",
+     "White Herb",
+     "Life Orb",
+     "Froslassite"
+    ]
    },
    {
     "t": "Sol de JustFranco",
@@ -2973,7 +3069,16 @@ const DATA={
      "Venusaur",
      "Sylveon"
     ],
-    "w": "<b>Por que jogar:</b> o sol ainda funciona. Opção pra quem já tem Charizard e Venusaur montados."
+    "w": "<b>Por que jogar:</b> o sol ainda funciona. Opção pra quem já tem Charizard e Venusaur montados.",
+    "paste": "Garchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nAdamant Nature\n- Earthquake\n- Stomping Tantrum\n- Dragon Claw\n- Rock Slide\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nModest Nature\n- Heat Wave\n- Weather Ball\n- Ancient Power\n- Protect\n\nIncineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nCareful Nature\n- Parting Shot\n- Throat Chop\n- Flare Blitz\n- Fake Out\n\nToxapex @ Leftovers\nAbility: Regenerator\nLevel: 50\nBold Nature\n- Infestation\n- Toxic\n- Wide Guard\n- Baneful Bunker\n\nVenusaur @ Focus Sash\nAbility: Chlorophyll\nLevel: 50\nModest Nature\n- Leaf Storm\n- Sludge Bomb\n- Earth Power\n- Protect\n\nSylveon @ Fairy Feather\nAbility: Pixilate\nLevel: 50\nModest Nature\n- Hyper Voice\n- Quick Attack\n- Yawn\n- Detect",
+    "items": [
+     "Choice Scarf",
+     "Charizardite Y",
+     "Sitrus Berry",
+     "Leftovers",
+     "Focus Sash",
+     "Fairy Feather"
+    ]
    }
   ]
  },
@@ -3358,10 +3463,10 @@ $('how').innerHTML=I.how.map(h=>`<li>${esc(h)}</li>`).join('');
 $('playnote').textContent=I.playNote;$('watchnote').textContent=I.watchNote;
 const idCard=d=>`<article class="idc${d.top?' top':''}" data-code="${esc(d.c)}"><div class="h"><div><b><button class="fav" type="button" data-fav="id" data-v="${esc(d.c)}" aria-label="Salvar Team ID" aria-pressed="false">☆</button> ${esc(d.t)}</b><small>${esc(d.p)} · ${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div><div class="code"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c.replace(/\s/g,''))}" aria-label="Copiar código ${esc(d.c)}">Copiar</button></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`;
 $('mdnote').textContent=I.mdNote||'';
-$('mdplay').innerHTML=(I.mdplay||[]).map(d=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div><div class="code"><a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">Ver o time no Limitless</a></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`).join('');
+$('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar Team ID ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar o time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`).join('');
 $('play').innerHTML=I.play.map(idCard).join('');
 $('watch').innerHTML=I.watch.map(idCard).join('');
-document.getElementById('teamids').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const c=b.dataset.c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(err){try{const r=document.createRange();const k=b.previousElementSibling;r.selectNodeContents(k);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}b.textContent=ok?'Copiado':'Selecione';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1800)});
+document.getElementById('teamids').addEventListener('click',async e=>{const tb=e.target.closest('[data-test]');if(tb){const d=I.mdplay[+tb.dataset.test];$('tin').value=d.paste;goTo('testador');setTimeout(()=>$('tgo').click(),350);return}const b=e.target.closest('.cp');if(!b||b.tagName==='A')return;const c=b.dataset.c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(err){try{const r=document.createRange();const k=b.previousElementSibling;r.selectNodeContents(k);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}b.dataset.l0=b.dataset.l0||b.textContent;b.textContent=ok?'Copiado':'Selecione';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent=b.dataset.l0||'Copiar';b.classList.remove('ok')},1800)});
 
 /* núcleo do Heatran */
 if(DATA.heatran){const H=DATA.heatran;$('htitle').textContent=H.title;$('hlead').textContent=H.lead;$('hrows').innerHTML=H.rows.map(r=>`<div class="card"><h3 style="margin-bottom:8px">${esc(r[0])}</h3><p style="margin:0">${chips(r[1])}</p></div>`).join('');$('hnote').textContent=H.note}else $('heatran').hidden=true;
@@ -3377,6 +3482,11 @@ $('caveat').textContent=DATA.caveat;
 const CH={normal:{rock:.5,ghost:0,steel:.5},fire:{fire:.5,water:.5,grass:2,ice:2,bug:2,rock:.5,dragon:.5,steel:2},water:{fire:2,water:.5,grass:.5,ground:2,rock:2,dragon:.5},electric:{water:2,electric:.5,grass:.5,ground:0,flying:2,dragon:.5},grass:{fire:.5,water:2,grass:.5,poison:.5,ground:2,flying:.5,bug:.5,rock:2,dragon:.5,steel:.5},ice:{fire:.5,water:.5,grass:2,ice:.5,ground:2,flying:2,dragon:2,steel:.5},fighting:{normal:2,ice:2,poison:.5,flying:.5,psychic:.5,bug:.5,rock:2,ghost:0,dark:2,steel:2,fairy:.5},poison:{grass:2,poison:.5,ground:.5,rock:.5,ghost:.5,steel:0,fairy:2},ground:{fire:2,electric:2,grass:.5,poison:2,flying:0,bug:.5,rock:2,steel:2},flying:{electric:.5,grass:2,fighting:2,bug:2,rock:.5,steel:.5},psychic:{fighting:2,poison:2,psychic:.5,dark:0,steel:.5},bug:{fire:.5,grass:2,fighting:.5,poison:.5,flying:.5,psychic:2,ghost:.5,dark:2,steel:.5,fairy:.5},rock:{fire:2,ice:2,fighting:.5,ground:.5,flying:2,bug:2,steel:.5},ghost:{normal:0,psychic:2,ghost:2,dark:.5},dragon:{dragon:2,steel:.5,fairy:0},dark:{fighting:.5,psychic:2,ghost:2,dark:.5,fairy:.5},steel:{fire:.5,water:.5,electric:.5,ice:2,rock:2,steel:.5,fairy:2},fairy:{fire:.5,fighting:2,poison:.5,dragon:2,dark:2,steel:.5}};
 const tchip=k=>`<span class="chip" style="background:${TY[k][1]}">${TY[k][0]}</span>`;
 const pcbg=$('pcbg'),pc=$('pc');let lastFocus=null,byKey=false;
+const SPR='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/';
+const sprBox=n=>{const e=dexOf(n);if(!e||!e[3])return orbOnly(n);return `<span class="sprw">${orbOnly(n)}<img class="spr" src="${SPR}${e[3]}.png" alt="${esc(nice(n))}" width="96" height="96" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">${e[4]?'<small>imagem da forma normal</small>':''}</span>`};
+const SPS='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
+const addSprites=root=>{if(!DEX)return;root.querySelectorAll('.ob[data-mon] .orb:not([data-sp])').forEach(o=>{o.dataset.sp='1';const e=dexOf(o.parentNode.dataset.mon);if(!e||!e[3])return;const i=new Image();i.className='osp';i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onload=()=>o.classList.add('sp');i.onerror=()=>i.remove();i.src=SPS+e[3]+'.png';o.appendChild(i)})};
+{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;addSprites(document)})}).observe(document.body,{childList:true,subtree:true})}
 const openCard=n=>{const b=base(n),t=types(n),mega=/^Mega /.test(n);
 const m={};Object.keys(TY).forEach(a=>{m[a]=t.reduce((x,d)=>x*((CH[a][d]??1)),1)});
 const grp=v=>Object.keys(m).filter(k=>m[k]===v).map(tchip).join('');
@@ -3384,8 +3494,8 @@ const rows=[[4,'4x'],[2,'2x'],[.5,'½'],[.25,'¼'],[0,'0x']].map(([v,l])=>{const
 const used=all.filter(tm=>tm[4].some(x=>base(x)===b));
 const usage=(DATA.usageSets[0].rows.find(r=>base(r[0])===b)||[])[1];
 const players=[...new Set(used.map(tm=>tm[1]))];
-pc.innerHTML=`<button class="x" type="button" aria-label="Fechar">✕</button><div class="top">${orbOnly(n)}<div><h3 id="pct" data-n="${esc(n)}">${esc(nice(n))}</h3><div class="tys">${t.map(tchip).join('')}</div></div></div>${(()=>{const i=ORDER.indexOf(b);if(i<0)return'';return `<div class="pnav"><button type="button" data-step="-1" ${i===0?'disabled':''} aria-label="Pokémon anterior da tier list">‹ Anterior</button><span>${i+1} de ${ORDER.length} na tier list</span><button type="button" data-step="1" ${i===ORDER.length-1?'disabled':''} aria-label="Próximo Pokémon da tier list">Próximo ›</button></div>`})()}
-<span class="sec">No meta</span><div class="nums"><div class="num"><b>${used.length}<small style="font-size:15px;color:#bbb"> de ${all.length}</small></b><span>times de top 8 com ${esc(NICE[b]||b)}</span></div><div class="num"><b>${usage!=null?pct(usage):'—'}</b><span>${usage!=null?'dos times do LAIC':'fora do top 10 de uso do LAIC'}</span></div></div>
+pc.innerHTML=`<button class="x" type="button" aria-label="Fechar">✕</button><div class="top">${sprBox(n)}<div><h3 id="pct" data-n="${esc(n)}">${esc(nice(n))}</h3><div class="tys">${t.map(tchip).join('')}</div></div></div>${(()=>{const i=ORDER.indexOf(b);if(i<0)return'';return `<div class="pnav"><button type="button" data-step="-1" ${i===0?'disabled':''} aria-label="Pokémon anterior da tier list">‹ Anterior</button><span>${i+1} de ${ORDER.length} na tier list</span><button type="button" data-step="1" ${i===ORDER.length-1?'disabled':''} aria-label="Próximo Pokémon da tier list">Próximo ›</button></div>`})()}
+<span class="sec">No meta</span><div class="nums"><div class="num"><b>${used.length}<small style="font-size:15px;color:#bbb"> de ${all.length}</small></b><span>times de top 8 com ${esc(NICE[b]||b)}</span></div><div class="num"><b>${usage!=null?pct(usage):'—'}</b><span>${usage!=null?'de uso no top 8 da M-D':'fora da lista de uso da M-D'}</span></div></div>
 ${players.length?`<span class="sec">Quem usou no top 8</span><div class="who">${players.map(esc).join(' · ')}</div>`:''}
 ${(()=>{const d=dexOf(n);if(!d)return'';const L=['HP','Ataque','Defesa','Atq. Esp.','Def. Esp.','Velocidade'];const st=d[1]?`<span class="sec">Status base</span><div class="bst">${d[1].map((v,i)=>`<div class="bs"><span>${L[i]}</span><b>${v}</b><div class="track"><div class="fill" style="width:${Math.min(100,v/180*100)}%;background:${v>=120?'#3ee08f':v>=80?'#ffd23f':'#ff5a5a'}"></div></div></div>`).join('')}<div class="bs"><span>Total</span><b>${d[1].reduce((a,b)=>a+b,0)}</b><span></span></div></div>`:'<span class="sec">Status base</span><p class="abil">Ainda não divulgados.</p>';return st+(d[2]&&d[2].length?`<p class="abil"><b>Habilidade${d[2].length>1?'s':''}:</b> ${d[2].map(esc).join(' · ')}</p>`:'')})()}
 ${(()=>{const H=DATA.history||[];if(!H.length)return'';return `<span class="sec">Presença no top 8 por torneio</span><div class="spark">${H.map(h=>{const v=Math.round((h.c[b]||0)/h.n*100);return `<div><b>${v}%</b><i style="height:${Math.max(2,v*.55)}px"></i><small>${esc(h.t)}</small></div>`}).join('')}</div>`})()}
@@ -3498,7 +3608,7 @@ const fromHash=()=>{const h=location.hash.match(/^#time=(.+)$/);if(!h)return fal
 $('tex').addEventListener('click',()=>{$('tin').value=EX;runTest()});
 
 /* ===== carrega o Pokédex compacto ===== */
-fetch('dex.json').then(r=>r.json()).then(d=>{DEX=d;drawSpeed();if(fromHash()){runTest();setTimeout(()=>$('testador').scrollIntoView({behavior:'smooth'}),300)}
+fetch('dex.json').then(r=>r.json()).then(d=>{DEX=d;addSprites(document);drawSpeed();if(fromHash()){runTest();setTimeout(()=>$('testador').scrollIntoView({behavior:'smooth'}),300)}
 document.querySelectorAll('.ob[data-mon]').forEach(o=>{if(o.closest('.pc'))return;const n=o.dataset.mon,t=types(n),orb=o.querySelector('.orb');orb.style.setProperty('--a',TY[t[0]][1]);orb.style.setProperty('--b',TY[t[1]||t[0]][1])});
 }).catch(()=>{$('speed').innerHTML='<p style="color:var(--mute);margin:0">Não consegui carregar os status agora.</p>'});
 drawSpeed();
