@@ -882,6 +882,32 @@ body.paged main>section h2{margin-top:4px}
 .idc .code:not(.acts) kbd{font-size:clamp(22px,6vw,28px);letter-spacing:.12em}
 .idc .code.acts{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important}
 @media (prefers-reduced-motion:reduce){#etabs{scroll-behavior:auto}}
+
+/* Team ID da capa: canhoto que vira */
+.tidw{margin:14px 0 4px;max-width:520px}
+.tid{display:grid;perspective:1200px}
+.tid>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.tidf{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff;color:#111;border:0;padding:14px 16px 12px;cursor:pointer;font:inherit;transform:rotate(-1deg);clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.tidb{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#111;color:#fff;padding:14px 16px;transform:rotate(-1deg) rotateY(180deg);clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.tid.on .tidf{transform:rotate(-1deg) rotateY(-180deg)}
+.tid.on .tidb{transform:rotate(-1deg) rotateY(0)}
+.tidk{font:400 12px 'Bungee',Rubik,sans-serif;color:#e3350d}
+.tidf b{font:800 17px/1.25 Rubik,sans-serif}
+.tids{display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;padding-left:2px}.tids .ob{--s:40px}
+.tidh{font:600 13px Rubik,sans-serif;color:#555;text-decoration:underline;text-underline-offset:3px}
+.tidb kbd{font:700 clamp(24px,7vw,32px)/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;padding:10px 0;border-top:2px dashed #444;border-bottom:2px dashed #444;width:100%}
+.tida{display:flex;gap:8px}
+.tida .cp{background:#fff!important;color:#111!important;border:0!important;text-decoration:none;font:700 14px Rubik,sans-serif;padding:9px 14px;min-height:40px;display:inline-flex;align-items:center}
+.tida a.cp{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1px #555}
+.tidv{background:none;border:0;color:#aaa;font:600 12.5px Rubik,sans-serif;text-decoration:underline;cursor:pointer;padding:4px 0}
+.tidf:focus-visible,.tidb :focus-visible{outline:3px solid #e3350d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tid>*{transition:none}}
+/* barra do canal no fim de cada aba */
+.ytbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:1040px;margin:8px auto 0;padding:14px 16px;background:#111;color:#fff;border-left:6px solid #e3350d}
+.ytbar div{display:flex;flex-direction:column;gap:2px}
+.ytbar b{font:800 16px Rubik,sans-serif}.ytbar span{font-size:14px;color:#c9c9cf}
+.ytbar a{background:#e3350d;color:#fff;text-decoration:none;font:700 14px Rubik,sans-serif;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+.ytbar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -893,6 +919,7 @@ body.paged main>section h2{margin-top:4px}
 <h1 class="ransom" id="title"></h1>
 <div class="cta"><a href="?p=meta" data-cta="meta"><span>O que tá forte</span></a><a href="?p=jogar" data-cta="teamids"><span>Times pra copiar</span></a><a href="?p=jogar" data-cta="testador"><span>Testar meu time</span></a></div>
 <div class="hspot" id="hspot"></div>
+<div class="tidw" id="tidw" hidden></div>
 <p class="sub" id="sub"></p>
 <div class="stats" id="stats"></div>
 <span class="date" id="date"></span>
@@ -1097,6 +1124,7 @@ body.paged main>section h2{margin-top:4px}
 <div class="card"><div class="kick">Transparência</div><h3>Fontes e notas</h3><ul class="clean" id="sources"></ul><p style="color:var(--mute);font-size:15px" id="caveat"></p></div>
 </div></section>
 </main>
+<aside class="ytbar" id="ytbar" hidden><div><b>Bora pro canal?</b><span>Vídeo de time, ladder e torneio toda semana no Speed Tie BR.</span></div><a href="https://www.youtube.com/@speedtiebr?sub_confirmation=1" target="_blank" rel="noopener" id="ytgo">Se inscrever no canal</a></aside>
 <div class="pgfoot" id="pgfoot" hidden></div>
 
 <div class="pc-bg" id="pcbg" aria-hidden="true"><div class="pc" role="dialog" aria-modal="true" aria-labelledby="pct" id="pc"></div></div>
@@ -6927,6 +6955,16 @@ const idCard=d=>`<article class="idc${d.top?' top':''}" data-code="${esc(d.c)}">
 $('mdnote').textContent=I.mdNote||'';
 $('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar Team ID ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar o time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':/x\.com/.test(d.u)?'Ver o post':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p>${(d.src||[]).length?`<p class="srcs">Fonte original: ${d.src.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join(' · ')}</p>`:''}</article>`).join('');
 $('play').innerHTML=I.play.map(idCard).join('');
+/* capa: Team ID que vira, mostrando o código atrás */
+{const d=(I.mdplay||[]).find(x=>x.pro&&x.c),w=$('tidw');if(d&&w){w.hidden=false;
+ w.innerHTML=`<div class="tid" id="tid"><button class="tidf" type="button" aria-controls="tidb" aria-expanded="false"><span class="tidk">Time pra jogar hoje</span><b>${esc(d.t)}</b><span class="tids" aria-hidden="true">${d.m.map(orbOnly).join('')}</span><span class="tidh">Toca pra ver o Team ID</span></button><div class="tidb" id="tidb" aria-hidden="true"><span class="tidk">Team ID</span><kbd>${esc(d.c)}</kbd><span class="tida"><button class="cp" type="button" id="tidcp">Copiar ID</button><a class="cp" href="#teamids">Ver o time</a></span><button class="tidv" type="button">Virar de volta</button></div></div>`;
+ const t=$('tid'),f=t.querySelector('.tidf'),bk=$('tidb');
+ const flip=on=>{t.classList.toggle('on',on);f.setAttribute('aria-expanded',on);bk.setAttribute('aria-hidden',!on);bk.querySelectorAll('button,a').forEach(x=>x.tabIndex=on?0:-1);f.tabIndex=on?-1:0;(on?$('tidcp'):f).focus({preventScroll:true})};
+ bk.querySelectorAll('button,a').forEach(x=>x.tabIndex=-1);
+ f.addEventListener('click',()=>flip(true));t.querySelector('.tidv').addEventListener('click',()=>flip(false));
+ $('tidcp').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(d.c.replace(/\s/g,''));b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar ID',1800)}catch(_){prompt('Copia o Team ID:',d.c)}});
+}}
+
 $('watch').innerHTML=I.watch.map(idCard).join('');
 document.getElementById('teamids').addEventListener('click',async e=>{const tb=e.target.closest('[data-test]');if(tb){const d=I.mdplay[+tb.dataset.test];$('tin').value=d.paste;goTo('testador');setTimeout(()=>$('tgo').click(),350);return}const b=e.target.closest('.cp');if(!b||b.tagName==='A')return;const c=b.dataset.c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(err){try{const r=document.createRange();const k=b.previousElementSibling;r.selectNodeContents(k);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}b.dataset.l0=b.dataset.l0||b.textContent;b.textContent=ok?'Copiado':'Selecione';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent=b.dataset.l0||'Copiar';b.classList.remove('ok')},1800)});
 
@@ -7204,7 +7242,7 @@ const setPage=(pg,push)=>{pg=PAGES[pg]?pg:null;const was=PAGE;PAGE=pg;
  document.body.classList.toggle('paged',!!pg);
  document.querySelector('header.hero').classList.toggle('pghide',!!pg);
  document.querySelectorAll('main>section[id]').forEach(x=>x.classList.toggle('pghide',!!pg&&pageOf(x.id)!==pg));
- $('pgbar').hidden=!pg;$('pgname').textContent=pg?PAGES[pg]:'';
+ $('pgbar').hidden=!pg;{const y=document.getElementById('ytbar');if(y)y.hidden=!pg}$('pgname').textContent=pg?PAGES[pg]:'';
  $('pgnav').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.p===pg));
  document.querySelectorAll('#bbar [data-g]').forEach(b=>b.classList.toggle('on',!!pg&&b.dataset.g===PAGES[pg]));
  document.title=(pg?PAGES[pg]+' · ':'')+DOC_TITLE;
@@ -7231,6 +7269,8 @@ const drawPgFoot=()=>{const ft=$('pgfoot');if(!PAGE){ft.hidden=true;return}
  const right=k<L.length-1?`<a class="nx" href="#${L[k+1]}"><small>Próxima →</small><b>${nm(L[k+1])}</b></a>`:nx?`<a class="nx" href="?p=${nx}" data-p="${nx}"><small>Próxima página →</small><b>${PAGES[nx]}</b></a>`:'';
  ft.innerHTML=left+right;ft.hidden=false;const h=$('pgfhome');if(h)h.onclick=e=>{e.preventDefault();setPage(null,true)}};
 window.drawPgFoot=drawPgFoot;
+const _dpf=drawPgFoot;window.drawPgFoot=()=>{_dpf();const y=$('ytbar');if(y)y.hidden=!PAGE};
+$('ytgo').addEventListener('click',()=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'canal/'+(PAGE||'capa')+'/'+(SECT||''),title:'Clique no canal',event:true})}catch(e){}});
 const drawPgExtras=()=>{const box=$('pgsecs');if(!PAGE){box.innerHTML='';drawPgFoot();return}
  const html=pgSecs(PAGE).map(id=>`<a href="#${id}" data-sec="${id}" role="tab">${esc((SEC[id]||[id])[0])}</a>`).join('');if(box.innerHTML!==html){box.innerHTML=html;box.setAttribute('role','tablist')}markTabs();drawPgFoot()};
 {const _sp=setPage;window.setPageX=_sp}

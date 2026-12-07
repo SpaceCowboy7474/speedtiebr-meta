@@ -59,3 +59,10 @@ Commit curto em português. Antes de mexer, sempre `git pull`: uma tarefa autom�
 - **Pesquisa do meta:** a pesquisa semanal e a publicação da cópia no claude.ai são feitas pelo Claude no app, numa tarefa agendada.
 - **Workflow do GitHub:** o `.github/workflows/atualizar-meta.yml` com o `tools/atualizar_meta.py` é uma alternativa via API do Claude. Precisa do segredo `ANTHROPIC_API_KEY` no repositório.
 - **Senhas:** nunca coloque senha, token ou chave de API em nenhum arquivo do repositório.
+
+## Domínio próprio (quando o Lucas comprar)
+
+1. Comprar o domínio no registro.br (ex.: `speedtiebr.com.br`). Não dá pra fazer pelo Claude: é compra com cartão.
+2. No registro.br, em DNS, criar 4 registros `A` pro domínio raiz: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. E um `CNAME` de `www` pra `spacecowboy7474.github.io`.
+3. No GitHub: Settings → Pages → Custom domain, colocar o domínio e marcar "Enforce HTTPS" quando liberar.
+4. No repositório: criar o arquivo `CNAME` com só o domínio, e trocar o endereço antigo em `tools/build-share.js` (`ROOT`), nas tags `og:` do `index.html`, no `robots.txt` e no texto da imagem de compartilhar. Depois rodar o `build-share.js`.
