@@ -1,12 +1,11 @@
-# Toda segunda de manhã (e quando você mandar rodar na aba Actions),
-# o Claude pesquisa o meta e abre um Pull Request com o site atualizado.
+# RESERVA: só roda quando você aperta "Run workflow" na aba Actions.
+# A atualização semanal oficial é a tarefa agendada do claude.ai (segunda 19h33),
+# que também abre Pull Request. Este workflow é o plano B (usa a API do Claude).
 # Nada vai pro ar sem você aprovar o Pull Request.
 
 name: Atualizar meta
 
 on:
-  schedule:
-    - cron: "46 12 * * 1"   # segunda, 9h46 em Brasília
   workflow_dispatch:         # botão "Run workflow" na aba Actions
 
 permissions:

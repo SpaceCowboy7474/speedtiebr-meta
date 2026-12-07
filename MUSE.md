@@ -4,7 +4,7 @@ Muse, este é o repo do site do meta (GitHub Pages). O `CLAUDE.md` daqui explica
 
 ## Seu papel aqui
 Planejar e **revisar os PRs**. Em cada PR, confira:
-- `node tools/check.js` passou (o check aparece no PR; nos PRs automáticos `atualizacao-meta` ele roda dentro do próprio workflow).
+- `node tools/check.js` passou (o check aparece no PR; os PRs semanais `claude/meta-AAAA-MM-DD` vêm da tarefa agendada do claude.ai, que roda check.js e test.py antes de abrir).
 - Todo número, colocação, Team ID e set tem fonte. Opinião marcada como "análise minha".
 - Textos na voz do Lucas, pouca informação por bloco, nomes de Pokémon em inglês.
 - Nenhuma senha, token ou chave em arquivo.

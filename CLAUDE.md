@@ -52,12 +52,12 @@ Responda e escreva sempre em **português do Brasil**. O Lucas tem TDAH: respost
 3. `python tools/test.py` testa todas as abas em 360 px e 1280 px: erro de JS, texto cortado ou coberto, Copiar time e Testar. Use `--rapido` pra só celular. Na primeira vez rode `pip install playwright && python -m playwright install chromium`.
 4. Pra ver o site: `python -m http.server 8000` e abra http://localhost:8000.
 
-Commit curto em português. Antes de mexer, sempre `git pull`: uma tarefa automática atualiza o DATA toda segunda às 19h33 (horário de São Paulo).
+Commit curto em português. Antes de mexer, sempre `git pull`: toda segunda às 19h33 (horário de São Paulo) uma tarefa automática abre um PR `claude/meta-AAAA-MM-DD` com o DATA atualizado.
 
 ## O que fica fora do Claude Code
 
-- **Pesquisa do meta:** a pesquisa semanal e a publicação da cópia no claude.ai são feitas pelo Claude no app, numa tarefa agendada.
-- **Workflow do GitHub:** o `.github/workflows/atualizar-meta.yml` com o `tools/atualizar_meta.py` é uma alternativa via API do Claude. Precisa do segredo `ANTHROPIC_API_KEY` no repositório.
+- **Pesquisa do meta:** a pesquisa semanal é a tarefa agendada "Atualizar site do meta VGC" no claude.ai (segunda 19h33). Ela abre PR em `claude/meta-AAAA-MM-DD` (nunca push na `main`); o Muse revisa e o Lucas aprova. A cópia no claude.ai é sincronizada com a `main` na execução seguinte.
+- **Workflow do GitHub (reserva):** o `.github/workflows/atualizar-meta.yml` com o `tools/atualizar_meta.py` só roda no botão "Run workflow". Usa a API do Claude e precisa do segredo `ANTHROPIC_API_KEY`.
 - **Senhas:** nunca coloque senha, token ou chave de API em nenhum arquivo do repositório.
 
 ## Domínio próprio (quando o Lucas comprar)
@@ -81,4 +81,4 @@ O Lucas tem um agente pessoal, o **Muse**, em outro computador. Não existe cana
 - **Sempre `git pull` antes de mexer.**
 - **Mudança maior** (vários arquivos, lógica, workflow, visual): branch `claude/<assunto>` ou `muse/<assunto>` + PR. Não edite a branch aberta do outro: comente no PR.
 - **Handoff escrito:** commit relevante termina com `Handoff: <o que ficou pronto> | Próximo: <passo> | Dono: <claude/muse/lucas>`.
-- **Automação do DATA:** hoje existem duas (o workflow `atualizar-meta.yml`, segunda 9h46, e a tarefa agendada no claude.ai, segunda 19h33). Antes de mexer no DATA na segunda, confira se tem PR `atualizacao-meta` aberto.
+- **Automação do DATA:** uma só, a tarefa agendada do claude.ai (segunda 19h33), que abre PR `claude/meta-AAAA-MM-DD`. Antes de mexer no DATA, confira se tem PR desses aberto. O workflow `atualizar-meta.yml` virou reserva manual.
