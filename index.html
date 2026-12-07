@@ -773,6 +773,19 @@ html,body{overflow-x:clip}
 .cmpl .picks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cmpl .pk{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--card2)}.cmpl .pk button{border:0;background:none;color:inherit;font-size:16px;cursor:pointer;padding:0 2px}
 .cmpl .row{display:flex;gap:8px}.cmpl input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit}
 .cmpl .sug{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:10px}.cmpl .sug .tok small{display:block;color:var(--mute);font-size:12px}
+.pgdate{font:600 11px Rubik,sans-serif;color:#9a9aa6;margin-left:8px;white-space:nowrap}
+details.howto,details.how2,details.mcold{background:none!important;border:0;border-radius:0;overflow:visible;box-shadow:none!important;clip-path:none!important;filter:none!important;transform:none!important;padding:0}
+#idtabs{display:none!important}
+details.howto{margin:4px 0 12px}details.howto>summary,details.how2>summary,details.mcold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font:600 13.5px Rubik,sans-serif;color:var(--mute);padding:4px 0}
+details.howto>summary::before,details.how2>summary::before,details.mcold>summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid currentColor;border-radius:50%;font-size:13px;line-height:1}
+details[open].howto>summary::before,details[open].how2>summary::before,details[open].mcold>summary::before{content:"−"}
+details.howto>summary::-webkit-details-marker,details.how2>summary::-webkit-details-marker,details.mcold>summary::-webkit-details-marker{display:none}
+details.how2{margin:6px 0 14px}details.mcold{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}details.mcold>summary{font-size:16px;color:var(--ink)}
+.hdest .lead{margin-top:4px}
+@media(max-width:520px){.cta{flex-direction:column}.cta a{justify-content:center;font-size:16px;min-height:54px}}
+[hidden]{display:none!important}
+.hero .cta{margin:16px 0 18px}
+details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!important;min-height:0!important;grid-template-columns:none!important}
 </style>
 </head>
 <body>
@@ -782,10 +795,11 @@ html,body{overflow-x:clip}
 <div>
 <div class="brand"><span class="ball" aria-hidden="true"></span><a class="yt" href="https://www.youtube.com/@speedtiebr" target="_blank" rel="noopener" aria-label="Speed Tie BR no YouTube">Speed Tie BR</a>· Relatório de Meta</div>
 <h1 class="ransom" id="title"></h1>
+<div class="cta"><a href="?p=meta" data-cta="meta"><span>O que tá forte</span></a><a href="?p=jogar" data-cta="teamids"><span>Times pra copiar</span></a><a href="?p=jogar" data-cta="testador"><span>Testar meu time</span></a></div>
 <p class="sub" id="sub"></p>
 <div class="stats" id="stats"></div>
 <span class="date" id="date"></span>
-<div class="cta"><a href="#tiers"><span>Ver o meta</span></a><a href="#teamids"><span>Pegar um time</span></a><a href="#testador"><span>Testar meu time</span></a></div>
+
 <div class="hlinks"><button class="notif" id="nbtn" type="button" aria-haspopup="dialog">Me avisa quando atualizar</button><button class="notif" id="qbtn" type="button">Modo rápido: o meta em 2 minutos</button></div>
 </div>
 <div class="champs" id="champs" aria-label="Campeões dos maiores torneios"></div>
@@ -793,11 +807,11 @@ html,body{overflow-x:clip}
 </header>
 
 <nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i>☀</i></button><div class="wrap" id="rail">
-<a href="#resumo">Resumo</a><a href="#mudou">O que mudou</a><a href="#md">M-D</a><a href="#tiers">Tier list</a><a href="#uso">Uso</a><a href="#megas">Megas</a><a href="#ameaca">Ameaça</a><a href="#torneios">Top 8</a><a href="#teamids">Team IDs</a><a href="#testador">Testador</a><a href="#estilos">Arquétipos</a><a href="#agenda">Agenda</a><a href="#brasil">Brasil</a><a href="#fontes">Fontes</a>
+<a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#estilos">Arquétipos</a><a href="#megas">Megas</a><a href="#uso">Uso</a><a href="#mudou">O que mudou</a><a href="#torneios">Top 8</a><a href="#brasil">Brasil</a><a href="#agenda">Agenda</a><a href="#teamids">Times</a><a href="#testador">Testador</a><a href="#completar">Completar</a><a href="#velocidade">Velocidade</a><a href="#md">M-D</a><a href="#fontes">Fontes</a>
 </div></div><div class="prog" id="prog"></div></nav>
 <div class="newbar" id="newbar" hidden></div>
 <div class="qbar" id="qbar" hidden><span>Modo rápido: só o essencial.</span><button type="button" id="qoff">Modo detalhado</button></div>
-<nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="?p=meta" data-p="meta" data-g="Meta"><i aria-hidden="true">★</i>Meta</a><a href="?p=torneios" data-p="torneios" data-g="Torneios"><i aria-hidden="true">♛</i>Torneios</a><a href="?p=jogar" data-p="jogar" data-g="Jogar"><i aria-hidden="true">⚔</i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true">⌕</i>Buscar</button><button type="button" id="mbtn2" data-g="Novidades"><i aria-hidden="true">☰</i>Menu</button></nav>
+<nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="?p=meta" data-p="meta" data-g="Meta"><i aria-hidden="true">★</i>Meta</a><a href="?p=torneios" data-p="torneios" data-g="Torneios"><i aria-hidden="true">♛</i>Torneios</a><a href="?p=jogar" data-p="jogar" data-g="Jogar"><i aria-hidden="true">⚔</i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true">⌕</i>Buscar</button><button type="button" id="mbtn2" data-g="M-D"><i aria-hidden="true">☰</i>Menu</button></nav>
 <aside class="side" id="side" aria-label="Índice"></aside>
 <div class="toast" id="toast" hidden></div>
 <div class="gpop" id="gpop" role="dialog" aria-live="polite" hidden></div>
@@ -806,7 +820,7 @@ html,body{overflow-x:clip}
 <div class="msheet" id="nsheet"><div class="mpanel npanel" role="dialog" aria-modal="true" aria-label="Como ficar sabendo das atualizações" id="npanel"></div></div>
 <div class="msheet" id="msheet"><div class="mpanel" role="dialog" aria-modal="true" aria-label="Menu do site" id="mpanel"></div></div>
 
-<div class="pgbar" id="pgbar" hidden><a href="./" id="pghome">← Início</a><b id="pgname"></b><span id="pgnav"></span><div class="pgsecs" id="pgsecs"></div></div>
+<div class="pgbar" id="pgbar" hidden><a href="./" id="pghome">← Início</a><b id="pgname"></b><span class="pgdate" id="pgdate"></span><span id="pgnav"></span><div class="pgsecs" id="pgsecs"></div></div>
 <main>
 <section class="band th p3r" id="resumo"><div class="wrap">
 <div class="kick">Em 1 minuto</div>
@@ -815,32 +829,38 @@ html,body{overflow-x:clip}
 <div class="grid g3" id="tldr"></div>
 </div></section>
 
-<section class="band th pq2" id="mudou"><div class="wrap">
-<div class="kick">Desde o último relatório</div>
-<h2>O que mudou</h2>
-<p class="lead" id="chnote"></p>
-<div class="grid g3" id="chgrid"></div>
-<div class="card" style="margin-top:14px"><h3 style="margin-bottom:4px">Presença no top 8, torneio por torneio</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 10px" id="hnote"></p><div id="hchart"></div><div class="hleg" id="hleg"></div></div>
-</div></section>
-
-<section class="band th p4d" id="md"><div class="wrap">
-<div class="kick">Regulation nova</div>
-<h2 id="mdtitle"></h2>
-<p class="lead" id="mdlead"></p>
-<div class="mdfacts" id="mdfacts"></div>
-<div class="grid g2" style="margin-top:14px">
-<div class="card"><h3 style="margin-bottom:4px">Quem chega</h3><p class="lead" style="margin:0 0 12px;font-size:15px" id="mdnewnote"></p><div id="mdnew"></div></div>
-<div class="card"><h3 style="margin-bottom:10px">O patch de 2/12</h3><div id="mdpatch"></div></div>
-</div>
-<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">O que isso muda no meta</h3><ul class="clean" id="mdimpact"></ul><p style="color:var(--mute);font-size:14.5px;margin:10px 0 0" id="mdnote"></p></div>
-<div class="card" style="margin-top:14px" id="mdcomm" hidden></div>
-</div></section>
-
 <section class="band th p4g" id="tiers"><div class="wrap">
 <div class="kick">Tier list</div>
 <h2>Quem mais aparece no topo</h2>
 <p class="lead" id="tiernote"></p>
 <div class="card" id="tierlist"></div>
+</div></section>
+
+<section class="band th p4au" id="estilos"><div class="wrap">
+<div class="kick">Arquétipos</div>
+<h2>Os arquétipos e onde cada um quebra</h2>
+<p class="lead" id="archnote"></p>
+<div class="card" style="margin-bottom:14px"><div class="share" id="share"></div><div class="legend" id="legend"></div></div>
+<div class="note">Os pontos fracos são análise minha de tipos e mecânicas, não dados das fontes. Testa no Showdown antes de confiar.</div>
+<div class="arch" id="arch"></div>
+<div class="card hdest" id="heatran" style="margin-top:18px">
+<div class="kick">Destaque do Froslass core</div>
+<h3 id="htitle" class="sub2" style="margin-top:0"></h3>
+<p class="lead" id="hlead"></p>
+<div class="grid g2" id="hrows"></div>
+<p style="color:var(--mute);font-size:14px;margin-top:12px" id="hnote"></p>
+</div>
+</div></section>
+
+<section class="band th p2" id="megas"><div class="wrap">
+<div class="kick">Megas e ameaça da vez</div>
+<h2>Quais Megas estão ganhando</h2>
+<p class="lead" id="meganote"></p>
+<div id="ameaca" style="margin:14px 0 16px"><div class="kick">Ameaça da vez</div><div class="card spot" id="spot"></div></div>
+<div class="grid g2">
+<div class="card"><h3 style="margin-bottom:12px">Megas nos times de top 8</h3><div class="megas" id="megagrid"></div></div>
+<div class="card"><h3 style="margin-bottom:6px">As Megas novas apareceram?</h3><div id="zmegas"></div></div>
+</div>
 </div></section>
 
 <section class="band th p3p" id="uso"><div class="wrap">
@@ -853,19 +873,12 @@ html,body{overflow-x:clip}
 </div>
 </div></section>
 
-<section class="band th p2" id="megas"><div class="wrap">
-<div class="kick">Mega Evolução</div>
-<h2>Quais Megas estão ganhando</h2>
-<p class="lead" id="meganote"></p>
-<div class="grid g2">
-<div class="card"><h3 style="margin-bottom:12px">Megas nos times de top 8</h3><div class="megas" id="megagrid"></div></div>
-<div class="card"><h3 style="margin-bottom:6px">As Megas novas apareceram?</h3><div id="zmegas"></div></div>
-</div>
-</div></section>
-
-<section class="band th pq" id="ameaca"><div class="wrap">
-<div class="kick">Ameaça da vez</div>
-<div class="card spot" id="spot"></div>
+<section class="band th pq2" id="mudou"><div class="wrap">
+<div class="kick">Desde o último relatório</div>
+<h2>O que mudou</h2>
+<p class="lead" id="chnote"></p>
+<div class="grid g3" id="chgrid"></div>
+<div class="card" style="margin-top:14px"><h3 style="margin-bottom:4px">Presença no top 8, torneio por torneio</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 10px" id="hnote"></p><div id="hchart"></div><div class="hleg" id="hleg"></div></div>
 </div></section>
 
 <section class="band th p1" id="torneios"><div class="wrap">
@@ -882,22 +895,44 @@ html,body{overflow-x:clip}
 <p class="empty" id="empty">Nenhum time deste torneio bate com o filtro.</p>
 </div></section>
 
+<section class="band th pbr" id="brasil"><div class="wrap">
+<div class="kick">Brasil</div>
+<h2 id="brtitle"></h2>
+<p class="lead" id="brlead"></p>
+<div class="mdfacts brf" id="brfacts"></div>
+<h3 class="sub2" style="margin-top:26px">Os brasileiros nos torneios online da M-D</h3>
+<div class="teams" id="brteams" style="margin-top:12px"></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h3 style="margin-bottom:8px">Também mandaram bem</h3><div id="brmore"></div></div>
+<div class="card"><h3 style="margin-bottom:8px">Onde jogar no Brasil</h3><div id="brplay"></div></div>
+</div>
+</div></section>
+
+<section class="band th p3" id="agenda"><div class="wrap">
+<div>
+<div class="card"><div class="kick">Agenda</div><h3 style="margin-bottom:16px">Próximos torneios oficiais</h3><div class="tline" id="tline"></div><p style="color:var(--mute);font-size:14.5px;margin-top:10px" id="agnote"></p></div>
+<div id="others" hidden></div>
+</div>
+</div></section>
+
 <section class="band th p5r" id="teamids"><div class="wrap">
 <div class="kick">Team IDs</div>
-<h2>Times prontos para copiar no jogo</h2>
-<p class="lead">Primeiro os times que tão ganhando na M-D, depois os Team IDs da M-C que ainda valem.</p>
-<div class="alert" id="alert"></div>
-<ol class="how" id="how"></ol>
-<div class="tabs idtabs" role="tablist" id="idtabs"><button class="tab" role="tab" aria-selected="true" data-t="a">Pra jogar</button><button class="tab" role="tab" aria-selected="false" data-t="b">Pra ficar de olho</button></div>
-<h3 class="sub2" data-md="1">Times da M-D pra jogar agora</h3>
+<h2>Times pra jogar agora</h2>
+<details class="how2"><summary>Como usar um Team ID e o que mudou no patch</summary><div class="alert" id="alert"></div>
+<ol class="how" id="how"></ol></details>
+<div class="tabs idtabs" role="tablist" id="idtabs" hidden><button class="tab" role="tab" aria-selected="true" data-t="a">Pra jogar</button><button class="tab" role="tab" aria-selected="false" data-t="b">Pra ficar de olho</button></div>
+<h3 class="sub2" data-md="1" hidden>Times da M-D pra jogar agora</h3>
 <p class="lead" style="margin-top:0" id="mdnote"></p>
 <div class="ids" id="mdplay"></div>
-<h3 class="sub2">Team IDs da M-C que ainda valem</h3>
+<details class="mcold"><summary id="mcsum">Team IDs da M-C que ainda valem</summary><h3 class="sub2" hidden>Team IDs da M-C que ainda valem</h3>
 <p class="lead" style="margin-top:0" id="playnote"></p>
 <div class="ids" id="play"></div>
+</details>
+<div hidden>
 <h3 class="sub2">Team IDs para ficar de olho</h3>
 <p class="lead" style="margin-top:0" id="watchnote"></p>
 <div class="ids" id="watch"></div>
+</div>
 </div></section>
 
 <section class="band th p2ep" id="testador"><div class="wrap">
@@ -910,58 +945,41 @@ html,body{overflow-x:clip}
 <p class="tmsg" id="tmsg" role="status"></p>
 </div>
 <div id="tout"></div>
-<div class="card cmpl" id="completar">
-<h3>Completar time</h3>
+</div></section>
+
+<section class="band th p4g" id="completar"><div class="wrap">
+<div class="kick">Completar time</div>
+<h2>Quem combina com o seu núcleo</h2>
+<div class="card cmpl">
 <p class="spn" id="cmnote">Escolhe de 1 a 4 Pokémon que você já quer usar. O site mostra quem mais aparece junto com eles nos times de top 8 da M-D.</p>
 <div class="row"><input id="cmin" list="cmlist" placeholder="Digita um Pokémon (ex.: Heatran)" aria-label="Adicionar Pokémon" autocomplete="off"><button class="cp" type="button" id="cmadd" style="margin:0">Adicionar</button></div>
 <datalist id="cmlist"></datalist>
 <div class="picks" id="cmpicks"></div>
 <div id="cmout"></div>
 </div>
-<div class="card spbox" id="velocidade">
-<h3>Quem é mais rápido</h3>
+</div></section>
+
+<section class="band th p3p" id="velocidade"><div class="wrap">
+<div class="kick">Velocidade</div>
+<h2>Quem é mais rápido</h2>
+<div class="card spbox">
 <p class="spn" id="spnote"></p>
 <div class="tabs" role="tablist" id="sptabs"><button class="tab" role="tab" aria-selected="true" data-f="all">Todos</button><button class="tab" role="tab" aria-selected="false" data-f="mega">Só Megas</button><button class="tab" role="tab" aria-selected="false" data-f="tr">Trick Room (mais lentos primeiro)</button><button class="tab" role="tab" aria-selected="false" data-f="tw">Tailwind do seu lado</button><button class="tab" role="tab" aria-selected="false" data-f="twop">Tailwind do oponente</button></div>
 <div id="speed"></div>
 </div>
 </div></section>
 
-<section class="band th p4au" id="estilos"><div class="wrap">
-<div class="kick">Arquétipos</div>
-<h2>Os arquétipos e onde cada um quebra</h2>
-<p class="lead" id="archnote"></p>
-<div class="card" style="margin-bottom:14px"><div class="share" id="share"></div><div class="legend" id="legend"></div></div>
-<div class="note">Os pontos fracos são análise minha de tipos e mecânicas, não dados das fontes. Testa no Showdown antes de confiar.</div>
-<div class="arch" id="arch"></div>
-</div></section>
-
-<section class="band th p2ep" id="heatran"><div class="wrap">
-<div class="kick">Contra o meta</div>
-<h2 id="htitle"></h2>
-<p class="lead" id="hlead"></p>
-<div class="grid g2" id="hrows"></div>
-<p style="color:var(--mute);font-size:14px;margin-top:12px" id="hnote"></p>
-</div></section>
-
-<section class="band th p3" id="agenda"><div class="wrap">
-<div class="grid g2">
-<div class="card"><div class="kick">Agenda</div><h3 style="margin-bottom:16px">Próximos torneios oficiais</h3><div class="tline" id="tline"></div><p style="color:var(--mute);font-size:14.5px;margin-top:10px" id="agnote"></p></div>
-<div class="card"><div class="kick">Também vale estudar</div><h3 style="margin-bottom:12px">Outros resultados</h3><div id="others"></div></div>
-</div>
-</div></section>
-
-
-<section class="band th pbr" id="brasil"><div class="wrap">
-<div class="kick">Brasil</div>
-<h2 id="brtitle"></h2>
-<p class="lead" id="brlead"></p>
-<div class="mdfacts brf" id="brfacts"></div>
-<h3 class="sub2" style="margin-top:26px">Os brasileiros nos torneios online da M-D</h3>
-<div class="teams" id="brteams" style="margin-top:12px"></div>
+<section class="band th p4d" id="md"><div class="wrap">
+<div class="kick">Regulation nova</div>
+<h2 id="mdtitle"></h2>
+<p class="lead" id="mdlead"></p>
+<div class="mdfacts" id="mdfacts"></div>
 <div class="grid g2" style="margin-top:14px">
-<div class="card"><h3 style="margin-bottom:8px">Também mandaram bem</h3><div id="brmore"></div></div>
-<div class="card"><h3 style="margin-bottom:8px">Onde jogar no Brasil</h3><div id="brplay"></div></div>
+<div class="card"><h3 style="margin-bottom:4px">Quem chega</h3><p class="lead" style="margin:0 0 12px;font-size:15px" id="mdnewnote"></p><div id="mdnew"></div></div>
+<div class="card"><h3 style="margin-bottom:10px">O patch de 2/12</h3><div id="mdpatch"></div></div>
 </div>
+<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">O que isso muda no meta</h3><ul class="clean" id="mdimpact"></ul><p style="color:var(--mute);font-size:14.5px;margin:10px 0 0" id="mdnote"></p></div>
+<div class="card" style="margin-top:14px" id="mdcomm" hidden></div>
 </div></section>
 
 <section class="band src th p5x" id="fontes"><div class="wrap">
@@ -6866,11 +6884,11 @@ drawSpeed();
 /* trilho ativo */
 const links=[...document.querySelectorAll('#rail a')];
 /* ===== navegação: menu, progresso, links de seção, ver mais ===== */
-const GROUPS=[['Meta',[['resumo','Resumo','5 pontos pra entender tudo'],['mudou','O que mudou','quem subiu e quem caiu'],['tiers','Tier list',''],['uso','Uso',''],['megas','Megas',''],['ameaca','Ameaça da vez','']]],
-['Torneios',[['torneios','Top 8','times de cada torneio'],['brasil','VGC no Brasil','os brasileiros e onde jogar']]],
-['Jogar',[['teamids','Team IDs','times prontos pra copiar'],['testador','Testador','seu time contra o meta'],['estilos','Arquétipos','como vencer cada um'],['heatran','Vencer o Heatran','Heatran + Rillaboom']]],
-['Novidades',[['md','M-D','a regulation nova'],['agenda','Agenda','próximos torneios'],['fontes','Fontes','']]]];
-$('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><button class="qtog thtog" type="button" id="thtog">Modo claro</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4><a class="pgl" href="?p=${g[0].toLowerCase()}" data-p="${g[0].toLowerCase()}">${g[0]} ›</a></h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
+const GROUPS=[['Meta',[['resumo','Resumo','5 pontos pra entender tudo'],['tiers','Tier list',''],['estilos','Arquétipos','e como vencer cada um'],['megas','Megas','e a ameaça da vez'],['uso','Uso',''],['mudou','O que mudou','quem subiu e quem caiu']]],
+['Torneios',[['torneios','Top 8','times de cada torneio'],['brasil','VGC no Brasil','os brasileiros e onde jogar'],['agenda','Agenda','próximos torneios']]],
+['Jogar',[['teamids','Times pra jogar','Team IDs e times pra copiar'],['testador','Testador','seu time contra o meta'],['completar','Completar time','quem combina com seu núcleo'],['velocidade','Velocidade','com Tailwind e Trick Room']]],
+['M-D',[['md','O que chegou','Pokémon novos e o patch'],['fontes','Fontes','']]]];
+$('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><button class="qtog thtog" type="button" id="thtog">Modo claro</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4><a class="pgl" href="?p=${(g[0]==='M-D'?'novidades':g[0].toLowerCase())}" data-p="${(g[0]==='M-D'?'novidades':g[0].toLowerCase())}">${g[0]} ›</a></h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
 let mLast=null;
 const mOpen=()=>{if(window.drawSavedX)window.drawSavedX();mLast=document.activeElement;$('msheet').classList.add('on');document.body.style.overflow='hidden';const cur=links.find(a=>a.classList.contains('on'));$('mpanel').querySelectorAll('a').forEach(a=>a.classList.toggle('on',cur&&a.getAttribute('href')===cur.getAttribute('href')));$('mx').focus();OV.push(mCloseReal)};
 const mCloseReal=()=>{$('msheet').classList.remove('on');document.body.style.overflow='';mLast&&mLast.focus&&mLast.focus()};const mClose=()=>OV.back();
@@ -6915,7 +6933,7 @@ const goTo=id=>{const t=document.getElementById(id);if(!t)return;if(typeof PAGE!
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('#mpanel'))return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;e.preventDefault();goTo(id)});
 /* modo rápido */
 const QL=on=>on?'Modo detalhado: ver tudo':'Modo rápido: o meta em 2 minutos';
-const QDEF=['resumo','md','tiers','ameaca','teamids'];let QSEC=QDEF;try{const q=JSON.parse(localStorage.getItem('stbr_qsec')||'null');if(Array.isArray(q)&&q.length)QSEC=q}catch(e){}
+const QDEF=['resumo','tiers','megas','teamids','testador'];let QSEC=QDEF;try{const q=JSON.parse(localStorage.getItem('stbr_qsec')||'null');if(Array.isArray(q)&&q.length)QSEC=q}catch(e){}
 const applyQ=()=>document.querySelectorAll('main>section[id]').forEach(x=>x.classList.toggle('qhide',x.id!=='fontes'&&!QSEC.includes(x.id)));applyQ();
 const setQuick=(on,save=true,scroll=true)=>{document.body.classList.toggle('quick',on);$('qbar').hidden=!on;if(save)try{localStorage.setItem('stbr_quick',on?'1':'0')}catch(e){};$('qbtn').textContent=QL(on);const qt=$('qtoggle');if(qt)qt.textContent=QL(on);const qs=$('qside');if(qs)qs.textContent=on?'Modo detalhado':'Modo rápido';if(scroll&&on){const f=document.querySelector('main>section:not(.qhide)');f&&f.scrollIntoView()}};
 $('qbtn').addEventListener('click',()=>setQuick(!document.body.classList.contains('quick')));$('qoff').addEventListener('click',()=>setQuick(false));
@@ -6927,8 +6945,8 @@ $('qside').addEventListener('click',()=>setQuick(!document.body.classList.contai
 {let pref=null;try{pref=localStorage.getItem('stbr_quick')}catch(e){};const h=location.hash;const deep=h&&!/^#pokemon=/.test(h)&&!(h.length>1&&(QSEC.includes(h.slice(1))||h==='#fontes'));setQuick(pref!=='0'&&!deep,false,false)}
 
 /* ===== páginas por URL: a barra de baixo abre uma página por grupo ===== */
-const PAGES={meta:'Meta',torneios:'Torneios',jogar:'Jogar',novidades:'Novidades'};
-const pageOf=id=>{const g=SEC[id]&&SEC[id][1];return Object.keys(PAGES).find(k=>PAGES[k]===g)||null};
+const PAGES={meta:'Meta',torneios:'Torneios',jogar:'Jogar',novidades:'M-D'};
+const pageOf=id=>{let g=SEC[id]&&SEC[id][1];if(!g){const el=document.getElementById(id),sc=el&&el.closest('main>section[id]');g=sc&&SEC[sc.id]&&SEC[sc.id][1]}return Object.keys(PAGES).find(k=>PAGES[k]===g)||null};
 var PAGE=null,QBEFORE=null;
 $('pgnav').innerHTML=Object.keys(PAGES).map(k=>`<a href="?p=${k}" data-p="${k}">${PAGES[k]}</a>`).join('');
 const pageURL=pg=>{const u=new URL(location.href);['t','a','q'].forEach(k=>u.searchParams.delete(k));if(pg)u.searchParams.set('p',pg);else u.searchParams.delete('p');u.hash='';return u.pathname+u.search};
@@ -6964,6 +6982,11 @@ const drawPgExtras=()=>{const box=$('pgsecs'),ft=$('pgfoot');if(!PAGE){box.inner
 const ioPg=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting||!PAGE)return;$('pgsecs').querySelectorAll('a').forEach(a=>{const on=a.dataset.sec===en.target.id;a.classList.toggle('on',on);if(on){const bx=$('pgsecs');bx.scrollLeft=a.offsetLeft-bx.clientWidth/2+a.offsetWidth/2}})})},{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('main>section[id]').forEach(x=>ioPg.observe(x));
 new MutationObserver(drawPgExtras).observe(document.body,{attributes:true,attributeFilter:['class']});drawPgExtras();window.drawPgExtras=drawPgExtras;
+/* organização: data na barra, M-C recolhido, explicações recolhidas, atalhos da capa */
+$('pgdate').textContent='atualizado '+DATA.date.slice(0,5);
+if($('mcsum'))$('mcsum').textContent=`Team IDs da M-C que ainda valem (${DATA.ids.play.length})`;
+document.querySelectorAll('main>section .wrap>p.lead,main>section .hdest>p.lead').forEach(p=>{if(p.id==='brlead'||p.textContent.trim().length<70)return;const d=document.createElement('details');d.className='howto';d.innerHTML='<summary>Como funciona</summary>';p.before(d);d.appendChild(p)});
+document.querySelectorAll('.cta [data-cta]').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();const id=a.dataset.cta;if(id==='meta'){setPage('meta',true)}else{setPage(pageOf(id),true);setTimeout(()=>goTo(id),60)}}));
 {let x0=null,y0=0,ok=false;const main=document.querySelector('main');
  main.addEventListener('touchstart',e=>{ok=!!PAGE&&!e.target.closest('.tabs,#teams,.dtab,.pgsecs,input,textarea,select,table,.tmem,#speed,svg');x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  main.addEventListener('touchend',e=>{if(!ok||x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<110||Math.abs(dx)<Math.abs(dy)*2.2)return;const i=PORDER.indexOf(PAGE),n=PORDER[i+(dx<0?1:-1)];if(n)setPage(n,true)},{passive:true});}
