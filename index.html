@@ -768,6 +768,11 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 html,body{overflow-x:clip}
 .afil{margin:8px 0 4px;flex-wrap:wrap}.afil .tab{font-size:13px;padding:6px 10px}.afil .tab i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:middle;transform:rotate(45deg)}.afil .tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .team.dim{display:none}
+.tacts{display:flex;gap:8px;margin-top:12px}.tacts .cp{flex:1;font-size:13px;padding:8px 4px;margin:0}
+.arow{padding:10px 0;border-top:1px solid var(--line)}.arow:first-of-type{border-top:0}.arow .ah{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.arow .sw{width:12px;height:12px;transform:rotate(45deg);flex:none}.arow small{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+.cmpl .picks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cmpl .pk{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--card2)}.cmpl .pk button{border:0;background:none;color:inherit;font-size:16px;cursor:pointer;padding:0 2px}
+.cmpl .row{display:flex;gap:8px}.cmpl input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit}
+.cmpl .sug{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:10px}.cmpl .sug .tok small{display:block;color:var(--mute);font-size:12px}
 </style>
 </head>
 <body>
@@ -905,10 +910,18 @@ html,body{overflow-x:clip}
 <p class="tmsg" id="tmsg" role="status"></p>
 </div>
 <div id="tout"></div>
+<div class="card cmpl" id="completar">
+<h3>Completar time</h3>
+<p class="spn" id="cmnote">Escolhe de 1 a 4 Pokémon que você já quer usar. O site mostra quem mais aparece junto com eles nos times de top 8 da M-D.</p>
+<div class="row"><input id="cmin" list="cmlist" placeholder="Digita um Pokémon (ex.: Heatran)" aria-label="Adicionar Pokémon" autocomplete="off"><button class="cp" type="button" id="cmadd" style="margin:0">Adicionar</button></div>
+<datalist id="cmlist"></datalist>
+<div class="picks" id="cmpicks"></div>
+<div id="cmout"></div>
+</div>
 <div class="card spbox" id="velocidade">
 <h3>Quem é mais rápido</h3>
 <p class="spn" id="spnote"></p>
-<div class="tabs" role="tablist" id="sptabs"><button class="tab" role="tab" aria-selected="true" data-f="all">Todos</button><button class="tab" role="tab" aria-selected="false" data-f="mega">Só Megas</button><button class="tab" role="tab" aria-selected="false" data-f="tr">Trick Room (mais lentos primeiro)</button></div>
+<div class="tabs" role="tablist" id="sptabs"><button class="tab" role="tab" aria-selected="true" data-f="all">Todos</button><button class="tab" role="tab" aria-selected="false" data-f="mega">Só Megas</button><button class="tab" role="tab" aria-selected="false" data-f="tr">Trick Room (mais lentos primeiro)</button><button class="tab" role="tab" aria-selected="false" data-f="tw">Tailwind do seu lado</button><button class="tab" role="tab" aria-selected="false" data-f="twop">Tailwind do oponente</button></div>
 <div id="speed"></div>
 </div>
 </div></section>
@@ -1467,8 +1480,8 @@ const DATA={
    "trashstarqueen",
    "Froslass + Heatran + Rillaboom",
    [
-    "Froslass",
-    "Latias",
+    "Mega Froslass",
+    "Mega Latias",
     "Regieleki",
     "Sneasler",
     "Heatran",
@@ -1483,7 +1496,7 @@ const DATA={
    [
     "Regieleki",
     "Garchomp",
-    "Froslass",
+    "Mega Froslass",
     "Sneasler",
     "Rillaboom",
     "Heatran"
@@ -1497,10 +1510,10 @@ const DATA={
    [
     "Regirock",
     "Rillaboom",
-    "Floette",
+    "Mega Floette",
     "Incineroar",
     "Basculegion",
-    "Raichu"
+    "Mega Raichu Y"
    ],
    false
   ],
@@ -1510,8 +1523,8 @@ const DATA={
    "Balance de Floette ou Raichu Y",
    [
     "Sneasler",
-    "Raichu",
-    "Golisopod",
+    "Mega Raichu Y",
+    "Mega Golisopod",
     "Arcanine",
     "Farigiraf",
     "Primarina"
@@ -1523,11 +1536,11 @@ const DATA={
    "frogo",
    "Froslass + Heatran + Rillaboom",
    [
-    "Froslass",
+    "Mega Froslass",
     "Rillaboom",
     "Heatran",
     "Sneasler",
-    "Garchomp",
+    "Mega Garchomp Z",
     "Toxapex"
    ],
    false
@@ -1691,27 +1704,27 @@ const DATA={
   }
  ],
  "trend": null,
- "megaNote": "A lista de colocação dos torneios online não diz qual Mega cada time usou, então aqui vai o que dá pra contar: quantos dos 40 times levaram cada Pokémon que ganhou Mega nova na M-D. O uso de Mega volta com os Regionais de janeiro. As Megas da M-C tão no arquivo.",
+ "megaNote": "Quantos dos 40 times levaram a pedra de cada Mega, pelo time completo de cada jogador no Limitless. Quase todo time leva duas pedras e escolhe uma por partida, então a soma passa de 40.",
  "zmegas": [
   [
    "Mega Heatran",
-   "Heatran em 20 de 40 times",
-   "O Pokémon mais forte da M-D até agora. Nem todo Heatran é Mega: o do time campeão do FFN 84 usa Shuca Berry pra segurar golpe de Terra."
+   "Pedra em 5 de 40 times",
+   "Heatran tá em 20 times, mas a maioria usa outro item: Shuca Berry, Life Orb ou Leftovers. A Mega ainda é minoria."
   ],
   [
    "Mega Latias",
-   "Latias em 1 de 40 times",
-   "Pouco usada, mas tava no time campeão do Friday Fight Night 84, o maior dos cinco."
+   "Pedra em 1 de 40 times",
+   "Só o time campeão do FFN 84 levou, e de segunda opção, junto com a Mega Froslass."
   ],
   [
    "Mega Latios",
-   "Latios em 0 de 40 times",
-   "Ainda não apareceu em top 8. Fica de olho, porque o pessoal tá testando em ranqueada."
+   "Pedra em 0 de 40 times",
+   "Ainda não apareceu em top 8."
   ],
   [
    "Mega Tatsugiri",
-   "Tatsugiri em 3 de 40 times",
-   "Só 1 desses tinha Dondozo. O resto é Tatsugiri jogando sozinho, provavelmente Mega."
+   "Pedra em 3 de 40 times",
+   "Todo Tatsugiri do top 8 levou a pedra, com ou sem Dondozo."
   ]
  ],
  "spotlight": {
@@ -1779,7 +1792,7 @@ const DATA={
     "176 jogadores (online)",
     "Online · M-D"
    ],
-   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/standings\" target=\"_blank\" rel=\"noopener\">Friday Fight Night 84</a> no Limitless. A lista de colocação não diz qual Mega cada um usou, então os times aparecem com o nome normal. O time completo, com item e golpes, tá no Limitless.",
+   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/standings\" target=\"_blank\" rel=\"noopener\">Friday Fight Night 84</a> no Limitless. As Megas vêm da pedra que cada um levou: quem levou duas aparece com as duas, porque escolhe uma por partida. Toca em Copiar time ou Testar em qualquer time.",
    "teams": [
     [
      1,
@@ -1787,8 +1800,8 @@ const DATA={
      "Online",
      "lass",
      [
-      "Froslass",
-      "Latias",
+      "Mega Froslass",
+      "Mega Latias",
       "Regieleki",
       "Sneasler",
       "Heatran",
@@ -1801,7 +1814,7 @@ const DATA={
      "Online",
      "tw",
      [
-      "Charizard",
+      "Mega Charizard Y",
       "Whimsicott",
       "Gholdengo",
       "Sneasler",
@@ -1815,12 +1828,12 @@ const DATA={
      "Online",
      "dozo",
      [
-      "Tatsugiri",
+      "Mega Tatsugiri",
       "Dondozo",
       "Rillaboom",
       "Sneasler",
       "Kingambit",
-      "Froslass"
+      "Mega Froslass"
      ]
     ],
     [
@@ -1831,10 +1844,10 @@ const DATA={
      [
       "Regidrago",
       "Whimsicott",
-      "Heatran",
+      "Mega Heatran",
       "Sneasler",
       "Rillaboom",
-      "Raichu"
+      "Mega Raichu Y"
      ]
     ],
     [
@@ -1846,9 +1859,9 @@ const DATA={
       "Heatran",
       "Farigiraf",
       "Rillaboom",
-      "Floette",
+      "Mega Floette",
       "Sneasler",
-      "Garchomp"
+      "Mega Garchomp Z"
      ]
     ],
     [
@@ -1858,7 +1871,7 @@ const DATA={
      "clima",
      [
       "Garchomp",
-      "Charizard",
+      "Mega Charizard Y",
       "Incineroar",
       "Toxapex",
       "Venusaur",
@@ -1871,12 +1884,12 @@ const DATA={
      "Online",
      "tw",
      [
-      "Metagross",
+      "Mega Metagross",
       "Regidrago",
       "Whimsicott",
       "Gallade",
       "Farigiraf",
-      "Heatran"
+      "Mega Heatran"
      ]
     ],
     [
@@ -1886,7 +1899,7 @@ const DATA={
      "flor",
      [
       "Kingambit",
-      "Raichu",
+      "Mega Raichu Y",
       "Lycanroc-Dusk",
       "Ninetales-Alola",
       "Rillaboom",
@@ -1904,7 +1917,7 @@ const DATA={
     "150 jogadores (online)",
     "Online · M-D"
    ],
-   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6aff0e979c256f7bbd23ff05/standings\" target=\"_blank\" rel=\"noopener\">Sitrus-Series #85</a> no Limitless. A lista de colocação não diz qual Mega cada um usou, então os times aparecem com o nome normal. O time completo, com item e golpes, tá no Limitless.",
+   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6aff0e979c256f7bbd23ff05/standings\" target=\"_blank\" rel=\"noopener\">Sitrus-Series #85</a> no Limitless. As Megas vêm da pedra que cada um levou: quem levou duas aparece com as duas, porque escolhe uma por partida. Toca em Copiar time ou Testar em qualquer time.",
    "teams": [
     [
      1,
@@ -1914,7 +1927,7 @@ const DATA={
      [
       "Regieleki",
       "Garchomp",
-      "Froslass",
+      "Mega Froslass",
       "Sneasler",
       "Rillaboom",
       "Heatran"
@@ -1928,7 +1941,7 @@ const DATA={
      [
       "Regidrago",
       "Typhlosion-Hisui",
-      "Glimmora",
+      "Mega Glimmora",
       "Primarina",
       "Whimsicott",
       "Tsareena"
@@ -1940,8 +1953,8 @@ const DATA={
      "Online",
      "tran",
      [
-      "Staraptor",
-      "Heatran",
+      "Mega Staraptor",
+      "Mega Heatran",
       "Rillaboom",
       "Primarina",
       "Regidrago",
@@ -1971,7 +1984,7 @@ const DATA={
       "Basculegion",
       "Indeedee-F",
       "Armarouge",
-      "Salamence",
+      "Mega Salamence",
       "Sneasler",
       "Sylveon"
      ]
@@ -1985,8 +1998,8 @@ const DATA={
       "Incineroar",
       "Espathra",
       "Rillaboom",
-      "Heatran",
-      "Raichu",
+      "Mega Heatran",
+      "Mega Raichu Y",
       "Primarina"
      ]
     ],
@@ -1998,9 +2011,9 @@ const DATA={
      [
       "Zangoose",
       "Rillaboom",
-      "Raichu",
+      "Mega Raichu Y",
       "Heatran",
-      "Floette",
+      "Mega Floette",
       "Basculegion"
      ]
     ],
@@ -2011,7 +2024,7 @@ const DATA={
      "lass",
      [
       "Regieleki",
-      "Froslass",
+      "Mega Froslass",
       "Heatran",
       "Rillaboom",
       "Primarina",
@@ -2029,7 +2042,7 @@ const DATA={
     "116 jogadores (online)",
     "Online · M-D"
    ],
-   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6ad8f1978a8383117e3f0c28/standings\" target=\"_blank\" rel=\"noopener\">Alpensee Tour #86</a> no Limitless. A lista de colocação não diz qual Mega cada um usou, então os times aparecem com o nome normal. O time completo, com item e golpes, tá no Limitless.",
+   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6ad8f1978a8383117e3f0c28/standings\" target=\"_blank\" rel=\"noopener\">Alpensee Tour #86</a> no Limitless. As Megas vêm da pedra que cada um levou: quem levou duas aparece com as duas, porque escolhe uma por partida. Toca em Copiar time ou Testar em qualquer time.",
    "teams": [
     [
      1,
@@ -2039,10 +2052,10 @@ const DATA={
      [
       "Regirock",
       "Rillaboom",
-      "Floette",
+      "Mega Floette",
       "Incineroar",
       "Basculegion",
-      "Raichu"
+      "Mega Raichu Y"
      ]
     ],
     [
@@ -2051,10 +2064,10 @@ const DATA={
      "Online",
      "tw",
      [
-      "Charizard",
+      "Mega Charizard Y",
       "Whimsicott",
       "Glimmora",
-      "Floette",
+      "Mega Floette",
       "Indeedee-F",
       "Regidrago"
      ]
@@ -2069,8 +2082,8 @@ const DATA={
       "Primarina",
       "Rillaboom",
       "Dragapult",
-      "Glimmora",
-      "Staraptor"
+      "Mega Glimmora",
+      "Mega Staraptor"
      ]
     ],
     [
@@ -2082,7 +2095,7 @@ const DATA={
       "Sneasler",
       "Primarina",
       "Armarouge",
-      "Dragonite",
+      "Mega Dragonite",
       "Heliolisk",
       "Indeedee-F"
      ]
@@ -2094,11 +2107,11 @@ const DATA={
      "dozo",
      [
       "Pelipper",
-      "Tatsugiri",
+      "Mega Tatsugiri",
       "Whimsicott",
       "Basculegion",
       "Garchomp",
-      "Metagross"
+      "Mega Metagross"
      ]
     ],
     [
@@ -2110,7 +2123,7 @@ const DATA={
       "Whimsicott",
       "Regidrago",
       "Registeel",
-      "Charizard",
+      "Mega Charizard Y",
       "Rillaboom",
       "Terrakion"
      ]
@@ -2121,10 +2134,10 @@ const DATA={
      "Online",
      "flor",
      [
-      "Staraptor",
+      "Mega Staraptor",
       "Heatran",
       "Rillaboom",
-      "Raichu",
+      "Mega Raichu Y",
       "Farigiraf",
       "Sylveon"
      ]
@@ -2135,7 +2148,7 @@ const DATA={
      "Online",
      "lass",
      [
-      "Froslass",
+      "Mega Froslass",
       "Regieleki",
       "Heatran",
       "Kingambit",
@@ -2154,7 +2167,7 @@ const DATA={
     "77 jogadores (online)",
     "Online · M-D · melhor de 3"
    ],
-   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6ac968ba115c12b73a5a00f5/standings\" target=\"_blank\" rel=\"noopener\">Crown Fight Bo3 #93</a> no Limitless. A lista de colocação não diz qual Mega cada um usou, então os times aparecem com o nome normal. O time completo, com item e golpes, tá no Limitless.",
+   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6ac968ba115c12b73a5a00f5/standings\" target=\"_blank\" rel=\"noopener\">Crown Fight Bo3 #93</a> no Limitless. As Megas vêm da pedra que cada um levou: quem levou duas aparece com as duas, porque escolhe uma por partida. Toca em Copiar time ou Testar em qualquer time.",
    "teams": [
     [
      1,
@@ -2163,8 +2176,8 @@ const DATA={
      "flor",
      [
       "Sneasler",
-      "Raichu",
-      "Golisopod",
+      "Mega Raichu Y",
+      "Mega Golisopod",
       "Arcanine",
       "Farigiraf",
       "Primarina"
@@ -2176,12 +2189,12 @@ const DATA={
      "Online",
      "flor",
      [
-      "Floette",
+      "Mega Floette",
       "Sneasler",
       "Incineroar",
       "Kingambit",
       "Sinistcha",
-      "Garchomp"
+      "Mega Garchomp Z"
      ]
     ],
     [
@@ -2194,7 +2207,7 @@ const DATA={
       "Incineroar",
       "Sylveon",
       "Farigiraf",
-      "Charizard",
+      "Mega Charizard Y",
       "Venusaur"
      ]
     ],
@@ -2204,7 +2217,7 @@ const DATA={
      "Online",
      "lass",
      [
-      "Froslass",
+      "Mega Froslass",
       "Rillaboom",
       "Heatran",
       "Garchomp",
@@ -2219,7 +2232,7 @@ const DATA={
      "lass",
      [
       "Sneasler",
-      "Froslass",
+      "Mega Froslass",
       "Regieleki",
       "Primarina",
       "Rillaboom",
@@ -2236,8 +2249,8 @@ const DATA={
       "Basculegion",
       "Pelipper",
       "Farigiraf",
-      "Garchomp",
-      "Mawile"
+      "Mega Garchomp Z",
+      "Mega Mawile"
      ]
     ],
     [
@@ -2246,12 +2259,12 @@ const DATA={
      "Online",
      "tran",
      [
-      "Heatran",
+      "Mega Heatran",
       "Primarina",
       "Farigiraf",
       "Rillaboom",
       "Garchomp",
-      "Staraptor"
+      "Mega Staraptor"
      ]
     ],
     [
@@ -2263,8 +2276,8 @@ const DATA={
       "Heatran",
       "Rillaboom",
       "Milotic",
-      "Froslass",
-      "Scovillain",
+      "Mega Froslass",
+      "Mega Scovillain",
       "Regieleki"
      ]
     ]
@@ -2279,7 +2292,7 @@ const DATA={
     "66 jogadores (online)",
     "Online · M-D"
    ],
-   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6b08bec1e0b5cca158bbe43f/standings\" target=\"_blank\" rel=\"noopener\">Tenki's Cart Weekly #129</a> no Limitless. A lista de colocação não diz qual Mega cada um usou, então os times aparecem com o nome normal. O time completo, com item e golpes, tá no Limitless.",
+   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6b08bec1e0b5cca158bbe43f/standings\" target=\"_blank\" rel=\"noopener\">Tenki's Cart Weekly #129</a> no Limitless. As Megas vêm da pedra que cada um levou: quem levou duas aparece com as duas, porque escolhe uma por partida. Toca em Copiar time ou Testar em qualquer time.",
    "teams": [
     [
      1,
@@ -2287,11 +2300,11 @@ const DATA={
      "Online",
      "lass",
      [
-      "Froslass",
+      "Mega Froslass",
       "Rillaboom",
       "Heatran",
       "Sneasler",
-      "Garchomp",
+      "Mega Garchomp Z",
       "Toxapex"
      ]
     ],
@@ -2303,9 +2316,9 @@ const DATA={
      [
       "Farigiraf",
       "Zangoose",
-      "Camerupt",
+      "Mega Camerupt",
       "Sylveon",
-      "Raichu",
+      "Mega Raichu Y",
       "Kingambit"
      ]
     ],
@@ -2315,8 +2328,8 @@ const DATA={
      "Online",
      "flor",
      [
-      "Floette",
-      "Raichu",
+      "Mega Floette",
+      "Mega Raichu Y",
       "Incineroar",
       "Rillaboom",
       "Heatran",
@@ -2329,12 +2342,12 @@ const DATA={
      "Online",
      "dozo",
      [
-      "Tatsugiri",
+      "Mega Tatsugiri",
       "Sinistcha",
       "Ninetales-Alola",
       "Regieleki",
       "Flamigo",
-      "Blaziken"
+      "Mega Blaziken"
      ]
     ],
     [
@@ -2344,7 +2357,7 @@ const DATA={
      "lass",
      [
       "Regieleki",
-      "Froslass",
+      "Mega Froslass",
       "Rillaboom",
       "Sneasler",
       "Heatran",
@@ -2357,7 +2370,7 @@ const DATA={
      "Online",
      "clima",
      [
-      "Gengar",
+      "Mega Gengar",
       "Incineroar",
       "Rillaboom",
       "Politoed",
@@ -2371,8 +2384,8 @@ const DATA={
      "Online",
      "lass",
      [
-      "Froslass",
-      "Salamence",
+      "Mega Froslass",
+      "Mega Salamence",
       "Heatran",
       "Rillaboom",
       "Sneasler",
@@ -2387,7 +2400,7 @@ const DATA={
      [
       "Regidrago",
       "Gholdengo",
-      "Charizard",
+      "Mega Charizard Y",
       "Whimsicott",
       "Sneasler",
       "Rillaboom"
@@ -2552,9 +2565,83 @@ const DATA={
      "Heatran",
      "Rillaboom",
      "Milotic",
-     "Froslass",
-     "Scovillain",
+     "Mega Froslass",
+     "Mega Scovillain",
      "Regieleki"
+    ],
+    [
+     [
+      "Heatran",
+      "Grassy Seed",
+      "Flash Fire",
+      "Modest",
+      [
+       "Heat Wave",
+       "Protect",
+       "Earth Power",
+       "Substitute"
+      ]
+     ],
+     [
+      "Rillaboom",
+      "Assault Vest",
+      "Grassy Surge",
+      "Adamant",
+      [
+       "Wood Hammer",
+       "Fake Out",
+       "Grassy Glide",
+       "High Horsepower"
+      ]
+     ],
+     [
+      "Milotic",
+      "Leftovers",
+      "Competitive",
+      "Calm",
+      [
+       "Hypnosis",
+       "Coil",
+       "Muddy Water",
+       "Protect"
+      ]
+     ],
+     [
+      "Froslass",
+      "Froslassite",
+      "Cursed Body",
+      "Timid",
+      [
+       "Blizzard",
+       "Protect",
+       "Aurora Veil",
+       "Shadow Ball"
+      ]
+     ],
+     [
+      "Scovillain",
+      "Scovillainite",
+      "Moody",
+      "Bold",
+      [
+       "Overheat",
+       "Protect",
+       "Leech Seed",
+       "Rage Powder"
+      ]
+     ],
+     [
+      "Regieleki",
+      "Focus Sash",
+      "Transistor",
+      "Timid",
+      [
+       "Thunderbolt",
+       "Eerie Impulse",
+       "Protect",
+       "Electroweb"
+      ]
+     ]
     ]
    ],
    [
@@ -2563,12 +2650,86 @@ const DATA={
     "Friday Fight Night 84 · 176 jogadores",
     "other",
     [
-     "Latias",
+     "Mega Latias",
      "Kingambit",
      "Sinistcha",
      "Milotic",
      "Incineroar",
-     "Staraptor"
+     "Mega Staraptor"
+    ],
+    [
+     [
+      "Latias",
+      "Latiasite",
+      "Levitate",
+      "Timid",
+      [
+       "Aura Sphere",
+       "Protect",
+       "Mist Ball",
+       "Dragon Pulse"
+      ]
+     ],
+     [
+      "Kingambit",
+      "Assault Vest",
+      "Defiant",
+      "Adamant",
+      [
+       "Kowtow Cleave",
+       "Sucker Punch",
+       "Low Kick",
+       "Iron Head"
+      ]
+     ],
+     [
+      "Sinistcha",
+      "Kasib Berry",
+      "Hospitality",
+      "Bold",
+      [
+       "Matcha Gotcha",
+       "Rage Powder",
+       "Trick Room",
+       "Protect"
+      ]
+     ],
+     [
+      "Milotic",
+      "Leftovers",
+      "Competitive",
+      "Modest",
+      [
+       "Muddy Water",
+       "Coil",
+       "Hypnosis",
+       "Protect"
+      ]
+     ],
+     [
+      "Incineroar",
+      "Mirror Herb",
+      "Intimidate",
+      "Careful",
+      [
+       "Flare Blitz",
+       "Throat Chop",
+       "Parting Shot",
+       "Fake Out"
+      ]
+     ],
+     [
+      "Staraptor",
+      "Staraptite",
+      "Intimidate",
+      "Jolly",
+      [
+       "Close Combat",
+       "Roost",
+       "Brave Bird",
+       "Protect"
+      ]
+     ]
     ]
    ],
    [
@@ -2577,12 +2738,86 @@ const DATA={
     "Sitrus-Series #85 · 150 jogadores",
     "lass",
     [
-     "Raichu",
+     "Mega Raichu Y",
      "Farigiraf",
      "Heatran",
      "Rillaboom",
      "Primarina",
-     "Froslass"
+     "Mega Froslass"
+    ],
+    [
+     [
+      "Raichu",
+      "Raichunite Y",
+      "Lightning Rod",
+      "Timid",
+      [
+       "Zap Cannon",
+       "Focus Blast",
+       "Fake Out",
+       "Protect"
+      ]
+     ],
+     [
+      "Farigiraf",
+      "Sitrus Berry",
+      "Armor Tail",
+      "Calm",
+      [
+       "Psychic Noise",
+       "Trick Room",
+       "Helping Hand",
+       "Protect"
+      ]
+     ],
+     [
+      "Heatran",
+      "Assault Vest",
+      "Flash Fire",
+      "Modest",
+      [
+       "Power Gem",
+       "Heat Wave",
+       "Earth Power",
+       "Flash Cannon"
+      ]
+     ],
+     [
+      "Rillaboom",
+      "Life Orb",
+      "Grassy Surge",
+      "Adamant",
+      [
+       "Wood Hammer",
+       "Grassy Glide",
+       "High Horsepower",
+       "Fake Out"
+      ]
+     ],
+     [
+      "Primarina",
+      "Leftovers",
+      "Liquid Voice",
+      "Modest",
+      [
+       "Hyper Voice",
+       "Moonblast",
+       "Calm Mind",
+       "Protect"
+      ]
+     ],
+     [
+      "Froslass",
+      "Froslassite",
+      "Cursed Body",
+      "Timid",
+      [
+       "Protect",
+       "Blizzard",
+       "Shadow Ball",
+       "Aurora Veil"
+      ]
+     ]
     ]
    ]
   ],
@@ -2873,7 +3108,7 @@ const DATA={
     "w": "<b>De olho:</b> é a mesma ideia do vice do LAIC (Garchomp Z + Farigiraf + Torkoal). Já são duas finais grandes."
    }
   ],
-  "mdNote": "Os 3 primeiros têm Team ID conferido na descrição do vídeo de quem jogou: Wolfe Glick (campeão mundial), James Baek e o time campeão do Alpensee #86. Os outros são de top 8 de torneio online e ainda não têm Team ID: toca em Copiar time pra levar pro Showdown ou em Testar. Os Team IDs conferidos têm os pontos de status certos; nos outros, ajusta você mesmo.",
+  "mdNote": "Os 3 primeiros têm Team ID conferido na descrição do vídeo de quem jogou: Wolfe Glick (campeão mundial), James Baek e o time campeão do Alpensee #86. Os outros são de top 8 de torneio online e ainda não têm Team ID. Todo time do Top 8 também tem Copiar time e Testar: toca em Copiar time pra levar pro Showdown ou em Testar. Os Team IDs conferidos têm os pontos de status certos; nos outros, ajusta você mesmo.",
   "mdplay": [
    {
     "t": "Neve com Mega Heatran do Wolfe Glick",
@@ -3329,7 +3564,7 @@ const DATA={
    "https://otia.com/2026/08/2026-pokemon-world-championships-results-tcg-vgc-go-unite"
   ]
  ],
- "caveat": "Até 7/12 não teve torneio presencial na M-D, então tier list, top 8, uso e arquétipos vêm dos top 8 de 5 torneios online do Limitless (2 a 4/12, 40 times). Torneio online tem menos gente e nível mais variado que Regional, então é tendência, não verdade absoluta. A lista de colocação não mostra qual Mega cada um usou, então os times aparecem com o nome normal. A classificação de cada time em um arquétipo e a seção de como vencer o núcleo do Heatran são análise minha. Os Team IDs da M-C foram copiados da lista de Replica Teams do Victory Road: antes de confirmar, sempre confere se o time na tela é o esperado. A M-C completa, com Las Vegas, tá no arquivo. As cores dos emblemas seguem os tipos de cada Pokémon.",
+ "caveat": "Até 7/12 não teve torneio presencial na M-D, então tier list, top 8, uso e arquétipos vêm dos top 8 de 5 torneios online do Limitless (2 a 4/12, 40 times). Torneio online tem menos gente e nível mais variado que Regional, então é tendência, não verdade absoluta. As Megas e os sets vêm do time completo de cada jogador no Limitless. Quem levou duas pedras aparece com as duas, porque escolhe uma por partida. O time do mikusnow (Sitrus #85) veio com o item do Scovillain preenchido errado na fonte, então o paste dele sai sem item nesse Pokémon. A classificação de cada time em um arquétipo e a seção de como vencer o núcleo do Heatran são análise minha. Os Team IDs da M-C foram copiados da lista de Replica Teams do Victory Road: antes de confirmar, sempre confere se o time na tela é o esperado. A M-C completa, com Las Vegas, tá no arquivo. As cores dos emblemas seguem os tipos de cada Pokémon.",
  "heatran": {
   "title": "Como vencer o núcleo do Heatran",
   "lead": "Heatran apareceu em metade dos 40 times de top 8 da M-D, quase sempre com Rillaboom do lado. Os dois juntos cobrem as fraquezas um do outro. Análise minha de como quebrar.",
@@ -3352,6 +3587,2978 @@ const DATA={
    ]
   ],
   "note": "Contagem: Heatran em 20 dos 40 times, Rillaboom em 27, os dois juntos em 19. Os pontos fracos são análise minha de tipos e mecânicas, não dado das fontes."
+ },
+ "sets": {
+  "ffn84": [
+   [
+    [
+     "Froslass",
+     "Froslassite",
+     "Cursed Body",
+     "Timid",
+     [
+      "Protect",
+      "Blizzard",
+      "Shadow Ball",
+      "Aurora Veil"
+     ]
+    ],
+    [
+     "Latias",
+     "Latiasite",
+     "Levitate",
+     "Timid",
+     [
+      "Protect",
+      "Dragon Pulse",
+      "Mist Ball",
+      "Calm Mind"
+     ]
+    ],
+    [
+     "Regieleki",
+     "Focus Sash",
+     "Transistor",
+     "Timid",
+     [
+      "Protect",
+      "Thunderbolt",
+      "Electroweb",
+      "Volt Switch"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Grassy Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Protect",
+      "Close Combat",
+      "Gunk Shot",
+      "Acrobatics"
+     ]
+    ],
+    [
+     "Heatran",
+     "Shuca Berry",
+     "Flash Fire",
+     "Modest",
+     [
+      "Protect",
+      "Heat Wave",
+      "Flash Cannon",
+      "Earth Power"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Wood Hammer",
+      "High Horsepower",
+      "Grassy Glide"
+     ]
+    ]
+   ],
+   [
+    [
+     "Charizard",
+     "Charizardite Y",
+     "Blaze",
+     "Modest",
+     [
+      "Heat Wave",
+      "Weather Ball",
+      "Solar Beam",
+      "Protect"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Timid",
+     [
+      "Moonblast",
+      "Tailwind",
+      "Encore",
+      "Protect"
+     ]
+    ],
+    [
+     "Gholdengo",
+     "Choice Specs",
+     "Good as Gold",
+     "Modest",
+     [
+      "Make It Rain",
+      "Shadow Ball",
+      "Power Gem",
+      "Trick"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Adamant",
+     [
+      "Gunk Shot",
+      "Close Combat",
+      "Rock Tomb",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Regidrago",
+     "Life Orb",
+     "Dragon's Maw",
+     "Timid",
+     [
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Tatsugiri-Droopy",
+     "Tatsugirinite",
+     "Commander",
+     "Timid",
+     [
+      "Draco Meteor",
+      "Muddy Water",
+      "Taunt",
+      "Protect"
+     ]
+    ],
+    [
+     "Dondozo",
+     "Leftovers",
+     "Unaware",
+     "Impish",
+     [
+      "Wave Crash",
+      "Body Press",
+      "Order Up",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Grassy Glide",
+      "Fake Out",
+      "High Horsepower",
+      "Wood Hammer"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Adamant",
+     [
+      "Close Combat",
+      "Dire Claw",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Kingambit",
+     "Life Orb",
+     "Defiant",
+     "Adamant",
+     [
+      "Kowtow Cleave",
+      "Protect",
+      "Swords Dance",
+      "Sucker Punch"
+     ]
+    ],
+    [
+     "Froslass",
+     "Froslassite",
+     "Cursed Body",
+     "Timid",
+     [
+      "Blizzard",
+      "Shadow Ball",
+      "Aurora Veil",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Regidrago",
+     "Life Orb",
+     "Dragon's Maw",
+     "Modest",
+     [
+      "Protect",
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Timid",
+     [
+      "Protect",
+      "Moonblast",
+      "Tailwind",
+      "Encore"
+     ]
+    ],
+    [
+     "Heatran",
+     "Heatranite",
+     "Flash Fire",
+     "Modest",
+     [
+      "Protect",
+      "Flash Cannon",
+      "Heat Wave",
+      "Earth Power"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Adamant",
+     [
+      "Close Combat",
+      "Dire Claw",
+      "Swords Dance",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Protect",
+      "Zap Cannon",
+      "Focus Blast",
+      "Fake Out"
+     ]
+    ]
+   ],
+   [
+    [
+     "Heatran",
+     "Leftovers",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Flash Cannon",
+      "Earth Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Farigiraf",
+     "Sitrus Berry",
+     "Armor Tail",
+     "Bold",
+     [
+      "Psychic",
+      "Helping Hand",
+      "Trick Room",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Grassy Glide",
+      "Wood Hammer",
+      "U-turn",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Fairy Aura",
+     "Bold",
+     [
+      "Moonblast",
+      "Dazzling Gleam",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Grassy Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Dire Claw",
+      "Close Combat",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Garchompite Z",
+     "Levitate",
+     "Modest",
+     [
+      "Dragon Pulse",
+      "Earth Power",
+      "Power Gem",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Garchomp",
+     "Choice Scarf",
+     "Rough Skin",
+     "Adamant",
+     [
+      "Earthquake",
+      "Stomping Tantrum",
+      "Dragon Claw",
+      "Rock Slide"
+     ]
+    ],
+    [
+     "Charizard",
+     "Charizardite Y",
+     "Blaze",
+     "Modest",
+     [
+      "Heat Wave",
+      "Weather Ball",
+      "Ancient Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Sitrus Berry",
+     "Intimidate",
+     "Careful",
+     [
+      "Parting Shot",
+      "Throat Chop",
+      "Flare Blitz",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Toxapex",
+     "Leftovers",
+     "Regenerator",
+     "Bold",
+     [
+      "Infestation",
+      "Toxic",
+      "Wide Guard",
+      "Baneful Bunker"
+     ]
+    ],
+    [
+     "Venusaur",
+     "Focus Sash",
+     "Chlorophyll",
+     "Modest",
+     [
+      "Leaf Storm",
+      "Sludge Bomb",
+      "Earth Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Sylveon",
+     "Fairy Feather",
+     "Pixilate",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Quick Attack",
+      "Yawn",
+      "Detect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Metagross",
+     "Metagrossite",
+     "Clear Body",
+     "Jolly",
+     [
+      "Iron Head",
+      "Psychic Fangs",
+      "Stomping Tantrum",
+      "Protect"
+     ]
+    ],
+    [
+     "Regidrago",
+     "Choice Scarf",
+     "Dragon's Maw",
+     "Timid",
+     [
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power",
+      "Ancient Power"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Timid",
+     [
+      "Moonblast",
+      "Tailwind",
+      "Encore",
+      "Protect"
+     ]
+    ],
+    [
+     "Gallade",
+     "Life Orb",
+     "Sharpness",
+     "Adamant",
+     [
+      "Psycho Cut",
+      "Sacred Sword",
+      "Night Slash",
+      "Protect"
+     ]
+    ],
+    [
+     "Farigiraf",
+     "Sitrus Berry",
+     "Armor Tail",
+     "Calm",
+     [
+      "Twin Beam",
+      "Trick Room",
+      "Imprison",
+      "Protect"
+     ]
+    ],
+    [
+     "Heatran",
+     "Heatranite",
+     "Flash Fire",
+     "Quiet",
+     [
+      "Heat Wave",
+      "Flash Cannon",
+      "Earth Power",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Kingambit",
+     "Life Orb",
+     "Defiant",
+     "Adamant",
+     [
+      "Kowtow Cleave",
+      "Swords Dance",
+      "Sucker Punch",
+      "Protect"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Fake Out",
+      "Zap Cannon",
+      "Focus Blast",
+      "Protect"
+     ]
+    ],
+    [
+     "Lycanroc-Dusk",
+     "Focus Sash",
+     "Tough Claws",
+     "Jolly",
+     [
+      "Accelerock",
+      "Close Combat",
+      "Rock Slide",
+      "Protect"
+     ]
+    ],
+    [
+     "Ninetales-Alola",
+     "Light Clay",
+     "Snow Warning",
+     "Timid",
+     [
+      "Aurora Veil",
+      "Blizzard",
+      "Freeze-Dry",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Grassy Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Swords Dance",
+      "Close Combat",
+      "Gunk Shot",
+      "Protect"
+     ]
+    ]
+   ]
+  ],
+  "sit85": [
+   [
+    [
+     "Regieleki",
+     "Life Orb",
+     "Transistor",
+     "Modest",
+     [
+      "Volt Switch",
+      "Thunderbolt",
+      "Electroweb",
+      "Protect"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Choice Scarf",
+     "Rough Skin",
+     "Jolly",
+     [
+      "Stomping Tantrum",
+      "Rock Slide",
+      "Dragon Claw",
+      "Poison Jab"
+     ]
+    ],
+    [
+     "Froslass",
+     "Froslassite",
+     "Cursed Body",
+     "Timid",
+     [
+      "Blizzard",
+      "Shadow Ball",
+      "Aurora Veil",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Grassy Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Rock Tomb",
+      "Dire Claw",
+      "Close Combat",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Heatran",
+     "Leftovers",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Protect",
+      "Substitute",
+      "Earth Power"
+     ]
+    ]
+   ],
+   [
+    [
+     "Regidrago",
+     "Life Orb",
+     "Dragon's Maw",
+     "Timid",
+     [
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Typhlosion-Hisui",
+     "Choice Specs",
+     "Blaze",
+     "Timid",
+     [
+      "Eruption",
+      "Shadow Ball",
+      "Fire Blast",
+      "Focus Blast"
+     ]
+    ],
+    [
+     "Glimmora",
+     "Glimmoranite",
+     "Toxic Debris",
+     "Modest",
+     [
+      "Sludge Bomb",
+      "Power Gem",
+      "Earth Power",
+      "Spiky Shield"
+     ]
+    ],
+    [
+     "Primarina",
+     "Sitrus Berry",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Moonblast",
+      "Haze",
+      "Protect"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Timid",
+     [
+      "Moonblast",
+      "Tailwind",
+      "Sunny Day",
+      "Protect"
+     ]
+    ],
+    [
+     "Tsareena",
+     "Choice Scarf",
+     "Queenly Majesty",
+     "Jolly",
+     [
+      "Power Whip",
+      "Triple Axel",
+      "Low Sweep",
+      "Zen Headbutt"
+     ]
+    ]
+   ],
+   [
+    [
+     "Staraptor",
+     "Staraptite",
+     "Intimidate",
+     "Jolly",
+     [
+      "Close Combat",
+      "Brave Bird",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Heatran",
+     "Heatranite",
+     "Flash Fire",
+     "Modest",
+     [
+      "Flash Cannon",
+      "Earth Power",
+      "Heat Wave",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Wood Hammer",
+      "U-turn",
+      "Grassy Glide"
+     ]
+    ],
+    [
+     "Primarina",
+     "Life Orb",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Protect",
+      "Hyper Voice",
+      "Moonblast",
+      "Aqua Jet"
+     ]
+    ],
+    [
+     "Regidrago",
+     "Dragon Fang",
+     "Dragon's Maw",
+     "Modest",
+     [
+      "Protect",
+      "Earth Power",
+      "Dragon Energy",
+      "Draco Meteor"
+     ]
+    ],
+    [
+     "Farigiraf",
+     "Sitrus Berry",
+     "Armor Tail",
+     "Calm",
+     [
+      "Psychic",
+      "Protect",
+      "Trick Room",
+      "Helping Hand"
+     ]
+    ]
+   ],
+   [
+    [
+     "Regidrago",
+     "Life Orb",
+     "Dragon's Maw",
+     "Timid",
+     [
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Timid",
+     [
+      "Moonblast",
+      "Fake Tears",
+      "Protect",
+      "Tailwind"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Mystic Water",
+     "Adaptability",
+     "Adamant",
+     [
+      "Wave Crash",
+      "Aqua Jet",
+      "Last Respects",
+      "Protect"
+     ]
+    ],
+    [
+     "Scovillain",
+     "",
+     "Spicy Spray",
+     "Bold",
+     [
+      "Overheat",
+      "Giga Drain",
+      "Rage Powder",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "High Horsepower",
+      "Fake Out",
+      "Grassy Glide"
+     ]
+    ],
+    [
+     "Gholdengo",
+     "Choice Specs",
+     "Good as Gold",
+     "Timid",
+     [
+      "Make It Rain",
+      "Shadow Ball",
+      "Power Gem",
+      "Trick"
+     ]
+    ]
+   ],
+   [
+    [
+     "Basculegion",
+     "Choice Scarf",
+     "Adaptability",
+     "Jolly",
+     [
+      "Wave Crash",
+      "Flip Turn",
+      "Last Respects",
+      "Aqua Jet"
+     ]
+    ],
+    [
+     "Indeedee-F",
+     "Psychic Seed",
+     "Psychic Surge",
+     "Bold",
+     [
+      "Psychic",
+      "Helping Hand",
+      "Follow Me",
+      "Trick Room"
+     ]
+    ],
+    [
+     "Armarouge",
+     "Weakness Policy",
+     "Weak Armor",
+     "Modest",
+     [
+      "Armor Cannon",
+      "Expanding Force",
+      "Aura Sphere",
+      "Endure"
+     ]
+    ],
+    [
+     "Salamence",
+     "Salamencite",
+     "Intimidate",
+     "Timid",
+     [
+      "Hyper Voice",
+      "Earthquake",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Pressure",
+     "Jolly",
+     [
+      "Fake Out",
+      "Close Combat",
+      "Gunk Shot",
+      "Protect"
+     ]
+    ],
+    [
+     "Sylveon",
+     "Fairy Feather",
+     "Pixilate",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Hyper Beam",
+      "Calm Mind",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Incineroar",
+     "Sitrus Berry",
+     "Intimidate",
+     "Careful",
+     [
+      "Parting Shot",
+      "Flare Blitz",
+      "Throat Chop",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Espathra",
+     "Grassy Seed",
+     "Speed Boost",
+     "Timid",
+     [
+      "Protect",
+      "Lumina Crash",
+      "Calm Mind",
+      "Baton Pass"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Heatran",
+     "Heatranite",
+     "Flash Fire",
+     "Modest",
+     [
+      "Protect",
+      "Heat Wave",
+      "Flash Cannon",
+      "Power Gem"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Protect",
+      "Zap Cannon",
+      "Focus Blast",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Primarina",
+     "Leftovers",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Protect",
+      "Hyper Voice",
+      "Moonblast",
+      "Calm Mind"
+     ]
+    ]
+   ],
+   [
+    [
+     "Zangoose",
+     "Toxic Orb",
+     "Toxic Boost",
+     "Jolly",
+     [
+      "Fake Out",
+      "Facade",
+      "Protect",
+      "Feint"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Zap Cannon",
+      "Focus Blast",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Heatran",
+     "Life Orb",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Earth Power",
+      "Flash Cannon",
+      "Protect"
+     ]
+    ],
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Modest",
+     [
+      "Moonblast",
+      "Calm Mind",
+      "Dazzling Gleam",
+      "Protect"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Choice Band",
+     "Adaptability",
+     "Jolly",
+     [
+      "Last Respects",
+      "Flip Turn",
+      "Wave Crash",
+      "Aqua Jet"
+     ]
+    ]
+   ],
+   [
+    [
+     "Regieleki",
+     "Focus Sash",
+     "Transistor",
+     "Modest",
+     [
+      "Electroweb",
+      "Volt Switch",
+      "Thunderbolt",
+      "Protect"
+     ]
+    ],
+    [
+     "Froslass",
+     "Froslassite",
+     "Cursed Body",
+     "Timid",
+     [
+      "Blizzard",
+      "Shadow Ball",
+      "Aurora Veil",
+      "Protect"
+     ]
+    ],
+    [
+     "Heatran",
+     "Life Orb",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Flash Cannon",
+      "Earth Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Primarina",
+     "Leftovers",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Moonblast",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Jolly",
+     [
+      "Fake Out",
+      "Dire Claw",
+      "Close Combat",
+      "Protect"
+     ]
+    ]
+   ]
+  ],
+  "alp86": [
+   [
+    [
+     "Regirock",
+     "Grassy Seed",
+     "Clear Body",
+     "Impish",
+     [
+      "Rock Slide",
+      "Body Press",
+      "Protect",
+      "Iron Defense"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "U-turn",
+      "Grassy Glide",
+      "Wood Hammer"
+     ]
+    ],
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Modest",
+     [
+      "Moonblast",
+      "Draining Kiss",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Sitrus Berry",
+     "Intimidate",
+     "Careful",
+     [
+      "Parting Shot",
+      "Fake Out",
+      "Throat Chop",
+      "Flare Blitz"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Focus Sash",
+     "Adaptability",
+     "Adamant",
+     [
+      "Last Respects",
+      "Liquidation",
+      "Aqua Jet",
+      "Protect"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Zap Cannon",
+      "Fake Out",
+      "Focus Blast",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Charizard",
+     "Charizardite Y",
+     "Blaze",
+     "Modest",
+     [
+      "Heat Wave",
+      "Weather Ball",
+      "Solar Beam",
+      "Protect"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Timid",
+     [
+      "Moonblast",
+      "Encore",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Glimmora",
+     "Life Orb",
+     "Toxic Debris",
+     "Modest",
+     [
+      "Power Gem",
+      "Sludge Bomb",
+      "Earth Power",
+      "Spiky Shield"
+     ]
+    ],
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Modest",
+     [
+      "Moonblast",
+      "Dazzling Gleam",
+      "Light of Ruin",
+      "Protect"
+     ]
+    ],
+    [
+     "Indeedee-F",
+     "Psychic Seed",
+     "Psychic Surge",
+     "Bold",
+     [
+      "Psychic",
+      "Trick Room",
+      "Follow Me",
+      "Imprison"
+     ]
+    ],
+    [
+     "Regidrago",
+     "Choice Scarf",
+     "Dragon's Maw",
+     "Modest",
+     [
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power",
+      "Breaking Swipe"
+     ]
+    ]
+   ],
+   [
+    [
+     "Heatran",
+     "Leftovers",
+     "Flash Fire",
+     "Modest",
+     [
+      "Magma Storm",
+      "Earth Power",
+      "Substitute",
+      "Protect"
+     ]
+    ],
+    [
+     "Primarina",
+     "Sitrus Berry",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Moonblast",
+      "Haze",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Dragapult",
+     "Life Orb",
+     "Clear Body",
+     "Modest",
+     [
+      "Draco Meteor",
+      "Shadow Ball",
+      "Will-O-Wisp",
+      "Light Screen"
+     ]
+    ],
+    [
+     "Glimmora",
+     "Glimmoranite",
+     "Toxic Debris",
+     "Modest",
+     [
+      "Sludge Bomb",
+      "Power Gem",
+      "Earth Power",
+      "Spiky Shield"
+     ]
+    ],
+    [
+     "Staraptor",
+     "Staraptite",
+     "Intimidate",
+     "Jolly",
+     [
+      "Brave Bird",
+      "Close Combat",
+      "Tailwind",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Sneasler",
+     "Psychic Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Close Combat",
+      "Dire Claw",
+      "Throat Chop",
+      "Protect"
+     ]
+    ],
+    [
+     "Primarina",
+     "Assault Vest",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Dazzling Gleam",
+      "Energy Ball",
+      "Aqua Jet"
+     ]
+    ],
+    [
+     "Armarouge",
+     "Weakness Policy",
+     "Weak Armor",
+     "Modest",
+     [
+      "Heat Wave",
+      "Expanding Force",
+      "Stored Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Dragonite",
+     "Dragoninite",
+     "Multiscale",
+     "Modest",
+     [
+      "Dragon Pulse",
+      "Hydro Pump",
+      "Haze",
+      "Protect"
+     ]
+    ],
+    [
+     "Heliolisk",
+     "Focus Sash",
+     "Dry Skin",
+     "Timid",
+     [
+      "Thunderbolt",
+      "Hyper Voice",
+      "Ally Switch",
+      "Protect"
+     ]
+    ],
+    [
+     "Indeedee-F",
+     "Rocky Helmet",
+     "Psychic Surge",
+     "Bold",
+     [
+      "Psychic",
+      "Follow Me",
+      "Helping Hand",
+      "Trick Room"
+     ]
+    ]
+   ],
+   [
+    [
+     "Pelipper",
+     "Choice Scarf",
+     "Drizzle",
+     "Timid",
+     [
+      "Weather Ball",
+      "Hurricane",
+      "Surf",
+      "Icy Wind"
+     ]
+    ],
+    [
+     "Tatsugiri",
+     "Tatsugirinite",
+     "Storm Drain",
+     "Timid",
+     [
+      "Muddy Water",
+      "Draco Meteor",
+      "Dragon Pulse",
+      "Protect"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Timid",
+     [
+      "Moonblast",
+      "Encore",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Choice Band",
+     "Swift Swim",
+     "Adamant",
+     [
+      "Wave Crash",
+      "Last Respects",
+      "Flip Turn",
+      "Aqua Jet"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Life Orb",
+     "Rough Skin",
+     "Jolly",
+     [
+      "Stomping Tantrum",
+      "Rock Slide",
+      "Dragon Claw",
+      "Protect"
+     ]
+    ],
+    [
+     "Metagross",
+     "Metagrossite",
+     "Clear Body",
+     "Adamant",
+     [
+      "Iron Head",
+      "Psychic Fangs",
+      "Ice Punch",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Timid",
+     [
+      "Moonblast",
+      "Tailwind",
+      "Encore",
+      "Protect"
+     ]
+    ],
+    [
+     "Regidrago",
+     "Life Orb",
+     "Dragon's Maw",
+     "Timid",
+     [
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Registeel",
+     "Leftovers",
+     "Clear Body",
+     "Impish",
+     [
+      "Heavy Slam",
+      "Body Press",
+      "Iron Defense",
+      "Protect"
+     ]
+    ],
+    [
+     "Charizard",
+     "Charizardite Y",
+     "Blaze",
+     "Modest",
+     [
+      "Heat Wave",
+      "Weather Ball",
+      "Scorching Sands",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Terrakion",
+     "Choice Band",
+     "Justified",
+     "Jolly",
+     [
+      "Rock Slide",
+      "Close Combat",
+      "Iron Head",
+      "High Horsepower"
+     ]
+    ]
+   ],
+   [
+    [
+     "Staraptor",
+     "Staraptite",
+     "Intimidate",
+     "Jolly",
+     [
+      "Close Combat",
+      "Brave Bird",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Heatran",
+     "Life Orb",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Earth Power",
+      "Flash Cannon",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Zap Cannon",
+      "Focus Blast",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Farigiraf",
+     "Sitrus Berry",
+     "Armor Tail",
+     "Calm",
+     [
+      "Psychic",
+      "Roar",
+      "Helping Hand",
+      "Trick Room"
+     ]
+    ],
+    [
+     "Sylveon",
+     "Choice Specs",
+     "Pixilate",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Hyper Beam",
+      "Moonblast",
+      "Quick Attack"
+     ]
+    ]
+   ],
+   [
+    [
+     "Froslass",
+     "Froslassite",
+     "Cursed Body",
+     "Timid",
+     [
+      "Blizzard",
+      "Shadow Ball",
+      "Aurora Veil",
+      "Protect"
+     ]
+    ],
+    [
+     "Regieleki",
+     "Focus Sash",
+     "Transistor",
+     "Timid",
+     [
+      "Thunderbolt",
+      "Volt Switch",
+      "Electroweb",
+      "Protect"
+     ]
+    ],
+    [
+     "Heatran",
+     "Shuca Berry",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Earth Power",
+      "Substitute",
+      "Protect"
+     ]
+    ],
+    [
+     "Kingambit",
+     "Assault Vest",
+     "Defiant",
+     "Adamant",
+     [
+      "Assurance",
+      "Sucker Punch",
+      "Iron Head",
+      "Low Kick"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Miracle Seed",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Grassy Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Close Combat",
+      "Dire Claw",
+      "Acrobatics",
+      "Protect"
+     ]
+    ]
+   ]
+  ],
+  "crown93": [
+   [
+    [
+     "Sneasler",
+     "Focus Sash",
+     "Poison Touch",
+     "Jolly",
+     [
+      "Fake Out",
+      "Close Combat",
+      "Dire Claw",
+      "Coaching"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Fake Out",
+      "Protect",
+      "Zap Cannon",
+      "Focus Blast"
+     ]
+    ],
+    [
+     "Golisopod",
+     "Golisopite",
+     "Emergency Exit",
+     "Adamant",
+     [
+      "Protect",
+      "Drill Run",
+      "Leech Life",
+      "Iron Head"
+     ]
+    ],
+    [
+     "Arcanine",
+     "Mirror Herb",
+     "Intimidate",
+     "Adamant",
+     [
+      "Protect",
+      "Extreme Speed",
+      "Will-O-Wisp",
+      "Flare Blitz"
+     ]
+    ],
+    [
+     "Farigiraf",
+     "Sitrus Berry",
+     "Armor Tail",
+     "Calm",
+     [
+      "Protect",
+      "Psychic",
+      "Thunderbolt",
+      "Trick Room"
+     ]
+    ],
+    [
+     "Primarina",
+     "Leftovers",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Protect",
+      "Calm Mind",
+      "Hyper Voice",
+      "Moonblast"
+     ]
+    ]
+   ],
+   [
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Modest",
+     [
+      "Draining Kiss",
+      "Dazzling Gleam",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Focus Sash",
+     "Unburden",
+     "Naive",
+     [
+      "Close Combat",
+      "Dire Claw",
+      "Fake Out",
+      "Coaching"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Sitrus Berry",
+     "Intimidate",
+     "Careful",
+     [
+      "Flare Blitz",
+      "Throat Chop",
+      "Fake Out",
+      "Parting Shot"
+     ]
+    ],
+    [
+     "Kingambit",
+     "Assault Vest",
+     "Defiant",
+     "Adamant",
+     [
+      "Kowtow Cleave",
+      "Low Kick",
+      "Sucker Punch",
+      "Iron Head"
+     ]
+    ],
+    [
+     "Sinistcha",
+     "Occa Berry",
+     "Hospitality",
+     "Calm",
+     [
+      "Matcha Gotcha",
+      "Rage Powder",
+      "Life Dew",
+      "Trick Room"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Garchompite Z",
+     "Rough Skin",
+     "Timid",
+     [
+      "Draco Meteor",
+      "Earth Power",
+      "Power Gem",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Annihilape",
+     "Leftovers",
+     "Defiant",
+     "Brave",
+     [
+      "Protect",
+      "Rage Fist",
+      "Bulk Up",
+      "Drain Punch"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Assault Vest",
+     "Intimidate",
+     "Adamant",
+     [
+      "Darkest Lariat",
+      "Fake Out",
+      "Snarl",
+      "Flare Blitz"
+     ]
+    ],
+    [
+     "Sylveon",
+     "Choice Specs",
+     "Pixilate",
+     "Quiet",
+     [
+      "Hyper Beam",
+      "Hyper Voice",
+      "Mystical Fire",
+      "Moonblast"
+     ]
+    ],
+    [
+     "Farigiraf",
+     "Sitrus Berry",
+     "Armor Tail",
+     "Calm",
+     [
+      "Psychic",
+      "Beat Up",
+      "Thunderbolt",
+      "Trick Room"
+     ]
+    ],
+    [
+     "Charizard",
+     "Charizardite Y",
+     "Blaze",
+     "Modest",
+     [
+      "Weather Ball",
+      "Scorching Sands",
+      "Heat Wave",
+      "Protect"
+     ]
+    ],
+    [
+     "Venusaur",
+     "Focus Sash",
+     "Chlorophyll",
+     "Mild",
+     [
+      "Sleep Powder",
+      "Sludge Bomb",
+      "Leaf Storm",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Froslass",
+     "Froslassite",
+     "Cursed Body",
+     "Timid",
+     [
+      "Blizzard",
+      "Shadow Ball",
+      "Aurora Veil",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Heatran",
+     "Shuca Berry",
+     "Flash Fire",
+     "Modest",
+     [
+      "Magma Storm",
+      "Flash Cannon",
+      "Earth Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Life Orb",
+     "Rough Skin",
+     "Modest",
+     [
+      "Draco Meteor",
+      "Power Gem",
+      "Earth Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Toxapex",
+     "Leftovers",
+     "Regenerator",
+     "Relaxed",
+     [
+      "Infestation",
+      "Toxic",
+      "Wide Guard",
+      "Baneful Bunker"
+     ]
+    ],
+    [
+     "Regieleki",
+     "Focus Sash",
+     "Transistor",
+     "Timid",
+     [
+      "Electroweb",
+      "Volt Switch",
+      "Thunderbolt",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Adamant",
+     [
+      "Dire Claw",
+      "Close Combat",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Froslass",
+     "Froslassite",
+     "Cursed Body",
+     "Modest",
+     [
+      "Blizzard",
+      "Shadow Ball",
+      "Aurora Veil",
+      "Protect"
+     ]
+    ],
+    [
+     "Regieleki",
+     "Focus Sash",
+     "Transistor",
+     "Timid",
+     [
+      "Thunderbolt",
+      "Electroweb",
+      "Volt Switch",
+      "Protect"
+     ]
+    ],
+    [
+     "Primarina",
+     "Leftovers",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Moonblast",
+      "Hyper Voice",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "Fake Out",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Heatran",
+     "Shuca Berry",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Flash Cannon",
+      "Earth Power",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Archaludon",
+     "Assault Vest",
+     "Stamina",
+     "Timid",
+     [
+      "Dragon Pulse",
+      "Electro Shot",
+      "Flash Cannon",
+      "Snarl"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Choice Band",
+     "Swift Swim",
+     "Adamant",
+     [
+      "Wave Crash",
+      "Flip Turn",
+      "Aqua Jet",
+      "Last Respects"
+     ]
+    ],
+    [
+     "Pelipper",
+     "Damp Rock",
+     "Drizzle",
+     "Bold",
+     [
+      "Weather Ball",
+      "Hurricane",
+      "Tailwind",
+      "Wide Guard"
+     ]
+    ],
+    [
+     "Farigiraf",
+     "Sitrus Berry",
+     "Armor Tail",
+     "Bold",
+     [
+      "Psychic Noise",
+      "Helping Hand",
+      "Trick Room",
+      "Protect"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Garchompite Z",
+     "Rough Skin",
+     "Modest",
+     [
+      "Draco Meteor",
+      "Earth Power",
+      "Power Gem",
+      "Protect"
+     ]
+    ],
+    [
+     "Mawile",
+     "Mawilite",
+     "Intimidate",
+     "Adamant",
+     [
+      "Play Rough",
+      "Sucker Punch",
+      "Brick Break",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Heatran",
+     "Heatranite",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Flash Cannon",
+      "Earth Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Primarina",
+     "Leftovers",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Moonblast",
+      "Protect",
+      "Haze"
+     ]
+    ],
+    [
+     "Farigiraf",
+     "Sitrus Berry",
+     "Armor Tail",
+     "Bold",
+     [
+      "Helping Hand",
+      "Psychic Noise",
+      "Trick Room",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Life Orb",
+     "Rough Skin",
+     "Jolly",
+     [
+      "Stomping Tantrum",
+      "Dragon Claw",
+      "Rock Slide",
+      "Protect"
+     ]
+    ],
+    [
+     "Staraptor",
+     "Staraptite",
+     "Intimidate",
+     "Jolly",
+     [
+      "Brave Bird",
+      "Close Combat",
+      "Tailwind",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Heatran",
+     "Grassy Seed",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Protect",
+      "Earth Power",
+      "Substitute"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Fake Out",
+      "Grassy Glide",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Milotic",
+     "Leftovers",
+     "Competitive",
+     "Calm",
+     [
+      "Hypnosis",
+      "Coil",
+      "Muddy Water",
+      "Protect"
+     ]
+    ],
+    [
+     "Froslass",
+     "Froslassite",
+     "Cursed Body",
+     "Timid",
+     [
+      "Blizzard",
+      "Protect",
+      "Aurora Veil",
+      "Shadow Ball"
+     ]
+    ],
+    [
+     "Scovillain",
+     "Scovillainite",
+     "Moody",
+     "Bold",
+     [
+      "Overheat",
+      "Protect",
+      "Leech Seed",
+      "Rage Powder"
+     ]
+    ],
+    [
+     "Regieleki",
+     "Focus Sash",
+     "Transistor",
+     "Timid",
+     [
+      "Thunderbolt",
+      "Eerie Impulse",
+      "Protect",
+      "Electroweb"
+     ]
+    ]
+   ]
+  ],
+  "tenki129": [
+   [
+    [
+     "Froslass",
+     "Froslassite",
+     "Cursed Body",
+     "Timid",
+     [
+      "Blizzard",
+      "Shadow Ball",
+      "Aurora Veil",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Heatran",
+     "Life Orb",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Flash Cannon",
+      "Earth Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Jolly",
+     [
+      "Dire Claw",
+      "Close Combat",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Garchompite Z",
+     "Rough Skin",
+     "Modest",
+     [
+      "Draco Meteor",
+      "Power Gem",
+      "Earth Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Toxapex",
+     "Leftovers",
+     "Regenerator",
+     "Relaxed",
+     [
+      "Infestation",
+      "Toxic",
+      "Wide Guard",
+      "Baneful Bunker"
+     ]
+    ]
+   ],
+   [
+    [
+     "Farigiraf",
+     "Sitrus Berry",
+     "Armor Tail",
+     "Bold",
+     [
+      "Psychic",
+      "Helping Hand",
+      "Trick Room",
+      "Protect"
+     ]
+    ],
+    [
+     "Zangoose",
+     "Toxic Orb",
+     "Toxic Boost",
+     "Adamant",
+     [
+      "Fake Out",
+      "Facade",
+      "Knock Off",
+      "Protect"
+     ]
+    ],
+    [
+     "Camerupt",
+     "Cameruptite",
+     "Magma Armor",
+     "Modest",
+     [
+      "Heat Wave",
+      "Earth Power",
+      "Ancient Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Sylveon",
+     "Fairy Feather",
+     "Pixilate",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Moonblast",
+      "Quick Attack",
+      "Protect"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Fake Out",
+      "Zap Cannon",
+      "Focus Blast",
+      "Protect"
+     ]
+    ],
+    [
+     "Kingambit",
+     "Life Orb",
+     "Defiant",
+     "Adamant",
+     [
+      "Kowtow Cleave",
+      "Sucker Punch",
+      "Iron Head",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Modest",
+     [
+      "Dazzling Gleam",
+      "Moonblast",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Zap Cannon",
+      "Fake Out",
+      "Focus Blast",
+      "Protect"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Sitrus Berry",
+     "Intimidate",
+     "Careful",
+     [
+      "Flare Blitz",
+      "Fake Out",
+      "Throat Chop",
+      "Parting Shot"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Grassy Glide",
+      "Fake Out",
+      "Wood Hammer",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Heatran",
+     "Leftovers",
+     "Flash Fire",
+     "Modest",
+     [
+      "Magma Storm",
+      "Earth Power",
+      "Substitute",
+      "Protect"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Choice Scarf",
+     "Adaptability",
+     "Jolly",
+     [
+      "Wave Crash",
+      "Last Respects",
+      "Aqua Jet",
+      "Flip Turn"
+     ]
+    ]
+   ],
+   [
+    [
+     "Tatsugiri",
+     "Tatsugirinite",
+     "Storm Drain",
+     "Modest",
+     [
+      "Baton Pass",
+      "Protect",
+      "Dragon Pulse",
+      "Muddy Water"
+     ]
+    ],
+    [
+     "Sinistcha",
+     "Kasib Berry",
+     "Hospitality",
+     "Bold",
+     [
+      "Rage Powder",
+      "Trick Room",
+      "Matcha Gotcha",
+      "Shadow Ball"
+     ]
+    ],
+    [
+     "Ninetales-Alola",
+     "Never-Melt Ice",
+     "Snow Cloak",
+     "Timid",
+     [
+      "Aurora Veil",
+      "Protect",
+      "Blizzard",
+      "Freeze-Dry"
+     ]
+    ],
+    [
+     "Regieleki",
+     "Choice Specs",
+     "Transistor",
+     "Timid",
+     [
+      "Volt Switch",
+      "Electroweb",
+      "Thunderbolt",
+      "Hyper Beam"
+     ]
+    ],
+    [
+     "Flamigo",
+     "Focus Sash",
+     "Scrappy",
+     "Jolly",
+     [
+      "Wide Guard",
+      "Close Combat",
+      "Dual Wingbeat",
+      "Feint"
+     ]
+    ],
+    [
+     "Blaziken",
+     "Blazikenite",
+     "Speed Boost",
+     "Modest",
+     [
+      "Detect",
+      "Heat Wave",
+      "Aura Sphere",
+      "Rock Slide"
+     ]
+    ]
+   ],
+   [
+    [
+     "Regieleki",
+     "Life Orb",
+     "Transistor",
+     "Modest",
+     [
+      "Electroweb",
+      "Volt Switch",
+      "Thunderbolt",
+      "Protect"
+     ]
+    ],
+    [
+     "Froslass",
+     "Froslassite",
+     "Snow Warning",
+     "Timid",
+     [
+      "Blizzard",
+      "Shadow Ball",
+      "Protect",
+      "Aurora Veil"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Grassy Glide",
+      "High Horsepower",
+      "Wood Hammer"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Grassy Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Rock Tomb",
+      "Fake Out",
+      "Close Combat",
+      "Dire Claw"
+     ]
+    ],
+    [
+     "Heatran",
+     "Leftovers",
+     "Flash Fire",
+     "Modest",
+     [
+      "Magma Storm",
+      "Earth Power",
+      "Substitute",
+      "Protect"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Choice Scarf",
+     "Rough Skin",
+     "Adamant",
+     [
+      "Poison Jab",
+      "Stomping Tantrum",
+      "Dragon Claw",
+      "Rock Slide"
+     ]
+    ]
+   ],
+   [
+    [
+     "Gengar",
+     "Gengarite",
+     "Cursed Body",
+     "Modest",
+     [
+      "Protect",
+      "Shadow Ball",
+      "Substitute",
+      "Perish Song"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Chople Berry",
+     "Intimidate",
+     "Sassy",
+     [
+      "Protect",
+      "Parting Shot",
+      "Burning Jealousy",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Sitrus Berry",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Protect",
+      "Wood Hammer",
+      "Grassy Glide",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Politoed",
+     "Leftovers",
+     "Drizzle",
+     "Bold",
+     [
+      "Protect",
+      "Weather Ball",
+      "Helping Hand",
+      "Perish Song"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Grassy Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Protect",
+      "Close Combat",
+      "Dire Claw",
+      "Acrobatics"
+     ]
+    ],
+    [
+     "Ninetales-Alola",
+     "Never-Melt Ice",
+     "Snow Warning",
+     "Timid",
+     [
+      "Freeze-Dry",
+      "Encore",
+      "Disable",
+      "Protect"
+     ]
+    ]
+   ],
+   [
+    [
+     "Froslass",
+     "Froslassite",
+     "Cursed Body",
+     "Timid",
+     [
+      "Blizzard",
+      "Shadow Ball",
+      "Protect",
+      "Aurora Veil"
+     ]
+    ],
+    [
+     "Salamence",
+     "Salamencite",
+     "Intimidate",
+     "Timid",
+     [
+      "Hyper Voice",
+      "Draco Meteor",
+      "Protect",
+      "Tailwind"
+     ]
+    ],
+    [
+     "Heatran",
+     "Life Orb",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Flash Cannon",
+      "Protect",
+      "Earth Power"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "High Horsepower",
+      "Fake Out",
+      "Grassy Glide"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Grassy Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Close Combat",
+      "Dire Claw",
+      "Protect",
+      "Rock Slide"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Choice Band",
+     "Adaptability",
+     "Adamant",
+     [
+      "Wave Crash",
+      "Last Respects",
+      "Aqua Jet",
+      "Flip Turn"
+     ]
+    ]
+   ],
+   [
+    [
+     "Regidrago",
+     "Life Orb",
+     "Dragon's Maw",
+     "Timid",
+     [
+      "Draco Meteor",
+      "Dragon Energy",
+      "Protect",
+      "Earth Power"
+     ]
+    ],
+    [
+     "Gholdengo",
+     "Choice Specs",
+     "Good as Gold",
+     "Modest",
+     [
+      "Make It Rain",
+      "Shadow Ball",
+      "Power Gem",
+      "Trick"
+     ]
+    ],
+    [
+     "Charizard",
+     "Charizardite Y",
+     "Blaze",
+     "Modest",
+     [
+      "Weather Ball",
+      "Heat Wave",
+      "Scorching Sands",
+      "Protect"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Timid",
+     [
+      "Tailwind",
+      "Encore",
+      "Protect",
+      "Moonblast"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Adamant",
+     [
+      "Close Combat",
+      "Gunk Shot",
+      "Rock Tomb",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "High Horsepower",
+      "Wood Hammer",
+      "Grassy Glide"
+     ]
+    ]
+   ]
+  ]
  }
 };
 /* ================= fim do DATA ================= */
@@ -3442,13 +6649,17 @@ grow($('spot'));
 /* torneios */
 let ev=0;
 let AF='';
+const mkPaste=sets=>(sets||[]).filter(Boolean).map(([n,it,ab,nat,mv])=>`${n}${it?' @ '+it:''}\nAbility: ${ab}\nLevel: 50\n${nat} Nature\n${mv.map(m=>'- '+m).join('\n')}`).join('\n\n');
+const tacts=(sets,key)=>sets&&sets.some(Boolean)?`<div class="tacts"><button type="button" class="cp" data-tcopy="${key}">Copiar time</button><button type="button" class="cp" data-ttest="${key}">Testar</button></div>`:'';
+const setsOf=key=>{const [g,i]=key.split(':');return g==='br'?DATA.br.teams[+i][5]:(DATA.sets&&DATA.sets[g]||[])[+i]};
+document.addEventListener('click',async e=>{const c=e.target.closest('[data-tcopy]'),t=e.target.closest('[data-ttest]');if(!c&&!t)return;const txt=mkPaste(setsOf((c||t).dataset.tcopy||(c||t).dataset.ttest));if(t){$('tin').value=txt;goTo('testador');setTimeout(()=>$('tgo').click(),350);return}let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(err){prompt('Copia o time:',txt)}if(ok){c.textContent='Copiado';c.classList.add('ok');setTimeout(()=>{c.textContent='Copiar time';c.classList.remove('ok')},1800)}});
 const drawEvent=()=>{const e=DATA.events[ev],q=$('q').value.trim().toLowerCase();
 const ak=[...new Set(e.teams.map(t=>t[3]))];if(AF&&!ak.includes(AF))AF='';
 $('afil').innerHTML=ak.length>1?`<button class="tab" type="button" aria-pressed="${!AF}" data-a="">Todos</button>`+ak.map(k=>{const a=DATA.arch[k];const n=e.teams.filter(t=>t[3]===k).length;return `<button class="tab" type="button" aria-pressed="${AF===k}" data-a="${k}"><i style="background:${a[1]}"></i>${esc(a[6]||a[0])} (${n})</button>`}).join(''):'';
 $('evhead').innerHTML=`<b>${esc(e.name)}</b>${e.meta.map(m=>`<span>${esc(m)}</span>`).join('')}`;
 $('story').innerHTML=e.story?`<div class="story">${e.story}</div>`:'';
 let shownN=0;
-$('teams').innerHTML=e.teams.map(t=>{const a=DATA.arch[t[3]];const hit=(!AF||t[3]===AF)&&(!q||t[1].toLowerCase().includes(q)||t[4].some(m=>nice(m).toLowerCase().includes(q)||m.toLowerCase().includes(q)));if(hit)shownN++;return `<article class="team${t[0]===1?' first':''}${hit?'':' dim'}"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b>${t[2]&&t[2]!=='Online'?`<span>${esc(t[2])}</span>`:''}</div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div></article>`}).join('');
+$('teams').innerHTML=e.teams.map((t,ti)=>{const a=DATA.arch[t[3]];const hit=(!AF||t[3]===AF)&&(!q||t[1].toLowerCase().includes(q)||t[4].some(m=>nice(m).toLowerCase().includes(q)||m.toLowerCase().includes(q)));if(hit)shownN++;return `<article class="team${t[0]===1?' first':''}${hit?'':' dim'}"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b>${t[2]&&t[2]!=='Online'?`<span>${esc(t[2])}</span>`:''}</div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div>${tacts((DATA.sets||{})[e.id]&&DATA.sets[e.id][ti],e.id+':'+ti)}</article>`}).join('');
 $('empty').style.display=(q||AF)&&!shownN?'block':'none';syncTop()};
 /* estado do top 8 no link: ?p=torneios&t=torneio&a=arquétipo&q=busca */
 const topURL=()=>{const u=new URL(location.href);['t','a','q'].forEach(k=>u.searchParams.delete(k));u.searchParams.set('p','torneios');u.hash='';if(ev>0)u.searchParams.set('t',DATA.events[ev].id);if(AF)u.searchParams.set('a',AF);const q=$('q').value.trim();if(q)u.searchParams.set('q',q);return u};
@@ -3473,7 +6684,7 @@ $('arch').innerHTML=keys.map((k,i)=>{const a=DATA.arch[k];return `<details${i===
 const BR=DATA.br;
 $('brtitle').textContent=BR.title;$('brlead').textContent=BR.lead;
 $('brfacts').innerHTML=BR.facts.map(f=>`<div class="mdf"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
-$('brteams').innerHTML=BR.teams.map(t=>{const a=DATA.arch[t[3]];return `<article class="team"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div></article>`}).join('');
+$('brteams').innerHTML=BR.teams.map((t,bi)=>{const a=DATA.arch[t[3]];return `<article class="team"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div>${tacts(t[5],'br:'+bi)}</article>`}).join('');
 $('brmore').innerHTML=BR.more.map(m=>`<div class="res"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')+`<p style="color:var(--mute);font-size:13.5px;margin:10px 0 0">${esc(BR.note)}</p>`;
 $('brplay').innerHTML=BR.play.map(m=>`<div class="res"><b><a class="dx" href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[0])}</a></b><span>${esc(m[1])}</span></div>`).join('');
 
@@ -3565,11 +6776,12 @@ let MYTEAM=[];
 const SPMONS=()=>{const set=new Set(MYTEAM);all.forEach(t=>t[4].forEach(m=>set.add(m)));DATA.md.news.forEach(n=>set.add(n[0]));return [...set].filter(m=>{const d=dexOf(m);return d&&d[1]})};
 let spf='all',spAll=false;
 const drawSpeed=()=>{if(!DEX){$('speed').innerHTML='<p style="color:var(--mute);margin:0">Carregando os status…</p>';return}
-let L=SPMONS().map(m=>({m,v:dexOf(m)[1][5],me:MYTEAM.includes(m)}));if(spf==='mega')L=L.filter(x=>/^Mega /.test(x.m)||x.me);
+let L=SPMONS().map(m=>{const me=MYTEAM.includes(m),v0=dexOf(m)[1][5];const x2=(spf==='tw'&&me)||(spf==='twop'&&!me);return {m,v:x2?v0*2:v0,b:v0,x2,me}});if(spf==='mega')L=L.filter(x=>/^Mega /.test(x.m)||x.me);
 L.sort((a,b)=>spf==='tr'?a.v-b.v:b.v-a.v);
-const grp=v=>v>=120?'Muito rápidos (120+)':v>=100?'Rápidos (100–119)':v>=80?'Médios (80–99)':v>=60?'Lentos (60–79)':'Bem lentos (menos de 60)';
+if(!MYTEAM.length&&(spf==='tw'||spf==='twop'))L.forEach(x=>{if(!x.x2){x.v=x.b*2;x.x2=true}});
+const grp=v=>v>=240?'Com Tailwind, voando (240+)':v>=160?'Com Tailwind, muito rápidos (160–239)':v>=120?'Muito rápidos (120+)':v>=100?'Rápidos (100–119)':v>=80?'Médios (80–99)':v>=60?'Lentos (60–79)':'Bem lentos (menos de 60)';
 let keep=null;if(!spAll){keep=new Set();if(MYTEAM.length){L.forEach((x,i)=>{if(x.me)for(let k=i-2;k<=i+2;k++)keep.add(k)})}else{for(let k=0;k<10;k++)keep.add(k)}}
-let last='',h='',prevI=-2;L.forEach((x,i)=>{if(keep&&!keep.has(i))return;if(keep&&prevI>=0&&i>prevI+1)h+='<div class="spgap">⋯</div>';prevI=i;const g=grp(x.v);if(g!==last){h+=`<span class="spgrp">${g}</span>`;last=g}h+=`<div class="sprow${x.me?' me':''}"><div class="v">${x.v}</div>${orbOnly(x.m)}<div><div class="nm">${link(x.m)}${x.me?'<span class="tag">seu time</span>':''}</div><div class="track"><div class="fill" style="width:${Math.min(100,x.v/160*100)}%;background:${x.me?'#ff8a1f':'#6f78c4'}"></div></div></div></div>`});
+let last='',h=(spf==='tw'||spf==='twop')?`<p class="spn" style="margin:0 0 8px">${MYTEAM.length?(spf==='tw'?'Seu time com Tailwind: a velocidade base dele aparece dobrada. Conta aproximada, em cima da base.':'O oponente com Tailwind: todo mundo fora do seu time aparece com a base dobrada. Conta aproximada, em cima da base.'):'Analisa seu time no testador acima pra ver quem ele passa com Tailwind. Sem time, a lista mostra todo mundo com a base dobrada.'}</p>`:'',prevI=-2;L.forEach((x,i)=>{if(keep&&!keep.has(i))return;if(keep&&prevI>=0&&i>prevI+1)h+='<div class="spgap">⋯</div>';prevI=i;const g=grp(x.v);if(g!==last){h+=`<span class="spgrp">${g}</span>`;last=g}h+=`<div class="sprow${x.me?' me':''}"><div class="v">${x.v}${x.x2?'<small style="display:block;font-size:10px;opacity:.7">base '+x.b+'</small>':''}</div>${orbOnly(x.m)}<div><div class="nm">${link(x.m)}${x.me?'<span class="tag">seu time</span>':''}</div><div class="track"><div class="fill" style="width:${Math.min(100,x.v/(spf==='tw'||spf==='twop'?320:160)*100)}%;background:${x.me?'#ff8a1f':'#6f78c4'}"></div></div></div></div>`});
 $('speed').innerHTML=h+(keep?`<div class="morebtn"><button type="button" id="spmore">Ver a lista completa (${L.length})</button></div>`:`<div class="morebtn"><button type="button" id="spmore">Mostrar só ${MYTEAM.length?'perto do seu time':'os mais rápidos'}</button></div>`);$('spmore').onclick=()=>{spAll=!spAll;drawSpeed()};};
 $('spnote').textContent='Velocidade base dos Pokémon do top 8 e dos novos da M-D. Depois de analisar, os Pokémon do seu time aparecem em laranja, junto com quem tá logo acima e logo abaixo deles na velocidade. Quem tem mais age primeiro, a não ser que tenha Trick Room (inverte a ordem) ou Tailwind (dobra a velocidade do seu lado). A velocidade final ainda depende dos pontos de status de cada set.';
 $('sptabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;spf=b.dataset.f;$('sptabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawSpeed()});
@@ -3615,9 +6827,26 @@ $('tout').innerHTML=`<div class="card" style="margin-top:14px"><h3 style="margin
 <div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">Fraquezas por tipo</h3><p class="lead" style="margin:0 0 12px;font-size:15px">${probs.length?'Fica ligado: o time tem buraco contra '+probs.join(', ')+'.':'Nenhum buraco grande de tipo. Massa.'}</p><div class="dtab">${dt}</div>${fixes.length?`<h3 style="margin:18px 0 4px">Quem do meta pode tapar o buraco</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 6px">Pokémon que aparecem no top 8, resistem ao que te pega e não são fracos a nenhum desses tipos. É sugestão por tipo: confere se encaixa no seu plano de jogo.</p>${fixes.map(x=>`<div class="fix">${orbOnly(x.k)}<div>${link(x.k)}<small>Resiste a ${x.res.map(a=>TY[a][0]).join(', ')}. Tá em ${x.v} de ${all.length} times de top 8.</small></div></div>`).join('')}`:''}</div>
 <div class="grid g2" style="margin-top:14px"><div class="card"><h3 style="margin-bottom:8px">Quem do meta mais te ameaça</h3>${top.map(x=>`<div class="thr">${orbOnly(x.k)}<div>${link(x.k)}<small>O STAB dele acerta super efetivo ${x.hit.length} do seu time${x.hit.length?': '+x.hit.map(nice).join(', '):''}. Tá em ${x.p} de ${all.length} times de top 8.</small></div></div>`).join('')}</div>
 <div class="card"><h3 style="margin-bottom:8px">Sem resposta com STAB</h3>${noans.length?noans.slice(0,6).map(x=>`<div class="thr">${orbOnly(x.k)}<div>${link(x.k)}<small>Ninguém do seu time acerta ele super efetivo com o próprio tipo. Vai precisar de golpe de cobertura.</small></div></div>`).join(''):'<p style="color:var(--mute);margin:0">Seu time tem golpe de mesmo tipo super efetivo contra todos os Pokémon mais usados do top 8.</p>'}</div></div>
+${(()=>{const ks=Object.keys(DATA.arch).filter(k=>k!=='other').map(k=>({k,n:all.filter(t=>t[3]===k).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+const rows=ks.map(({k,n})=>{const A=DATA.arch[k];const keys=A[3].map(m=>VAR[m]||m);const off=keys.filter(m=>{const st=types(m);return T.some(x=>x.t.some(a=>mult(a,st)>1))});const def=keys.filter(m=>{const st=types(m);return T.filter(x=>st.some(a=>mt(a,x)>1)).length>=2});const sc=off.length-def.length;const lab=sc>=2?['Favorável','#3aa655']:sc<=-1?['Difícil','#e3350d']:['Equilibrado','#e2a83a'];
+return `<div class="arow"><div class="ah"><span class="sw" style="background:${A[1]}"></span><b>${esc(A[6]||A[0])}</b><span class="tag" style="background:${lab[1]}">${lab[0]}</span></div><small>Você acerta ${off.length} de ${keys.length} peças-chave com STAB super efetivo${off.length?' ('+off.map(nice).join(', ')+')':''}. ${def.length?def.length+(def.length===1?' delas acerta':' delas acertam')+' 2 ou mais do seu time: '+def.map(nice).join(', ')+'.':'Nenhuma delas acerta 2 ou mais do seu time.'} ${n} de ${all.length} times de top 8.</small></div>`}).join('');
+return `<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">Seu time contra cada arquétipo</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 10px">Análise minha por tipo, usando as peças-chave de cada arquétipo. É um norte, não resultado de partida.</p>${rows}</div>`})()}
 <p style="color:var(--hmute);font-size:14px;margin-top:12px">Análise por tipos, STAB (golpe do mesmo tipo do Pokémon) e habilidades que dão imunidade ou resistência, tipo Levitate e Flash Fire. Não conta golpes de cobertura nem itens. Se o paste não tiver a linha Ability, uso a habilidade quando o Pokémon só tem uma. Mega entra com a habilidade da Mega. Megas entram com o tipo da Mega quando a pedra tá no item.</p>`;
 try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'testador-usado',title:'Testador usado',event:true})}catch(e){};if(window.glossify)window.glossify($('tout'))};
 $('tgo').addEventListener('click',runTest);
+/* completar time */
+{const B=x=>x.replace(/^Mega /,'').replace(/ [XYZ]$/,'');const TB=all.map(t=>[...new Set(t[4].map(B))]);const names=[...new Set(TB.flat())].sort((a,b)=>nice(a).localeCompare(nice(b)));
+$('cmlist').innerHTML=names.map(n=>`<option value="${esc(nice(n))}">`).join('');
+let PK=[];const find=v=>{v=v.trim().toLowerCase();if(!v)return null;return names.find(n=>nice(n).toLowerCase()===v||n.toLowerCase()===v)||names.find(n=>nice(n).toLowerCase().startsWith(v))};
+const draw=()=>{$('cmpicks').innerHTML=PK.map(n=>`<span class="pk">${esc(nice(n))}<button type="button" data-rm="${esc(n)}" aria-label="Tirar ${esc(nice(n))}">×</button></span>`).join('');
+if(!PK.length){$('cmout').innerHTML='';return}
+let M=TB.filter(t=>PK.every(p=>t.includes(p))),exact=true;if(!M.length){exact=false;const best=Math.max(...TB.map(t=>PK.filter(p=>t.includes(p)).length));M=best?TB.filter(t=>PK.filter(p=>t.includes(p)).length===best):[]}
+if(!M.length){$('cmout').innerHTML='<p style="color:var(--mute);margin:0">Nenhum time de top 8 usa esse Pokémon ainda.</p>';return}
+const c={};M.forEach(t=>t.forEach(m=>{if(!PK.includes(m))c[m]=(c[m]||0)+1}));const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,8);
+$('cmout').innerHTML=`<p style="color:var(--mute);font-size:14.5px;margin:0">${exact?`${M.length} ${M.length===1?'time':'times'} de top 8 ${M.length===1?'tem':'têm'} ${PK.map(nice).join(' + ')}.`:'Nenhum time de top 8 tem todos juntos. Mostrando os times que têm a maior parte deles.'} Quem mais aparece junto:</p><div class="sug">${top.map(([m,v])=>`<div class="tok">${orbOnly(VAR[m]||m)}${link(VAR[m]||m,true)}<small>${v} de ${M.length}</small></div>`).join('')}</div>`};
+const add=()=>{if(!$('cmin').value.trim())return;const n=find($('cmin').value);if(!n){$('cmin').setCustomValidity('Não achei esse Pokémon nos times de top 8');$('cmin').reportValidity();return}$('cmin').setCustomValidity('');if(!PK.includes(n)&&PK.length<4)PK.push(n);$('cmin').value='';draw()};
+$('cmadd').addEventListener('click',add);$('cmin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});$('cmin').addEventListener('change',()=>{if(find($('cmin').value)&&names.some(n=>nice(n).toLowerCase()===$('cmin').value.trim().toLowerCase()))add()});
+$('cmpicks').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;PK=PK.filter(x=>x!==b.dataset.rm);draw()})}
 let LASTTEAM=[];
 const shareURL=()=>location.origin+location.pathname+'#time='+LASTTEAM.map(encodeURIComponent).join(',');
 $('tsh').addEventListener('click',async()=>{if(!LASTTEAM.length)return;const url=shareURL(),txt='Meu time contra o meta do VGC: '+LASTTEAM.map(nice).join(', ');
@@ -3715,6 +6944,7 @@ const setPage=(pg,push)=>{pg=PAGES[pg]?pg:null;const was=PAGE;PAGE=pg;
  document.title=(pg?PAGES[pg]+' · ':'')+DOC_TITLE;
  if(push)history.pushState({pg},'',pageURL(pg));
  if(pg!==was)scrollTo(0,0);
+ if(window.drawPgExtras)window.drawPgExtras();
  try{window.goatcounter&&window.goatcounter.count&&pg&&push&&window.goatcounter.count({path:'pagina/'+pg,title:'Página: '+PAGES[pg],event:true})}catch(e){}};
 const DOC_TITLE=document.title;
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(!a)return;if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();setPage(a.dataset.p,PAGE!==a.dataset.p)});
@@ -3733,7 +6963,7 @@ const drawPgExtras=()=>{const box=$('pgsecs'),ft=$('pgfoot');if(!PAGE){box.inner
 {const _sp=setPage;window.setPageX=_sp}
 const ioPg=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting||!PAGE)return;$('pgsecs').querySelectorAll('a').forEach(a=>{const on=a.dataset.sec===en.target.id;a.classList.toggle('on',on);if(on){const bx=$('pgsecs');bx.scrollLeft=a.offsetLeft-bx.clientWidth/2+a.offsetWidth/2}})})},{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('main>section[id]').forEach(x=>ioPg.observe(x));
-new MutationObserver(drawPgExtras).observe(document.body,{attributes:true,attributeFilter:['class']});drawPgExtras();
+new MutationObserver(drawPgExtras).observe(document.body,{attributes:true,attributeFilter:['class']});drawPgExtras();window.drawPgExtras=drawPgExtras;
 {let x0=null,y0=0,ok=false;const main=document.querySelector('main');
  main.addEventListener('touchstart',e=>{ok=!!PAGE&&!e.target.closest('.tabs,#teams,.dtab,.pgsecs,input,textarea,select,table,.tmem,#speed,svg');x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  main.addEventListener('touchend',e=>{if(!ok||x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<110||Math.abs(dx)<Math.abs(dy)*2.2)return;const i=PORDER.indexOf(PAGE),n=PORDER[i+(dx<0?1:-1)];if(n)setPage(n,true)},{passive:true});}
