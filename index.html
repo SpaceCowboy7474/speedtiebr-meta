@@ -852,6 +852,36 @@ h2{font-size:clamp(28px,6.4vw,50px)}
 .hsb small{display:block;line-height:1.25;margin-bottom:3px}
 body.paged main>section.tabhide{display:none!important}
 .pgsecs a.on{background:var(--acc,#e2363f);border-color:transparent;color:#fff}
+
+/* ===== refino de design: páginas por aba mais limpas ===== */
+/* a aba já diz o nome da seção: o selo em cima do título sai nas páginas */
+body.paged main>section .kick{display:none}
+body.paged main>section h2{margin-top:4px}
+/* link da seção: só o ícone */
+.slink{font-size:0!important;width:32px;height:32px;min-height:32px;padding:0!important;border-radius:8px!important;display:inline-grid;place-items:center;border-color:transparent!important;opacity:.7}
+.slink::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E") center/contain no-repeat}
+.slink:hover,.slink:focus-visible{opacity:1}
+.slink.ok{font-size:12px!important;width:auto;padding:0 10px!important;opacity:1}
+.slink.ok::before{display:none}
+/* torneios: uma linha só, com sublinhado, pra não competir com as abas de cima */
+#etabs{flex-wrap:nowrap!important;overflow-x:auto;gap:0!important;border-bottom:1px solid var(--line);scrollbar-width:none;margin-bottom:14px}
+#etabs::-webkit-scrollbar{display:none}
+#etabs .tab{flex:none!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0 0 -1px!important;padding:10px 14px!important;min-height:44px;color:var(--mute)!important;white-space:nowrap;border-bottom:3px solid transparent!important;font-size:14px!important}
+#etabs .tab[aria-selected=true]{color:var(--ink)!important;border-bottom-color:var(--red)!important}
+/* filtros de arquétipo: uma linha que rola de lado */
+.afil{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.afil::-webkit-scrollbar{display:none}
+.afil .tab{flex:none;white-space:nowrap;margin-bottom:0!important}
+/* nota dos Team IDs vai pra baixo dos cards, em letra menor */
+#mdnote{font-size:14px!important;color:var(--mute);margin-top:16px!important}
+/* link do filtro: discreto, do tamanho dos filtros */
+#fshare{background:transparent!important;color:var(--mute)!important;border:1px dashed var(--line)!important;box-shadow:none!important;font:600 13px Rubik,sans-serif!important;min-height:36px;padding:6px 12px!important}
+#fshare:hover{color:var(--ink)!important;border-color:var(--ink)!important}
+/* Team ID como canhoto de ingresso: código entre picotes, ações soltas */
+.idc .code:not(.acts){background:transparent!important;border:0!important;border-top:2px dashed var(--line)!important;border-bottom:2px dashed var(--line)!important;border-radius:0!important;padding:12px 0!important;margin:2px 0 4px!important}
+.idc .code:not(.acts) kbd{font-size:clamp(22px,6vw,28px);letter-spacing:.12em}
+.idc .code.acts{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important}
+@media (prefers-reduced-motion:reduce){#etabs{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -989,8 +1019,8 @@ body.paged main>section.tabhide{display:none!important}
 <ol class="how" id="how"></ol></details>
 <div class="tabs idtabs" role="tablist" id="idtabs" hidden><button class="tab" role="tab" aria-selected="true" data-t="a">Pra jogar</button><button class="tab" role="tab" aria-selected="false" data-t="b">Pra ficar de olho</button></div>
 <h3 class="sub2" data-md="1" hidden>Times da M-D pra jogar agora</h3>
-<p class="lead" style="margin-top:0" id="mdnote"></p>
 <div class="ids" id="mdplay"></div>
+<p class="lead" style="margin-top:0" id="mdnote"></p>
 <details class="mcold"><summary id="mcsum">Team IDs da M-C que ainda valem</summary><h3 class="sub2" hidden>Team IDs da M-C que ainda valem</h3>
 <p class="lead" style="margin-top:0" id="playnote"></p>
 <div class="ids" id="play"></div>
@@ -6814,7 +6844,7 @@ window.addEventListener('popstate',()=>{const fn=OV.st.pop();window.__ovpop=!!fn
 const ORDER=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
 const slug=n=>base(n).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 const shareLink=async(url,title,btn,label)=>{try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title,url});return}}catch(e){if(e&&e.name==='AbortError')return}
-let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){prompt('Copia o link:',url)}if(ok&&btn){btn.textContent='Link copiado';setTimeout(()=>btn.textContent=label,1800)}};
+let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){prompt('Copia o link:',url)}if(ok&&btn){btn.textContent='Link copiado';btn.classList.add('ok');setTimeout(()=>{btn.textContent=label;btn.classList.remove('ok')},1800)}};
 const NT=all.length,lo_=f=>Math.max(2,Math.ceil(f*NT-1e-9));const tiers=[['S','#e3350d',lo_(.25),999],['A','#f08a24',lo_(.15),lo_(.25)-1],['B','#3aa655',lo_(.075),lo_(.15)-1],['C','#6f8a9c',2,lo_(.075)-1]];
 $('tiernote').textContent=DATA.tierNote;
 $('tierlist').innerHTML=tiers.map(([t,c,lo,hi])=>{const ms=Object.entries(cnt).filter(([,v])=>v>=lo&&v<=hi).sort((a,b)=>b[1]-a[1]);if(!ms.length)return'';return `<div class="tier"><div class="tg" style="background:${c}">${t}</div><div class="tm">${ms.map(([m,v])=>tok(m,`<span class="cnt">${Math.round(v/all.length*100)}%</span>`)).join('')}</div></div>`}).join('');
@@ -7114,7 +7144,7 @@ $('mbtn').addEventListener('click',mOpen);
 $('msheet').addEventListener('click',e=>{const a=e.target.closest('#mpanel a');if(a&&a.dataset.p){e.preventDefault();e.stopPropagation();const pg=a.dataset.p;OV.after=()=>setPage(pg,true);mClose();return}if(a){e.preventDefault();const h=a.getAttribute('href');OV.after=()=>goTo(h.slice(1));mClose();return}const qb=e.target.closest('#qtoggle');if(qb){OV.after=()=>setQuick(!document.body.classList.contains('quick'));mClose();return}if(e.target.id==='msheet'||e.target.id==='mx')mClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('msheet').classList.contains('on'))mClose()});
 const prog=$('prog');const onProg=()=>{const h=document.documentElement;prog.style.width=Math.min(100,h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'};window.addEventListener('scroll',onProg,{passive:true});onProg();
-document.querySelectorAll('main section[id] h2').forEach(h=>{const id=h.closest('section').id;const b=document.createElement('button');b.type='button';b.className='slink';b.textContent='Copiar link';b.setAttribute('aria-label','Copiar link desta seção');
+document.querySelectorAll('main section[id] h2').forEach(h=>{const id=h.closest('section').id;const b=document.createElement('button');b.type='button';b.className='slink';b.textContent='Copiar link';b.title='Copiar link desta seção';b.setAttribute('aria-label','Copiar link desta seção');
 b.addEventListener('click',()=>shareLink(ROOT+'s/'+id+'.html',h.firstChild.textContent,b,'Copiar link'));h.appendChild(b)});
 /* avisos */
 const YT='https://www.youtube.com/@speedtiebr?sub_confirmation=1',FEED=ROOT+'feed.xml';
@@ -7211,7 +7241,7 @@ new MutationObserver(drawPgExtras).observe(document.body,{attributes:true,attrib
 /* organização: data na barra, M-C recolhido, explicações recolhidas, atalhos da capa */
 $('pgdate').textContent='atualizado '+DATA.date.slice(0,5);
 if($('mcsum'))$('mcsum').textContent=`Team IDs da M-C que ainda valem (${DATA.ids.play.length})`;
-document.querySelectorAll('main>section .wrap>p.lead,main>section .hdest>p.lead').forEach(p=>{if(p.id==='brlead'||p.textContent.trim().length<70)return;const d=document.createElement('details');d.className='howto';d.innerHTML='<summary>Como funciona</summary>';p.before(d);d.appendChild(p)});
+document.querySelectorAll('main>section .wrap>p.lead,main>section .hdest>p.lead').forEach(p=>{if(p.id==='brlead'||p.id==='mdnote'||p.textContent.trim().length<70)return;const d=document.createElement('details');d.className='howto';d.innerHTML='<summary>Como funciona</summary>';p.before(d);d.appendChild(p)});
 document.querySelectorAll('.cta [data-cta]').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();const id=a.dataset.cta;if(id==='meta'){setPage('meta',true)}else{setPage(pageOf(id),false);setTimeout(()=>goTo(id),60)}}));
 {let x0=null,y0=0,ok=false;const main=document.querySelector('main');
  main.addEventListener('touchstart',e=>{ok=!!PAGE&&!e.target.closest('.tabs,#teams,.dtab,.pgsecs,input,textarea,select,table,.tmem,#speed,svg');x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
