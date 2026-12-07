@@ -1,0 +1,99 @@
+// Confere se o DATA do index.html está consistente. Não precisa de internet.
+// Uso: node tools/check.js        (sai com código 1 se achar problema)
+//
+// O que confere:
+//  - cada torneio de `events` tem um set por time em DATA.sets, na mesma ordem
+//  - os 6 Pokémon do time batem com os 6 sets; Megas do time batem com as pedras levadas
+//  - 4 golpes por Pokémon, sem golpe repetido, sem item repetido no time
+//  - todo Pokémon citado existe no dex.json
+//  - Team IDs (DATA.ids.mdplay): código com 10 caracteres, paste com 6 Pokémon e 4 golpes,
+//    os Pokémon do card batem com o paste, times de pro somam 66 pontos (máx. 32 por status)
+//  - os times de `events` têm arquétipo existente em DATA.arch
+//  - sintaxe do maior <script> do index.html
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const { load } = require('./data.js');
+const ROOT = path.join(__dirname, '..');
+const D = load();
+const dex = JSON.parse(fs.readFileSync(path.join(ROOT, 'dex.json'), 'utf8'));
+const P = [];
+const bad = m => P.push(m);
+const key = n => n.toLowerCase().replace(/[^a-z0-9]/g, '');
+const base = n => n.replace(/^Mega /, '').replace(/ [XYZ]$/, '');
+// formas que o time escreve sem sufixo, mas o set do Showdown escreve com
+const FORM = n => n.replace(/ \([MF]\)$/, '').replace(/-(Eternal|Droopy|Curly|Stretchy)$/, '');
+const STONE = {
+  Froslassite: 'Mega Froslass', Latiasite: 'Mega Latias', Latiosite: 'Mega Latios', Heatranite: 'Mega Heatran',
+  Floettite: 'Mega Floette', 'Raichunite Y': 'Mega Raichu Y', 'Raichunite X': 'Mega Raichu X',
+  'Charizardite Y': 'Mega Charizard Y', 'Charizardite X': 'Mega Charizard X', 'Garchompite Z': 'Mega Garchomp Z',
+  Garchompite: 'Mega Garchomp', Tatsugirinite: 'Mega Tatsugiri', Salamencite: 'Mega Salamence',
+  Tyranitarite: 'Mega Tyranitar', Staraptite: 'Mega Staraptor', Metagrossite: 'Mega Metagross',
+  Glimmoranite: 'Mega Glimmora', Golisopite: 'Mega Golisopod', Dragoninite: 'Mega Dragonite',
+  Scovillainite: 'Mega Scovillain', Cameruptite: 'Mega Camerupt', Blazikenite: 'Mega Blaziken',
+  Gengarite: 'Mega Gengar', Mawilite: 'Mega Mawile', Venusaurite: 'Mega Venusaur', Blastoisinite: 'Mega Blastoise',
+  Lopunnite: 'Mega Lopunny', Swampertite: 'Mega Swampert', Aerodactylite: 'Mega Aerodactyl',
+  Kangaskhanite: 'Mega Kangaskhan', Gardevoirite: 'Mega Gardevoir'
+};
+const inDex = m => dex[key(m)] || dex[key(base(m))] || dex[key(FORM(m))];
+const same = (a, b) => a.map(x => key(FORM(base(x)))).sort().join() === b.map(x => key(FORM(base(x)))).sort().join();
+
+// torneios
+for (const e of D.events || []) {
+  const S = (D.sets || {})[e.id], T = e.teams || [];
+  if (!S || S.length !== T.length) bad(`${e.id}: ${S ? S.length : 0} sets pra ${T.length} times`);
+  T.forEach((t, i) => {
+    const tag = `${e.id} #${t[0]} ${t[1]}`, mons = t[4] || [];
+    if (mons.length !== 6) bad(`${tag}: time com ${mons.length} Pokémon`);
+    if (t[3] && D.arch && !D.arch[t[3]]) bad(`${tag}: arquétipo "${t[3]}" não existe em DATA.arch`);
+    mons.forEach(m => { if (!inDex(m)) bad(`${tag}: "${m}" não tá no dex.json`) });
+    const set = S && S[i];
+    if (!set) return;
+    if (!same(mons, set.map(x => x[0]))) bad(`${tag}: time [${mons}] ≠ sets [${set.map(x => x[0])}]`);
+    const exp = set.map(x => STONE[x[1]]).filter(Boolean).sort().join(), have = mons.filter(m => /^Mega /.test(m)).sort().join();
+    if (exp !== have) bad(`${tag}: Megas no time [${have}] mas as pedras dão [${exp}]`);
+    set.forEach(x => {
+      const mv = x[4] || [];
+      if (mv.length !== 4) bad(`${tag} ${x[0]}: ${mv.length} golpes`);
+      if (new Set(mv).size !== mv.length) bad(`${tag} ${x[0]}: golpe repetido`);
+    });
+    const items = set.map(x => x[1]).filter(Boolean);
+    if (new Set(items).size !== items.length) bad(`${tag}: item repetido`);
+  });
+}
+
+// Team IDs
+for (const d of (D.ids && D.ids.mdplay) || []) {
+  const tag = `Team ID "${d.t}"`;
+  if (d.c && !/^[A-Z0-9]{10}$/.test(d.c.replace(/\s/g, ''))) bad(`${tag}: código "${d.c}" não tem 10 caracteres`);
+  if (d.pro && !d.u) bad(`${tag}: falta o link da fonte (u)`);
+  (d.m || []).forEach(m => { if (!inDex(m)) bad(`${tag}: "${m}" não tá no dex.json`) });
+  if (!d.paste) continue;
+  const bl = d.paste.trim().split(/\n\s*\n/);
+  if (bl.length !== 6) bad(`${tag}: paste com ${bl.length} Pokémon`);
+  if (!same(d.m || [], bl.map(x => x.split(/ @|\n/)[0]))) bad(`${tag}: card [${d.m}] ≠ paste`);
+  bl.forEach(x => {
+    const n = x.split(/ @|\n/)[0];
+    const moves = (x.match(/^- /gm) || []).length;
+    if (moves !== 4) bad(`${tag} ${n}: ${moves} golpes`);
+    const ev = (x.match(/EVs: (.*)/) || [])[1];
+    if (!ev) { if (d.pro) bad(`${tag} ${n}: sem pontos de status (EVs)`); return }
+    const parts = ev.split('/').map(p => parseInt(p, 10));
+    if (parts.some(v => v > 32)) bad(`${tag} ${n}: status com mais de 32 pontos`);
+    const sum = parts.reduce((s, v) => s + v, 0);
+    if (d.pro && sum !== 66) bad(`${tag} ${n}: soma ${sum} pontos (tem que ser 66)`);
+  });
+}
+
+// sintaxe do script principal
+try {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  const big = scripts.sort((a, b) => b.length - a.length)[0];
+  const tmp = path.join(require('os').tmpdir(), 'stbr-check.js');
+  fs.writeFileSync(tmp, big);
+  execFileSync(process.execPath, ['--check', tmp], { stdio: 'pipe' });
+} catch (e) { bad('Erro de sintaxe no script do index.html: ' + String(e.stderr || e.message).split('\n').slice(0, 4).join(' ')) }
+
+const nTeams = (D.events || []).reduce((s, e) => s + (e.teams || []).length, 0);
+console.log(`DATA de ${D.date}: ${(D.events || []).length} torneios, ${nTeams} times, ${((D.ids || {}).mdplay || []).length} Team IDs da M-D`);
+if (P.length) { console.log(`\n${P.length} problema(s):\n- ` + P.join('\n- ')); process.exit(1) }
+console.log('Tudo certo.');

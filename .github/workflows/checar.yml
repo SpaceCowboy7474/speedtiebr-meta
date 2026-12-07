@@ -1,0 +1,17 @@
+# Confere o DATA do site a cada push e pull request (não precisa de segredo nenhum).
+name: Checar dados do site
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'dex.json', 'tools/**']
+  pull_request:
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Consistência do DATA e sintaxe do JS
+        run: node tools/check.js

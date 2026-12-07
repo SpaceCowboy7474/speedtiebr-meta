@@ -1,0 +1,61 @@
+# Site de meta do Speed Tie BR
+
+Site público do canal Speed Tie BR (Lucas) sobre o meta de **Pokémon Champions, VGC duplas**.
+Publicado no GitHub Pages: https://spacecowboy7474.github.io/speedtiebr-meta/
+Repositório: `SpaceCowboy7474/speedtiebr-meta`, branch `main`. Tudo que vai pro `main` entra no ar sozinho.
+
+Responda e escreva sempre em **português do Brasil**. O Lucas tem TDAH: respostas curtas, diretas, em tópicos.
+
+## Como o site é feito
+
+- **Um arquivo só:** `index.html` tem HTML, CSS e JS. Não tem build, framework nem npm.
+- **Dados no bloco DATA:** um JSON dentro do `index.html`, entre `const DATA=` e `/* ================= fim do DATA`.
+  - Sempre edite com script, nunca à mão: `const {load,save}=require('./tools/data.js')`. O `save` grava no mesmo formato (JSON com 1 espaço).
+  - Pra olhar: `node tools/data.js keys` e `node tools/data.js get ids.mdplay.0`.
+- **Páginas:** `?p=meta`, `?p=torneios`, `?p=jogar` e `?p=novidades` (rótulo "M-D"). Cada seção é uma aba, com URL `?p=meta#megas`. A lista fica em `GROUPS` no JS. A página inicial sem `?p=` mostra a capa e todas as seções.
+- **Outros arquivos:**
+  - `dex.json`: tipos, status, habilidades e id do PokeAPI de cada Pokémon. Formato `[tipos, status, habilidades, idPokeAPI, 1 se a imagem é da forma normal]`.
+  - `moves.json`: golpes, no formato `id → [tipo, categoria P/S/X, poder, prioridade, spread, som]`.
+  - `arquivo/m-c.html`: tudo da Regulation M-C. O site principal é só da M-D.
+  - `s/`, `p/`, `og/`, `sitemap.xml` e `feed.xml`: gerados pelo `node tools/build-share.js`. Rode sempre que mudar o DATA.
+- **Imagens:** sprites vêm do PokeAPI pelo link (`raw.githubusercontent.com/PokeAPI/sprites/...`). Nunca salve imagem de Pokémon no repositório.
+
+### Partes principais do DATA
+
+| Chave | O que é |
+|---|---|
+| `date`, `reg`, `sub` | Data do relatório, regulation e frase do topo |
+| `tldr`, `stats`, `spotlight` | Resumo em 5 pontos, números da capa e a ameaça da vez |
+| `events` | Torneios do Top 8. Cada time é `[colocação, jogador, país, arquétipo, [6 Pokémon]]`. Pokémon com a pedra da Mega leva o nome da Mega (`"Mega Froslass"`) |
+| `sets[idDoEvento]` | Um item por time, na mesma ordem: 6 entradas `[nome Showdown, item, habilidade, natureza, [4 golpes]]` |
+| `arch` | Arquétipos: `[nome, cor, descrição, [peças-chave], texto, ..., nomeCurto]` |
+| `ids.mdplay` | "Times da M-D pra jogar agora": `t, tag, p, r, u, m, w, c, pro, paste, src` |
+| `br` | Seção "VGC no Brasil" (título fixo) |
+| `zmegas`, `megaNote`, `heatran`, `changes`, `history`, `agenda`, `md`, `sources`, `caveat` | Megas novas, núcleo do Heatran, o que mudou, agenda, novidades da M-D e fontes |
+
+## Regras de conteúdo (não quebre)
+
+- **Fatos exatos.** Número, colocação, Team ID e set só entram com fonte. Dado separado de análise; opinião vai marcada como "análise minha".
+- **Voz do Lucas:** frases curtas, português falado do Nordeste ("tá", "tão", "pra", "bora", "massa", "galera", "fica ligado"), imperativo informal. Sem emoji, sem palavrão, sem abreviação de chat. Use sempre a palavra "arquétipo".
+- **Team IDs (`ids.mdplay`):**
+  - `pro: true` só com Team ID conferido na **fonte original**: descrição do vídeo do jogador ou do canal (WolfeyVGC, James Baek, TheBattleRoom, CybertronVGC), post do jogador no X, ou Victory Road.
+  - `u` é o link direto do post ou vídeo, nunca só o perfil nem um agregador.
+  - Time de outra pessoa leva `src: [["Post do Fulano no X", "https://x.com/.../status/..."]]`.
+  - Pro tem paste completo: Level 50, EVs e natureza. Cada Pokémon soma **66 pontos**, no máximo 32 por status.
+- **Fatos fixos:** Raichu usa No Guard; Mega Staraptor é Lutador/Voador (Contrary); Mega Heatran tem Water Compaction. O `dex.json` nunca perde entradas.
+- **Status no nível 50 (Champions):** `floor((floor((2*Base+31)*50/100)+5+Pontos)*Natureza)`. HP: `floor((2*Base+31)*50/100)+60+Pontos`.
+
+## Antes de dar commit
+
+1. `node tools/check.js` confere a consistência do DATA, como sets, Megas, pastes e soma dos pontos, além da sintaxe do JS.
+2. `node tools/build-share.js` refaz as páginas de compartilhar, o sitemap e o feed.
+3. `python tools/test.py` testa todas as abas em 360 px e 1280 px: erro de JS, texto cortado ou coberto, Copiar time e Testar. Use `--rapido` pra só celular. Na primeira vez rode `pip install playwright && python -m playwright install chromium`.
+4. Pra ver o site: `python -m http.server 8000` e abra http://localhost:8000.
+
+Commit curto em português. Antes de mexer, sempre `git pull`: uma tarefa automática atualiza o DATA toda segunda às 19h33 (horário de São Paulo).
+
+## O que fica fora do Claude Code
+
+- **Pesquisa do meta:** a pesquisa semanal e a publicação da cópia no claude.ai são feitas pelo Claude no app, numa tarefa agendada.
+- **Workflow do GitHub:** o `.github/workflows/atualizar-meta.yml` com o `tools/atualizar_meta.py` é uma alternativa via API do Claude. Precisa do segredo `ANTHROPIC_API_KEY` no repositório.
+- **Senhas:** nunca coloque senha, token ou chave de API em nenhum arquivo do repositório.

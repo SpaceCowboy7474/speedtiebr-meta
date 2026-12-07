@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node tools/check.js)",
+      "Bash(node tools/build-share.js)",
+      "Bash(node tools/data.js:*)",
+      "Bash(python tools/test.py:*)",
+      "Bash(python3 tools/test.py:*)",
+      "Bash(python -m http.server:*)",
+      "Bash(python3 -m http.server:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git pull:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./**/*.key)"
+    ]
+  }
+}
