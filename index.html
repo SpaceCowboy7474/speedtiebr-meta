@@ -866,10 +866,11 @@ html,body{overflow-x:clip}
 <section class="band th p1" id="torneios"><div class="wrap">
 <div class="kick">Resultados</div>
 <h2>Top 8 dos primeiros torneios da M-D</h2>
-<p class="lead">Toca num Pokémon pra abrir o cartão dele. Filtra por arquétipo ou procura um Pokémon ou jogador. O link pro Limitless tá logo abaixo do nome do torneio.</p>
+<p class="lead">Toca num Pokémon pra abrir o cartão dele. Filtra por arquétipo ou procura um Pokémon ou jogador, e manda o link do filtro pra galera. O link pro Limitless tá logo abaixo do nome do torneio.</p>
 <div class="tabs" role="tablist" id="etabs"></div>
 <div class="search"><input id="q" type="search" placeholder="Procura Pokémon ou jogador (ex.: Raichu)" aria-label="Filtrar times por Pokémon ou jogador" autocomplete="off"></div>
 <div class="tabs afil" role="group" aria-label="Filtrar por arquétipo" id="afil"></div>
+<button class="share" type="button" id="fshare" style="margin:4px 0 10px">Copiar link desse filtro</button>
 <div class="evhead" id="evhead"></div>
 <div id="story"></div>
 <div class="teams" id="teams"></div>
@@ -3448,12 +3449,17 @@ $('evhead').innerHTML=`<b>${esc(e.name)}</b>${e.meta.map(m=>`<span>${esc(m)}</sp
 $('story').innerHTML=e.story?`<div class="story">${e.story}</div>`:'';
 let shownN=0;
 $('teams').innerHTML=e.teams.map(t=>{const a=DATA.arch[t[3]];const hit=(!AF||t[3]===AF)&&(!q||t[1].toLowerCase().includes(q)||t[4].some(m=>nice(m).toLowerCase().includes(q)||m.toLowerCase().includes(q)));if(hit)shownN++;return `<article class="team${t[0]===1?' first':''}${hit?'':' dim'}"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b>${t[2]&&t[2]!=='Online'?`<span>${esc(t[2])}</span>`:''}</div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div></article>`}).join('');
-$('empty').style.display=(q||AF)&&!shownN?'block':'none'};
+$('empty').style.display=(q||AF)&&!shownN?'block':'none';syncTop()};
+/* estado do top 8 no link: ?p=torneios&t=torneio&a=arquétipo&q=busca */
+const topURL=()=>{const u=new URL(location.href);['t','a','q'].forEach(k=>u.searchParams.delete(k));u.searchParams.set('p','torneios');u.hash='';if(ev>0)u.searchParams.set('t',DATA.events[ev].id);if(AF)u.searchParams.set('a',AF);const q=$('q').value.trim();if(q)u.searchParams.set('q',q);return u};
+const syncTop=()=>{if(typeof PAGE==='undefined'||PAGE!=='torneios')return;const u=topURL();if(u.href!==location.href)history.replaceState(history.state,'',u.pathname+u.search)};
 $('afil').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;AF=b.dataset.a;drawEvent();clampTeams()});
 $('etabs').innerHTML=DATA.events.map((e,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(e.tab)}</button>`).join('');
 $('etabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;ev=+b.dataset.i;$('etabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawEvent()});
 $('q').addEventListener('input',drawEvent);
+{const sp=new URLSearchParams(location.search);const ti=DATA.events.findIndex(e=>e.id===sp.get('t'));if(ti>0){ev=ti;$('etabs').querySelectorAll('.tab').forEach((x,i)=>x.setAttribute('aria-selected',i===ti))}if(sp.get('a')&&DATA.arch[sp.get('a')])AF=sp.get('a');if(sp.get('q'))$('q').value=sp.get('q').slice(0,40)}
 drawEvent();
+$('fshare').addEventListener('click',e=>{const e0=DATA.events[ev];const a=AF&&DATA.arch[AF];shareLink(topURL().href,'Top 8 do '+e0.name+(a?' · '+(a[6]||a[0]):''),e.currentTarget,'Copiar link desse filtro')});
 
 /* estilos */
 $('archnote').textContent=DATA.archNote;
@@ -3696,7 +3702,7 @@ const PAGES={meta:'Meta',torneios:'Torneios',jogar:'Jogar',novidades:'Novidades'
 const pageOf=id=>{const g=SEC[id]&&SEC[id][1];return Object.keys(PAGES).find(k=>PAGES[k]===g)||null};
 var PAGE=null,QBEFORE=null;
 $('pgnav').innerHTML=Object.keys(PAGES).map(k=>`<a href="?p=${k}" data-p="${k}">${PAGES[k]}</a>`).join('');
-const pageURL=pg=>{const u=new URL(location.href);if(pg)u.searchParams.set('p',pg);else u.searchParams.delete('p');u.hash='';return u.pathname+u.search};
+const pageURL=pg=>{const u=new URL(location.href);['t','a','q'].forEach(k=>u.searchParams.delete(k));if(pg)u.searchParams.set('p',pg);else u.searchParams.delete('p');u.hash='';return u.pathname+u.search};
 const setPage=(pg,push)=>{pg=PAGES[pg]?pg:null;const was=PAGE;PAGE=pg;
  if(pg&&!was){QBEFORE=document.body.classList.contains('quick');if(QBEFORE)setQuick(false,false,false)}
  if(!pg&&was&&QBEFORE){setQuick(true,false,false)}
