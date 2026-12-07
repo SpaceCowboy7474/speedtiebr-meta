@@ -756,8 +756,16 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 .pgfoot a.nx{text-align:right;margin-left:auto}.pgfoot a:hover{border-color:#a3141d}
 .sprw{display:inline-flex;flex-direction:column;align-items:center;flex:0 0 auto}.sprw .spr{display:none}.sprw.ok .spr{display:block;width:96px;height:96px;object-fit:contain}.sprw.ok>:first-child{display:none}.sprw small{display:none}.sprw.ok small{display:block;font-size:11px;color:var(--mute);margin-top:2px}
 .idc .acts{display:flex;flex-wrap:nowrap;gap:6px}.idc .acts .cp{flex:1 1 0;text-align:center;text-decoration:none;color:inherit;padding:9px 4px;font-size:13px;white-space:nowrap;margin:0}
-.orb img.osp{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:rotate(4deg) scale(1.22);z-index:2;image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35));opacity:0;transition:opacity .2s}
-.orb.sp img.osp{opacity:1}.orb.sp em{opacity:0}
+.ob img.osp{position:absolute;left:50%;top:50%;width:calc(var(--s,60px)*1.3);height:calc(var(--s,60px)*1.3);margin:calc(var(--s,60px)*-.68) 0 0 calc(var(--s,60px)*-.65);object-fit:contain;z-index:2;image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45));opacity:0;transition:opacity .2s;pointer-events:none}
+.ob.sp img.osp{opacity:1}.ob.sp .orb em{opacity:0}
+.ob.sp .orb{background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--a) 85%,#fff) 0,color-mix(in srgb,var(--a) 55%,#161a22) 45%,color-mix(in srgb,var(--a) 22%,#161a22) 100%)!important}
+:root[data-theme=light] .ob.sp .orb{background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--a) 55%,#fff) 0,color-mix(in srgb,var(--a) 15%,#fff) 60%,#fff 80%),#f4f6fa!important}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .ob.sp .orb{background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--a) 55%,#fff) 0,color-mix(in srgb,var(--a) 15%,#fff) 60%,#fff 80%),#f4f6fa!important}}
+.ob.sp .orb::after{display:none!important}
+.ob.sp .orb::before{inset:auto 0 0 0!important;height:7px!important;background:linear-gradient(90deg,var(--a) 0 50%,var(--b) 50% 100%)!important}
+.ob.sp .orb.mega{box-shadow:inset 0 0 0 2px #d7000f!important}
+.ob.sp .mb{z-index:3}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -3485,7 +3493,7 @@ const pcbg=$('pcbg'),pc=$('pc');let lastFocus=null,byKey=false;
 const SPR='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/';
 const sprBox=n=>{const e=dexOf(n);if(!e||!e[3])return orbOnly(n);return `<span class="sprw">${orbOnly(n)}<img class="spr" src="${SPR}${e[3]}.png" alt="${esc(nice(n))}" width="96" height="96" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">${e[4]?'<small>imagem da forma normal</small>':''}</span>`};
 const SPS='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
-const addSprites=root=>{if(!DEX)return;root.querySelectorAll('.ob[data-mon] .orb:not([data-sp])').forEach(o=>{o.dataset.sp='1';const e=dexOf(o.parentNode.dataset.mon);if(!e||!e[3])return;const i=new Image();i.className='osp';i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onload=()=>o.classList.add('sp');i.onerror=()=>i.remove();i.src=SPS+e[3]+'.png';o.appendChild(i)})};
+const addSprites=root=>{if(!DEX)return;root.querySelectorAll('.ob[data-mon] .orb:not([data-sp])').forEach(o=>{o.dataset.sp='1';const e=dexOf(o.parentNode.dataset.mon);if(!e||!e[3])return;const ob=o.parentNode,i=new Image();i.className='osp';i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onload=()=>{ob.classList.add('sp');ob.style.setProperty('--s',getComputedStyle(o).getPropertyValue('--s')||(o.offsetWidth+'px'))};i.onerror=()=>i.remove();i.src=SPS+e[3]+'.png';o.after(i)})};
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;addSprites(document)})}).observe(document.body,{childList:true,subtree:true})}
 const openCard=n=>{const b=base(n),t=types(n),mega=/^Mega /.test(n);
 const m={};Object.keys(TY).forEach(a=>{m[a]=t.reduce((x,d)=>x*((CH[a][d]??1)),1)});
