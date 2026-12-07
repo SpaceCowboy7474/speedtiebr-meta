@@ -66,3 +66,9 @@ Commit curto em português. Antes de mexer, sempre `git pull`: uma tarefa autom�
 2. No registro.br, em DNS, criar 4 registros `A` pro domínio raiz: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. E um `CNAME` de `www` pra `spacecowboy7474.github.io`.
 3. No GitHub: Settings → Pages → Custom domain, colocar o domínio e marcar "Enforce HTTPS" quando liberar.
 4. No repositório: criar o arquivo `CNAME` com só o domínio, e trocar o endereço antigo em `tools/build-share.js` (`ROOT`), nas tags `og:` do `index.html`, no `robots.txt` e no texto da imagem de compartilhar. Depois rodar o `build-share.js`.
+
+## Afiliado da Amazon
+
+- No JS do `index.html`: `const AMZ_TAG=''` liga o bloco "Equipamento pra jogar" (só na página Jogar). Vazio = escondido.
+- Produtos na lista `AMZ`: `[rótulo, busca na Amazon]`. São links de busca, sem preço inventado.
+- O aviso "Como Associado da Amazon, ganho com compras qualificadas" é obrigatório. Não tire.
