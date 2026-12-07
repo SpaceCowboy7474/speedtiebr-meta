@@ -754,6 +754,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 .pgfoot a{flex:1;max-width:48%;color:#fff;text-decoration:none;border:2px solid #3a3a42;padding:12px 14px;min-height:56px;display:flex;flex-direction:column;justify-content:center}
 .pgfoot a small{color:#9a9aa5;font-size:12px}.pgfoot a b{font:400 18px 'Anton',sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .pgfoot a.nx{text-align:right;margin-left:auto}.pgfoot a:hover{border-color:#a3141d}
+.idc .code a.cp{text-decoration:none;display:inline-block;color:inherit}
 </style>
 </head>
 <body>
@@ -827,7 +828,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 <section class="band th p3p" id="uso"><div class="wrap">
 <div class="kick">Uso</div>
 <h2>Os mais usados e quem está subindo</h2>
-<p class="lead">A primeira aba já é da M-D, com os primeiros torneios online. As outras mostram o LAIC e o uso geral da M-C, pra comparar.</p>
+<p class="lead">A primeira aba é da M-D, com os primeiros torneios online. A outra mostra o uso geral da M-C, pra comparar.</p>
 <div class="grid g2">
 <div class="card"><div class="tabs" role="tablist" id="utabs"></div><p class="lead" style="margin:0 0 8px;font-size:15px" id="unote"></p><div id="usage"></div><button class="more" id="more" type="button">Ver top 20</button></div>
 <div class="card"><h3 id="trtitle"></h3><p class="lead" style="margin:6px 0 8px;font-size:15px" id="trnote"></p><div id="trend"></div></div>
@@ -840,7 +841,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 <p class="lead" id="meganote"></p>
 <div class="grid g2">
 <div class="card"><h3 style="margin-bottom:12px">Megas nos times de top 8</h3><div class="megas" id="megagrid"></div></div>
-<div class="card"><h3 style="margin-bottom:6px">As Megas Z pegaram?</h3><div id="zmegas"></div></div>
+<div class="card"><h3 style="margin-bottom:6px">As Megas novas apareceram?</h3><div id="zmegas"></div></div>
 </div>
 </div></section>
 
@@ -851,8 +852,8 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 
 <section class="band th p1" id="torneios"><div class="wrap">
 <div class="kick">Resultados</div>
-<h2>Top 8 dos maiores torneios da M-C</h2>
-<p class="lead">Toca no emblema de um Pokémon pra abrir o cartão dele, ou no nome pra ir direto pro Serebii. A Mega de cada time tem o selo M.</p>
+<h2>Top 8 dos primeiros torneios da M-D</h2>
+<p class="lead">Toca no emblema de um Pokémon pra abrir o cartão dele, ou no nome pra ir direto pro Serebii. Toca no nome do torneio pra ver os times completos no Limitless.</p>
 <div class="tabs" role="tablist" id="etabs"></div>
 <div class="search"><input id="q" type="search" placeholder="Procura um Pokémon (ex.: Raichu)" aria-label="Filtrar times por Pokémon" autocomplete="off"></div>
 <div class="evhead" id="evhead"></div>
@@ -864,11 +865,14 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 <section class="band th p5r" id="teamids"><div class="wrap">
 <div class="kick">Team IDs</div>
 <h2>Times prontos para copiar no jogo</h2>
-<p class="lead">Códigos de times que foram bem em torneio da M-C. Toca em Copiar e cola na tela de Team ID do jogo.</p>
+<p class="lead">Primeiro os times que tão ganhando na M-D, depois os Team IDs da M-C que ainda valem.</p>
 <div class="alert" id="alert"></div>
 <ol class="how" id="how"></ol>
 <div class="tabs idtabs" role="tablist" id="idtabs"><button class="tab" role="tab" aria-selected="true" data-t="a">Pra jogar</button><button class="tab" role="tab" aria-selected="false" data-t="b">Pra ficar de olho</button></div>
-<h3 class="sub2">Melhores Team IDs para jogar</h3>
+<h3 class="sub2" data-md="1">Times da M-D pra jogar agora</h3>
+<p class="lead" style="margin-top:0" id="mdnote"></p>
+<div class="ids" id="mdplay"></div>
+<h3 class="sub2">Team IDs da M-C que ainda valem</h3>
 <p class="lead" style="margin-top:0" id="playnote"></p>
 <div class="ids" id="play"></div>
 <h3 class="sub2">Team IDs para ficar de olho</h3>
@@ -903,6 +907,14 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 <div class="arch" id="arch"></div>
 </div></section>
 
+<section class="band th p2ep" id="heatran"><div class="wrap">
+<div class="kick">Contra o meta</div>
+<h2 id="htitle"></h2>
+<p class="lead" id="hlead"></p>
+<div class="grid g2" id="hrows"></div>
+<p style="color:var(--mute);font-size:14px;margin-top:12px" id="hnote"></p>
+</div></section>
+
 <section class="band th p3" id="agenda"><div class="wrap">
 <div class="grid g2">
 <div class="card"><div class="kick">Agenda</div><h3 style="margin-bottom:16px">Próximos torneios oficiais</h3><div class="tline" id="tline"></div><p style="color:var(--mute);font-size:14.5px;margin-top:10px" id="agnote"></p></div>
@@ -916,7 +928,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 <h2 id="brtitle"></h2>
 <p class="lead" id="brlead"></p>
 <div class="mdfacts brf" id="brfacts"></div>
-<h3 class="sub2" style="margin-top:26px">Os brasileiros no top 32 do LAIC</h3>
+<h3 class="sub2" style="margin-top:26px">Os brasileiros nos torneios online da M-D</h3>
 <div class="teams" id="brteams" style="margin-top:12px"></div>
 <div class="grid g2" style="margin-top:14px">
 <div class="card"><h3 style="margin-bottom:8px">Também mandaram bem</h3><div id="brmore"></div></div>
@@ -938,9 +950,9 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 {
 /* ================= DATA: troque só este bloco a cada novo relatório ================= */
 const DATA={
- "date": "06/12/2026",
+ "date": "07/12/2026",
  "reg": "Regulation M-D",
- "statsReg": "dados da Regulation M-C",
+ "statsReg": "dados da Regulation M-D (torneios online)",
  "title": "A M-D *chegou*",
  "sub": "São 24 Pokémon novos, 4 Megas novas e o primeiro patch de balanceamento do jogo. Ainda não rolou torneio grande na M-D, mas os primeiros torneios online já mostram pra onde o meta tá indo: Rillaboom, Heatran e Sneasler em metade dos top 8. Bora ver o que chegou, o que muda e o que da M-C continua valendo.",
  "stats": [
@@ -953,8 +965,8 @@ const DATA={
    "Megas novas: Heatran, Latias, Latios e Tatsugiri"
   ],
   [
-   "0",
-   "torneios grandes jogados na M-D até agora"
+   "40",
+   "times de top 8 da M-D nos torneios online"
   ],
   [
    "16–17/1",
@@ -1078,45 +1090,113 @@ const DATA={
     "Dragonite": 1,
     "Sylveon": 1
    }
+  },
+  {
+   "t": "M-D online",
+   "d": "2–4/12",
+   "n": 40,
+   "c": {
+    "Froslass": 11,
+    "Latias": 1,
+    "Regieleki": 9,
+    "Sneasler": 19,
+    "Heatran": 20,
+    "Rillaboom": 27,
+    "Charizard": 6,
+    "Whimsicott": 9,
+    "Gholdengo": 3,
+    "Regidrago": 9,
+    "Tatsugiri": 3,
+    "Dondozo": 1,
+    "Kingambit": 5,
+    "Raichu": 9,
+    "Farigiraf": 9,
+    "Floette": 6,
+    "Garchomp": 10,
+    "Incineroar": 7,
+    "Toxapex": 3,
+    "Venusaur": 2,
+    "Sylveon": 5,
+    "Metagross": 2,
+    "Gallade": 1,
+    "Lycanroc-Dusk": 1,
+    "Ninetales-Alola": 3,
+    "Typhlosion-Hisui": 1,
+    "Glimmora": 3,
+    "Primarina": 9,
+    "Tsareena": 1,
+    "Staraptor": 4,
+    "Basculegion": 8,
+    "Scovillain": 2,
+    "Indeedee-F": 3,
+    "Armarouge": 2,
+    "Salamence": 2,
+    "Espathra": 1,
+    "Zangoose": 2,
+    "Regirock": 1,
+    "Dragapult": 1,
+    "Dragonite": 1,
+    "Heliolisk": 1,
+    "Pelipper": 2,
+    "Registeel": 1,
+    "Terrakion": 1,
+    "Golisopod": 1,
+    "Arcanine": 1,
+    "Sinistcha": 2,
+    "Annihilape": 1,
+    "Archaludon": 1,
+    "Mawile": 1,
+    "Milotic": 1,
+    "Camerupt": 1,
+    "Flamigo": 1,
+    "Blaziken": 1,
+    "Gengar": 1,
+    "Politoed": 1
+   }
   }
  ],
  "changes": {
-  "label": "Presença no top 8 antes do LAIC (Baltimore + Gdańsk, 16 times) contra agora (com o LAIC, 24 times). Na próxima edição, a comparação é com este relatório.",
-  "prevTeams": 16,
+  "label": "Presença no top 8 da M-C (Baltimore, Gdańsk e LAIC, 24 times) contra os primeiros torneios online da M-D (5 torneios do Limitless, 40 times). Na próxima edição, a comparação é com este relatório.",
+  "prevTeams": 24,
   "prev": {
-   "Sneasler": 10,
-   "Kingambit": 8,
-   "Rillaboom": 7,
-   "Floette": 5,
+   "Gengar": 2,
+   "Swampert": 1,
+   "Incineroar": 7,
+   "Archaludon": 3,
+   "Politoed": 3,
+   "Rillaboom": 12,
+   "Delphox": 3,
+   "Garchomp": 5,
+   "Farigiraf": 2,
+   "Kingambit": 10,
+   "Torkoal": 1,
+   "Venusaur": 1,
+   "Tyranitar": 3,
+   "Salamence": 7,
+   "Sneasler": 12,
+   "Excadrill": 3,
+   "Milotic": 6,
+   "Sinistcha": 3,
+   "Raichu": 7,
+   "Staraptor": 5,
+   "Arcanine-Hisui": 5,
+   "Gholdengo": 5,
+   "Floette": 7,
+   "Basculegion": 7,
+   "Volcarona": 1,
+   "Dragonite": 1,
+   "Sylveon": 2,
    "Charizard": 5,
-   "Salamence": 5,
-   "Incineroar": 4,
-   "Basculegion": 4,
    "Whimsicott": 4,
-   "Staraptor": 3,
-   "Gholdengo": 3,
-   "Milotic": 3,
-   "Garchomp": 3,
    "Indeedee": 3,
-   "Arcanine-Hisui": 3,
-   "Raichu": 3,
-   "Tyranitar": 2,
-   "Excadrill": 2,
-   "Sinistcha": 2,
-   "Delphox": 2,
-   "Archaludon": 2,
-   "Politoed": 2,
    "Glimmora": 1,
    "Corviknight": 1,
    "Golisopod": 1,
-   "Farigiraf": 1,
    "Grimmsnarl": 1,
-   "Gengar": 1,
    "Vivillon": 1,
    "Metagross": 1,
    "Ceruledge": 1,
-   "Froslass": 1,
-   "Sylveon": 1
+   "Froslass": 1
   }
  },
  "md": {
@@ -1302,7 +1382,60 @@ const DATA={
     ""
    ]
   ],
-  "community": {"title": "O que a galera tá testando", "note": "Análise de comunidade, não estatística de torneio. Fonte: canais públicos do Wolfey Sub Server (Discord) e o post do Ren no X, de 3 a 5/12. Os times são de quem postou, linkados do jeito que postaram.", "trends": ["Heatran + Rillaboom é a dupla que mais aparece nos times postados: Rillaboom de Assault Vest e Heatran de Shuca Berry pra segurar golpe de {ground}.", "No chat o núcleo Froslass, Heatran, Rillaboom e Regieleki tá sendo muito comentado.", "O Big 6 da M-C segue de pé, agora com os itens novos, tipo Basculegion de Choice Band e Kingambit de Assault Vest.", "Mega Raichu Y e Regieleki tão em todo canto. Tem gente levando Sceptile com Lightning Rod só pra puxar os golpes {electric} deles.", "Dondozo + Tatsugiri aparece em vários times, quase sempre com Rillaboom e Incineroar pra enfraquecer as ameaças antes da dupla entrar."], "teams": [{"t": "#1 da ladder da M-D", "by": "Ren (@R3nVGC), 3/12", "url": "https://www.vrpastes.com/1Aw1E4z1", "src": "https://x.com/R3nVGC/status/2128412861940797809", "m": ["Charizard", "Garchomp", "Floette", "Basculegion"], "note": "Primeiro lugar da ranqueada da M-D no dia 3/12. No print dá pra ver esses 4, o time completo tá no link."}, {"t": "Top 8 em torneio online", "by": "Eric12, 3/12", "url": "https://pokepast.es/57ded1678f85f1cd", "m": ["Mega Raichu Y", "Heatran", "Sneasler", "Rillaboom", "Basculegion", "Floette"], "note": "Balance de Floette e Raichu Y com Heatran e Basculegion. Ele mesmo avisa que sofre contra Charizard Y ofensivo."}, {"t": "M-D Floette Balance", "by": "Skylar, 4/12", "url": "https://pokepast.es/512992fbfec71739", "m": ["Mega Floette", "Heatran", "Latias", "Whimsicott", "Rillaboom", "Sneasler"], "note": "Segundo ele, 12 vitórias seguidas na ranqueada. Leva Floettite e Latiasite, então escolhe a Mega na hora."}]},
+  "community": {
+   "title": "O que a galera tá testando",
+   "note": "Análise de comunidade, não estatística de torneio. Fonte: canais públicos do Wolfey Sub Server (Discord) e o post do Ren no X, de 3 a 5/12. Os times são de quem postou, linkados do jeito que postaram.",
+   "trends": [
+    "Heatran + Rillaboom é a dupla que mais aparece nos times postados: Rillaboom de Assault Vest e Heatran de Shuca Berry pra segurar golpe de {ground}.",
+    "No chat o núcleo Froslass, Heatran, Rillaboom e Regieleki tá sendo muito comentado.",
+    "O Big 6 da M-C segue de pé, agora com os itens novos, tipo Basculegion de Choice Band e Kingambit de Assault Vest.",
+    "Mega Raichu Y e Regieleki tão em todo canto. Tem gente levando Sceptile com Lightning Rod só pra puxar os golpes {electric} deles.",
+    "Dondozo + Tatsugiri aparece em vários times, quase sempre com Rillaboom e Incineroar pra enfraquecer as ameaças antes da dupla entrar."
+   ],
+   "teams": [
+    {
+     "t": "#1 da ladder da M-D",
+     "by": "Ren (@R3nVGC), 3/12",
+     "url": "https://www.vrpastes.com/1Aw1E4z1",
+     "src": "https://x.com/R3nVGC/status/2128412861940797809",
+     "m": [
+      "Charizard",
+      "Garchomp",
+      "Floette",
+      "Basculegion"
+     ],
+     "note": "Primeiro lugar da ranqueada da M-D no dia 3/12. No print dá pra ver esses 4, o time completo tá no link."
+    },
+    {
+     "t": "Top 8 em torneio online",
+     "by": "Eric12, 3/12",
+     "url": "https://pokepast.es/57ded1678f85f1cd",
+     "m": [
+      "Mega Raichu Y",
+      "Heatran",
+      "Sneasler",
+      "Rillaboom",
+      "Basculegion",
+      "Floette"
+     ],
+     "note": "Balance de Floette e Raichu Y com Heatran e Basculegion. Ele mesmo avisa que sofre contra Charizard Y ofensivo."
+    },
+    {
+     "t": "M-D Floette Balance",
+     "by": "Skylar, 4/12",
+     "url": "https://pokepast.es/512992fbfec71739",
+     "m": [
+      "Mega Floette",
+      "Heatran",
+      "Latias",
+      "Whimsicott",
+      "Rillaboom",
+      "Sneasler"
+     ],
+     "note": "Segundo ele, 12 vitórias seguidas na ranqueada. Leva Floettite e Latiasite, então escolhe a Mega na hora."
+    }
+   ]
+  },
   "impact": [
    "O Heatran ativa o Flash Fire, Mega Evolui e segura o boost de {fire}, agora com Water Compaction. Fogo turbinado com 175 de Ataque Especial é sinistro.",
    "Heatran é {fire} e {steel}: amassa Floette, Kingambit e Gholdengo, mas toma 4x de {ground}. Garchomp e Excadrill, que já tavam em alta, ganham ainda mais valor.",
@@ -1315,92 +1448,142 @@ const DATA={
  },
  "champions": [
   [
-   "LAIC 2027 · M-C",
-   "Masahiro Taoka · Japão",
-   "Chuva",
+   "FFN 84 · 4/12",
+   "trashstarqueen",
+   "Froslass + Heatran + Rillaboom",
    [
-    "Mega Gengar",
-    "Mega Swampert",
-    "Incineroar",
-    "Archaludon",
-    "Politoed",
+    "Froslass",
+    "Latias",
+    "Regieleki",
+    "Sneasler",
+    "Heatran",
     "Rillaboom"
    ],
    true
   ],
   [
-   "Gdańsk · M-C",
-   "Javier Varela · Espanha",
-   "Areia",
+   "Sitrus #85 · 2/12",
+   "YamhVGC",
+   "Froslass + Heatran + Rillaboom",
    [
-    "Mega Staraptor",
-    "Mega Tyranitar",
-    "Excadrill",
-    "Gholdengo",
-    "Milotic",
-    "Sinistcha"
-   ]
+    "Regieleki",
+    "Garchomp",
+    "Froslass",
+    "Sneasler",
+    "Rillaboom",
+    "Heatran"
+   ],
+   false
   ],
   [
-   "Baltimore · M-C",
-   "Joseph Ugarte · EUA",
-   "Areia",
+   "Alpensee #86 · 2/12",
+   "Magic_rana",
+   "Balance de Floette ou Raichu Y",
    [
-    "Mega Salamence",
-    "Mega Tyranitar",
-    "Excadrill",
-    "Corviknight",
+    "Regirock",
+    "Rillaboom",
+    "Floette",
+    "Incineroar",
+    "Basculegion",
+    "Raichu"
+   ],
+   false
+  ],
+  [
+   "Crown Fight #93 · 4/12",
+   "FatherOf7",
+   "Balance de Floette ou Raichu Y",
+   [
     "Sneasler",
-    "Indeedee"
-   ]
+    "Raichu",
+    "Golisopod",
+    "Arcanine",
+    "Farigiraf",
+    "Primarina"
+   ],
+   false
+  ],
+  [
+   "Tenki #129 · 3/12",
+   "frogo",
+   "Froslass + Heatran + Rillaboom",
+   [
+    "Froslass",
+    "Rillaboom",
+    "Heatran",
+    "Sneasler",
+    "Garchomp",
+    "Toxapex"
+   ],
+   false
   ]
  ],
- "tierNote": "Ainda não rolou torneio grande na M-D, então a base é a M-C: quantas vezes cada Pokémon apareceu nos 24 times de top 8 do LAIC, de Baltimore e de Gdańsk. Todos eles continuam valendo na M-D. S é 10 ou mais, A de 6 a 9, B de 3 a 5 e C é 2. Toca no emblema pra ver o cartão.",
- "usageSets": [{"id": "md1", "label": "M-D: primeiros dias (40 times)", "note": "Dado da M-D: % dos 40 times que ficaram no top 8 de 5 torneios online do Limitless jogados de 2 a 4/12 (Friday Fight Night 84, Sitrus-Series #85, Alpensee Tour #86, Crown Fight #93 e Tenki's Cart #129, de 66 a 176 jogadores). É torneio online pequeno: serve de sinal, não de veredito.", "rows": [["Rillaboom", 67.5], ["Heatran", 50], ["Sneasler", 47.5], ["Froslass", 27.5], ["Garchomp", 25], ["Regieleki", 22.5], ["Regidrago", 22.5], ["Whimsicott", 22.5], ["Raichu", 22.5], ["Farigiraf", 22.5], ["Primarina", 22.5], ["Basculegion", 20], ["Incineroar", 17.5], ["Charizard", 15], ["Floette", 15]]},
+ "tierNote": "Tier list da M-D: quantas vezes cada Pokémon apareceu nos 40 times de top 8 de 5 torneios online do Limitless (2 a 4/12). Até os Regionais de janeiro, a base é essa. S é 25% dos times ou mais, A de 15% a 24%, B de 7,5% a 14% e C a partir de 2 times. A tier list da M-C tá no arquivo.",
+ "usageSets": [
   {
-   "id": "laic",
-   "label": "LAIC (652 times)",
-   "note": "Dado da M-C: % dos 652 times do LAIC que levaram cada Pokémon. Fonte: Munchstats. Ainda não tem dado de uso da M-D.",
+   "id": "md1",
+   "label": "M-D: primeiros dias (40 times)",
+   "note": "Dado da M-D: % dos 40 times que ficaram no top 8 de 5 torneios online do Limitless jogados de 2 a 4/12 (Friday Fight Night 84, Sitrus-Series #85, Alpensee Tour #86, Crown Fight #93 e Tenki's Cart #129, de 66 a 176 jogadores). É torneio online pequeno: serve de sinal, não de veredito.",
    "rows": [
     [
      "Rillaboom",
-     43.9
+     67.5
+    ],
+    [
+     "Heatran",
+     50
     ],
     [
      "Sneasler",
-     41.6
+     47.5
     ],
     [
-     "Incineroar",
-     38.2
-    ],
-    [
-     "Kingambit",
-     33.6
-    ],
-    [
-     "Mega Raichu Y",
-     23.9
-    ],
-    [
-     "Basculegion",
-     23.9
-    ],
-    [
-     "Mega Charizard Y",
-     23.6
-    ],
-    [
-     "Mega Floette",
-     19.2
+     "Froslass",
+     27.5
     ],
     [
      "Garchomp",
-     18.7
+     25
     ],
     [
-     "Gholdengo",
-     17.9
+     "Regieleki",
+     22.5
+    ],
+    [
+     "Regidrago",
+     22.5
+    ],
+    [
+     "Whimsicott",
+     22.5
+    ],
+    [
+     "Raichu",
+     22.5
+    ],
+    [
+     "Farigiraf",
+     22.5
+    ],
+    [
+     "Primarina",
+     22.5
+    ],
+    [
+     "Basculegion",
+     20
+    ],
+    [
+     "Incineroar",
+     17.5
+    ],
+    [
+     "Charizard",
+     15
+    ],
+    [
+     "Floette",
+     15
     ]
    ]
   },
@@ -1492,76 +1675,28 @@ const DATA={
    ]
   }
  ],
- "trend": {
-  "title": "Quem subiu no LAIC (M-C)",
-  "note": "Uso no dia 1 (652 times) contra o dia 2 (só os 93 que passaram). Se subiu no dia 2, é porque tava ganhando.",
-  "rows": [
-   [
-    "Basculegion",
-    23.9,
-    32.3,
-    8.3
-   ],
-   [
-    "Kingambit",
-    33.6,
-    40.9,
-    7.3
-   ],
-   [
-    "Mega Salamence",
-    null,
-    23.7,
-    5.9
-   ],
-   [
-    "Mega Floette",
-    19.2,
-    24.7,
-    5.6
-   ],
-   [
-    "Sneasler",
-    41.6,
-    46.2,
-    4.7
-   ],
-   [
-    "Incineroar",
-    38.2,
-    41.9,
-    3.8
-   ],
-   [
-    "Mega Charizard Y",
-    23.6,
-    23.7,
-    0
-   ],
-   [
-    "Rillaboom",
-    43.9,
-    39.8,
-    -4.1
-   ]
-  ]
- },
- "megaNote": "Dado da M-C: contei as Megas levadas nos 24 times de top 8 dos três maiores torneios. As 4 Megas novas da M-D tão lá na seção da M-D. Lembrando que cada time pode levar mais de uma pedra.",
+ "trend": null,
+ "megaNote": "A lista de colocação dos torneios online não diz qual Mega cada time usou, então aqui vai o que dá pra contar: quantos dos 40 times levaram cada Pokémon que ganhou Mega nova na M-D. O uso de Mega volta com os Regionais de janeiro. As Megas da M-C tão no arquivo.",
  "zmegas": [
   [
-   "Mega Garchomp Z",
-   "Vice no LAIC",
-   "Ganhou Levitate e chegou na final com Emilio Forbes, mas só tem uns 6% de uso geral."
+   "Mega Heatran",
+   "Heatran em 20 de 40 times",
+   "O Pokémon mais forte da M-D até agora. Nem todo Heatran é Mega: o do time campeão do FFN 84 usa Shuca Berry pra segurar golpe de Terra."
   ],
   [
-   "Mega Lucario Z",
-   "Fora do top 25",
-   "Na M-C, no papel era sinistro, 164 de Ataque Especial e 151 de Velocidade, mas quase ninguém usou."
+   "Mega Latias",
+   "Latias em 1 de 40 times",
+   "Pouco usada, mas tava no time campeão do Friday Fight Night 84, o maior dos cinco."
   ],
   [
-   "Mega Absol Z",
-   "Fora do top 25",
-   "Não achou espaço nos times da M-C. Como é Sombrio e Fantasma, fica imune ao golpe Psíquico do Latias e do Latios: análise minha, pode ganhar uma chance."
+   "Mega Latios",
+   "Latios em 0 de 40 times",
+   "Ainda não apareceu em top 8. Fica de olho, porque o pessoal tá testando em ranqueada."
+  ],
+  [
+   "Mega Tatsugiri",
+   "Tatsugiri em 3 de 40 times",
+   "Só 1 desses tinha Dondozo. O resto é Tatsugiri jogando sozinho, provavelmente Mega."
   ]
  ],
  "spotlight": {
@@ -1621,374 +1756,624 @@ const DATA={
  },
  "events": [
   {
-   "id": "laic",
-   "tab": "LAIC · São Paulo",
-   "name": "LAIC 2027",
+   "id": "ffn84",
+   "tab": "FFN 84",
+   "name": "Friday Fight Night 84",
    "meta": [
-    "20–22/11/2026",
-    "652 jogadores (Masters)",
-    "Internacional"
+    "4/12/2026",
+    "176 jogadores (online)",
+    "Online · M-D"
    ],
-   "story": "<b>Como foi a final:<\/b> Taoka leu a troca do Farigiraf do Emilio Forbes e mandou Perish Song com o Politoed pra fechar o jogo. Jogada de mestre. Antes disso, na semi, Forbes tirou o Yuma Kinugawa com um Low Kick no Tyranitar que tava entrando.",
+   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/standings\" target=\"_blank\" rel=\"noopener\">Friday Fight Night 84</a> no Limitless. A lista de colocação não diz qual Mega cada um usou, então os times aparecem com o nome normal. O time completo, com item e golpes, tá no Limitless.",
    "teams": [
     [
      1,
-     "Masahiro Taoka",
-     "Japão",
-     "rain",
+     "trashstarqueen",
+     "Online",
+     "lass",
      [
-      "Mega Gengar",
-      "Mega Swampert",
-      "Incineroar",
-      "Archaludon",
-      "Politoed",
+      "Froslass",
+      "Latias",
+      "Regieleki",
+      "Sneasler",
+      "Heatran",
       "Rillaboom"
      ]
     ],
     [
      2,
-     "Emilio Forbes",
-     "EUA",
-     "tr",
+     "Zach K",
+     "Online",
+     "tw",
      [
-      "Mega Delphox",
-      "Mega Garchomp Z",
-      "Farigiraf",
+      "Charizard",
+      "Whimsicott",
+      "Gholdengo",
+      "Sneasler",
+      "Rillaboom",
+      "Regidrago"
+     ]
+    ],
+    [
+     3,
+     "Great Papayaman",
+     "Online",
+     "dozo",
+     [
+      "Tatsugiri",
+      "Dondozo",
+      "Rillaboom",
+      "Sneasler",
       "Kingambit",
-      "Torkoal",
+      "Froslass"
+     ]
+    ],
+    [
+     4,
+     "undeadparadox",
+     "Online",
+     "tw",
+     [
+      "Regidrago",
+      "Whimsicott",
+      "Heatran",
+      "Sneasler",
+      "Rillaboom",
+      "Raichu"
+     ]
+    ],
+    [
+     5,
+     "Silensum",
+     "Online",
+     "flor",
+     [
+      "Heatran",
+      "Farigiraf",
+      "Rillaboom",
+      "Floette",
+      "Sneasler",
+      "Garchomp"
+     ]
+    ],
+    [
+     6,
+     "JustFranco",
+     "Online",
+     "clima",
+     [
+      "Garchomp",
+      "Charizard",
+      "Incineroar",
+      "Toxapex",
+      "Venusaur",
+      "Sylveon"
+     ]
+    ],
+    [
+     7,
+     "Tricki",
+     "Online",
+     "tw",
+     [
+      "Metagross",
+      "Regidrago",
+      "Whimsicott",
+      "Gallade",
+      "Farigiraf",
+      "Heatran"
+     ]
+    ],
+    [
+     8,
+     "shaikhvgc786",
+     "Online",
+     "flor",
+     [
+      "Kingambit",
+      "Raichu",
+      "Lycanroc-Dusk",
+      "Ninetales-Alola",
+      "Rillaboom",
+      "Sneasler"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "sit85",
+   "tab": "Sitrus #85",
+   "name": "Sitrus-Series #85",
+   "meta": [
+    "2/12/2026",
+    "150 jogadores (online)",
+    "Online · M-D"
+   ],
+   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6aff0e979c256f7bbd23ff05/standings\" target=\"_blank\" rel=\"noopener\">Sitrus-Series #85</a> no Limitless. A lista de colocação não diz qual Mega cada um usou, então os times aparecem com o nome normal. O time completo, com item e golpes, tá no Limitless.",
+   "teams": [
+    [
+     1,
+     "YamhVGC",
+     "Online",
+     "lass",
+     [
+      "Regieleki",
+      "Garchomp",
+      "Froslass",
+      "Sneasler",
+      "Rillaboom",
+      "Heatran"
+     ]
+    ],
+    [
+     2,
+     "sopheon",
+     "Online",
+     "tw",
+     [
+      "Regidrago",
+      "Typhlosion-Hisui",
+      "Glimmora",
+      "Primarina",
+      "Whimsicott",
+      "Tsareena"
+     ]
+    ],
+    [
+     3,
+     "ash",
+     "Online",
+     "tran",
+     [
+      "Staraptor",
+      "Heatran",
+      "Rillaboom",
+      "Primarina",
+      "Regidrago",
+      "Farigiraf"
+     ]
+    ],
+    [
+     4,
+     "mikusnow",
+     "Online",
+     "tw",
+     [
+      "Regidrago",
+      "Whimsicott",
+      "Basculegion",
+      "Scovillain",
+      "Rillaboom",
+      "Gholdengo"
+     ]
+    ],
+    [
+     5,
+     "Olymak",
+     "Online",
+     "other",
+     [
+      "Basculegion",
+      "Indeedee-F",
+      "Armarouge",
+      "Salamence",
+      "Sneasler",
+      "Sylveon"
+     ]
+    ],
+    [
+     6,
+     "jameskbostock",
+     "Online",
+     "flor",
+     [
+      "Incineroar",
+      "Espathra",
+      "Rillaboom",
+      "Heatran",
+      "Raichu",
+      "Primarina"
+     ]
+    ],
+    [
+     7,
+     "Angel R",
+     "Online",
+     "flor",
+     [
+      "Zangoose",
+      "Rillaboom",
+      "Raichu",
+      "Heatran",
+      "Floette",
+      "Basculegion"
+     ]
+    ],
+    [
+     8,
+     "PyroPixl",
+     "Online",
+     "lass",
+     [
+      "Regieleki",
+      "Froslass",
+      "Heatran",
+      "Rillaboom",
+      "Primarina",
+      "Sneasler"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "alp86",
+   "tab": "Alpensee #86",
+   "name": "Alpensee Tour #86",
+   "meta": [
+    "2/12/2026",
+    "116 jogadores (online)",
+    "Online · M-D"
+   ],
+   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6ad8f1978a8383117e3f0c28/standings\" target=\"_blank\" rel=\"noopener\">Alpensee Tour #86</a> no Limitless. A lista de colocação não diz qual Mega cada um usou, então os times aparecem com o nome normal. O time completo, com item e golpes, tá no Limitless.",
+   "teams": [
+    [
+     1,
+     "Magic_rana",
+     "Online",
+     "flor",
+     [
+      "Regirock",
+      "Rillaboom",
+      "Floette",
+      "Incineroar",
+      "Basculegion",
+      "Raichu"
+     ]
+    ],
+    [
+     2,
+     "liamvgc1",
+     "Online",
+     "tw",
+     [
+      "Charizard",
+      "Whimsicott",
+      "Glimmora",
+      "Floette",
+      "Indeedee-F",
+      "Regidrago"
+     ]
+    ],
+    [
+     3,
+     "MichaelderBeste",
+     "Online",
+     "tran",
+     [
+      "Heatran",
+      "Primarina",
+      "Rillaboom",
+      "Dragapult",
+      "Glimmora",
+      "Staraptor"
+     ]
+    ],
+    [
+     4,
+     "tenki",
+     "Online",
+     "other",
+     [
+      "Sneasler",
+      "Primarina",
+      "Armarouge",
+      "Dragonite",
+      "Heliolisk",
+      "Indeedee-F"
+     ]
+    ],
+    [
+     5,
+     "DarthGlacies",
+     "Online",
+     "dozo",
+     [
+      "Pelipper",
+      "Tatsugiri",
+      "Whimsicott",
+      "Basculegion",
+      "Garchomp",
+      "Metagross"
+     ]
+    ],
+    [
+     6,
+     "dialghite",
+     "Online",
+     "tw",
+     [
+      "Whimsicott",
+      "Regidrago",
+      "Registeel",
+      "Charizard",
+      "Rillaboom",
+      "Terrakion"
+     ]
+    ],
+    [
+     7,
+     "HeatranVGC",
+     "Online",
+     "flor",
+     [
+      "Staraptor",
+      "Heatran",
+      "Rillaboom",
+      "Raichu",
+      "Farigiraf",
+      "Sylveon"
+     ]
+    ],
+    [
+     8,
+     "ARegularGuy",
+     "Online",
+     "lass",
+     [
+      "Froslass",
+      "Regieleki",
+      "Heatran",
+      "Kingambit",
+      "Rillaboom",
+      "Sneasler"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "crown93",
+   "tab": "Crown Fight #93",
+   "name": "Crown Fight Bo3 #93",
+   "meta": [
+    "4/12/2026",
+    "77 jogadores (online)",
+    "Online · M-D · melhor de 3"
+   ],
+   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6ac968ba115c12b73a5a00f5/standings\" target=\"_blank\" rel=\"noopener\">Crown Fight Bo3 #93</a> no Limitless. A lista de colocação não diz qual Mega cada um usou, então os times aparecem com o nome normal. O time completo, com item e golpes, tá no Limitless.",
+   "teams": [
+    [
+     1,
+     "FatherOf7",
+     "Online",
+     "flor",
+     [
+      "Sneasler",
+      "Raichu",
+      "Golisopod",
+      "Arcanine",
+      "Farigiraf",
+      "Primarina"
+     ]
+    ],
+    [
+     2,
+     "KST | KAMPFI",
+     "Online",
+     "flor",
+     [
+      "Floette",
+      "Sneasler",
+      "Incineroar",
+      "Kingambit",
+      "Sinistcha",
+      "Garchomp"
+     ]
+    ],
+    [
+     3,
+     "GielBakker",
+     "Online",
+     "clima",
+     [
+      "Annihilape",
+      "Incineroar",
+      "Sylveon",
+      "Farigiraf",
+      "Charizard",
       "Venusaur"
      ]
     ],
     [
-     3,
-     "Yuma Kinugawa",
-     "Japão",
-     "sand",
-     [
-      "Mega Tyranitar",
-      "Mega Salamence",
-      "Sneasler",
-      "Excadrill",
-      "Milotic",
-      "Sinistcha"
-     ]
-    ],
-    [
      4,
-     "Samuel Pereira",
-     "Espanha",
-     "raichu",
+     "frogo",
+     "Online",
+     "lass",
      [
-      "Mega Raichu Y",
-      "Mega Staraptor",
-      "Arcanine-Hisui",
-      "Gholdengo",
-      "Milotic",
-      "Rillaboom"
-     ]
-    ],
-    [
-     5,
-     "Kandai Nagatome",
-     "Japão",
-     "good",
-     [
-      "Mega Floette",
-      "Mega Salamence",
-      "Incineroar",
-      "Basculegion",
-      "Sneasler",
-      "Rillaboom"
-     ]
-    ],
-    [
-     6,
-     "Louis Markl",
-     "Alemanha",
-     "good",
-     [
-      "Mega Raichu Y",
-      "Mega Floette",
-      "Incineroar",
-      "Basculegion",
-      "Volcarona",
-      "Rillaboom"
-     ]
-    ],
-    [
-     7,
-     "Daniel Núñez",
-     "México",
-     "raichu",
-     [
-      "Mega Raichu Y",
-      "Mega Dragonite",
-      "Basculegion",
-      "Kingambit",
-      "Sylveon",
-      "Garchomp"
-     ]
-    ],
-    [
-     8,
-     "Adam Cherfaoui",
-     "França",
-     "raichu",
-     [
-      "Mega Raichu Y",
-      "Mega Staraptor",
-      "Arcanine-Hisui",
-      "Gholdengo",
-      "Milotic",
-      "Rillaboom"
-     ]
-    ]
-   ]
-  },
-  {
-   "id": "gda",
-   "tab": "Gdańsk",
-   "name": "Regional de Gdańsk",
-   "meta": [
-    "31/10–1/11/2026",
-    "758 jogadores (Masters)",
-    "Regional"
-   ],
-   "story": "",
-   "teams": [
-    [
-     1,
-     "Javier Varela",
-     "Espanha",
-     "sand",
-     [
-      "Mega Staraptor",
-      "Mega Tyranitar",
-      "Excadrill",
-      "Gholdengo",
-      "Milotic",
-      "Sinistcha"
-     ]
-    ],
-    [
-     2,
-     "Jude Lee",
-     "Singapura",
-     "good",
-     [
-      "Mega Floette",
-      "Mega Garchomp",
-      "Incineroar",
-      "Kingambit",
-      "Sneasler",
-      "Rillaboom"
-     ]
-    ],
-    [
-     3,
-     "Michael Kelsch",
-     "Alemanha",
-     "suntw",
-     [
-      "Mega Charizard Y",
-      "Mega Salamence",
-      "Basculegion",
-      "Kingambit",
-      "Sneasler",
-      "Whimsicott"
-     ]
-    ],
-    [
-     4,
-     "Ko Tsukide",
-     "Japão",
-     "suntw",
-     [
-      "Mega Charizard Y",
+      "Froslass",
+      "Rillaboom",
+      "Heatran",
       "Garchomp",
-      "Basculegion",
-      "Kingambit",
-      "Sneasler",
-      "Whimsicott"
+      "Toxapex",
+      "Regieleki"
      ]
     ],
     [
      5,
-     "Liam Chatterjee",
-     "Alemanha",
-     "suntw",
+     "Fluffy_m1n",
+     "Online",
+     "lass",
      [
-      "Mega Charizard Y",
-      "Mega Floette",
-      "Indeedee",
-      "Glimmora",
-      "Whimsicott",
-      "Garchomp"
+      "Sneasler",
+      "Froslass",
+      "Regieleki",
+      "Primarina",
+      "Rillaboom",
+      "Heatran"
      ]
     ],
     [
      6,
-     "Nikola Zirdum",
-     "Luxemburgo",
-     "good",
+     "imstone",
+     "Online",
+     "clima",
      [
-      "Mega Floette",
-      "Mega Salamence",
+      "Archaludon",
       "Basculegion",
-      "Kingambit",
-      "Sneasler",
-      "Rillaboom"
+      "Pelipper",
+      "Farigiraf",
+      "Garchomp",
+      "Mawile"
      ]
     ],
     [
      7,
-     "Dennis Komen",
-     "Alemanha",
-     "suntw",
+     "Zinso",
+     "Online",
+     "tran",
      [
-      "Mega Charizard Y",
-      "Mega Salamence",
-      "Basculegion",
-      "Kingambit",
-      "Sneasler",
-      "Whimsicott"
+      "Heatran",
+      "Primarina",
+      "Farigiraf",
+      "Rillaboom",
+      "Garchomp",
+      "Staraptor"
      ]
     ],
     [
      8,
-     "Alex Soto",
-     "Espanha",
-     "good",
+     "Eduardo_Leite",
+     "Online",
+     "lass",
      [
-      "Mega Delphox",
-      "Mega Floette",
-      "Incineroar",
-      "Kingambit",
-      "Sneasler",
-      "Sinistcha"
+      "Heatran",
+      "Rillaboom",
+      "Milotic",
+      "Froslass",
+      "Scovillain",
+      "Regieleki"
      ]
     ]
    ]
   },
   {
-   "id": "bal",
-   "tab": "Baltimore",
-   "name": "Regional de Baltimore",
+   "id": "tenki129",
+   "tab": "Tenki #129",
+   "name": "Tenki's Cart Weekly #129",
    "meta": [
-    "19–20/9/2026",
-    "1.081 jogadores",
-    "Regional · primeiro grande evento da M-C"
+    "3/12/2026",
+    "66 jogadores (online)",
+    "Online · M-D"
    ],
-   "story": "",
+   "story": "Top 8 do <a href=\"https://play.limitlesstcg.com/tournament/6b08bec1e0b5cca158bbe43f/standings\" target=\"_blank\" rel=\"noopener\">Tenki's Cart Weekly #129</a> no Limitless. A lista de colocação não diz qual Mega cada um usou, então os times aparecem com o nome normal. O time completo, com item e golpes, tá no Limitless.",
    "teams": [
     [
      1,
-     "Joseph Ugarte",
-     "EUA",
-     "sand",
+     "frogo",
+     "Online",
+     "lass",
      [
-      "Mega Salamence",
-      "Mega Tyranitar",
-      "Excadrill",
-      "Corviknight",
+      "Froslass",
+      "Rillaboom",
+      "Heatran",
       "Sneasler",
-      "Indeedee"
+      "Garchomp",
+      "Toxapex"
      ]
     ],
     [
      2,
-     "Aditya Subramanian",
-     "Índia",
-     "tr",
+     "Peppe",
+     "Online",
+     "flor",
      [
-      "Mega Charizard Y",
-      "Mega Golisopod",
       "Farigiraf",
-      "Archaludon",
-      "Politoed",
-      "Grimmsnarl"
+      "Zangoose",
+      "Camerupt",
+      "Sylveon",
+      "Raichu",
+      "Kingambit"
      ]
     ],
     [
      3,
-     "Brady Smith",
-     "EUA",
-     "rain",
+     "tigerozi11",
+     "Online",
+     "flor",
      [
-      "Mega Gengar",
-      "Vivillon",
+      "Floette",
+      "Raichu",
       "Incineroar",
-      "Archaludon",
-      "Politoed",
-      "Rillaboom"
+      "Rillaboom",
+      "Heatran",
+      "Basculegion"
      ]
     ],
     [
      4,
-     "Blaik Thompson",
-     "EUA",
-     "good",
+     "AstroCatVGC",
+     "Online",
+     "dozo",
      [
-      "Mega Salamence",
-      "Mega Metagross",
-      "Arcanine-Hisui",
-      "Milotic",
-      "Sneasler",
-      "Indeedee"
+      "Tatsugiri",
+      "Sinistcha",
+      "Ninetales-Alola",
+      "Regieleki",
+      "Flamigo",
+      "Blaziken"
      ]
     ],
     [
      5,
-     "Lorenzo Arce",
-     "EUA",
-     "raichu",
+     "frankina",
+     "Online",
+     "lass",
      [
-      "Mega Raichu Y",
-      "Mega Staraptor",
-      "Ceruledge",
-      "Gholdengo",
-      "Milotic",
-      "Rillaboom"
+      "Regieleki",
+      "Froslass",
+      "Rillaboom",
+      "Sneasler",
+      "Heatran",
+      "Garchomp"
      ]
     ],
     [
      6,
-     "Esa Ishaque",
-     "Canadá",
-     "raichu",
+     "FinnzVGC",
+     "Online",
+     "clima",
      [
-      "Mega Raichu Y",
-      "Mega Froslass",
-      "Arcanine-Hisui",
-      "Kingambit",
+      "Gengar",
+      "Incineroar",
+      "Rillaboom",
+      "Politoed",
       "Sneasler",
-      "Rillaboom"
+      "Ninetales-Alola"
      ]
     ],
     [
      7,
-     "Conner Pietrusinski",
-     "EUA",
-     "raichu",
+     "ZiriuX",
+     "Online",
+     "lass",
      [
-      "Mega Raichu Y",
-      "Mega Staraptor",
-      "Arcanine-Hisui",
-      "Gholdengo",
-      "Sylveon",
-      "Rillaboom"
+      "Froslass",
+      "Salamence",
+      "Heatran",
+      "Rillaboom",
+      "Sneasler",
+      "Basculegion"
      ]
     ],
     [
      8,
-     "Cole Basham",
-     "EUA",
-     "good",
+     "M4RCOS",
+     "Online",
+     "tw",
      [
-      "Mega Delphox",
-      "Mega Floette",
-      "Incineroar",
-      "Kingambit",
+      "Regidrago",
+      "Gholdengo",
+      "Charizard",
+      "Whimsicott",
       "Sneasler",
       "Rillaboom"
      ]
@@ -1996,226 +2381,201 @@ const DATA={
    ]
   }
  ],
- "archNote": "Como os 24 times de top 8 da M-C se dividem. Esses arquétipos são a base do começo da M-D, até sair o primeiro torneio grande. Toca em cada arquétipo pra ver como ele funciona e como passar por cima.",
+ "archNote": "Como os 40 times de top 8 da M-D (torneios online) se dividem. Toca em cada arquétipo pra ver como ele funciona e como passar por cima. Os arquétipos da M-C tão no arquivo.",
  "arch": {
-  "good": [
-   "Goodstuffs com Floette",
-   "#3aa655",
-   "Pokémon forte sem depender de clima",
+  "lass": [
+   "Froslass + Heatran + Rillaboom",
+   "#5aa9ff",
+   "O núcleo que mais ganhou na M-D até agora",
    [
-    "Mega Floette",
-    "Sneasler",
-    "Kingambit",
-    "Incineroar"
+    "Froslass",
+    "Heatran",
+    "Rillaboom",
+    "Sneasler"
    ],
-   "Mega Floette, Rillaboom, Incineroar, Kingambit, Basculegion e Sneasler: o núcleo mais usado do formato, encara qualquer coisa.",
+   "Froslass, Heatran, Rillaboom e Sneasler, quase sempre com Regieleki ou Garchomp. Ganhou 3 dos 5 torneios online da primeira semana.",
    [
-    "Mega Floette ({fairy}) sofre contra {steel} e {poison}: Kingambit, Gholdengo e Sneasler.",
-    "Basculegion só fica forte depois que aliados desmaiam (Last Respects). Intimidate e Protect cortam o impacto dele.",
-    "Muitos times usam Rillaboom e Incineroar juntos: Pokémon {flying} e {fire} pressionam essa dupla."
+    "Heatran leva 4x de {ground} e 2x de {water} e {fighting}: Earthquake e golpe de água forte tiram ele rápido.",
+    "Rillaboom e Sneasler são os que mais batem. Intimidate corta o dano, e golpe {flying} pega os dois super efetivo.",
+    "Froslass é frágil: golpe {fire}, {steel} ou {dark} derruba ela antes de atrapalhar. Fake Out não pega nela, que é {ghost}."
    ],
-   "Goodstuffs"
+   "Froslass core"
   ],
-  "raichu": [
-   "Mega Raichu Y + Mega Staraptor",
-   "#d9a800",
-   "O time da moda: pancada rápida",
+  "flor": [
+   "Balance de Floette ou Raichu Y",
+   "#d9779f",
+   "Mega Floette ou Mega Raichu Y com Rillaboom e, agora, Heatran",
    [
-    "Mega Raichu Y",
-    "Mega Staraptor",
-    "Arcanine-Hisui",
-    "Gholdengo"
+    "Floette",
+    "Raichu",
+    "Rillaboom",
+    "Heatran"
    ],
-   "Raichu Y e Staraptor atacam juntos desde o turno 1, com Arcanine de Hisui e Gholdengo de apoio.",
+   "Herdeiro do Goodstuffs da M-C: uma Mega forte (Floette ou Raichu Y) com Rillaboom, Incineroar e Heatran. 10 dos 40 times.",
    [
-    "Arcanine de Hisui toma 4x de dano de {ground} e de {water}.",
-    "Raichu e Gholdengo também sofrem com {ground}: um Earthquake pressiona metade do time.",
-    "A Mega Staraptor vira {fighting} e {flying}: toma dano de {electric}, {ice}, {flying}, {psychic} e {fairy}."
+    "Mega Floette ({fairy}) sofre contra {steel} e {poison}: Kingambit, Gholdengo, Heatran e Sneasler.",
+    "Mega Raichu Y tem No Guard, então o Zap Cannon nunca erra. Pokémon {ground} é imune a {electric} e trava ele.",
+    "Esses times trocam muito de Pokémon: Intimidate e Fake Out cortam o ritmo."
    ],
-   "Raichu Y"
+   "Floette/Raichu"
   ],
-  "suntw": [
-   "Sol + Tailwind",
-   "#f06a2a",
-   "Mega Charizard Y com Whimsicott",
+  "tw": [
+   "Tailwind com Regidrago",
+   "#e3954f",
+   "Whimsicott liga o Tailwind e Regidrago ou Charizard Y batem",
    [
-    "Mega Charizard Y",
     "Whimsicott",
-    "Kingambit",
-    "Basculegion"
+    "Regidrago",
+    "Charizard",
+    "Rillaboom"
    ],
-   "Whimsicott liga o Tailwind e Mega Charizard Y bate com o sol. Kingambit, Basculegion e Sneasler completam.",
+   "Whimsicott com Prankster liga o Tailwind no turno 1 e o Regidrago ou o Charizard Y limpam. 8 dos 40 times.",
    [
-    "Trocar o clima (chuva ou areia) corta a força do Charizard.",
-    "Charizard toma 4x de dano de {rock}: Rock Slide pune muito.",
-    "Taunt ou Fake Out no Whimsicott atrasam o Tailwind."
+    "Tailwind dura 4 turnos contando o turno em que foi usado: Protect e troca gastam o tempo dele.",
+    "Regidrago é {dragon}: golpe {fairy}, {ice} e {dragon} pega ele. Floette e Froslass jogam bem contra.",
+    "Whimsicott é o motor: Taunt ou bater nele cedo atrapalha. Golpe de status com Prankster falha em Pokémon {dark}."
    ],
-   "Sol + Tailwind"
+   "Tailwind"
   ],
-  "sand": [
-   "Areia",
-   "#b8863b",
-   "Campeão em Baltimore e Gdańsk",
+  "tran": [
+   "Balance de Heatran",
+   "#c0463e",
+   "Heatran, Primarina e Rillaboom, com Staraptor ou Farigiraf",
    [
-    "Mega Tyranitar",
-    "Excadrill",
-    "Mega Salamence",
-    "Sinistcha"
+    "Heatran",
+    "Primarina",
+    "Rillaboom",
+    "Staraptor"
    ],
-   "Mega Tyranitar liga a areia e o Excadrill fica muito rápido. Salamence, Staraptor ou Sneasler completam.",
+   "O trio fogo, água e planta: Heatran, Primarina e Rillaboom cobrem a fraqueza um do outro. 3 dos 40 times.",
    [
-    "Tyranitar é fraco a {fighting}, {water} e {grass}, e pesado: Low Kick acerta forte.",
-    "Sem areia, o Excadrill fica lento: trocar o clima desmonta o plano.",
-    "Excadrill é fraco a {fire}, {water}, {fighting} e {ground}."
+    "Heatran leva 4x de {ground}: Earthquake e Garchomp são o caminho.",
+    "Primarina é {water} e {fairy}: golpe {grass}, {electric} e {poison} pega ela.",
+    "Sem Froslass, o time tem menos controle: pressionar logo no começo funciona."
    ],
-   "Areia"
+   "Heatran balance"
   ],
-  "rain": [
-   "Chuva",
-   "#3d8bff",
-   "Campeão do LAIC",
+  "dozo": [
+   "Tatsugiri",
+   "#5cc7bd",
+   "Mega Tatsugiri sozinho ou Commander com Dondozo",
    [
-    "Politoed",
-    "Mega Swampert",
-    "Archaludon",
-    "Mega Gengar"
+    "Tatsugiri",
+    "Dondozo"
    ],
-   "Politoed liga a chuva. Archaludon e Mega Swampert causam o dano; Rillaboom, Incineroar e Gengar dão suporte e controle.",
+   "Mega Tatsugiri entra com +1 de Ataque Especial. Com Dondozo, o Commander dá +2 em todos os status do peixe. 3 dos 40 times, só 1 com Dondozo.",
    [
-    "Troque o clima com Torkoal, Mega Charizard Y ou Mega Tyranitar.",
-    "Mega Swampert toma 4x de dano de {grass}.",
-    "Pokémon de {ground} são imunes aos golpes {electric} do Archaludon.",
-    "Cuidado com o Perish Song do Politoed: foi o golpe que decidiu a final do LAIC."
+    "Dondozo com Commander não pode sair de campo: Perish Song e Haze resolvem.",
+    "Tatsugiri é {dragon} e {water}: golpe {fairy} e {dragon} pega ele.",
+    "Se der, bate no Dondozo antes do Tatsugiri entrar."
    ],
-   "Chuva"
+   "Tatsugiri"
   ],
-  "tr": [
-   "Trick Room",
-   "#8a5cd6",
-   "Farigiraf invertendo a velocidade",
+  "clima": [
+   "Clima (sol e chuva)",
+   "#e2c85a",
+   "Charizard Y com Venusaur, ou Pelipper e Politoed na chuva",
    [
-    "Farigiraf",
-    "Mega Delphox",
-    "Torkoal",
-    "Mega Garchomp Z"
+    "Charizard",
+    "Venusaur",
+    "Pelipper",
+    "Politoed"
    ],
-   "Farigiraf monta o Trick Room e Pokémon lentos e fortes atacam primeiro. Pode vir com sol (Torkoal) ou com Charizard Y e Politoed.",
+   "Ainda aparece, mas bem menos que na M-C: 4 dos 40 times.",
    [
-    "Fake Out e Taunt no Farigiraf antes do Trick Room. O Armor Tail dele bloqueia golpes de prioridade.",
-    "Torkoal é lento e fraco a {water}: fora do Trick Room, é um alvo fácil.",
-    "Ter uns Pokémon lentos no seu time ajuda a aproveitar o Trick Room do oponente."
+    "Quem controla o clima no fim ganha: leva seu próprio Charizard Y, Pelipper ou Politoed.",
+    "Esses times dependem do Pokémon do clima: tira ele cedo.",
+    "Rillaboom aguenta bem a chuva, e Heatran resiste a {fire} no sol."
    ],
-   "Trick Room"
+   "Clima"
+  ],
+  "other": [
+   "Outros",
+   "#8a8f98",
+   "Times fora dos arquétipos principais",
+   [
+    "Indeedee-F",
+    "Armarouge",
+    "Sylveon"
+   ],
+   "Terreno Psíquico com Indeedee e Armarouge, e outras ideias. 2 dos 40 times.",
+   [
+    "Terreno Psíquico bloqueia golpe com prioridade em quem tá no chão, inclusive Fake Out.",
+    "Indeedee puxa os golpes com Follow Me: golpe que acerta os dois oponentes passa por ela."
+   ],
+   "Outros"
   ]
  },
  "br": {
   "title": "VGC no Brasil",
-  "lead": "O LAIC foi em casa e a galera BR respondeu: quatro brasileiros no top 16 da Masters e mais dois no top 32. E fica ligado: tem Regional no Rio de Janeiro em 6–7/3/2027, no Riocentro. Bora ver os times.",
+  "lead": "Primeira semana da M-D e já tem brasileiro no top 16 de torneio online. E fica ligado: tem Regional no Rio de Janeiro em 6–7/3/2027, no Riocentro.",
   "facts": [
    [
-    "4",
-    "brasileiros no top 16 do LAIC"
+    "3",
+    "brasileiros no top 16 de torneio online da M-D"
    ],
    [
-    "6",
-    "no top 32"
-   ],
-   [
-    "13",
-    "no top 64, pelo menos"
+    "8º",
+    "melhor BR: Eduardo_Leite no Crown Fight #93"
    ],
    [
     "10º",
-    "melhor BR: Gabriel Agati"
+    "melhor BR no LAIC (M-C): Gabriel Agati"
+   ],
+   [
+    "6–7/3",
+    "Regional do Rio de Janeiro"
    ]
   ],
   "teams": [
    [
-    10,
-    "Gabriel Agati",
-    "Brasil",
-    "rain",
+    8,
+    "Eduardo_Leite",
+    "Crown Fight #93 · 77 jogadores",
+    "lass",
     [
-     "Mega Gengar",
-     "Incineroar",
+     "Heatran",
      "Rillaboom",
-     "Politoed",
-     "Ninetales-Alola",
-     "Sneasler"
-    ]
-   ],
-   [
-    12,
-    "Pedro Feitosa",
-    "Brasil",
-    "good",
-    [
-     "Mega Salamence",
-     "Mega Froslass",
-     "Rillaboom",
-     "Arcanine-Hisui",
-     "Sneasler",
-     "Kingambit"
-    ]
-   ],
-   [
-    14,
-    "Thiago Barbosa",
-    "Brasil",
-    "good",
-    [
-     "Mega Floette",
-     "Mega Delphox",
-     "Incineroar",
-     "Sinistcha",
-     "Sneasler",
-     "Kingambit"
-    ]
-   ],
-   [
-    16,
-    "Guilherme Queiroz",
-    "Brasil",
-    "rain",
-    [
-     "Mega Swampert",
-     "Mega Scovillain",
-     "Pelipper",
-     "Basculegion",
-     "Archaludon",
-     "Grimmsnarl"
-    ]
-   ],
-   [
-    18,
-    "Daniel dos Santos",
-    "Brasil",
-    "good",
-    [
-     "Mega Floette",
-     "Mega Salamence",
-     "Incineroar",
-     "Rillaboom",
-     "Basculegion",
-     "Sneasler"
-    ]
-   ],
-   [
-    23,
-    "Luiz Lima",
-    "Brasil",
-    "sand",
-    [
-     "Mega Staraptor",
-     "Mega Tyranitar",
-     "Excadrill",
      "Milotic",
+     "Froslass",
+     "Scovillain",
+     "Regieleki"
+    ]
+   ],
+   [
+    11,
+    "Jvapaixao",
+    "Friday Fight Night 84 · 176 jogadores",
+    "other",
+    [
+     "Latias",
+     "Kingambit",
      "Sinistcha",
-     "Gholdengo"
+     "Milotic",
+     "Incineroar",
+     "Staraptor"
+    ]
+   ],
+   [
+    15,
+    "Victor Vieira",
+    "Sitrus-Series #85 · 150 jogadores",
+    "lass",
+    [
+     "Raichu",
+     "Farigiraf",
+     "Heatran",
+     "Rillaboom",
+     "Primarina",
+     "Froslass"
     ]
    ]
   ],
   "more": [
+   [
+    "LAIC (M-C, novembro)",
+    "Quatro brasileiros no top 16 da Masters e mais dois no top 32. Os times tão no arquivo da M-C."
+   ],
    [
     "Francisco Leite",
     "3º lugar no Sênior do LAIC, depois de ter feito 3º na Junior do Worlds 2026."
@@ -2255,7 +2615,7 @@ const DATA={
  "ids": {
   "alert": [
    "A M-D já começou, e o patch tá valendo",
-   "Desde as 23h de 1/12 (Brasília) a ranqueada é na M-D, com a versão 1.3.0. O patch vale pra todas as regulations: Rock Slide agora tem 95% de precisão e só 20% de chance de fazer recuar, Flash Fire segura o boost depois de Mega Evoluir e Stalwart ignora Substitute. Os Pokémon da M-C continuam valendo, então esses códigos seguem servindo. O Regional de Las Vegas (5–6/12) ainda é na M-C, mas já com o patch."
+   "Desde as 23h de 1/12 (Brasília) a ranqueada é na M-D, com a versão 1.3.0. O patch vale pra todas as regulations: Rock Slide agora tem 95% de precisão e só 20% de chance de fazer recuar, Flash Fire segura o boost depois de Mega Evoluir e Stalwart ignora Substitute. Os Pokémon da M-C continuam valendo, então esses códigos seguem servindo."
   ],
   "how": [
    "Abre o Training",
@@ -2263,7 +2623,7 @@ const DATA={
    "Toca em Create using Team ID",
    "Cola o código e confere o time antes de confirmar"
   ],
-  "playNote": "Times que ganharam ou chegaram na final de torneio grande da M-C, um de cada arquétipo forte. Continuam valendo na M-D. Ainda não tem Team ID da M-D na lista do Victory Road: assim que aparecer, entra aqui. Só lembrando: você ainda precisa ter ou recrutar os Pokémon com VP.",
+  "playNote": "Times que ganharam ou chegaram na final de torneio grande da M-C. Continuam valendo na M-D e esses têm Team ID pra copiar direto. Você ainda precisa ter ou recrutar os Pokémon com VP.",
   "play": [
    {
     "t": "Areia de Varela",
@@ -2282,7 +2642,7 @@ const DATA={
      "Milotic",
      "Sinistcha"
     ],
-    "w": "<b>Por que jogar:<\/b> a areia levou 2 dos 3 maiores torneios da M-C. E a mesma lista ainda fez top 4 no Regional de Nice com Simone Sanvito.",
+    "w": "<b>Por que jogar:</b> a areia levou 2 dos 3 maiores torneios da M-C. E a mesma lista ainda fez top 4 no Regional de Nice com Simone Sanvito.",
     "top": true
    },
    {
@@ -2302,7 +2662,7 @@ const DATA={
      "Sneasler",
      "Rillaboom"
     ],
-    "w": "<b>Por que jogar:<\/b> usa o núcleo mais popular do formato. Com quase o mesmo time, o Jude também fez top 4 em Brisbane."
+    "w": "<b>Por que jogar:</b> usa o núcleo mais popular do formato. Com quase o mesmo time, o Jude também fez top 4 em Brisbane."
    },
    {
     "t": "Sol e chuva de Kiran Singh",
@@ -2321,7 +2681,7 @@ const DATA={
      "Pelipper",
      "Grimmsnarl"
     ],
-    "w": "<b>Por que jogar:<\/b> ganhou dois torneios com o mesmo código. Escolhe entre sol e chuva dependendo do oponente."
+    "w": "<b>Por que jogar:</b> ganhou dois torneios com o mesmo código. Escolhe entre sol e chuva dependendo do oponente."
    },
    {
     "t": "Sol + Tailwind de Livinghouse",
@@ -2340,7 +2700,7 @@ const DATA={
      "Whimsicott",
      "Garchomp"
     ],
-    "w": "<b>Por que jogar:<\/b> é a versão campeã do arquétipo que lotou o top 8 de Gdańsk, com Mega Froslass de segunda opção de Mega."
+    "w": "<b>Por que jogar:</b> é a versão campeã do arquétipo que lotou o top 8 de Gdańsk, com Mega Froslass de segunda opção de Mega."
    },
    {
     "t": "Garchomp Z + Raichu Y de Rios",
@@ -2359,7 +2719,7 @@ const DATA={
      "Volcarona",
      "Rillaboom"
     ],
-    "w": "<b>Por que jogar:<\/b> junta a Mega Raichu Y, a ameaça da vez, com a Mega Garchomp Z, e ganhou um Regional."
+    "w": "<b>Por que jogar:</b> junta a Mega Raichu Y, a ameaça da vez, com a Mega Garchomp Z, e ganhou um Regional."
    },
    {
     "t": "Raichu Y + Staraptor de Arce",
@@ -2378,7 +2738,7 @@ const DATA={
      "Milotic",
      "Rillaboom"
     ],
-    "w": "<b>Por que jogar:<\/b> é o time da moda do LAIC, quase igual aos do Pereira e do Cherfaoui. Massa pra aprender o arquétipo."
+    "w": "<b>Por que jogar:</b> é o time da moda do LAIC, quase igual aos do Pereira e do Cherfaoui. Massa pra aprender o arquétipo."
    }
   ],
   "watchNote": "Arquétipos da M-C que tão aparecendo em vários torneios ou no topo da ranqueada. É o que você pode pegar pela frente, então vale testar contra.",
@@ -2400,7 +2760,7 @@ const DATA={
      "Sylveon",
      "Garchomp"
     ],
-    "w": "<b>De olho:<\/b> a mesma lista apareceu no top 32 de Louisville com dois jogadores e fez 11-1 no Alpensee Tour. Mas fica ligado: o nerf do Rock Slide pode deixar o Aerodactyl mais fraco."
+    "w": "<b>De olho:</b> a mesma lista apareceu no top 32 de Louisville com dois jogadores e fez 11-1 no Alpensee Tour. Mas fica ligado: o nerf do Rock Slide pode deixar o Aerodactyl mais fraco."
    },
    {
     "t": "Golisopod + Raichu Mega X na chuva",
@@ -2419,7 +2779,7 @@ const DATA={
      "Pelipper",
      "Archaludon"
     ],
-    "w": "<b>De olho:<\/b> a mesma lista apareceu em Gdańsk, em Louisville e no top 4 da liga da Tailândia. E o buff do Stalwart deixa o Archaludon ainda melhor."
+    "w": "<b>De olho:</b> a mesma lista apareceu em Gdańsk, em Louisville e no top 4 da liga da Tailândia. E o buff do Stalwart deixa o Archaludon ainda melhor."
    },
    {
     "t": "Charizard Y + Floette da ranqueada",
@@ -2438,7 +2798,7 @@ const DATA={
      "Basculegion",
      "Garchomp"
     ],
-    "w": "<b>De olho:<\/b> a Mega Floette tá em 7 dos 11 times do top 41 da temporada M-7 listados pelo Victory Road."
+    "w": "<b>De olho:</b> a Mega Floette tá em 7 dos 11 times do top 41 da temporada M-7 listados pelo Victory Road."
    },
    {
     "t": "Mega Glimmora + Salamence",
@@ -2457,7 +2817,7 @@ const DATA={
      "Garchomp",
      "Rillaboom"
     ],
-    "w": "<b>De olho:<\/b> a Mega Glimmora é nova e já apareceu em Gdańsk, Nice e Frankfurt."
+    "w": "<b>De olho:</b> a Mega Glimmora é nova e já apareceu em Gdańsk, Nice e Frankfurt."
    },
    {
     "t": "Froslass + Staraptor",
@@ -2476,7 +2836,7 @@ const DATA={
      "Armarouge",
      "Glimmora"
     ],
-    "w": "<b>De olho:<\/b> a Mega Froslass foi a segunda Mega do time campeão de Puebla e tá aparecendo cada vez mais."
+    "w": "<b>De olho:</b> a Mega Froslass foi a segunda Mega do time campeão de Puebla e tá aparecendo cada vez mais."
    },
    {
     "t": "Garchomp Z no Trick Room",
@@ -2495,17 +2855,129 @@ const DATA={
      "Sneasler",
      "Torkoal"
     ],
-    "w": "<b>De olho:<\/b> é a mesma ideia do vice do LAIC (Garchomp Z + Farigiraf + Torkoal). Já são duas finais grandes."
+    "w": "<b>De olho:</b> é a mesma ideia do vice do LAIC (Garchomp Z + Farigiraf + Torkoal). Já são duas finais grandes."
+   }
+  ],
+  "mdNote": "Um time por arquétipo que tá ganhando na M-D, tirado dos torneios online da primeira semana. Ainda não tem Team ID da M-D no Victory Road, então o botão abre o time no Limitless: lá tem item, golpes e o botão Copy to Clipboard, que copia no formato do Showdown.",
+  "mdplay": [
+   {
+    "t": "Froslass + Heatran + Rillaboom de trashstarqueen",
+    "tag": [
+     "Froslass core",
+     "#5aa9ff"
+    ],
+    "p": "trashstarqueen",
+    "r": "Campeã do Friday Fight Night 84 (4/12, 176 jogadores, 11-2)",
+    "u": "https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/player/trashstarqueen/teamlist",
+    "m": [
+     "Froslass",
+     "Latias",
+     "Regieleki",
+     "Sneasler",
+     "Heatran",
+     "Rillaboom"
+    ],
+    "w": "<b>Por que jogar:</b> é o núcleo que mais ganhou na primeira semana, e esse time levou o maior dos cinco torneios. Tem Froslassite e Latiasite, então escolhe a Mega de acordo com o oponente.",
+    "top": true
+   },
+   {
+    "t": "Balance de Floette de Magic_rana",
+    "tag": [
+     "Floette/Raichu",
+     "#d9779f"
+    ],
+    "p": "Magic_rana",
+    "r": "Campeão do Alpensee Tour #86 (2/12, 116 jogadores)",
+    "u": "https://play.limitlesstcg.com/tournament/6ad8f1978a8383117e3f0c28/player/magic_rana/teamlist",
+    "m": [
+     "Regirock",
+     "Rillaboom",
+     "Floette",
+     "Incineroar",
+     "Basculegion",
+     "Raichu"
+    ],
+    "w": "<b>Por que jogar:</b> é o caminho pra quem jogava o Goodstuffs da M-C. Floette e Raichu no mesmo time dão duas opções de Mega."
+   },
+   {
+    "t": "Tailwind com Regidrago de Zach K",
+    "tag": [
+     "Tailwind",
+     "#e3954f"
+    ],
+    "p": "Zach K",
+    "r": "Vice do Friday Fight Night 84 (4/12)",
+    "u": "https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/player/zachk052510/teamlist",
+    "m": [
+     "Charizard",
+     "Whimsicott",
+     "Gholdengo",
+     "Sneasler",
+     "Rillaboom",
+     "Regidrago"
+    ],
+    "w": "<b>Por que jogar:</b> Tailwind no turno 1 e muito dano. Bom pra quem gosta de jogar no ataque."
+   },
+   {
+    "t": "Balance de Heatran de ash",
+    "tag": [
+     "Heatran balance",
+     "#c0463e"
+    ],
+    "p": "ash",
+    "r": "3º no Sitrus-Series #85 (2/12, 150 jogadores)",
+    "u": "https://play.limitlesstcg.com/tournament/6aff0e979c256f7bbd23ff05/player/ash/teamlist",
+    "m": [
+     "Staraptor",
+     "Heatran",
+     "Rillaboom",
+     "Primarina",
+     "Regidrago",
+     "Farigiraf"
+    ],
+    "w": "<b>Por que jogar:</b> fogo, água e planta se cobrindo, com Farigiraf de plano B no Trick Room."
+   },
+   {
+    "t": "Tatsugiri de Great Papayaman",
+    "tag": [
+     "Tatsugiri",
+     "#5cc7bd"
+    ],
+    "p": "Great Papayaman",
+    "r": "3º no Friday Fight Night 84 (4/12)",
+    "u": "https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/player/eddielr24/teamlist",
+    "m": [
+     "Tatsugiri",
+     "Dondozo",
+     "Rillaboom",
+     "Sneasler",
+     "Kingambit",
+     "Froslass"
+    ],
+    "w": "<b>Por que jogar:</b> o único time com Commander que chegou no top 8 dos cinco torneios. Pede prática, mas pega muita gente desprevenida."
+   },
+   {
+    "t": "Sol de JustFranco",
+    "tag": [
+     "Clima",
+     "#e2c85a"
+    ],
+    "p": "JustFranco",
+    "r": "6º no Friday Fight Night 84 (4/12)",
+    "u": "https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/player/justfranco/teamlist",
+    "m": [
+     "Garchomp",
+     "Charizard",
+     "Incineroar",
+     "Toxapex",
+     "Venusaur",
+     "Sylveon"
+    ],
+    "w": "<b>Por que jogar:</b> o sol ainda funciona. Opção pra quem já tem Charizard e Venusaur montados."
    }
   ]
  },
  "upcoming": [
-  [
-   "5–6/12",
-   "Regional de Las Vegas",
-   "Estados Unidos · ainda na M-C",
-   false
-  ],
   [
    "16–17/1",
    "Regional de Atlanta",
@@ -2561,7 +3033,7 @@ const DATA={
    true
   ]
  ],
- "agendaNote": "A Play! Pokémon confirmou que Las Vegas ainda é na M-C, já com as mudanças da versão 1.3.0. Online, a World Cup of Pokémon VGC (torneio por equipes) começou já na M-D, e o Victory Road lista o Global Challenge III em dezembro, ainda sem data fechada.",
+ "agendaNote": "Las Vegas (5–6/12) fechou a M-C com Raghav Malaviya campeão. O time dele tá no arquivo da M-C. Online, a World Cup of Pokémon VGC (torneio por equipes) começou já na M-D, e o Victory Road lista o Global Challenge III em dezembro, ainda sem data fechada.",
  "others": [
   [
    "Worlds 2026: Takuma Yamazaki (Japão)",
@@ -2610,7 +3082,27 @@ const DATA={
    ]
   ]
  ],
- "sources": [["Limitless: Friday Fight Night 84 (M-D, 4/12)", "https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/standings"],["Limitless: Sitrus-Series #85 (M-D, 2/12)", "https://play.limitlesstcg.com/tournament/6aff0e979c256f7bbd23ff05/standings"],["Limitless: Alpensee Tour #86 (M-D, 2/12)", "https://play.limitlesstcg.com/tournament/6ad8f1978a8383117e3f0c28/standings"],["Limitless: Crown Fight Bo3 #93 (M-D, 4/12)", "https://play.limitlesstcg.com/tournament/6ac968ba115c12b73a5a00f5/standings"],["Limitless: Tenki's Cart Weekly #129 (M-D, 3/12)", "https://play.limitlesstcg.com/tournament/6b08bec1e0b5cca158bbe43f/standings"],
+ "sources": [
+  [
+   "Limitless: Friday Fight Night 84 (M-D, 4/12)",
+   "https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/standings"
+  ],
+  [
+   "Limitless: Sitrus-Series #85 (M-D, 2/12)",
+   "https://play.limitlesstcg.com/tournament/6aff0e979c256f7bbd23ff05/standings"
+  ],
+  [
+   "Limitless: Alpensee Tour #86 (M-D, 2/12)",
+   "https://play.limitlesstcg.com/tournament/6ad8f1978a8383117e3f0c28/standings"
+  ],
+  [
+   "Limitless: Crown Fight Bo3 #93 (M-D, 4/12)",
+   "https://play.limitlesstcg.com/tournament/6ac968ba115c12b73a5a00f5/standings"
+  ],
+  [
+   "Limitless: Tenki's Cart Weekly #129 (M-D, 3/12)",
+   "https://play.limitlesstcg.com/tournament/6b08bec1e0b5cca158bbe43f/standings"
+  ],
   [
    "Nintendo Everything: os 24 Pokémon novos da M-D",
    "https://nintendoeverything.com/list-of-every-new-pokemon-just-added-to-pokemon-champions-for-1-3-0-update-and-regulation-m-d/"
@@ -2720,7 +3212,30 @@ const DATA={
    "https://otia.com/2026/08/2026-pokemon-world-championships-results-tcg-vgc-go-unite"
   ]
  ],
- "caveat": "Até 2/12 não teve torneio grande da M-D, e o primeiro torneio online (ApexVGC REG MD TOUR-1) ainda não tinha colocação final, então tier list, uso, Megas, top 8 e arquétipos são da M-C e servem de base pro começo da M-D. Tudo na seção da M-D marcado como análise, e a Ameaça da vez (Mega Heatran), é palpite meu antes de qualquer resultado; o set dela é provável, não medido. Os status da Mega Heatran e da Mega Tatsugiri são os do Champions, pela GameWith; o nome em inglês da habilidade da Mega Tatsugiri ainda não tá confirmado (em japonês é Tokujou). O set e os parceiros da Ameaça da vez vêm de times de M-D publicados no MetaVGC no primeiro dia, ainda sem colocação final: é tendência, não resultado. Os Team IDs foram copiados da lista de Replica Teams do Victory Road: antes de confirmar, sempre confere se o time na tela é o esperado. A classificação de cada time em um arquétipo é uma análise. As cores dos emblemas seguem os tipos de cada Pokémon."
+ "caveat": "Até 7/12 não teve torneio presencial na M-D, então tier list, top 8, uso e arquétipos vêm dos top 8 de 5 torneios online do Limitless (2 a 4/12, 40 times). Torneio online tem menos gente e nível mais variado que Regional, então é tendência, não verdade absoluta. A lista de colocação não mostra qual Mega cada um usou, então os times aparecem com o nome normal. A classificação de cada time em um arquétipo e a seção de como vencer o núcleo do Heatran são análise minha. Os Team IDs da M-C foram copiados da lista de Replica Teams do Victory Road: antes de confirmar, sempre confere se o time na tela é o esperado. A M-C completa, com Las Vegas, tá no arquivo. As cores dos emblemas seguem os tipos de cada Pokémon.",
+ "heatran": {
+  "title": "Como vencer o núcleo do Heatran",
+  "lead": "Heatran apareceu em metade dos 40 times de top 8 da M-D, quase sempre com Rillaboom do lado. Os dois juntos cobrem as fraquezas um do outro. Análise minha de como quebrar.",
+  "rows": [
+   [
+    "O Heatran",
+    "Leva 4x de {ground} e 2x de {water} e {fighting}. Earthquake e Earth Power tiram ele, mas fica ligado: muito Heatran usa Shuca Berry, que corta o primeiro golpe de Terra. Flash Fire deixa ele imune a {fire}."
+   ],
+   [
+    "O Rillaboom",
+    "Grassy Surge liga o campo de grama, que cura todo mundo no chão e corta o dano de Earthquake pela metade. Golpe {flying}, {fire}, {ice} e {poison} pega o Rillaboom. Intimidate corta o Wood Hammer e o Grassy Glide."
+   ],
+   [
+    "O problema do campo",
+    "Com Grassy Terrain ativo, Earthquake no Heatran perde força. Troca o campo com outro Terrain, ou usa Earth Power, que não sofre esse corte, ou bate de {water} e {fighting}."
+   ],
+   [
+    "O que levar",
+    "Pokémon de {water} com golpe especial forte (Primarina, Basculegion, Milotic), Sneasler pra bater de {fighting} no Heatran e de {flying} no Rillaboom com Acrobatics, e Intimidate pra segurar o Fake Out e o Wood Hammer."
+   ]
+  ],
+  "note": "Contagem: Heatran em 20 dos 40 times, Rillaboom em 27, os dois juntos em 19. Os pontos fracos são análise minha de tipos e mecânicas, não dado das fontes."
+ }
 };
 /* ================= fim do DATA ================= */
 
@@ -2777,7 +3292,7 @@ const ORDER=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
 const slug=n=>base(n).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 const shareLink=async(url,title,btn,label)=>{try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title,url});return}}catch(e){if(e&&e.name==='AbortError')return}
 let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){prompt('Copia o link:',url)}if(ok&&btn){btn.textContent='Link copiado';setTimeout(()=>btn.textContent=label,1800)}};
-const tiers=[['S','#e3350d',10,99],['A','#f08a24',6,9],['B','#3aa655',3,5],['C','#6f8a9c',2,2]];
+const NT=all.length,lo_=f=>Math.max(2,Math.ceil(f*NT-1e-9));const tiers=[['S','#e3350d',lo_(.25),999],['A','#f08a24',lo_(.15),lo_(.25)-1],['B','#3aa655',lo_(.075),lo_(.15)-1],['C','#6f8a9c',2,lo_(.075)-1]];
 $('tiernote').textContent=DATA.tierNote;
 $('tierlist').innerHTML=tiers.map(([t,c,lo,hi])=>{const ms=Object.entries(cnt).filter(([,v])=>v>=lo&&v<=hi).sort((a,b)=>b[1]-a[1]);if(!ms.length)return'';return `<div class="tier"><div class="tg" style="background:${c}">${t}</div><div class="tm">${ms.map(([m,v])=>tok(m,`<span class="cnt">${v} de ${all.length}</span>`)).join('')}</div></div>`}).join('');
 
@@ -2790,13 +3305,13 @@ $('utabs').innerHTML=DATA.usageSets.map((s,i)=>`<button class="tab" role="tab" a
 $('utabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;uset=+b.dataset.i;shown=10;$('utabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawUsage()});
 $('more').addEventListener('click',()=>{shown=shown===10?99:10;drawUsage()});
 drawUsage();
-$('trtitle').textContent=DATA.trend.title;$('trnote').textContent=DATA.trend.note;
-$('trend').innerHTML=DATA.trend.rows.map(r=>{const d=r[3]!=null?r[3]:r[2]-r[1];const cls=d>0.05?'up':d<-0.05?'down':'';const sign=d>0.05?'+':'';const from=r[1]!=null?pct(r[1])+' → ':'';return `<div class="trow">${orbOnly(r[0])}<div>${link(r[0])}<small>${from}${pct(r[2])} no dia 2</small></div><div class="d ${cls}">${sign}${d.toFixed(1).replace('.',',')}</div></div>`}).join('');
+if(!DATA.trend){$('trtitle').closest('.card').hidden=true}else{$('trtitle').textContent=DATA.trend.title;$('trnote').textContent=DATA.trend.note;}
+if(DATA.trend)$('trend').innerHTML=DATA.trend.rows.map(r=>{const d=r[3]!=null?r[3]:r[2]-r[1];const cls=d>0.05?'up':d<-0.05?'down':'';const sign=d>0.05?'+':'';const from=r[1]!=null?pct(r[1])+' → ':'';return `<div class="trow">${orbOnly(r[0])}<div>${link(r[0])}<small>${from}${pct(r[2])} no dia 2</small></div><div class="d ${cls}">${sign}${d.toFixed(1).replace('.',',')}</div></div>`}).join('');
 
 /* megas */
 $('meganote').textContent=DATA.megaNote;
 const mc={};all.forEach(t=>t[4].filter(m=>/^Mega /.test(m)).forEach(m=>mc[m]=(mc[m]||0)+1));
-$('megagrid').innerHTML=Object.entries(mc).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<div class="mg">${orbOnly(m)}<div><b>${v}</b><span>${link(m,true)}${/ [XYZ]$/.test(m)?' '+m.slice(-1):''}</span></div></div>`).join('');
+$('megagrid').innerHTML=!Object.keys(mc).length?'<p style="color:var(--mute);margin:0">Torneio online não mostra qual Mega cada um usou. Esse quadro volta com os Regionais de janeiro.</p>':Object.entries(mc).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<div class="mg">${orbOnly(m)}<div><b>${v}</b><span>${link(m,true)}${/ [XYZ]$/.test(m)?' '+m.slice(-1):''}</span></div></div>`).join('');
 $('zmegas').innerHTML=DATA.zmegas.map(z=>`<div class="res" style="display:flex;gap:14px;align-items:center">${orbOnly(z[0])}<div><b>${link(z[0])} · ${esc(z[1])}</b><span>${esc(z[2])}</span></div></div>`).join('');
 
 /* ameaca */
@@ -2842,10 +3357,14 @@ $('alert').innerHTML=`<div class="ic" aria-hidden="true">!</div><div><b>${esc(I.
 $('how').innerHTML=I.how.map(h=>`<li>${esc(h)}</li>`).join('');
 $('playnote').textContent=I.playNote;$('watchnote').textContent=I.watchNote;
 const idCard=d=>`<article class="idc${d.top?' top':''}" data-code="${esc(d.c)}"><div class="h"><div><b><button class="fav" type="button" data-fav="id" data-v="${esc(d.c)}" aria-label="Salvar Team ID" aria-pressed="false">☆</button> ${esc(d.t)}</b><small>${esc(d.p)} · ${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div><div class="code"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c.replace(/\s/g,''))}" aria-label="Copiar código ${esc(d.c)}">Copiar</button></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`;
+$('mdnote').textContent=I.mdNote||'';
+$('mdplay').innerHTML=(I.mdplay||[]).map(d=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div><div class="code"><a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">Ver o time no Limitless</a></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`).join('');
 $('play').innerHTML=I.play.map(idCard).join('');
 $('watch').innerHTML=I.watch.map(idCard).join('');
 document.getElementById('teamids').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const c=b.dataset.c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(err){try{const r=document.createRange();const k=b.previousElementSibling;r.selectNodeContents(k);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}b.textContent=ok?'Copiado':'Selecione';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1800)});
 
+/* núcleo do Heatran */
+if(DATA.heatran){const H=DATA.heatran;$('htitle').textContent=H.title;$('hlead').textContent=H.lead;$('hrows').innerHTML=H.rows.map(r=>`<div class="card"><h3 style="margin-bottom:8px">${esc(r[0])}</h3><p style="margin:0">${chips(r[1])}</p></div>`).join('');$('hnote').textContent=H.note}else $('heatran').hidden=true;
 /* agenda e outros */
 $('tline').innerHTML=DATA.upcoming.map(u=>`<div class="ev${u[3]?' big':''}"><div class="when">${esc(u[0])}</div><div class="dot"></div><div class="what"><b>${esc(u[1])}</b><span>${esc(u[2])}</span></div></div>`).join('');
 $('agnote').textContent=DATA.agendaNote;
@@ -2989,7 +3508,7 @@ const links=[...document.querySelectorAll('#rail a')];
 /* ===== navegação: menu, progresso, links de seção, ver mais ===== */
 const GROUPS=[['Meta',[['resumo','Resumo','5 pontos pra entender tudo'],['mudou','O que mudou','quem subiu e quem caiu'],['tiers','Tier list',''],['uso','Uso',''],['megas','Megas',''],['ameaca','Ameaça da vez','']]],
 ['Torneios',[['torneios','Top 8','times de cada torneio'],['brasil','VGC no Brasil','os brasileiros e onde jogar']]],
-['Jogar',[['teamids','Team IDs','times prontos pra copiar'],['testador','Testador','seu time contra o meta'],['estilos','Arquétipos','como vencer cada um']]],
+['Jogar',[['teamids','Team IDs','times prontos pra copiar'],['testador','Testador','seu time contra o meta'],['estilos','Arquétipos','como vencer cada um'],['heatran','Vencer o Heatran','Heatran + Rillaboom']]],
 ['Novidades',[['md','M-D','a regulation nova'],['agenda','Agenda','próximos torneios'],['fontes','Fontes','']]]];
 $('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><button class="qtog thtog" type="button" id="thtog">Modo claro</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4><a class="pgl" href="?p=${g[0].toLowerCase()}" data-p="${g[0].toLowerCase()}">${g[0]} ›</a></h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
 let mLast=null;
@@ -3026,7 +3545,7 @@ try{const seen=localStorage.getItem('stbr_seen');if(seen&&seen!==DATA.date){cons
 {const m=location.hash.match(/^#pokemon=(.+)$/);if(m){const q=decodeURIComponent(m[1]).toLowerCase().replace(/[^a-z0-9]/g,'');const k=Object.keys(cnt).find(x=>slug(x)===q)||Object.keys(MON).find(x=>slug(x)===q);if(k)setTimeout(()=>{$('tiers').scrollIntoView();openCard(VAR[k]||k)},400)}}
 const clamp=(id,n,label)=>{const box=$(id);if(!box)return;const kids=[...box.children];const old=box.nextElementSibling;if(old&&old.classList.contains('morebtn'))old.remove();if(kids.length<=n)return;kids.slice(n).forEach(k=>k.classList.add('xtra'));const w=document.createElement('div');w.className='morebtn';w.innerHTML=`<button type="button" aria-expanded="false">${label} (${kids.length})</button>`;box.after(w);
 w.firstChild.addEventListener('click',()=>{const open=w.firstChild.getAttribute('aria-expanded')==='true';kids.slice(n).forEach(k=>k.classList.toggle('xtra',open));w.firstChild.setAttribute('aria-expanded',!open);w.firstChild.textContent=open?`${label} (${kids.length})`:'Mostrar menos';if(open)box.scrollIntoView({block:'start'})})};
-clamp('mdnew',9,'Ver todos os novos');clamp('play',4,'Ver todos os Team IDs');clamp('watch',2,'Ver todos');clamp('brteams',4,'Ver todos os brasileiros');
+clamp('mdnew',9,'Ver todos os novos');clamp('tline',4,'Ver agenda completa');clamp('play',4,'Ver todos os Team IDs');clamp('watch',2,'Ver todos');clamp('brteams',4,'Ver todos os brasileiros');
 const clampTeams=()=>{if($('q').value.trim()){const o=$('teams').nextElementSibling;if(o&&o.classList.contains('morebtn'))o.remove();return}clamp('teams',4,'Ver o top 8 completo')};
 clampTeams();$('q').addEventListener('input',clampTeams);$('etabs').addEventListener('click',()=>setTimeout(clampTeams));
 /* ===== navegação 2 ===== */
@@ -3176,9 +3695,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('.fav[data-fav]')
 $('msaved').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();e.stopPropagation();if(a.dataset.sm){const m=a.dataset.sm;OV.after=()=>openCard(VAR[m]||m)}else{const c=a.dataset.si;OV.after=()=>{const bx=DATA.ids.play.some(x=>x.c===c)?'play':'watch';const L=bx==='play'?DATA.ids.play:DATA.ids.watch;if(document.body.classList.contains('quick'))setQuick(false,false,false);goTo('teamids');idTab(bx==='play'?'a':'b');setTimeout(()=>flashEl(reveal(bx,L.findIndex(x=>x.c===c))),60)}}mClose()});
 drawSaved();paintFav();window.drawSavedX=drawSaved;
 /* ===== abas dos Team IDs ===== */
-const idGroup=t=>{const h3=[...document.querySelectorAll('#teamids h3.sub2')];const box=$(t==='a'?'play':'watch');const mb=box.nextElementSibling&&box.nextElementSibling.classList.contains('morebtn')?box.nextElementSibling:null;return [h3[t==='a'?0:1],$(t==='a'?'playnote':'watchnote'),box,mb].filter(Boolean)};
+const idGroup=t=>{const h3=[...document.querySelectorAll('#teamids h3.sub2:not([data-md])')];const box=$(t==='a'?'play':'watch');const mb=box.nextElementSibling&&box.nextElementSibling.classList.contains('morebtn')?box.nextElementSibling:null;return [...(t==='a'?[document.querySelector('#teamids h3[data-md]'),$('mdnote'),$('mdplay')]:[]),h3[t==='a'?0:1],$(t==='a'?'playnote':'watchnote'),box,mb].filter(Boolean)};
 const idTab=t=>{['a','b'].forEach(k=>idGroup(k).forEach(el=>el.classList.toggle('tabhide',k!==t)));$('idtabs').querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))};
-$('idtabs').querySelectorAll('.tab')[0].textContent=`Pra jogar (${DATA.ids.play.length})`;$('idtabs').querySelectorAll('.tab')[1].textContent=`Pra ficar de olho (${DATA.ids.watch.length})`;
+$('idtabs').querySelectorAll('.tab')[0].textContent=`Pra jogar (${DATA.ids.play.length+(DATA.ids.mdplay||[]).length})`;$('idtabs').querySelectorAll('.tab')[1].textContent=`Pra ficar de olho (${DATA.ids.watch.length})`;
 $('idtabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)idTab(b.dataset.t)});idTab('a');
 /* ===== comparar dois Pokémon ===== */
 document.addEventListener('change',e=>{if(e.target.id!=='cmpsel')return;const k=e.target.value,out=$('cmpout');if(!k){out.innerHTML='';return}
