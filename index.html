@@ -3203,7 +3203,7 @@ const DATA={
     "w": "<b>De olho:</b> é a mesma ideia do vice do LAIC (Garchomp Z + Farigiraf + Torkoal). Já são duas finais grandes."
    }
   ],
-  "mdNote": "Os 3 primeiros têm Team ID conferido na descrição do vídeo de quem jogou: Wolfe Glick (campeão mundial), James Baek e o time campeão do Alpensee #86. Os outros são de top 8 de torneio online e ainda não têm Team ID. Todo time do Top 8 também tem Copiar time e Testar: toca em Copiar time pra levar pro Showdown ou em Testar. Os Team IDs conferidos têm os pontos de status certos; nos outros, ajusta você mesmo.",
+  "mdNote": "Os 4 primeiros têm Team ID conferido na fonte original: Wolfe Glick (campeão mundial), James Baek, o time campeão do Alpensee #86 e o Shohei Kimura (campeão mundial de 2023), no post dele no X. Os outros são de top 8 de torneio online e ainda não têm Team ID. Todo time do Top 8 também tem Copiar time e Testar: toca em Copiar time pra levar pro Showdown ou em Testar. Os Team IDs conferidos têm os pontos de status certos; nos outros, ajusta você mesmo.",
   "mdplay": [
    {
     "t": "Neve com Mega Heatran do Wolfe Glick",
@@ -3279,6 +3279,29 @@ const DATA={
     ],
     "c": "XQ1HYPTF0X",
     "u2": "https://www.youtube.com/watch?v=zxw1k0GohBs",
+    "top": true
+   },
+   {
+    "t": "Tailwind com Regidrago e Mega Metagross de Shohei Kimura",
+    "tag": [
+     "Tailwind",
+     "#e3954f"
+    ],
+    "p": "Shohei Kimura (じーん) · Japão",
+    "r": "Campeão mundial de 2023. 17 vitórias seguidas na ranqueada em live (3/12)",
+    "c": "JSNQBK3FW6",
+    "u": "https://x.com/zeen172M/status/2128448375624454474",
+    "pro": true,
+    "m": [
+     "Regidrago",
+     "Sneasler",
+     "Whimsicott",
+     "Mega Metagross",
+     "Indeedee-F",
+     "Basculegion-F"
+    ],
+    "paste": "Regidrago @ Dragon Fang\nAbility: Dragon's Maw\nLevel: 50\n- Draco Meteor\n- Earth Power\n- Dragon Energy\n- Protect\n\nSneasler @ Psychic Seed\nAbility: Unburden\nLevel: 50\n- Dire Claw\n- Close Combat\n- Rock Slide\n- Protect\n\nWhimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\n- Moonblast\n- Tailwind\n- Encore\n- Protect\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\n- Psychic Fangs\n- Steel Roller\n- Stomping Tantrum\n- Bullet Punch\n\nIndeedee-F @ Sitrus Berry\nAbility: Psychic Surge\nLevel: 50\n- Psychic\n- Helping Hand\n- Follow Me\n- Trick Room\n\nBasculegion-F @ Life Orb\nAbility: Adaptability\nLevel: 50\n- Shadow Ball\n- Muddy Water\n- Hydro Pump\n- Protect",
+    "w": "<b>Por que jogar:</b> Whimsicott liga o Tailwind com Prankster e Regidrago com Dragon Energy limpa o campo. Ele leva mais Whimsicott, Basculegion, Regidrago e Metagross. Indeedee com Trick Room é o plano B. Fica ligado: a natureza e os pontos de status não aparecem no print, então o Copiar time vem sem eles. Pelo Team ID vem tudo certo.",
     "top": true
    },
    {
@@ -6790,7 +6813,7 @@ $('how').innerHTML=I.how.map(h=>`<li>${esc(h)}</li>`).join('');
 $('playnote').textContent=I.playNote;$('watchnote').textContent=I.watchNote;
 const idCard=d=>`<article class="idc${d.top?' top':''}" data-code="${esc(d.c)}"><div class="h"><div><b><button class="fav" type="button" data-fav="id" data-v="${esc(d.c)}" aria-label="Salvar Team ID" aria-pressed="false">☆</button> ${esc(d.t)}</b><small>${esc(d.p)} · ${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div><div class="code"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c.replace(/\s/g,''))}" aria-label="Copiar código ${esc(d.c)}">Copiar</button></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`;
 $('mdnote').textContent=I.mdNote||'';
-$('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar Team ID ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar o time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`).join('');
+$('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar Team ID ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar o time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':/x\.com/.test(d.u)?'Ver o post':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`).join('');
 $('play').innerHTML=I.play.map(idCard).join('');
 $('watch').innerHTML=I.watch.map(idCard).join('');
 document.getElementById('teamids').addEventListener('click',async e=>{const tb=e.target.closest('[data-test]');if(tb){const d=I.mdplay[+tb.dataset.test];$('tin').value=d.paste;goTo('testador');setTimeout(()=>$('tgo').click(),350);return}const b=e.target.closest('.cp');if(!b||b.tagName==='A')return;const c=b.dataset.c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(err){try{const r=document.createRange();const k=b.previousElementSibling;r.selectNodeContents(k);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}b.dataset.l0=b.dataset.l0||b.textContent;b.textContent=ok?'Copiado':'Selecione';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent=b.dataset.l0||'Copiar';b.classList.remove('ok')},1800)});
@@ -6914,7 +6937,7 @@ Ability: Drizzle
 
 Rillaboom @ Miracle Seed
 Ability: Grassy Surge`;
-const normSp=sp=>{sp=sp.trim();const map={'Floette-Eternal':'Floette','Basculegion-F':'Basculegion','Basculegion-M':'Basculegion','Indeedee-M':'Indeedee','Tatsugiri-Curly':'Tatsugiri','Tatsugiri-Droopy':'Tatsugiri','Tatsugiri-Stretchy':'Tatsugiri'};return map[sp]||sp};
+const normSp=sp=>{sp=sp.trim();const map={'Floette-Eternal':'Floette','Basculegion-M':'Basculegion','Indeedee-M':'Indeedee','Tatsugiri-Curly':'Tatsugiri','Tatsugiri-Droopy':'Tatsugiri','Tatsugiri-Stretchy':'Tatsugiri'};return map[sp]||sp};
 const parseTeam=txt=>txt.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const first=b.split('\n')[0];let [left,item]=first.split(' @ ');left=left.replace(/\((M|F)\)/g,'').trim();const par=left.match(/\(([^)]+)\)\s*$/);let sp=normSp(par?par[1]:left);item=(item||'').trim();const st=item.match(/^([A-Z][a-z]+)ite(?: ([XYZ]))?$/);let name=sp;if(st){const cand='Mega '+sp+(st[2]?' '+st[2]:'');if(DEX&&DEX[pid(cand)])name=cand}const ab=(b.match(/^Ability:\s*(.+)$/m)||[])[1];const moves=[...b.matchAll(/^\s*-\s*(.+)$/gm)].map(x=>x[1].trim().replace(/\s*\[.*\]$/,'')).slice(0,4);const nat=(b.match(/^\s*(\w+) Nature/m)||[])[1]||'';const evl=(b.match(/^\s*EVs:(.+)$/m)||[])[1]||'';const EVK={HP:'hp',Atk:'atk',Def:'def',SpA:'spa',SpD:'spd',Spe:'spe'};const evo={};evl.split('/').forEach(p=>{const m=p.trim().match(/^(\d+)\s+(\w+)/);if(m&&EVK[m[2]])evo[EVK[m[2]]]=+m[1]});if(Object.values(evo).some(v=>v>32))Object.keys(evo).forEach(k=>evo[k]=Math.min(32,Math.floor(evo[k]/8)));const spe=evo.spe!=null?evo.spe:(evl?0:null);return {n:name,ab:ab?ab.trim():'',item,moves,nat,sp:spe,ev:evl?evo:null}}).filter(o=>o.n.length<40).slice(0,6);
 const mult=(atk,ts)=>ts.reduce((x,d)=>x*((CH[atk][d]??1)),1);
 const ABI={'Levitate':{ground:0},'Earth Eater':{ground:0},'Water Absorb':{water:0},'Storm Drain':{water:0},'Dry Skin':{water:0},'Volt Absorb':{electric:0},'Lightning Rod':{electric:0},'Motor Drive':{electric:0},'Flash Fire':{fire:0},'Well-Baked Body':{fire:0},'Sap Sipper':{grass:0},'Thick Fat':{fire:.5,ice:.5},'Heatproof':{fire:.5},'Water Bubble':{fire:.5},'Purifying Salt':{ghost:.5}};
