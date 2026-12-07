@@ -800,6 +800,53 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 .dmg{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}.dmg label{display:block;font-size:13px;color:var(--mute)}.dmg:nth-child(2){grid-template-columns:1fr 1fr}.dmg .tab{margin-bottom:10px}
 .dmc{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;margin:0 0 10px}.dmh{font-size:14.5px;margin:6px 0 10px}
 .dmr{margin:8px 0}.dmr b{font:800 20px Rubik,sans-serif}.dmr small{display:block;color:var(--mute);font-size:13px}.dmb{position:relative;height:12px;border-radius:6px;background:var(--card2);overflow:hidden;margin-bottom:4px}.dmb i{position:absolute;left:0;top:0;bottom:0;background:rgba(227,53,13,.45)}.dmb i.lo{background:#e3350d}
+
+/* ===== visual: cor por página ===== */
+.pgM{--sbg:#0f1a2e;--card:#16243d;--card2:#1c2d4a;--ink:#eaf3ff;--mute:#a6bbd6;--line:rgba(95,182,224,.2);--red:#5fb6e0;--red2:rgba(95,182,224,.12);--hink:#fff;--hmute:#a6bbd6;--kbg:#5fb6e0;--kfg:#0d1626;--ksh:rgba(0,0,0,.35);--accent-ink:#5fb6e0}
+.pgT{--sbg:#0f2219;--card:#153023;--card2:#1a3a2a;--ink:#eafaf1;--mute:#a6cbb6;--line:rgba(111,211,166,.2);--red:#6fd3a6;--red2:rgba(111,211,166,.12);--hink:#fff;--hmute:#a6cbb6;--kbg:#6fd3a6;--kfg:#0c1d14;--ksh:rgba(0,0,0,.35);--accent-ink:#6fd3a6}
+.pgJ{--sbg:#191231;--card:#231a44;--card2:#2b2052;--ink:#f3efff;--mute:#b9addf;--line:rgba(167,139,250,.22);--red:#a78bfa;--red2:rgba(167,139,250,.13);--hink:#fff;--hmute:#b9addf;--kbg:#a78bfa;--kfg:#150e2b;--ksh:rgba(0,0,0,.35);--accent-ink:#a78bfa}
+.pgD{--sbg:#1f0f12;--card:#2b1519;--card2:#341a1f;--ink:#f8ecec;--mute:#d2aaae;--line:rgba(224,96,104,.22);--red:#e06068;--red2:rgba(224,96,104,.13);--hink:#fff;--hmute:#d2aaae;--kbg:#e06068;--kfg:#1f0b0e;--ksh:rgba(0,0,0,.35);--accent-ink:#e06068}
+.pgM::before,.pgT::before,.pgJ::before,.pgD::before{background:linear-gradient(115deg,transparent 0 62%,color-mix(in srgb,var(--red) 14%,transparent) 62% 66%,transparent 66% 72%,color-mix(in srgb,var(--red) 7%,transparent) 72% 88%,transparent 88%);opacity:1}
+.pgM::after,.pgT::after,.pgJ::after,.pgD::after{background:none}
+.pgM+.pgM,.pgT+.pgT,.pgJ+.pgJ,.pgD+.pgD{border-top:1px solid var(--line)}
+:root[data-theme=light] .pgM{--red:#1f6fa8;--accent-ink:#1f6fa8;--kbg:#1f6fa8;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .pgT{--red:#1f8a5f;--accent-ink:#1f8a5f;--kbg:#1f8a5f;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .pgJ{--red:#6d4fd1;--accent-ink:#6d4fd1;--kbg:#6d4fd1;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+:root[data-theme=light] .pgD{--red:#b0262b;--accent-ink:#b0262b;--kbg:#b0262b;--kfg:#fff;--ksh:rgba(0,0,0,.12)}
+.pgT .ev .dot::after{background:var(--card)}.pgT .ev.big .dot::after{background:var(--red)}
+.pgJ .tbtns .cp{background:var(--red);color:#150e2b}.pgJ .spgrp{background:var(--red);color:#150e2b}
+/* títulos */
+h2{font-size:clamp(28px,6.4vw,50px)}
+@media(max-width:520px){h2{font-size:30px}}
+/* 3. times compactos */
+.team .six,.idc .six,.brt .six,#brteams .six{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 4px}
+.team .six .orb,.idc .six .orb,#brteams .six .orb{--s:46px!important}
+.team .six .tok,.idc .six .tok,#brteams .six .tok{font-size:10.5px;gap:4px}
+.team .six .tok a.dx,.idc .six .tok a.dx,#brteams .six .tok a.dx{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+@media(max-width:520px){.team .six .orb,.idc .six .orb,#brteams .six .orb{--s:40px!important}.team .six .tok,.idc .six .tok,#brteams .six .tok{font-size:9.5px}}
+/* 4. tier list estilo tier maker */
+#tierlist{padding:8px}.tier{grid-template-columns:56px minmax(0,1fr)!important;gap:8px;border-top:0;margin:6px 0}
+.tier .tg{border-radius:4px!important;margin:0!important;font:400 34px 'Anton',Rubik,sans-serif!important;min-height:64px}
+.tier .tm{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:var(--card2);border-radius:4px;align-items:center}
+.tier .tok{width:58px!important;gap:2px}.tier .tok a.dx{display:none}.tier .orb{--s:48px!important}
+.tier .cnt{font:700 11px Rubik,sans-serif;color:var(--mute)}
+@media(max-width:520px){.tier{grid-template-columns:42px minmax(0,1fr)!important}.tier .tg{font-size:26px!important;min-height:56px}.tier .tok{width:50px!important}.tier .orb{--s:42px!important}}
+/* 5. botões com peso certo */
+.tacts .cp,.idc .acts .cp{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important;font-weight:600;box-shadow:none!important}
+.tacts .cp:hover,.idc .acts .cp:hover{border-color:var(--red)!important;color:var(--red)!important}
+.tacts .cp.ok,.idc .acts .cp.ok{border-color:#3ee08f!important;color:#3ee08f!important}
+/* 6. destaque na capa */
+.hspot{margin:4px 0 16px}.hsb{display:flex;align-items:center;gap:14px;width:100%;max-width:520px;text-align:left;background:#111;color:#fff;border:0;padding:12px 16px;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);transform:rotate(-1deg)}
+.hsb .hsimg .orb{--s:84px}.hsb small{display:block;font:700 11px Rubik,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#ff6f59}.hsb b{display:block;font:400 28px/1 'Anton',Rubik,sans-serif;text-transform:uppercase}.hsb em{display:block;font-style:normal;font-size:13.5px;color:#cfcfcf;margin-top:4px}
+.hero .sub{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+/* 8. transições */
+@keyframes pcIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.pc-bg.on .pc{animation:pcIn .22s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.tsets,.tvsout,#tout>.card,#dmout>*{animation:fadeIn .25s ease-out}
+.skel i{display:block;height:34px;margin:8px 0;border-radius:6px;background:linear-gradient(90deg,var(--card2) 0,color-mix(in srgb,var(--card2) 70%,#fff) 50%,var(--card2) 100%);background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.pc-bg.on .pc,.tsets,#tout>.card,#dmout>*,.skel i{animation:none}}
 </style>
 </head>
 <body>
@@ -810,6 +857,7 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 <div class="brand"><span class="ball" aria-hidden="true"></span><a class="yt" href="https://www.youtube.com/@speedtiebr" target="_blank" rel="noopener" aria-label="Speed Tie BR no YouTube">Speed Tie BR</a>· Relatório de Meta</div>
 <h1 class="ransom" id="title"></h1>
 <div class="cta"><a href="?p=meta" data-cta="meta"><span>O que tá forte</span></a><a href="?p=jogar" data-cta="teamids"><span>Times pra copiar</span></a><a href="?p=jogar" data-cta="testador"><span>Testar meu time</span></a></div>
+<div class="hspot" id="hspot"></div>
 <p class="sub" id="sub"></p>
 <div class="stats" id="stats"></div>
 <span class="date" id="date"></span>
@@ -836,23 +884,23 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 
 <div class="pgbar" id="pgbar" hidden><a href="./" id="pghome">← Início</a><b id="pgname"></b><span class="pgdate" id="pgdate"></span><span id="pgnav"></span><div class="pgsecs" id="pgsecs"></div></div>
 <main>
-<section class="band th p3r" id="resumo"><div class="wrap">
+<section class="band th pgM" id="resumo"><div class="wrap">
 <div class="kick">Em 1 minuto</div>
-<h2>O que você precisa saber</h2>
+<h2>O essencial</h2>
 <p class="lead">Se for ler uma parte só, lê essa.</p>
 <div class="grid g3" id="tldr"></div>
 </div></section>
 
-<section class="band th p4g" id="tiers"><div class="wrap">
+<section class="band th pgM" id="tiers"><div class="wrap">
 <div class="kick">Tier list</div>
-<h2>Quem mais aparece no topo</h2>
+<h2>Quem tá no topo</h2>
 <p class="lead" id="tiernote"></p>
 <div class="card" id="tierlist"></div>
 </div></section>
 
-<section class="band th p4au" id="estilos"><div class="wrap">
+<section class="band th pgM" id="estilos"><div class="wrap">
 <div class="kick">Arquétipos</div>
-<h2>Os arquétipos e onde cada um quebra</h2>
+<h2>Onde cada um quebra</h2>
 <p class="lead" id="archnote"></p>
 <div class="card" style="margin-bottom:14px"><div class="share" id="share"></div><div class="legend" id="legend"></div></div>
 <div class="note">Os pontos fracos são análise minha de tipos e mecânicas, não dados das fontes. Testa no Showdown antes de confiar.</div>
@@ -866,9 +914,9 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 </div>
 </div></section>
 
-<section class="band th p2" id="megas"><div class="wrap">
+<section class="band th pgM" id="megas"><div class="wrap">
 <div class="kick">Megas e ameaça da vez</div>
-<h2>Quais Megas estão ganhando</h2>
+<h2>Megas que ganham</h2>
 <p class="lead" id="meganote"></p>
 <div id="ameaca" style="margin:14px 0 16px"><div class="kick">Ameaça da vez</div><div class="card spot" id="spot"></div></div>
 <div class="grid g2">
@@ -877,9 +925,9 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 </div>
 </div></section>
 
-<section class="band th p3p" id="uso"><div class="wrap">
+<section class="band th pgM" id="uso"><div class="wrap">
 <div class="kick">Uso</div>
-<h2>Os mais usados e quem está subindo</h2>
+<h2>Os mais usados</h2>
 <p class="lead">A primeira aba é da M-D, com os primeiros torneios online. A outra mostra o uso geral da M-C, pra comparar.</p>
 <div class="grid g2">
 <div class="card"><div class="tabs" role="tablist" id="utabs"></div><p class="lead" style="margin:0 0 8px;font-size:15px" id="unote"></p><div id="usage"></div><button class="more" id="more" type="button">Ver top 20</button></div>
@@ -887,7 +935,7 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 </div>
 </div></section>
 
-<section class="band th pq2" id="mudou"><div class="wrap">
+<section class="band th pgM" id="mudou"><div class="wrap">
 <div class="kick">Desde o último relatório</div>
 <h2>O que mudou</h2>
 <p class="lead" id="chnote"></p>
@@ -895,9 +943,9 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 <div class="card" style="margin-top:14px"><h3 style="margin-bottom:4px">Presença no top 8, torneio por torneio</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 10px" id="hnote"></p><div id="hchart"></div><div class="hleg" id="hleg"></div></div>
 </div></section>
 
-<section class="band th p1" id="torneios"><div class="wrap">
+<section class="band th pgT" id="torneios"><div class="wrap">
 <div class="kick">Resultados</div>
-<h2>Top 8 dos primeiros torneios da M-D</h2>
+<h2>Top 8 da M-D</h2>
 <p class="lead">Toca num Pokémon pra abrir o cartão dele. Filtra por arquétipo ou procura um Pokémon ou jogador, e manda o link do filtro pra galera. O link pro Limitless tá logo abaixo do nome do torneio.</p>
 <div class="tabs" role="tablist" id="etabs"></div>
 <div class="search"><input id="q" type="search" placeholder="Pokémon, jogador, golpe ou item (ex.: Trick Room)" aria-label="Filtrar times por Pokémon ou jogador" autocomplete="off"></div>
@@ -909,7 +957,7 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 <p class="empty" id="empty">Nenhum time deste torneio bate com o filtro.</p>
 </div></section>
 
-<section class="band th pbr" id="brasil"><div class="wrap">
+<section class="band th pgT" id="brasil"><div class="wrap">
 <div class="kick">Brasil</div>
 <h2 id="brtitle"></h2>
 <p class="lead" id="brlead"></p>
@@ -922,16 +970,16 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 </div>
 </div></section>
 
-<section class="band th p3" id="agenda"><div class="wrap">
+<section class="band th pgT" id="agenda"><div class="wrap">
 <div>
 <div class="card"><div class="kick">Agenda</div><h3 style="margin-bottom:16px">Próximos torneios oficiais</h3><div class="tline" id="tline"></div><p style="color:var(--mute);font-size:14.5px;margin-top:10px" id="agnote"></p></div>
 <div id="others" hidden></div>
 </div>
 </div></section>
 
-<section class="band th p5r" id="teamids"><div class="wrap">
+<section class="band th pgJ" id="teamids"><div class="wrap">
 <div class="kick">Team IDs</div>
-<h2>Times pra jogar agora</h2>
+<h2>Times pra jogar</h2>
 <details class="how2"><summary>Como usar um Team ID e o que mudou no patch</summary><div class="alert" id="alert"></div>
 <ol class="how" id="how"></ol></details>
 <div class="tabs idtabs" role="tablist" id="idtabs" hidden><button class="tab" role="tab" aria-selected="true" data-t="a">Pra jogar</button><button class="tab" role="tab" aria-selected="false" data-t="b">Pra ficar de olho</button></div>
@@ -949,9 +997,9 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 </div>
 </div></section>
 
-<section class="band th p2ep" id="testador"><div class="wrap">
+<section class="band th pgJ" id="testador"><div class="wrap">
 <div class="kick">Testador</div>
-<h2>Testa seu time contra o meta</h2>
+<h2>Teste seu time</h2>
 <p class="lead">Cola o time no formato do Showdown (do jeito que sai no botão de exportar) e toca em Analisar. Nada sai do seu navegador.</p>
 <div class="card">
 <textarea id="tin" rows="9" spellcheck="false" aria-label="Time no formato do Showdown" placeholder="Rillaboom @ Miracle Seed&#10;Ability: Grassy Surge&#10;- Fake Out&#10;&#10;Incineroar @ Sitrus Berry&#10;..."></textarea>
@@ -965,9 +1013,9 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 
 
 
-<section class="band th p4g" id="completar"><div class="wrap">
+<section class="band th pgJ" id="completar"><div class="wrap">
 <div class="kick">Completar time</div>
-<h2>Quem combina com o seu núcleo</h2>
+<h2>Quem combina</h2>
 <div class="card cmpl">
 <p class="spn" id="cmnote">Escolhe de 1 a 4 Pokémon que você já quer usar. O site mostra quem mais aparece junto com eles nos times de top 8 da M-D.</p>
 <div class="row"><input id="cmin" list="cmlist" placeholder="Digita um Pokémon (ex.: Heatran)" aria-label="Adicionar Pokémon" autocomplete="off"><button class="cp" type="button" id="cmadd" style="margin:0">Adicionar</button></div>
@@ -977,7 +1025,7 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 </div>
 </div></section>
 
-<section class="band th p3p" id="velocidade"><div class="wrap">
+<section class="band th pgJ" id="velocidade"><div class="wrap">
 <div class="kick">Velocidade</div>
 <h2>Quem é mais rápido</h2>
 <div class="card spbox">
@@ -987,9 +1035,9 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 </div>
 </div></section>
 
-<section class="band th p3r" id="dano"><div class="wrap">
+<section class="band th pgJ" id="dano"><div class="wrap">
 <div class="kick">Calculadora de dano</div>
-<h2>Quanto esse golpe tira</h2>
+<h2>Quanto tira</h2>
 <p class="lead">Escolhe quem ataca, o golpe e quem recebe. Os Pokémon do meta vêm com o set mais usado no top 8. Depois de analisar seu time no testador, ele aparece na lista com os pontos do paste.</p>
 <div class="card dmcard"><div class="dmg"><label>Atacante<select id="dmatk"></select></label><button type="button" class="tab" id="dmswap" aria-label="Trocar atacante e alvo">⇅</button><label>Alvo<select id="dmdef"></select></label></div>
 <div class="dmg"><label>Golpe<select id="dmmv"></select></label><label>Clima<select id="dmwx"><option value="">Nenhum</option><option value="fire">Sol</option><option value="water">Chuva</option><option value="rock">Areia</option><option value="ice">Neve</option></select></label></div>
@@ -997,7 +1045,7 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 <div id="dmout"></div></div>
 </div></section>
 
-<section class="band th p4d" id="md"><div class="wrap">
+<section class="band th pgD" id="md"><div class="wrap">
 <div class="kick">Regulation nova</div>
 <h2 id="mdtitle"></h2>
 <p class="lead" id="mdlead"></p>
@@ -1010,7 +1058,7 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 <div class="card" style="margin-top:14px" id="mdcomm" hidden></div>
 </div></section>
 
-<section class="band src th p5x" id="fontes"><div class="wrap">
+<section class="band src th pgD" id="fontes"><div class="wrap">
 <div class="card"><div class="kick">Transparência</div><h3>Fontes e notas</h3><ul class="clean" id="sources"></ul><p style="color:var(--mute);font-size:15px" id="caveat"></p></div>
 </div></section>
 </main>
@@ -6664,12 +6712,12 @@ const shareLink=async(url,title,btn,label)=>{try{if(navigator.share&&matchMedia(
 let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){prompt('Copia o link:',url)}if(ok&&btn){btn.textContent='Link copiado';setTimeout(()=>btn.textContent=label,1800)}};
 const NT=all.length,lo_=f=>Math.max(2,Math.ceil(f*NT-1e-9));const tiers=[['S','#e3350d',lo_(.25),999],['A','#f08a24',lo_(.15),lo_(.25)-1],['B','#3aa655',lo_(.075),lo_(.15)-1],['C','#6f8a9c',2,lo_(.075)-1]];
 $('tiernote').textContent=DATA.tierNote;
-$('tierlist').innerHTML=tiers.map(([t,c,lo,hi])=>{const ms=Object.entries(cnt).filter(([,v])=>v>=lo&&v<=hi).sort((a,b)=>b[1]-a[1]);if(!ms.length)return'';return `<div class="tier"><div class="tg" style="background:${c}">${t}</div><div class="tm">${ms.map(([m,v])=>tok(m,`<span class="cnt">${v} de ${all.length}</span>`)).join('')}</div></div>`}).join('');
+$('tierlist').innerHTML=tiers.map(([t,c,lo,hi])=>{const ms=Object.entries(cnt).filter(([,v])=>v>=lo&&v<=hi).sort((a,b)=>b[1]-a[1]);if(!ms.length)return'';return `<div class="tier"><div class="tg" style="background:${c}">${t}</div><div class="tm">${ms.map(([m,v])=>tok(m,`<span class="cnt">${Math.round(v/all.length*100)}%</span>`)).join('')}</div></div>`}).join('');
 
 /* uso */
 let uset=0,shown=10;
 const drawUsage=()=>{const s=DATA.usageSets[uset],max=s.rows[0][1];$('unote').textContent=s.note;
-$('usage').innerHTML=s.rows.slice(0,shown).map((u,i)=>`<div class="urow"><div class="rk">${i+1}</div>${orbOnly(u[0])}<div><div class="nm">${link(u[0])}<em>${pct(u[1])}</em></div><div class="track"><div class="fill" data-w="${u[1]/max*100}" style="background:${i<3?'#e3350d':i<7?'#f08a24':'#9a9aa6'}"></div></div></div></div>`).join('');
+$('usage').innerHTML=s.rows.slice(0,shown).map((u,i)=>`<div class="urow"><div class="rk">${i+1}</div>${orbOnly(u[0])}<div><div class="nm">${link(u[0])}<em>${pct(u[1])}</em></div><div class="track"><div class="fill" data-w="${u[1]/max*100}" style="background:${(TY[types(u[0])[0]]||[0,'#9a9aa6'])[1]}"></div></div></div></div>`).join('');
 $('more').style.display=s.rows.length>10?'':'none';$('more').textContent=shown===10?'Ver top '+s.rows.length:'Mostrar só o top 10';grow($('usage'))};
 $('utabs').innerHTML=DATA.usageSets.map((s,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(s.label)}</button>`).join('');
 $('utabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;uset=+b.dataset.i;shown=10;$('utabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawUsage()});
@@ -6685,7 +6733,7 @@ $('megagrid').innerHTML=!Object.keys(mc).length?'<p style="color:var(--mute);mar
 $('zmegas').innerHTML=DATA.zmegas.map(z=>`<div class="res" style="display:flex;gap:14px;align-items:center">${orbOnly(z[0])}<div><b>${link(z[0])} · ${esc(z[1])}</b><span>${esc(z[2])}</span></div></div>`).join('');
 
 /* ameaca */
-const sp=DATA.spotlight;
+const sp=DATA.spotlight;{const d0=dexOf(sp.mon);$('hspot').innerHTML=`<button type="button" class="hsb" data-cta2="megas"><span class="hsimg">${orbOnly(sp.mon)}</span><span><small>Ameaça da vez</small><b>${esc(nice(sp.mon))}</b><em>${esc(nice(base(sp.mon)))} em ${cnt[base(sp.mon)]||0} de ${all.length} times de top 8. Toca pra ver como vencer.</em></span></button>`;$('hspot').addEventListener('click',e=>{if(!e.target.closest('.hsb'))return;e.preventDefault();e.stopPropagation();setPage('meta',true);setTimeout(()=>goTo('megas'),60)},true)}
 $('spot').innerHTML=`<div><div class="hd">${orbOnly(sp.mon)}<div><h2 style="font-size:clamp(28px,4.4vw,40px)">${esc(sp.title)}</h2><div class="pills">${types(sp.mon).map(t=>`<span class="chip" style="background:${TY[t][1]}">${TY[t][0]}</span>`).join(' ')}</div></div></div><p>${esc(sp.why)}</p><div class="lbl">Status base</div><div class="bst">${sp.stats.map(([k,v])=>`<div class="bs"><span>${esc(k)}</span><b>${v}</b><div class="track"><div class="fill" data-w="${Math.min(100,v/180*100)}" style="background:${v>=130?'#1f9d55':v>=90?'#e3b400':'#e3350d'}"></div></div></div>`).join('')}</div></div>
 <div><div class="lbl" style="margin-top:0">${esc(sp.setLabel||'Set mais comum')}</div><div class="pills"><span class="pill"><b>Item:</b> ${esc(sp.set.item)}</span><span class="pill"><b>Habilidade:</b> ${esc(sp.set.ability)}</span></div><div class="pills">${sp.set.moves.map(m=>`<span class="pill">${esc(m)}</span>`).join('')}</div>
 <div class="lbl">Parceiros frequentes</div><div class="keys">${sp.partners.map(m=>tok(m)).join('')}</div>
@@ -6828,7 +6876,7 @@ const COND={'Unburden':'x2 depois de gastar o item','Swift Swim':'x2 na chuva','
 let METASP=null,SPG=null;const buildMetaSp=()=>{METASP=[];const g={};DATA.events.forEach(e=>e.teams.forEach((t,ti)=>{const S=(DATA.sets||{})[e.id]&&DATA.sets[e.id][ti];t[4].forEach((m,i)=>{const z=S&&S[i];const nat=z?z[3]:'Adamant',it=z&&(z[1]==='Choice Scarf'||z[1]==='Iron Ball')?z[1]:'';const v=spCalc(m,nat,null,z?z[1]:'');if(v==null)return;const ab=z?(megaAb(m)||z[2]):'';const k=m+'|'+v+'|'+it;(g[k]=g[k]||{m,v,it,nat,cond:COND[ab]||'',c:0}).c++;METASP.push({m,v,it})})}));
 const by={};Object.values(g).forEach(x=>{const b=base(x.m);(by[b]=by[b]||[]).push(x)});SPG=[];Object.values(by).forEach(arr=>{arr.sort((a,b)=>b.c-a.c);arr.forEach((x,i)=>{if(i===0||x.c>=2||x.it)SPG.push(x)})})};
 const spMeta=()=>{if(!METASP)buildMetaSp();return METASP};
-const drawSpeed=()=>{if(!DEX){$('speed').innerHTML='<p style="color:var(--mute);margin:0">Carregando os status…</p>';return}
+const drawSpeed=()=>{if(!DEX){$('speed').innerHTML='<div class="skel"><i></i><i></i><i></i><i></i><i></i></div>';return}
 spMeta();const tw=spf==='tw',twop=spf==='twop',tr=spf==='tr';
 let L=SPG.map(x=>({...x,me:false,b:x.v}));if(spf==='mega')L=L.filter(x=>/^Mega /.test(x.m));
 L=L.concat(MYSP.map(x=>({...x,me:true,b:x.v,c:0})));
@@ -6842,7 +6890,7 @@ return `<div class="sprs"><div class="h">${orbOnly(x.m)}<div><b>${esc(nice(x.m))
 if(tw||twop)h+=`<p class="spn" style="margin:0 0 8px">${MYSP.length?(tw?'Seu time com Tailwind: a velocidade dele aparece dobrada.':'O oponente com Tailwind: todo mundo fora do seu time aparece dobrado.'):'Analisa seu time no testador pra ver quem ele passa com Tailwind. Sem time, a lista mostra todo mundo dobrado.'}</p>`;
 let last='',prevI=-2;L.forEach((x,i)=>{if(keep&&!keep.has(i))return;if(keep&&prevI>=0&&i>prevI+1)h+='<div class="spgap">⋯</div>';prevI=i;const g=grp(x.v);if(g!==last){h+=`<span class="spgrp">${g}</span>`;last=g}
 const info=x.me?'<span class="tag">seu time</span>':`<small class="spi">${x.it?`<b>${x.it==='Choice Scarf'?'Scarf':'Iron Ball'}</b> · `:''}${esc(x.nat||'')}${x.c?` · ${x.c} ${x.c===1?'time':'times'}`:''}${x.cond?` · ${esc(x.cond)}`:''}</small>`;
-h+=`<div class="sprow${x.me?' me':''}"><div class="v">${x.v}${x.x2?'<small style="display:block;font-size:10px;opacity:.7">sem: '+x.b+'</small>':''}</div>${orbOnly(x.m)}<div><div class="nm">${link(x.m)}${info}</div><div class="track"><div class="fill" style="width:${Math.min(100,x.v/(tw||twop?440:240)*100)}%;background:${x.me?'#ff8a1f':x.it==='Choice Scarf'?'#c0463e':'#6f78c4'}"></div></div></div></div>`});
+h+=`<div class="sprow${x.me?' me':''}"><div class="v">${x.v}${x.x2?'<small style="display:block;font-size:10px;opacity:.7">sem: '+x.b+'</small>':''}</div>${orbOnly(x.m)}<div><div class="nm">${link(x.m)}${info}</div><div class="track"><div class="fill" style="width:${Math.min(100,x.v/(tw||twop?440:240)*100)}%;background:${x.me?'#ff8a1f':(TY[types(x.m)[0]]||[0,'#6f78c4'])[1]}"></div></div></div></div>`});
 $('speed').innerHTML=h+(keep?`<div class="morebtn"><button type="button" id="spmore">Ver a lista completa (${L.length})</button></div>`:`<div class="morebtn"><button type="button" id="spmore">Mostrar só ${MYSP.length?'perto do seu time':'os mais rápidos'}</button></div>`);$('spmore').onclick=()=>{spAll=!spAll;drawSpeed()};};
 $('spnote').textContent='Velocidade real no nível 50 de cada set do top 8: natureza, Choice Scarf (x1,5) e Iron Ball (metade) entram na conta. O Limitless não mostra os pontos de status, então eu assumo velocidade no máximo pra natureza de velocidade ou de ataque, e zero pra natureza defensiva ou que corta velocidade. Seu time usa os pontos e a natureza do paste. Habilidade que dobra a velocidade (Unburden, Swift Swim, Chlorophyll) aparece marcada, mas não entra no número.';
 $('sptabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;spf=b.dataset.f;$('sptabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawSpeed()});
@@ -7105,9 +7153,9 @@ const SST={};const REPSET={};
 DATA.events.forEach(e=>e.teams.forEach((t,ti)=>{const S=(DATA.sets||{})[e.id]&&DATA.sets[e.id][ti];if(!S)return;t[4].forEach((m,i)=>{const z=S[i];if(!z)return;const b=base(m);const P=SST[b]=SST[b]||{n:0,mv:{},it:{},ab:{},nat:{}};P.n++;const inc=(o,k)=>{o[k]=(o[k]||0)+1};inc(P.it,z[1]||'sem item');inc(P.ab,z[2]);inc(P.nat,z[3]);z[4].forEach(x=>inc(P.mv,x));(REPSET[m]=REPSET[m]||[]).push(z)})}));
 Object.keys(REPSET).forEach(m=>{const L=REPSET[m];const ic={};L.forEach(z=>ic[z[1]]=(ic[z[1]]||0)+1);const top=Object.entries(ic).sort((a,b)=>b[1]-a[1])[0][0];REPSET[m]=L.find(z=>z[1]===top)});
 const pctOf=(v,n)=>Math.round(v/n*100);
-const barList=(o,n,max)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,max).map(([k,v])=>`<div class="sbar"><span>${esc(k)}</span><b>${pctOf(v,n)}%</b><i style="width:${pctOf(v,n)}%"></i></div>`).join('');
+const barList=(o,n,max,mv)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,max).map(([k,v])=>{const m=mv&&MV&&MV[mid(k)];const c=m&&TY[m[0]]?TY[m[0]][1]:'';return `<div class="sbar"><span>${esc(k)}</span><b>${pctOf(v,n)}%</b><i style="width:${pctOf(v,n)}%${c?';background:'+c+'55;border-left:3px solid '+c:''}"></i></div>`}).join('');
 window.setsBlock=b=>{const P=SST[b];if(!P)return'';const sp=(typeof SPG!=='undefined'&&DEX)?(spMeta(),SPG.filter(x=>base(x.m)===b).sort((a,c)=>c.c-a.c).slice(0,4)):[];
-return `<span class="sec">Set mais usado (${P.n} ${P.n===1?'set':'sets'} no top 8)</span><div class="sblk"><div><h4>Golpes</h4>${barList(P.mv,P.n,8)}</div><div><h4>Item</h4>${barList(P.it,P.n,5)}<h4>Habilidade</h4>${barList(P.ab,P.n,3)}<h4>Natureza</h4>${barList(P.nat,P.n,3)}</div></div>${sp.length?`<p class="abil"><b>Velocidade no nível 50:</b> ${sp.map(x=>`${x.v}${x.it?` (${x.it==='Choice Scarf'?'Scarf':'Iron Ball'})`:''} · ${esc(x.nat)} · ${x.c} ${x.c===1?'set':'sets'}`).join(' | ')}</p>`:''}`};
+return `<span class="sec">Set mais usado (${P.n} ${P.n===1?'set':'sets'} no top 8)</span><div class="sblk"><div><h4>Golpes</h4>${barList(P.mv,P.n,8,1)}</div><div><h4>Item</h4>${barList(P.it,P.n,5)}<h4>Habilidade</h4>${barList(P.ab,P.n,3)}<h4>Natureza</h4>${barList(P.nat,P.n,3)}</div></div>${sp.length?`<p class="abil"><b>Velocidade no nível 50:</b> ${sp.map(x=>`${x.v}${x.it?` (${x.it==='Choice Scarf'?'Scarf':'Iron Ball'})`:''} · ${esc(x.nat)} · ${x.c} ${x.c===1?'set':'sets'}`).join(' | ')}</p>`:''}`};
 
 /* ===== 2. ver sets no top 8 ===== */
 const setsHTML=sets=>`<div class="tsets">${(sets||[]).filter(Boolean).map(([n,it,ab,nat,mv])=>`<div class="ts1"><b>${esc(n)}</b>${it?` <span>@ ${esc(it)}</span>`:''}<small>${esc(ab)} · ${esc(nat)}</small><div class="mvs">${mv.map(x=>{const m=MV&&MV[mid(x)];return `<span class="mv"${m?` style="--c:${TY[m[0]]?TY[m[0]][1]:'#888'}"`:''}>${esc(x)}</span>`}).join('')}</div></div>`).join('')}</div>`;
