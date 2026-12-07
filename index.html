@@ -766,6 +766,8 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 .ob.sp .orb.mega{box-shadow:inset 0 0 0 2px #d7000f!important}
 .ob.sp .mb{z-index:3}
 html,body{overflow-x:clip}
+.afil{margin:8px 0 4px;flex-wrap:wrap}.afil .tab{font-size:13px;padding:6px 10px}.afil .tab i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:middle;transform:rotate(45deg)}.afil .tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.team.dim{display:none}
 </style>
 </head>
 <body>
@@ -864,13 +866,14 @@ html,body{overflow-x:clip}
 <section class="band th p1" id="torneios"><div class="wrap">
 <div class="kick">Resultados</div>
 <h2>Top 8 dos primeiros torneios da M-D</h2>
-<p class="lead">Toca no emblema de um Pokémon pra abrir o cartão dele, ou no nome pra ir direto pro Serebii. Toca no nome do torneio pra ver os times completos no Limitless.</p>
+<p class="lead">Toca num Pokémon pra abrir o cartão dele. Filtra por arquétipo ou procura um Pokémon ou jogador. O link pro Limitless tá logo abaixo do nome do torneio.</p>
 <div class="tabs" role="tablist" id="etabs"></div>
-<div class="search"><input id="q" type="search" placeholder="Procura um Pokémon (ex.: Raichu)" aria-label="Filtrar times por Pokémon" autocomplete="off"></div>
+<div class="search"><input id="q" type="search" placeholder="Procura Pokémon ou jogador (ex.: Raichu)" aria-label="Filtrar times por Pokémon ou jogador" autocomplete="off"></div>
+<div class="tabs afil" role="group" aria-label="Filtrar por arquétipo" id="afil"></div>
 <div class="evhead" id="evhead"></div>
 <div id="story"></div>
 <div class="teams" id="teams"></div>
-<p class="empty" id="empty">Nenhum time deste torneio usa esse Pokémon.</p>
+<p class="empty" id="empty">Nenhum time deste torneio bate com o filtro.</p>
 </div></section>
 
 <section class="band th p5r" id="teamids"><div class="wrap">
@@ -3365,7 +3368,7 @@ const pid=n=>{let b=n.startsWith('Mega ')?n.slice(5):n;const suf=(b.match(/ ([XY
 const dexOf=n=>DEX&&DEX[pid(n)]||null;
 const types=n=>{const d=dexOf(n);return d?d[0]:(MEGA_T[n]||MON[base(n)]||['normal'])};
 const orbOnly=n=>{const t=types(n),a=TY[t[0]][1],c=TY[t[1]||t[0]][1];const tip=esc(nice(n)+' · '+t.map(x=>TY[x][0]).join('/'));const ini=base(n).replace(/[^A-Za-z]/g,'').slice(0,2);const mg=/^Mega /.test(n);return `<span class="ob" role="button" tabindex="0" data-mon="${esc(n)}" aria-label="Abrir cartão: ${tip}" title="${tip}"><span class="orb${mg?' mega':''}" style="--a:${a};--b:${c}"><em>${esc(ini)}</em></span>${mg?'<span class="mb">M</span>':''}</span>`};
-const link=(n,short)=>`<a class="dx" href="${dex(base(n))}" target="_blank" rel="noopener">${esc(short?(NICE[base(n)]||base(n)):nice(n))}</a>`;
+const link=(n,short)=>`<a class="dx" data-mon="${esc(n)}" href="${dex(base(n))}" target="_blank" rel="noopener">${esc(short?(NICE[base(n)]||base(n)):nice(n))}</a>`;
 const tok=(n,extra='',short)=>`<div class="tok">${orbOnly(n)}${link(n,short)}${extra}</div>`;
 const chips=s=>esc(s).replace(/\{(\w+)\}/g,(m,k)=>TY[k]?`<span class="chip" style="background:${TY[k][1]}">${TY[k][0]}</span>`:m);
 const pct=v=>v.toFixed(1).replace('.',',')+'%';
@@ -3437,12 +3440,16 @@ grow($('spot'));
 
 /* torneios */
 let ev=0;
+let AF='';
 const drawEvent=()=>{const e=DATA.events[ev],q=$('q').value.trim().toLowerCase();
+const ak=[...new Set(e.teams.map(t=>t[3]))];if(AF&&!ak.includes(AF))AF='';
+$('afil').innerHTML=ak.length>1?`<button class="tab" type="button" aria-pressed="${!AF}" data-a="">Todos</button>`+ak.map(k=>{const a=DATA.arch[k];const n=e.teams.filter(t=>t[3]===k).length;return `<button class="tab" type="button" aria-pressed="${AF===k}" data-a="${k}"><i style="background:${a[1]}"></i>${esc(a[6]||a[0])} (${n})</button>`}).join(''):'';
 $('evhead').innerHTML=`<b>${esc(e.name)}</b>${e.meta.map(m=>`<span>${esc(m)}</span>`).join('')}`;
 $('story').innerHTML=e.story?`<div class="story">${e.story}</div>`:'';
 let shownN=0;
-$('teams').innerHTML=e.teams.map(t=>{const a=DATA.arch[t[3]];const hit=!q||t[4].some(m=>nice(m).toLowerCase().includes(q)||m.toLowerCase().includes(q));if(hit)shownN++;return `<article class="team${t[0]===1?' first':''}${hit?'':' dim'}"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div></article>`}).join('');
-$('empty').style.display=q&&!shownN?'block':'none'};
+$('teams').innerHTML=e.teams.map(t=>{const a=DATA.arch[t[3]];const hit=(!AF||t[3]===AF)&&(!q||t[1].toLowerCase().includes(q)||t[4].some(m=>nice(m).toLowerCase().includes(q)||m.toLowerCase().includes(q)));if(hit)shownN++;return `<article class="team${t[0]===1?' first':''}${hit?'':' dim'}"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b>${t[2]&&t[2]!=='Online'?`<span>${esc(t[2])}</span>`:''}</div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div></article>`}).join('');
+$('empty').style.display=(q||AF)&&!shownN?'block':'none'};
+$('afil').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;AF=b.dataset.a;drawEvent();clampTeams()});
 $('etabs').innerHTML=DATA.events.map((e,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(e.tab)}</button>`).join('');
 $('etabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;ev=+b.dataset.i;$('etabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));drawEvent()});
 $('q').addEventListener('input',drawEvent);
@@ -3512,12 +3519,12 @@ ${used.length?`<span class="sec">Times de top 8 com ${esc(NICE[b]||b)}</span><ul
 ${(()=>{const ids=[...DATA.ids.play,...DATA.ids.watch].filter(d=>d.m.some(x=>base(x)===b));return ids.length?`<span class="sec">Team IDs com ${esc(NICE[b]||b)}</span><ul class="tlist">${ids.map(d=>`<li><kbd>${esc(d.c)}</kbd> ${esc(d.t)} · ${esc(d.p)}</li>`).join('')}</ul>`:''})()}
 <span class="sec">Dano que recebe por tipo</span>${rows}
 ${mega&&(dexOf(n)||MEGA_T[n])?'<p class="note">Tipos da Mega. Fraquezas calculadas só pelos tipos, sem contar a habilidade.</p>':mega?'<p class="note">Tipos e fraquezas pela forma base. A Mega pode ter tipo ou habilidade diferente: confere no Serebii.</p>':'<p class="note">Fraquezas calculadas só pelos tipos, sem contar habilidade tipo Levitate.</p>'}
-<a class="go" href="${dex(b)}" target="_blank" rel="noopener">Ver imagem e status no Serebii ↗</a><button class="share" type="button" data-share="${esc(slug(n))}">Copiar link deste Pokémon</button><div class="cbtns"><button class="fav big" type="button" data-fav="mon" data-v="${esc(base(n))}" aria-pressed="false">☆ Salvar</button><label class="cmpl">Comparar com <select id="cmpsel"><option value="">escolhe…</option>${ORDER.filter(x=>x!==b).map(x=>`<option value="${esc(x)}">${esc(nice(x))}</option>`).join('')}</select></label></div><div id="cmpout"></div>`;if(window.paintFav)paintFav();
+<a class="go" href="${dex(b)}" target="_blank" rel="noopener">Abrir no Serebii ↗</a><button class="share" type="button" data-share="${esc(slug(n))}">Copiar link deste Pokémon</button><div class="cbtns"><button class="fav big" type="button" data-fav="mon" data-v="${esc(base(n))}" aria-pressed="false">☆ Salvar</button><label class="cmpl">Comparar com <select id="cmpsel"><option value="">escolhe…</option>${ORDER.filter(x=>x!==b).map(x=>`<option value="${esc(x)}">${esc(nice(x))}</option>`).join('')}</select></label></div><div id="cmpout"></div>`;if(window.paintFav)paintFav();
 pc.querySelector('.top .ob').removeAttribute('tabindex');pc.querySelector('.top .ob').removeAttribute('role');
 const wasOpen=pcbg.classList.contains('on');if(!wasOpen)lastFocus=document.activeElement;pcbg.classList.add('on');pcbg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';pc.scrollTop=0;pc.querySelector('.x').focus();
 if(!wasOpen)OV.push(closeCard);try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'pokemon/'+slug(n),title:'Cartão: '+nice(n),event:true})}catch(e){}};
 const closeCard=()=>{pcbg.classList.remove('on');pcbg.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&byKey)lastFocus.focus();byKey=false};
-document.addEventListener('click',e=>{const st=e.target.closest('.pc .pnav button');if(st){const i=ORDER.indexOf(base($('pct').dataset.n||''))+(+st.dataset.step);if(ORDER[i])openCard(VAR[ORDER[i]]||ORDER[i]);return}const sh=e.target.closest('.pc .share');if(sh){shareLink(ROOT+'p/'+sh.dataset.share+'.html',$('pct').textContent+' no meta VGC',sh,'Copiar link deste Pokémon');return}if(e.target.closest('.pc .x')||e.target===pcbg){OV.back();return}const o=e.target.closest('.ob[data-mon]');if(o&&!o.closest('.pc .top')&&!o.closest('#sres'))openCard(o.dataset.mon)});
+document.addEventListener('click',e=>{const st=e.target.closest('.pc .pnav button');if(st){const i=ORDER.indexOf(base($('pct').dataset.n||''))+(+st.dataset.step);if(ORDER[i])openCard(VAR[ORDER[i]]||ORDER[i]);return}const sh=e.target.closest('.pc .share');if(sh){shareLink(ROOT+'p/'+sh.dataset.share+'.html',$('pct').textContent+' no meta VGC',sh,'Copiar link deste Pokémon');return}if(e.target.closest('.pc .x')||e.target===pcbg){OV.back();return}const o=e.target.closest('.ob[data-mon],a.dx[data-mon]');if(o&&!o.closest('.pc .top')&&!o.closest('#sres')){if(o.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button===1)return;e.preventDefault()}openCard(o.dataset.mon)}});
 document.addEventListener('keydown',e=>{if(pcbg.classList.contains('on')){if(e.key==='Escape')OV.back();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const b=pc.querySelector(`.pnav [data-step="${e.key==='ArrowRight'?1:-1}"]`);if(b&&!b.disabled)b.click()}}const o=e.target.closest&&e.target.closest('.ob[data-mon]');if(o&&!o.closest('.pc')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();byKey=true;openCard(o.dataset.mon)}});
 
 /* arrastar o cartão pra baixo fecha */
@@ -3664,7 +3671,7 @@ try{const seen=localStorage.getItem('stbr_seen');if(seen&&seen!==DATA.date){cons
 const clamp=(id,n,label)=>{const box=$(id);if(!box)return;const kids=[...box.children];const old=box.nextElementSibling;if(old&&old.classList.contains('morebtn'))old.remove();if(kids.length<=n)return;kids.slice(n).forEach(k=>k.classList.add('xtra'));const w=document.createElement('div');w.className='morebtn';w.innerHTML=`<button type="button" aria-expanded="false">${label} (${kids.length})</button>`;box.after(w);
 w.firstChild.addEventListener('click',()=>{const open=w.firstChild.getAttribute('aria-expanded')==='true';kids.slice(n).forEach(k=>k.classList.toggle('xtra',open));w.firstChild.setAttribute('aria-expanded',!open);w.firstChild.textContent=open?`${label} (${kids.length})`:'Mostrar menos';if(open)box.scrollIntoView({block:'start'})})};
 clamp('mdnew',9,'Ver todos os novos');clamp('tline',4,'Ver agenda completa');clamp('play',4,'Ver todos os Team IDs');clamp('watch',2,'Ver todos');clamp('brteams',4,'Ver todos os brasileiros');
-const clampTeams=()=>{if($('q').value.trim()){const o=$('teams').nextElementSibling;if(o&&o.classList.contains('morebtn'))o.remove();return}clamp('teams',4,'Ver o top 8 completo')};
+const clampTeams=()=>{if($('q').value.trim()||AF){const o=$('teams').nextElementSibling;if(o&&o.classList.contains('morebtn'))o.remove();return}clamp('teams',4,'Ver o top 8 completo')};
 clampTeams();$('q').addEventListener('input',clampTeams);$('etabs').addEventListener('click',()=>setTimeout(clampTeams));
 /* ===== navegação 2 ===== */
 const SEC=Object.fromEntries(GROUPS.flatMap(g=>g[1].map(i=>[i[0],[i[1],g[0]]])));
