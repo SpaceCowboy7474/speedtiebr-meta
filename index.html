@@ -789,6 +789,17 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 .spsum{margin:0 0 16px}.sprs{padding:10px 0;border-top:1px solid var(--line)}.sprs .h{display:flex;gap:10px;align-items:center}.sprs .h small{display:block;color:var(--mute);font-size:12.5px}.sprs .h .tag{margin-left:4px;vertical-align:middle}.sprs .spv{font:800 18px Rubik,sans-serif;color:#ff8a1f;margin:0 6px}.sprs p{margin:6px 0 0;font-size:14.5px}.sprs .ob{--s:44px}
 .spi{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .sprow .nm{flex-wrap:wrap}.sprow .nm .spi{flex-basis:100%;order:3;text-align:left;margin:2px 0 0}
+.sblk{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sblk h4{margin:8px 0 4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:#9a9aa6}
+.sbar{position:relative;display:flex;justify-content:space-between;gap:6px;font-size:13px;padding:3px 6px;margin:2px 0;border-radius:4px;overflow:hidden}.sbar span,.sbar b{position:relative;z-index:1}.sbar i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,138,31,.25)}
+@media(max-width:520px){.sblk{grid-template-columns:1fr}}
+.tsets{margin-top:10px;display:grid;gap:8px}.ts1{padding:8px 10px;border:1px solid var(--line);border-radius:6px}.ts1 small{display:block;color:var(--mute);font-size:12.5px}.ts1 span{color:var(--mute);font-size:13px}.mvs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.mv{font-size:12px;padding:2px 7px;border-radius:999px;border-left:4px solid var(--c,#888);background:var(--card2)}
+.tsaved{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}.tsl{font-size:13px;color:var(--mute)}.tsaved .pk{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card2)}.tsaved .pk button{border:0;background:none;color:inherit;font:inherit;font-size:13.5px;cursor:pointer;padding:2px}
+#tvssel,.dmcard select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;margin:0 0 10px}
+.vsr{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.vsr .ob{--s:44px}.vsr small{color:var(--mute)}.vsr .vl{display:block;font-size:13.5px;margin-top:2px}.vsl{font-size:14.5px;margin:0 0 6px}
+.vso{display:flex;flex-wrap:wrap;gap:6px}.vso span{font-size:12.5px;padding:3px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}.vso span.me{border-color:#ff8a1f;color:#ff8a1f}
+.dmg{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}.dmg label{display:block;font-size:13px;color:var(--mute)}.dmg:nth-child(2){grid-template-columns:1fr 1fr}.dmg .tab{margin-bottom:10px}
+.dmc{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;margin:0 0 10px}.dmh{font-size:14.5px;margin:6px 0 10px}
+.dmr{margin:8px 0}.dmr b{font:800 20px Rubik,sans-serif}.dmr small{display:block;color:var(--mute);font-size:13px}.dmb{position:relative;height:12px;border-radius:6px;background:var(--card2);overflow:hidden;margin-bottom:4px}.dmb i{position:absolute;left:0;top:0;bottom:0;background:rgba(227,53,13,.45)}.dmb i.lo{background:#e3350d}
 </style>
 </head>
 <body>
@@ -810,7 +821,7 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 </header>
 
 <nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i>☀</i></button><div class="wrap" id="rail">
-<a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#estilos">Arquétipos</a><a href="#megas">Megas</a><a href="#uso">Uso</a><a href="#mudou">O que mudou</a><a href="#torneios">Top 8</a><a href="#brasil">Brasil</a><a href="#agenda">Agenda</a><a href="#teamids">Times</a><a href="#testador">Testador</a><a href="#completar">Completar</a><a href="#velocidade">Velocidade</a><a href="#md">M-D</a><a href="#fontes">Fontes</a>
+<a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#estilos">Arquétipos</a><a href="#megas">Megas</a><a href="#uso">Uso</a><a href="#mudou">O que mudou</a><a href="#torneios">Top 8</a><a href="#brasil">Brasil</a><a href="#agenda">Agenda</a><a href="#teamids">Times</a><a href="#testador">Testador</a><a href="#completar">Completar</a><a href="#velocidade">Velocidade</a><a href="#dano">Dano</a><a href="#md">M-D</a><a href="#fontes">Fontes</a>
 </div></div><div class="prog" id="prog"></div></nav>
 <div class="newbar" id="newbar" hidden></div>
 <div class="qbar" id="qbar" hidden><span>Modo rápido: só o essencial.</span><button type="button" id="qoff">Modo detalhado</button></div>
@@ -889,7 +900,7 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 <h2>Top 8 dos primeiros torneios da M-D</h2>
 <p class="lead">Toca num Pokémon pra abrir o cartão dele. Filtra por arquétipo ou procura um Pokémon ou jogador, e manda o link do filtro pra galera. O link pro Limitless tá logo abaixo do nome do torneio.</p>
 <div class="tabs" role="tablist" id="etabs"></div>
-<div class="search"><input id="q" type="search" placeholder="Procura Pokémon ou jogador (ex.: Raichu)" aria-label="Filtrar times por Pokémon ou jogador" autocomplete="off"></div>
+<div class="search"><input id="q" type="search" placeholder="Pokémon, jogador, golpe ou item (ex.: Trick Room)" aria-label="Filtrar times por Pokémon ou jogador" autocomplete="off"></div>
 <div class="tabs afil" role="group" aria-label="Filtrar por arquétipo" id="afil"></div>
 <button class="share" type="button" id="fshare" style="margin:4px 0 10px">Copiar link desse filtro</button>
 <div class="evhead" id="evhead"></div>
@@ -944,11 +955,15 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 <p class="lead">Cola o time no formato do Showdown (do jeito que sai no botão de exportar) e toca em Analisar. Nada sai do seu navegador.</p>
 <div class="card">
 <textarea id="tin" rows="9" spellcheck="false" aria-label="Time no formato do Showdown" placeholder="Rillaboom @ Miracle Seed&#10;Ability: Grassy Surge&#10;- Fake Out&#10;&#10;Incineroar @ Sitrus Berry&#10;..."></textarea>
-<div class="tbtns"><button class="cp" type="button" id="tgo">Analisar</button><button class="tab" type="button" id="tex">Usar time de exemplo</button><button class="tab" type="button" id="tsh" hidden>Compartilhar análise</button></div>
+<div class="tbtns"><button class="cp" type="button" id="tgo">Analisar</button><button class="tab" type="button" id="tex">Usar time de exemplo</button><button class="tab" type="button" id="tsh" hidden>Compartilhar análise</button><button class="tab" type="button" id="tsave">Salvar time</button><button class="tab" type="button" id="timg" hidden>Gerar imagem do time</button></div>
+<div class="tsaved" id="tsaved"></div>
 <p class="tmsg" id="tmsg" role="status"></p>
 </div>
 <div id="tout"></div>
+<div class="card" id="tvs" hidden style="margin-top:14px"><h3 style="margin-bottom:8px">Seu time contra um time do Top 8</h3><select id="tvssel" aria-label="Escolher time do Top 8"></select><div id="tvsout"></div></div>
 </div></section>
+
+
 
 <section class="band th p4g" id="completar"><div class="wrap">
 <div class="kick">Completar time</div>
@@ -970,6 +985,16 @@ details.howto>summary,details.how2>summary,details.mcold>summary{padding:4px 0!i
 <div class="tabs" role="tablist" id="sptabs"><button class="tab" role="tab" aria-selected="true" data-f="all">Todos</button><button class="tab" role="tab" aria-selected="false" data-f="mega">Só Megas</button><button class="tab" role="tab" aria-selected="false" data-f="tr">Trick Room (mais lentos primeiro)</button><button class="tab" role="tab" aria-selected="false" data-f="tw">Tailwind do seu lado</button><button class="tab" role="tab" aria-selected="false" data-f="twop">Tailwind do oponente</button></div>
 <div id="speed"></div>
 </div>
+</div></section>
+
+<section class="band th p3r" id="dano"><div class="wrap">
+<div class="kick">Calculadora de dano</div>
+<h2>Quanto esse golpe tira</h2>
+<p class="lead">Escolhe quem ataca, o golpe e quem recebe. Os Pokémon do meta vêm com o set mais usado no top 8. Depois de analisar seu time no testador, ele aparece na lista com os pontos do paste.</p>
+<div class="card dmcard"><div class="dmg"><label>Atacante<select id="dmatk"></select></label><button type="button" class="tab" id="dmswap" aria-label="Trocar atacante e alvo">⇅</button><label>Alvo<select id="dmdef"></select></label></div>
+<div class="dmg"><label>Golpe<select id="dmmv"></select></label><label>Clima<select id="dmwx"><option value="">Nenhum</option><option value="fire">Sol</option><option value="water">Chuva</option><option value="rock">Areia</option><option value="ice">Neve</option></select></label></div>
+<div class="dmc"><label><input type="checkbox" id="dmsp" checked> Golpe que pega os dois oponentes (dano x0,75)</label><label><input type="checkbox" id="dmgr"> Grassy Terrain ativo</label></div>
+<div id="dmout"></div></div>
 </div></section>
 
 <section class="band th p4d" id="md"><div class="wrap">
@@ -6671,7 +6696,7 @@ grow($('spot'));
 let ev=0;
 let AF='';
 const mkPaste=sets=>(sets||[]).filter(Boolean).map(([n,it,ab,nat,mv])=>`${n}${it?' @ '+it:''}\nAbility: ${ab}\nLevel: 50\n${nat} Nature\n${mv.map(m=>'- '+m).join('\n')}`).join('\n\n');
-const tacts=(sets,key)=>sets&&sets.some(Boolean)?`<div class="tacts"><button type="button" class="cp" data-tcopy="${key}">Copiar time</button><button type="button" class="cp" data-ttest="${key}">Testar</button></div>`:'';
+const tacts=(sets,key)=>sets&&sets.some(Boolean)?`<div class="tacts"><button type="button" class="cp" data-tsets="${key}">Ver sets</button><button type="button" class="cp" data-tcopy="${key}">Copiar time</button><button type="button" class="cp" data-ttest="${key}">Testar</button></div>`:'';
 const setsOf=key=>{const [g,i]=key.split(':');return g==='br'?DATA.br.teams[+i][5]:(DATA.sets&&DATA.sets[g]||[])[+i]};
 document.addEventListener('click',async e=>{const c=e.target.closest('[data-tcopy]'),t=e.target.closest('[data-ttest]');if(!c&&!t)return;const txt=mkPaste(setsOf((c||t).dataset.tcopy||(c||t).dataset.ttest));if(t){$('tin').value=txt;goTo('testador');setTimeout(()=>$('tgo').click(),350);return}let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(err){prompt('Copia o time:',txt)}if(ok){c.textContent='Copiado';c.classList.add('ok');setTimeout(()=>{c.textContent='Copiar time';c.classList.remove('ok')},1800)}});
 const drawEvent=()=>{const e=DATA.events[ev],q=$('q').value.trim().toLowerCase();
@@ -6680,7 +6705,7 @@ $('afil').innerHTML=ak.length>1?`<button class="tab" type="button" aria-pressed=
 $('evhead').innerHTML=`<b>${esc(e.name)}</b>${e.meta.map(m=>`<span>${esc(m)}</span>`).join('')}`;
 $('story').innerHTML=e.story?`<div class="story">${e.story}</div>`:'';
 let shownN=0;
-$('teams').innerHTML=e.teams.map((t,ti)=>{const a=DATA.arch[t[3]];const hit=(!AF||t[3]===AF)&&(!q||t[1].toLowerCase().includes(q)||t[4].some(m=>nice(m).toLowerCase().includes(q)||m.toLowerCase().includes(q)));if(hit)shownN++;return `<article class="team${t[0]===1?' first':''}${hit?'':' dim'}"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b>${t[2]&&t[2]!=='Online'?`<span>${esc(t[2])}</span>`:''}</div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div>${tacts((DATA.sets||{})[e.id]&&DATA.sets[e.id][ti],e.id+':'+ti)}</article>`}).join('');
+$('teams').innerHTML=e.teams.map((t,ti)=>{const a=DATA.arch[t[3]];const SS=(DATA.sets||{})[e.id]&&DATA.sets[e.id][ti]||[];const hit=(!AF||t[3]===AF)&&(!q||t[1].toLowerCase().includes(q)||t[4].some(m=>nice(m).toLowerCase().includes(q)||m.toLowerCase().includes(q))||SS.some(z=>z&&((z[1]||'').toLowerCase().includes(q)||z[4].some(x=>x.toLowerCase().includes(q)))));if(hit)shownN++;return `<article class="team${t[0]===1?' first':''}${hit?'':' dim'}"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b>${t[2]&&t[2]!=='Online'?`<span>${esc(t[2])}</span>`:''}</div><span class="tag" style="background:${a[1]}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div>${tacts((DATA.sets||{})[e.id]&&DATA.sets[e.id][ti],e.id+':'+ti)}</article>`}).join('');
 $('empty').style.display=(q||AF)&&!shownN?'block':'none';syncTop()};
 /* estado do top 8 no link: ?p=torneios&t=torneio&a=arquétipo&q=busca */
 const topURL=()=>{const u=new URL(location.href);['t','a','q'].forEach(k=>u.searchParams.delete(k));u.searchParams.set('p','torneios');u.hash='';if(ev>0)u.searchParams.set('t',DATA.events[ev].id);if(AF)u.searchParams.set('a',AF);const q=$('q').value.trim();if(q)u.searchParams.set('q',q);return u};
@@ -6749,6 +6774,7 @@ const usage=(DATA.usageSets[0].rows.find(r=>base(r[0])===b)||[])[1];
 const players=[...new Set(used.map(tm=>tm[1]))];
 pc.innerHTML=`<button class="x" type="button" aria-label="Fechar">✕</button><div class="top">${sprBox(n)}<div><h3 id="pct" data-n="${esc(n)}">${esc(nice(n))}</h3><div class="tys">${t.map(tchip).join('')}</div></div></div>${(()=>{const i=ORDER.indexOf(b);if(i<0)return'';return `<div class="pnav"><button type="button" data-step="-1" ${i===0?'disabled':''} aria-label="Pokémon anterior da tier list">‹ Anterior</button><span>${i+1} de ${ORDER.length} na tier list</span><button type="button" data-step="1" ${i===ORDER.length-1?'disabled':''} aria-label="Próximo Pokémon da tier list">Próximo ›</button></div>`})()}
 <span class="sec">No meta</span><div class="nums"><div class="num"><b>${used.length}<small style="font-size:15px;color:#bbb"> de ${all.length}</small></b><span>times de top 8 com ${esc(NICE[b]||b)}</span></div><div class="num"><b>${usage!=null?pct(usage):'—'}</b><span>${usage!=null?'de uso no top 8 da M-D':'fora da lista de uso da M-D'}</span></div></div>
+${window.setsBlock?setsBlock(b):''}
 ${players.length?`<span class="sec">Quem usou no top 8</span><div class="who">${players.map(esc).join(' · ')}</div>`:''}
 ${(()=>{const d=dexOf(n);if(!d)return'';const L=['HP','Ataque','Defesa','Atq. Esp.','Def. Esp.','Velocidade'];const st=d[1]?`<span class="sec">Status base</span><div class="bst">${d[1].map((v,i)=>`<div class="bs"><span>${L[i]}</span><b>${v}</b><div class="track"><div class="fill" style="width:${Math.min(100,v/180*100)}%;background:${v>=120?'#3ee08f':v>=80?'#ffd23f':'#ff5a5a'}"></div></div></div>`).join('')}<div class="bs"><span>Total</span><b>${d[1].reduce((a,b)=>a+b,0)}</b><span></span></div></div>`:'<span class="sec">Status base</span><p class="abil">Ainda não divulgados.</p>';return st+(d[2]&&d[2].length?`<p class="abil"><b>Habilidade${d[2].length>1?'s':''}:</b> ${d[2].map(esc).join(' · ')}</p>`:'')})()}
 ${(()=>{const H=DATA.history||[];if(!H.length)return'';return `<span class="sec">Presença no top 8 por torneio</span><div class="spark">${H.map(h=>{const v=Math.round((h.c[b]||0)/h.n*100);return `<div><b>${v}%</b><i style="height:${Math.max(2,v*.55)}px"></i><small>${esc(h.t)}</small></div>`}).join('')}</div>`})()}
@@ -6840,7 +6866,7 @@ Ability: Drizzle
 Rillaboom @ Miracle Seed
 Ability: Grassy Surge`;
 const normSp=sp=>{sp=sp.trim();const map={'Floette-Eternal':'Floette','Basculegion-F':'Basculegion','Basculegion-M':'Basculegion','Indeedee-M':'Indeedee','Tatsugiri-Curly':'Tatsugiri','Tatsugiri-Droopy':'Tatsugiri','Tatsugiri-Stretchy':'Tatsugiri'};return map[sp]||sp};
-const parseTeam=txt=>txt.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const first=b.split('\n')[0];let [left,item]=first.split(' @ ');left=left.replace(/\((M|F)\)/g,'').trim();const par=left.match(/\(([^)]+)\)\s*$/);let sp=normSp(par?par[1]:left);item=(item||'').trim();const st=item.match(/^([A-Z][a-z]+)ite(?: ([XYZ]))?$/);let name=sp;if(st){const cand='Mega '+sp+(st[2]?' '+st[2]:'');if(DEX&&DEX[pid(cand)])name=cand}const ab=(b.match(/^Ability:\s*(.+)$/m)||[])[1];const moves=[...b.matchAll(/^\s*-\s*(.+)$/gm)].map(x=>x[1].trim().replace(/\s*\[.*\]$/,'')).slice(0,4);const nat=(b.match(/^\s*(\w+) Nature/m)||[])[1]||'';const ev=b.match(/^\s*EVs:.*?(\d+)\s*Spe/m);let spe=ev?+ev[1]:null;if(spe!=null&&spe>32)spe=Math.min(32,Math.floor(spe/8));return {n:name,ab:ab?ab.trim():'',item,moves,nat,sp:spe}}).filter(o=>o.n.length<40).slice(0,6);
+const parseTeam=txt=>txt.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const first=b.split('\n')[0];let [left,item]=first.split(' @ ');left=left.replace(/\((M|F)\)/g,'').trim();const par=left.match(/\(([^)]+)\)\s*$/);let sp=normSp(par?par[1]:left);item=(item||'').trim();const st=item.match(/^([A-Z][a-z]+)ite(?: ([XYZ]))?$/);let name=sp;if(st){const cand='Mega '+sp+(st[2]?' '+st[2]:'');if(DEX&&DEX[pid(cand)])name=cand}const ab=(b.match(/^Ability:\s*(.+)$/m)||[])[1];const moves=[...b.matchAll(/^\s*-\s*(.+)$/gm)].map(x=>x[1].trim().replace(/\s*\[.*\]$/,'')).slice(0,4);const nat=(b.match(/^\s*(\w+) Nature/m)||[])[1]||'';const evl=(b.match(/^\s*EVs:(.+)$/m)||[])[1]||'';const EVK={HP:'hp',Atk:'atk',Def:'def',SpA:'spa',SpD:'spd',Spe:'spe'};const evo={};evl.split('/').forEach(p=>{const m=p.trim().match(/^(\d+)\s+(\w+)/);if(m&&EVK[m[2]])evo[EVK[m[2]]]=+m[1]});if(Object.values(evo).some(v=>v>32))Object.keys(evo).forEach(k=>evo[k]=Math.min(32,Math.floor(evo[k]/8)));const spe=evo.spe!=null?evo.spe:(evl?0:null);return {n:name,ab:ab?ab.trim():'',item,moves,nat,sp:spe,ev:evl?evo:null}}).filter(o=>o.n.length<40).slice(0,6);
 const mult=(atk,ts)=>ts.reduce((x,d)=>x*((CH[atk][d]??1)),1);
 const ABI={'Levitate':{ground:0},'Earth Eater':{ground:0},'Water Absorb':{water:0},'Storm Drain':{water:0},'Dry Skin':{water:0},'Volt Absorb':{electric:0},'Lightning Rod':{electric:0},'Motor Drive':{electric:0},'Flash Fire':{fire:0},'Well-Baked Body':{fire:0},'Sap Sipper':{grass:0},'Thick Fat':{fire:.5,ice:.5},'Heatproof':{fire:.5},'Water Bubble':{fire:.5},'Purifying Salt':{ghost:.5}};
 const mt=(a,x)=>mult(a,x.t)*((ABI[x.ab]||{})[a]??1);
@@ -6862,7 +6888,7 @@ const runTest=()=>{const txt=$('tin').value;if(!DEX||!MV){$('tmsg').textContent=
 const team=parseTeam(txt);if(!team.length){$('tmsg').textContent='Não achei nenhum Pokémon. Cola o time exportado do Showdown.';$('tout').innerHTML='';return}
 const unknown=team.filter(o=>!dexOf(o.n)).map(o=>o.n);const okO=team.filter(o=>dexOf(o.n));const ok=okO.map(o=>o.n);
 $('tmsg').textContent=`Analisando ${ok.length} Pokémon${unknown.length?` (não reconheci: ${unknown.join(', ')})`:''}.`;
-if(!PROF)buildProf();const T=okO.map(o=>{const d=dexOf(o.n);const one=d[2]&&d[2].length===1?d[2][0]:'';const ab=/^Mega /.test(o.n)&&one?one:(o.ab||one);return {n:o.n,t:types(o.n),ab,item:o.item||'',moves:o.moves||[]}});
+if(!PROF)buildProf();const T=okO.map(o=>{const d=dexOf(o.n);const one=d[2]&&d[2].length===1?d[2][0]:'';const ab=/^Mega /.test(o.n)&&one?one:(o.ab||one);return {n:o.n,t:types(o.n),ab,item:o.item||'',moves:o.moves||[],nat:o.nat||'',ev:o.ev}});
 const myWx=wxOf(T);T.forEach(x=>{x.atk=x.moves.length?atkOf(x.n,x.ab,x.moves,myWx):x.t.map(t=>({name:'STAB '+TY[t][0],type:t,cat:'S',bp:80,stab:1.5,stabOnly:true}))});
 const noMoves=T.filter(x=>!x.moves.length).map(x=>x.n);
 /* ameaça: golpes comuns do meta que acertam seu time super efetivo */
@@ -6886,6 +6912,8 @@ const rows=ks.map(({k,n})=>{const A=DATA.arch[k];const keys=A[3].map(m=>VAR[m]||
 return `<div class="arow"><div class="ah"><span class="sw" style="background:${A[1]}"></span><b>${esc(A[6]||A[0])}</b><span class="tag" style="background:${lab[1]}">${lab[0]}</span></div><small>Seus golpes acertam ${off.length} de ${keys.length} peças-chave super efetivo${off.length?' ('+off.map(nice).join(', ')+')':''}. ${def.length?def.length+(def.length===1?' delas acerta':' delas acertam')+' 2 ou mais do seu time com os golpes que mais usam: '+def.map(nice).join(', ')+'.':'Nenhuma delas acerta 2 ou mais do seu time.'} ${n} de ${all.length} times de top 8.</small></div>`}).join('');
 return `<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">Seu time contra cada arquétipo</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 10px">Análise minha usando os golpes do seu time e os golpes que as peças-chave de cada arquétipo mais usam no top 8. É um norte, não resultado de partida.</p>${rows}</div>`})()}
 <p style="color:var(--hmute);font-size:14px;margin-top:12px">Análise pelos golpes de verdade: os do seu paste e os que cada Pokémon do meta usa em pelo menos 25% dos sets do top 8. Golpe de status e golpe fraco (menos de 50 de poder, tipo Infestation e Fake Out) não contam como ameaça. Entram habilidades que mudam o tipo do golpe (Pixilate, Liquid Voice, Weather Ball no clima do time) e que dão imunidade ou resistência (Levitate, Flash Fire, Lightning Rod, Storm Drain, Soundproof, Filter). Berry que corta golpe super efetivo e Air Balloon também entram. A tabela de fraquezas por tipo continua sendo só por tipo. Se o paste não tiver a linha Ability, uso a habilidade quando o Pokémon só tem uma. Mega entra com a habilidade da Mega. Megas entram com o tipo da Mega quando a pedra tá no item.</p>`;
+window.LASTT=T;window.LASTSUM=[probs.length?'Buraco de tipo: '+probs.join(', '):'Sem buraco grande de tipo',top.length?'Mais te ameaçam: '+top.slice(0,3).map(x=>nice(VAR[x.k]||x.k)).join(', '):'',noans.length?'Sem golpe super efetivo contra: '+noans.slice(0,3).map(x=>nice(x.k)).join(', '):'Tem golpe super efetivo contra todo o meta',MYSP.length?'Mais rápido: '+[...MYSP].sort((a,b)=>b.v-a.v).slice(0,2).map(x=>nice(x.m)+' ('+x.v+')').join(', '):''].filter(Boolean);
+$('tvs').hidden=false;$('timg').hidden=false;if(window.renderVs)renderVs($('tvssel').value);if(window.dmFill)dmFill();
 try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'testador-usado',title:'Testador usado',event:true})}catch(e){};if(window.glossify)window.glossify($('tout'))};
 $('tgo').addEventListener('click',runTest);
 /* completar time */
@@ -6922,7 +6950,7 @@ const links=[...document.querySelectorAll('#rail a')];
 /* ===== navegação: menu, progresso, links de seção, ver mais ===== */
 const GROUPS=[['Meta',[['resumo','Resumo','5 pontos pra entender tudo'],['tiers','Tier list',''],['estilos','Arquétipos','e como vencer cada um'],['megas','Megas','e a ameaça da vez'],['uso','Uso',''],['mudou','O que mudou','quem subiu e quem caiu']]],
 ['Torneios',[['torneios','Top 8','times de cada torneio'],['brasil','VGC no Brasil','os brasileiros e onde jogar'],['agenda','Agenda','próximos torneios']]],
-['Jogar',[['teamids','Times pra jogar','Team IDs e times pra copiar'],['testador','Testador','seu time contra o meta'],['completar','Completar time','quem combina com seu núcleo'],['velocidade','Velocidade','com Tailwind e Trick Room']]],
+['Jogar',[['teamids','Times pra jogar','Team IDs e times pra copiar'],['testador','Testador','seu time contra o meta'],['completar','Completar time','quem combina com seu núcleo'],['velocidade','Velocidade','com Tailwind e Trick Room'],['dano','Calculadora de dano','quanto cada golpe tira']]],
 ['M-D',[['md','O que chegou','Pokémon novos e o patch'],['fontes','Fontes','']]]];
 $('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><button class="qtog thtog" type="button" id="thtog">Modo claro</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4><a class="pgl" href="?p=${(g[0]==='M-D'?'novidades':g[0].toLowerCase())}" data-p="${(g[0]==='M-D'?'novidades':g[0].toLowerCase())}">${g[0]} ›</a></h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
 let mLast=null;
@@ -7069,9 +7097,90 @@ const sOpen=()=>{$('ssheet').classList.add('on');document.body.style.overflow='h
 $('sbtn').addEventListener('click',sOpen);$('sbtn2').addEventListener('click',sOpen);
 $('sq').addEventListener('input',drawS);
 $('sq').addEventListener('keydown',e=>{if(e.key==='Enter'&&SR[0]){OV.after=SR[0].go;OV.back()}});
-const pickS=e=>{const a=e.target.closest('#sres a');if(!a)return false;OV.after=SR[+a.dataset.i].go;OV.back();return true};
+const pickS=e=>{const a=e.target.closest('#sres a[data-i]');if(!a)return false;const x=SR[+a.dataset.i];if(!x)return false;if(x.stay){x.go();return true}OV.after=x.go;OV.back();return true};
 $('ssheet').addEventListener('click',e=>{if(pickS(e))return;if(e.target.id==='ssheet'||e.target.id==='sx')OV.back()});
 $('sres').addEventListener('keydown',e=>{if(e.key==='Enter')pickS(e)});
+/* ===== estatística dos sets do top 8 (sem depender de golpes carregados) ===== */
+const SST={};const REPSET={};
+DATA.events.forEach(e=>e.teams.forEach((t,ti)=>{const S=(DATA.sets||{})[e.id]&&DATA.sets[e.id][ti];if(!S)return;t[4].forEach((m,i)=>{const z=S[i];if(!z)return;const b=base(m);const P=SST[b]=SST[b]||{n:0,mv:{},it:{},ab:{},nat:{}};P.n++;const inc=(o,k)=>{o[k]=(o[k]||0)+1};inc(P.it,z[1]||'sem item');inc(P.ab,z[2]);inc(P.nat,z[3]);z[4].forEach(x=>inc(P.mv,x));(REPSET[m]=REPSET[m]||[]).push(z)})}));
+Object.keys(REPSET).forEach(m=>{const L=REPSET[m];const ic={};L.forEach(z=>ic[z[1]]=(ic[z[1]]||0)+1);const top=Object.entries(ic).sort((a,b)=>b[1]-a[1])[0][0];REPSET[m]=L.find(z=>z[1]===top)});
+const pctOf=(v,n)=>Math.round(v/n*100);
+const barList=(o,n,max)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,max).map(([k,v])=>`<div class="sbar"><span>${esc(k)}</span><b>${pctOf(v,n)}%</b><i style="width:${pctOf(v,n)}%"></i></div>`).join('');
+window.setsBlock=b=>{const P=SST[b];if(!P)return'';const sp=(typeof SPG!=='undefined'&&DEX)?(spMeta(),SPG.filter(x=>base(x.m)===b).sort((a,c)=>c.c-a.c).slice(0,4)):[];
+return `<span class="sec">Set mais usado (${P.n} ${P.n===1?'set':'sets'} no top 8)</span><div class="sblk"><div><h4>Golpes</h4>${barList(P.mv,P.n,8)}</div><div><h4>Item</h4>${barList(P.it,P.n,5)}<h4>Habilidade</h4>${barList(P.ab,P.n,3)}<h4>Natureza</h4>${barList(P.nat,P.n,3)}</div></div>${sp.length?`<p class="abil"><b>Velocidade no nível 50:</b> ${sp.map(x=>`${x.v}${x.it?` (${x.it==='Choice Scarf'?'Scarf':'Iron Ball'})`:''} · ${esc(x.nat)} · ${x.c} ${x.c===1?'set':'sets'}`).join(' | ')}</p>`:''}`};
+
+/* ===== 2. ver sets no top 8 ===== */
+const setsHTML=sets=>`<div class="tsets">${(sets||[]).filter(Boolean).map(([n,it,ab,nat,mv])=>`<div class="ts1"><b>${esc(n)}</b>${it?` <span>@ ${esc(it)}</span>`:''}<small>${esc(ab)} · ${esc(nat)}</small><div class="mvs">${mv.map(x=>{const m=MV&&MV[mid(x)];return `<span class="mv"${m?` style="--c:${TY[m[0]]?TY[m[0]][1]:'#888'}"`:''}>${esc(x)}</span>`}).join('')}</div></div>`).join('')}</div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tsets]');if(!b)return;const art=b.closest('article');let box=art.querySelector('.tsets');if(box){box.remove();b.textContent='Ver sets';return}art.insertAdjacentHTML('beforeend',setsHTML(setsOf(b.dataset.tsets)));b.textContent='Esconder sets'});
+
+/* ===== 3. busca por golpe e item ===== */
+{const users=(kind,name)=>{const r=[];Object.entries(SST).forEach(([b,P])=>{const v=(kind==='mv'?P.mv:P.it)[name];if(v)r.push([b,v,P.n])});return r.sort((a,b)=>b[1]-a[1])};
+const allMv={},allIt={};Object.values(SST).forEach(P=>{Object.entries(P.mv).forEach(([k,v])=>allMv[k]=(allMv[k]||0)+v);Object.entries(P.it).forEach(([k,v])=>{if(k!=='sem item')allIt[k]=(allIt[k]||0)+v})});
+const showUsers=(kind,name)=>{const r=users(kind,name);$('sres').innerHTML=`<p style="margin:0 0 8px"><b>${esc(name)}</b>: ${kind==='mv'?'golpe':'item'} em ${r.reduce((a,x)=>a+x[1],0)} sets do top 8. Toca num Pokémon pra ver o set dele.</p>`+r.map(([b,v,n])=>`<a role="listitem" tabindex="0" data-open="${esc(VAR[b]||b)}">${orbOnly(VAR[b]||b).replace(/role="button"|tabindex="0"/g,'')}<span><b>${esc(nice(VAR[b]||b))}</b><small>${v} de ${n} sets (${pctOf(v,n)}%)</small></span></a>`).join('')};
+Object.entries(allMv).forEach(([k,v])=>{const x={k:'Golpe',l:k,s:`em ${v} sets do top 8`,go:()=>showUsers('mv',k),stay:true};x.n=norm(x.l+' '+x.s+' golpe');IDX.push(x)});
+Object.entries(allIt).forEach(([k,v])=>{const x={k:'Item',l:k,s:`em ${v} sets do top 8`,go:()=>showUsers('it',k),stay:true};x.n=norm(x.l+' '+x.s+' item');IDX.push(x)});
+$('sres').addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(!a)return;e.preventDefault();e.stopPropagation();const m=a.dataset.open;OV.after=()=>openCard(m);OV.back()},true);}
+
+/* ===== 5. salvar times ===== */
+{const KEY='stbr_teams';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};const save=L=>{try{localStorage.setItem(KEY,JSON.stringify(L.slice(0,12)))}catch(e){}};
+const draw=()=>{const L=load();$('tsaved').innerHTML=L.length?`<span class="tsl">Seus times salvos:</span>`+L.map((x,i)=>`<span class="pk"><button type="button" data-ld="${i}">${esc(x.n)}</button><button type="button" data-del="${i}" aria-label="Apagar ${esc(x.n)}">×</button></span>`).join(''):''};
+$('tsave').addEventListener('click',()=>{const txt=$('tin').value.trim();if(!txt){$('tmsg').textContent='Cola um time antes de salvar.';return}const T0=parseTeam(txt);const def=T0.slice(0,3).map(o=>nice(o.n)).join(' + ')||'Meu time';const n=(prompt('Nome do time:',def)||'').trim();if(!n)return;const L=load().filter(x=>x.n!==n);L.unshift({n,p:txt});save(L);draw();$('tmsg').textContent=`Time "${n}" salvo neste aparelho.`});
+$('tsaved').addEventListener('click',e=>{const l=e.target.closest('[data-ld]'),d=e.target.closest('[data-del]');const L=load();if(l){$('tin').value=L[+l.dataset.ld].p;$('tgo').click()}if(d){const x=L[+d.dataset.del];if(confirm(`Apagar o time "${x.n}"?`)){L.splice(+d.dataset.del,1);save(L);draw()}}});draw();}
+
+/* ===== 4. seu time contra um time do top 8 ===== */
+const OPP=[];DATA.events.forEach(e=>e.teams.forEach((t,ti)=>{const S=(DATA.sets||{})[e.id]&&DATA.sets[e.id][ti];if(S)OPP.push({lab:`${t[0]}º ${e.tab} · ${t[1]}`,t,S})}));
+const NATS={Lonely:['atk','def'],Brave:['atk','spe'],Adamant:['atk','spa'],Naughty:['atk','spd'],Bold:['def','atk'],Relaxed:['def','spe'],Impish:['def','spa'],Lax:['def','spd'],Timid:['spe','atk'],Hasty:['spe','def'],Jolly:['spe','spa'],Naive:['spe','spd'],Modest:['spa','atk'],Mild:['spa','def'],Quiet:['spa','spe'],Rash:['spa','spd'],Calm:['spd','atk'],Gentle:['spd','def'],Sassy:['spd','spe'],Careful:['spd','spa']};
+$('tvssel').innerHTML=OPP.map((o,i)=>`<option value="${i}">${esc(o.lab)}</option>`).join('');$('tvssel').addEventListener('change',e=>renderVs(e.target.value));
+window.renderVs=i=>{const box=$('tvsout');const T=window.LASTT;if(!T||!T.length||!MV){box.innerHTML='';return}const o=OPP[+i];if(!o){box.innerHTML='';return}
+const wx=wxOf(o.S);const opp=o.t[4].map((m,k)=>{const z=o.S[k];const ab=megaAb(m)||(z?z[2]:'');return {n:m,t:types(m),ab,item:z?z[1]:'',atk:atkOf(m,ab,z?z[4]:[],wx),v:spCalc(m,z?z[3]:'',null,z?z[1]:'')}});
+const rows=opp.map(op=>{const hitMe=T.filter(x=>op.atk.some(a=>dmod(a,x)>1)).map(x=>{const a=op.atk.filter(a=>dmod(a,x)>1).sort((p,q)=>q.bp*q.stab-p.bp*p.stab)[0];return `${esc(nice(x.n))} (${esc(a.name)}${BERRY[x.item]===a.type?', berry segura':''})`});const iHit=T.filter(x=>x.atk.some(a=>dmod(a,op)>1)).map(x=>{const a=x.atk.filter(a=>dmod(a,op)>1).sort((p,q)=>q.bp*q.stab*dmod(q,op)-p.bp*p.stab*dmod(p,op))[0];return `${esc(nice(x.n))} (${esc(a.name)}${BERRY[op.item]===a.type?`, ele tem ${esc(op.item)}`:''})`});
+return `<div class="vsr">${orbOnly(op.n)}<div><b>${esc(nice(op.n))}</b>${op.item?` <small>@ ${esc(op.item)}</small>`:''}<small class="vl"><span style="color:#ff6f59">Te ameaça:</span> ${hitMe.length?hitMe.join(', '):'ninguém super efetivo'}</small><small class="vl"><span style="color:#3ee08f">Quem bate nele:</span> ${iHit.length?iHit.join(', '):'ninguém super efetivo'}</small></div></div>`}).join('');
+const mySp=(window.MYSP||MYSP).map(x=>({n:x.m,v:x.v,me:true}));const order=mySp.concat(opp.filter(x=>x.v).map(x=>({n:x.n,v:x.v,me:false}))).sort((a,b)=>b.v-a.v);
+const score=x=>{let s=0;opp.forEach(op=>{if(x.atk.some(a=>dmod(a,op)>1))s+=1;if(op.atk.some(a=>dmod(a,x)>1))s-=1});const mv=mySp.find(m=>m.n===x.n);const faster=mv?opp.filter(op=>op.v&&op.v<mv.v).length:0;return s+faster*.25+(x.moves.some(m=>/^(Fake Out|Tailwind|Trick Room|Follow Me|Rage Powder|Intimidate)$/i.test(m))||x.ab==='Intimidate'?.75:0)};
+const lead=T.map(x=>({x,s:score(x)})).sort((a,b)=>b.s-a.s).slice(0,2).map(y=>y.x);
+box.innerHTML=`<p class="vsl"><b>Por onde começar (análise minha):</b> ${lead.map(x=>esc(nice(x.n))).join(' + ')}. São os dois que mais batem super efetivo nesse time, sofrem menos e passam mais gente na velocidade${lead.some(x=>x.moves.some(m=>/Fake Out|Tailwind|Trick Room|Follow Me|Rage Powder/i.test(m))||x.ab==='Intimidate')?', e ainda trazem suporte (Fake Out, Tailwind, Trick Room, redirecionamento ou Intimidate)':''}.</p>${rows}<h4 style="margin:14px 0 6px">Ordem de velocidade</h4><div class="vso">${order.map(x=>`<span class="${x.me?'me':''}">${x.v} ${esc(nice(x.n))}</span>`).join('')}</div><p style="color:var(--mute);font-size:13px;margin:8px 0 0">Usa os golpes, itens e naturezas que o jogador levou no torneio. Velocidade do oponente estimada pela natureza.</p>`};
+
+/* ===== 6. calculadora de dano ===== */
+{const statOf=(b,i,sp,nat)=>{if(i===0)return Math.floor((2*b+31)*50/100)+60+sp;const k=['hp','atk','def','spa','spd','spe'][i];const n=NATS[nat];const m=n?(n[0]===k?1.1:n[1]===k?.9:1):1;return Math.floor((Math.floor((2*b+31)*50/100)+5+sp)*m)};
+const BOOST={'Charcoal':'fire','Mystic Water':'water','Miracle Seed':'grass','Magnet':'electric','Never-Melt Ice':'ice','Black Belt':'fighting','Poison Barb':'poison','Soft Sand':'ground','Sharp Beak':'flying','Twisted Spoon':'psychic','Silver Powder':'bug','Hard Stone':'rock','Spell Tag':'ghost','Dragon Fang':'dragon','Black Glasses':'dark','Metal Coat':'steel','Fairy Feather':'fairy','Silk Scarf':'normal'};
+const pool=()=>{const L=[];(window.LASTT||[]).forEach(x=>L.push({id:'me:'+x.n,lab:nice(x.n)+' (seu time)',n:x.n,item:x.item,ab:x.ab,nat:x.nat||'',ev:x.ev||{},moves:x.moves}));const seen=new Set();Object.keys(REPSET).sort((a,b)=>(cnt[base(b)]||0)-(cnt[base(a)]||0)).forEach(m=>{if(seen.has(m))return;seen.add(m);const z=REPSET[m];L.push({id:'meta:'+m,lab:nice(m),n:m,item:z[1],ab:megaAb(m)||z[2],nat:z[3],ev:null,moves:z[4]})});return L};
+let P=[];const fill=()=>{P=pool();const opt=P.map((x,i)=>`<option value="${i}">${esc(x.lab)}</option>`).join('');const a=$('dmatk').value,d=$('dmdef').value;$('dmatk').innerHTML=opt;$('dmdef').innerHTML=opt;$('dmatk').value=a&&P[a]?a:0;$('dmdef').value=d&&P[d]?d:Math.min(1,P.length-1);fillMv();};
+const fillMv=()=>{const A=P[+$('dmatk').value];if(!A)return;const mvs=(A.moves||[]).filter(m=>{const x=MV&&MV[mid(m)];return x&&x[1]!=='X'});$('dmmv').innerHTML=mvs.map(m=>`<option>${esc(m)}</option>`).join('')||'<option value="">sem golpe de dano</option>';calc()};
+const spOf=(x,k,role)=>{if(x.ev&&x.ev[k]!=null)return x.ev[k];if(role==='atk'){const n=NATS[x.nat];return n&&(n[0]==='atk'||n[0]==='spa')?32:(['Hardy','Docile','Serious','Bashful','Quirky'].includes(x.nat)?32:0)}return null};
+const calc=()=>{const A=P[+$('dmatk').value],D=P[+$('dmdef').value],mv=$('dmmv').value;if(!A||!D||!mv||!MV||!DEX){$('dmout').innerHTML='';return}
+const da=dexOf(A.n),dd=dexOf(D.n);if(!da||!da[1]||!dd||!dd[1]){$('dmout').innerHTML='<p>Sem status base pra esse Pokémon.</p>';return}
+const wx=$('dmwx').value;const a=atkOf(A.n,A.ab,[mv],wx)[0]||(()=>{const m=MV[mid(mv)];return m?{name:mv,type:m[0],cat:m[1],bp:m[2]||80,stab:types(A.n).includes(m[0])?1.5:1,spread:m[4]}:null})();if(!a){$('dmout').innerHTML='';return}
+const phys=a.cat==='P';const ai=phys?1:3,di=phys?2:4;let At=statOf(da[1][ai],ai,spOf(A,phys?'atk':'spa','atk')??32,A.nat);if(mid(mv)==='bodypress')At=statOf(da[1][2],2,spOf(A,'def','atk')??0,A.nat);
+if(A.item==='Choice Band'&&phys)At=Math.floor(At*1.5);if(A.item==='Choice Specs'&&!phys)At=Math.floor(At*1.5);
+const res=[];[['sem investimento',0,0],['HP e defesa no máximo',32,32]].forEach(([lab,hsp,dsp])=>{const ev=D.ev&&Object.keys(D.ev).length;const hp=statOf(dd[1][0],0,ev?(D.ev.hp||0):hsp,D.nat);let Df=statOf(dd[1][di],di,ev?(D.ev[phys?'def':'spd']||0):dsp,D.nat);if(D.item==='Assault Vest'&&!phys)Df=Math.floor(Df*1.5);
+let bp=a.bp;if(BOOST[A.item]===a.type)bp=Math.floor(bp*1.2);let base_=Math.floor(Math.floor(Math.floor(2*50/5+2)*bp*At/Df)/50)+2;
+let mod=1;if(a.spread&&$('dmsp').checked)mod*=.75;if(wx==='fire'&&a.type==='fire'||wx==='water'&&a.type==='water')mod*=1.5;if(wx==='fire'&&a.type==='water'||wx==='water'&&a.type==='fire')mod*=.5;
+const eff=dmod(a,{t:types(D.n),ab:D.ab,item:D.item});mod*=a.stab*eff;if(A.item==='Life Orb')mod*=1.3;if(A.item==='Expert Belt'&&eff>1)mod*=1.2;if(BERRY[D.item]===a.type&&eff>1)mod*=.5;if(eff>1&&['Filter','Solid Rock','Prism Armor'].includes(D.ab))mod*=1;if($('dmgr').checked&&['earthquake','bulldoze','magnitude'].includes(mid(mv)))mod*=.5;if($('dmgr').checked&&a.type==='grass')mod*=1.3;
+const lo=Math.floor(base_*.85*mod),hi=Math.floor(base_*mod);res.push({lab:ev?'com os pontos do paste':lab,lo,hi,hp,pl:Math.round(lo/hp*1000)/10,ph:Math.round(hi/hp*1000)/10});if(ev)return});
+const uniq=res.filter((r,i)=>i===0||r.lab!==res[0].lab);
+const ko=r=>r.lo>=r.hp?'nocaute garantido de uma vez':r.hi>=r.hp?'pode nocautear de uma vez':r.lo*2>=r.hp?'nocaute garantido em 2 golpes':r.hi*2>=r.hp?'pode nocautear em 2 golpes':'precisa de 3 golpes ou mais';
+$('dmout').innerHTML=`<p class="dmh"><b>${esc(nice(A.n))}</b>${A.item?` @ ${esc(A.item)}`:''} usando <b>${esc(mv)}</b> ${tchip(a.type)} em <b>${esc(nice(D.n))}</b>${D.item?` @ ${esc(D.item)}`:''}</p>${uniq.map(r=>`<div class="dmr"><div class="dmb"><i style="width:${Math.min(100,r.ph)}%"></i><i class="lo" style="width:${Math.min(100,r.pl)}%"></i></div><b>${r.pl}% – ${r.ph}%</b><small>Alvo ${r.lab} (${r.hp} de HP): ${ko(r)}.</small></div>`).join('')}<p style="color:var(--mute);font-size:13px;margin:8px 0 0">Conta clássica do nível 50, sem crítico. Atacante do meta com o set mais comum e ataque no máximo; o seu usa os pontos do paste. Pode errar um pouco pra mais ou pra menos se o Champions mudar a fórmula.</p>`};
+['dmatk','dmdef','dmmv','dmwx','dmsp','dmgr'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='dmatk')fillMv();else calc()}));
+$('dmswap').addEventListener('click',()=>{const a=$('dmatk').value;$('dmatk').value=$('dmdef').value;$('dmdef').value=a;fillMv()});
+window.dmFill=fill;const wait=()=>{if(MV&&DEX){fill()}else setTimeout(wait,400)};wait();}
+
+/* ===== 7. imagem do time ===== */
+$('timg').addEventListener('click',async()=>{const T=window.LASTT;if(!T||!T.length)return;const b=$('timg');b.textContent='Gerando…';
+const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+g.fillStyle='#b5121b';g.fillRect(0,0,W,H);g.fillStyle='rgba(0,0,0,.18)';for(let x=-H;x<W;x+=90){g.beginPath();g.moveTo(x,0);g.lineTo(x+40,0);g.lineTo(x+40+H*.6,H);g.lineTo(x+H*.6,H);g.fill()}
+const font=(w,sz,f)=>`${w} ${sz}px ${f||'Rubik, Arial, sans-serif'}`;
+g.save();g.translate(60,70);g.rotate(-.03);g.fillStyle='#111';g.fillRect(0,0,560,70);g.fillStyle='#fff';g.font=font(900,40,'Bangers, Impact, sans-serif');g.fillText('SPEED TIE BR · MEU TIME',22,50);g.restore();
+g.fillStyle='#fff';g.font=font(800,28);g.fillText('Testado contra o meta da Regulation M-D',62,190);
+const load=src=>new Promise(r=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+const cw=300,ch=300;for(let i=0;i<T.length;i++){const x=T[i];const col=i%3,row=Math.floor(i/3);const px=60+col*(cw+30),py=230+row*(ch+60);
+g.save();g.translate(px,py);g.fillStyle='#111';g.beginPath();g.moveTo(0,0);g.lineTo(cw,0);g.lineTo(cw,ch-24);g.lineTo(cw-24,ch);g.lineTo(0,ch);g.closePath();g.fill();
+const ty=x.t,tc=k=>TY[k]?TY[k][1]:'#888';g.fillStyle=tc(ty[0]);g.fillRect(0,ch-14,cw/2,14);g.fillStyle=tc(ty[1]||ty[0]);g.fillRect(cw/2,ch-14,cw/2,14);
+const d=dexOf(x.n);const im=d&&d[3]?await load(SPR+d[3]+'.png'):null;if(im)g.drawImage(im,40,10,cw-80,cw-80);else{g.fillStyle=tc(ty[0]);g.font=font(900,90,'Bangers, Impact, sans-serif');g.fillText(nice(x.n).slice(0,2),cw/2-50,150)}
+g.fillStyle='#fff';g.font=font(800,26);g.fillText(nice(x.n).slice(0,20),16,ch-58);g.fillStyle='#bbb';g.font=font(600,20);g.fillText((x.item||'').slice(0,24),16,ch-30);g.restore()}
+const lines=window.LASTSUM||[];g.fillStyle='#111';g.fillRect(60,980,W-120,250);g.fillStyle='#fff';g.font=font(800,30);g.fillText('Análise rápida',90,1030);g.font=font(500,26);lines.slice(0,5).forEach((l,i)=>{g.fillText(l.slice(0,62),90,1076+i*36)});
+g.fillStyle='#fff';g.font=font(800,26);g.fillText('spacecowboy7474.github.io/speedtiebr-meta',62,1300);
+c.toBlob(async bl=>{b.textContent='Gerar imagem do time';if(!bl){$('tmsg').textContent='Não consegui gerar a imagem nesse navegador.';return}const f=new File([bl],'speedtiebr-time.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Meu time'});return}catch(e){}}const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='speedtiebr-time.png';document.body.appendChild(a);a.click();a.remove()},'image/png')});
+
 
 /* ===== glossário ===== */
 const GLOSS={'STAB':'Same Type Attack Bonus. Golpe do mesmo tipo do Pokémon bate 50% mais forte.',
