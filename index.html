@@ -909,6 +909,8 @@ body.paged main>section h2{margin-top:4px}
 .amz ul a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid currentColor;color:inherit;text-decoration:none;font:700 14px Rubik,sans-serif}
 .amz ul a:hover,.amz ul a:focus-visible{background:#e3350d;border-color:#e3350d;color:#fff}
 .amz small{display:block;margin-top:10px;font-size:13px;opacity:.75}
+.side{transition:opacity .2s,visibility .2s}
+body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body>
@@ -7511,6 +7513,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ssheet').classLi
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const on=links.find(a=>a.classList.contains('on'));if(on){const r=$('rail');r.scrollTo({left:on.offsetLeft-r.clientWidth/2+on.clientWidth/2,behavior:'smooth'})}}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
 }
+</script>
+<script>
+/* Barra lateral só aparece quando a barra de seções já grudou no topo (senão ela passa por cima) */
+(()=>{const nv=document.querySelector('nav[aria-label="Seções"]');if(!nv)return;const f=()=>{const t=nv.getBoundingClientRect().top;document.body.classList.toggle('navstuck',t<=1||getComputedStyle(nv).display==='none'||document.body.classList.contains('paged'));const sd=document.getElementById('side');if(sd){let y=0;document.querySelectorAll('nav[aria-label="Seções"],#pgbar').forEach(e=>{if(e.hidden||getComputedStyle(e).display==='none')return;const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<300&&r.bottom>y)y=r.bottom});y=Math.max(Math.round(y)+14,96);sd.style.top=y+'px';sd.style.maxHeight='calc(100vh - '+(y+24)+'px)'}};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);new MutationObserver(f).observe(document.body,{attributes:true,attributeFilter:['class']});f()})();
 </script>
 </body>
 </html>
