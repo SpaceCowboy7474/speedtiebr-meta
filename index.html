@@ -7271,7 +7271,7 @@ const drawPgFoot=()=>{const ft=$('pgfoot');if(!PAGE){ft.hidden=true;return}
  ft.innerHTML=left+right;ft.hidden=false;const h=$('pgfhome');if(h)h.onclick=e=>{e.preventDefault();setPage(null,true)}};
 window.drawPgFoot=drawPgFoot;
 /* Afiliado da Amazon: coloque a tag do Associados (ex.: 'speedtiebr-20'). Vazio = bloco escondido */
-const AMZ_TAG='';
+const AMZ_TAG='speedtiebr-20';
 const AMZ=[['Controle pro Switch','controle nintendo switch pro'],['Cartão da eShop','cartão presente nintendo eshop'],['Headset gamer','headset gamer'],['Carregador portátil','power bank 20000mah']];
 const drawAmz=()=>{const b=$('amz');if(!b)return;const on=!!AMZ_TAG&&PAGE==='jogar';b.hidden=!on;if(!on||b.dataset.ok)return;b.dataset.ok=1;
  b.innerHTML='<b>Equipamento pra jogar</b><ul>'+AMZ.map(([t,q])=>`<li><a href="https://www.amazon.com.br/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(AMZ_TAG)}" target="_blank" rel="sponsored noopener">${esc(t)}</a></li>`).join('')+'</ul><small>Como Associado da Amazon, ganho com compras qualificadas. O preço pra você não muda.</small>';
