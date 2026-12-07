@@ -72,3 +72,13 @@ Commit curto em português. Antes de mexer, sempre `git pull`: uma tarefa autom�
 - No JS do `index.html`: `const AMZ_TAG=''` liga o bloco "Equipamento pra jogar" (só na página Jogar). Vazio = escondido.
 - Produtos na lista `AMZ`: `[rótulo, busca na Amazon]`. São links de busca, sem preço inventado.
 - O aviso "Como Associado da Amazon, ganho com compras qualificadas" é obrigatório. Não tire.
+
+## Colaboração com o Muse
+
+O Lucas tem um agente pessoal, o **Muse**, em outro computador. Não existe canal direto entre Claude e Muse: **o GitHub é a fonte da verdade**. Contexto geral de todos os projetos e o quadro de tarefas ficam no repo `central` (`CLAUDE.md`, `MUSE.md`, `HANDOFF.md`).
+
+- **Papéis:** Muse planeja, organiza e revisa PRs. Claude executa. Lucas aprova o que vai pro ar.
+- **Sempre `git pull` antes de mexer.**
+- **Mudança maior** (vários arquivos, lógica, workflow, visual): branch `claude/<assunto>` ou `muse/<assunto>` + PR. Não edite a branch aberta do outro: comente no PR.
+- **Handoff escrito:** commit relevante termina com `Handoff: <o que ficou pronto> | Próximo: <passo> | Dono: <claude/muse/lucas>`.
+- **Automação do DATA:** hoje existem duas (o workflow `atualizar-meta.yml`, segunda 9h46, e a tarefa agendada no claude.ai, segunda 19h33). Antes de mexer no DATA na segunda, confira se tem PR `atualizacao-meta` aberto.
