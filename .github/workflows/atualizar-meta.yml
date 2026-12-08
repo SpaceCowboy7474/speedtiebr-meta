@@ -1,17 +1,21 @@
-# Toda segunda de manhã (e quando você mandar rodar na aba Actions),
-# o Claude pesquisa o meta e abre um Pull Request com o site atualizado.
+# RESERVA: só roda quando você aperta "Run workflow" na aba Actions.
+# A atualização semanal oficial é a tarefa agendada do claude.ai (segunda 19h33),
+# que também abre Pull Request. Este workflow é o plano B (usa a API do Claude).
 # Nada vai pro ar sem você aprovar o Pull Request.
 
 name: Atualizar meta
 
 on:
-  schedule:
-    - cron: "46 12 * * 1"   # segunda, 9h46 em Brasília
   workflow_dispatch:         # botão "Run workflow" na aba Actions
 
 permissions:
   contents: write
   pull-requests: write
+
+# Nunca roda duas atualizações ao mesmo tempo (evita PR brigando com PR).
+concurrency:
+  group: atualizar-meta
+  cancel-in-progress: false
 
 jobs:
   atualizar:
@@ -39,6 +43,11 @@ jobs:
           python tools/atualizar_meta.py
           if [ -f "$RESUMO_PATH" ]; then cat "$RESUMO_PATH" >> "$GITHUB_STEP_SUMMARY"; fi
           echo "RESUMO_PATH=$RESUMO_PATH" >> "$GITHUB_ENV"
+
+      # PR aberto por este workflow não dispara o "Checar dados do site",
+      # então a checagem roda aqui antes. Se o DATA vier quebrado, nenhum PR é aberto.
+      - name: Conferir o DATA antes de abrir o PR
+        run: node tools/check.js
 
       - name: Preparar a descrição do Pull Request
         id: resumo

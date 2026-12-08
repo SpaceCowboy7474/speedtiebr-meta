@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths: ['index.html', 'dex.json', 'tools/**']
   pull_request:
+  workflow_dispatch:   # botão "Run workflow" pra rodar na mão
 jobs:
   checar:
     runs-on: ubuntu-latest
