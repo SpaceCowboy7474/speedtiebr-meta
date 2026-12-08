@@ -31,7 +31,7 @@ const STONE = {
   Scovillainite: 'Mega Scovillain', Cameruptite: 'Mega Camerupt', Blazikenite: 'Mega Blaziken',
   Gengarite: 'Mega Gengar', Mawilite: 'Mega Mawile', Venusaurite: 'Mega Venusaur', Blastoisinite: 'Mega Blastoise',
   Lopunnite: 'Mega Lopunny', Swampertite: 'Mega Swampert', Aerodactylite: 'Mega Aerodactyl',
-  Kangaskhanite: 'Mega Kangaskhan', Gardevoirite: 'Mega Gardevoir'
+  Kangaskhanite: 'Mega Kangaskhan', Gardevoirite: 'Mega Gardevoir', 'Lucarionite Z': 'Mega Lucario Z', Meganiumite: 'Mega Meganium'
 };
 const inDex = m => dex[key(m)] || dex[key(base(m))] || dex[key(FORM(m))];
 const same = (a, b) => a.map(x => key(FORM(base(x)))).sort().join() === b.map(x => key(FORM(base(x)))).sort().join();
