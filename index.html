@@ -517,6 +517,7 @@ main{zoom:var(--fz,1)}
 .qbar[hidden]{display:none}
 .qbar button{border:0;background:#000;color:#fff;font:700 13px Rubik,sans-serif;padding:7px 12px;cursor:pointer;min-height:34px}
 body.quick main>section.qhide{display:none}
+.qpatch{display:none;margin-top:14px}body.quick .qpatch{display:block}.qpatch ul{margin:8px 0 0}.qpatch li{margin:4px 0}.qpatch a{font-weight:700}
 body.quick #tierlist>*:nth-child(n+3){display:none}
 body.quick #how,body.quick #watch,body.quick #watchnote,body.quick #teamids h3:has(+ #watchnote),body.quick #watch + .morebtn,body.quick #play + .morebtn{display:none!important}
 body.quick #play>.idc:nth-child(n+3){display:none!important}
@@ -954,6 +955,7 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 <h2>O essencial</h2>
 <p class="lead">Se for ler uma parte só, lê essa.</p>
 <div class="grid g3" id="tldr"></div>
+<div class="card qpatch" id="qpatch"></div>
 </div></section>
 
 <section class="band th pgM" id="tiers"><div class="wrap">
@@ -7202,6 +7204,7 @@ $('mdtitle').textContent=MD.title; /* M-D: o que a galera tá testando */ {const
 $('mdfacts').innerHTML=MD.facts.map(f=>`<div class="mdf"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
 $('mdnew').innerHTML=MD.news.map(n=>`<div class="mdn">${orbOnly(n[0])}<div><b>${link(n[0])}</b><span>${esc(n[1])}</span></div></div>`).join('');
 $('mdpatch').innerHTML=MD.patch.map(p=>`<div class="mdp"><b>${esc(p[0])}</b><span>${esc(p[1])}${p[2]?'<br>'+esc(p[2]):''}</span></div>`).join('');
+{const pk=['Rock Slide','Flash Fire','Stalwart'];let L=MD.patch.filter(p=>pk.some(k=>p[0].startsWith(k)));if(L.length<3)L=MD.patch.slice(0,3);const q=$('qpatch');if(q&&L.length)q.innerHTML='<h3 style="margin-bottom:2px">O patch que tá valendo</h3><ul class="clean">'+L.map(p=>`<li><b>${esc(p[0])}:</b> ${esc(p[1])}${p[2]?', '+esc(p[2].charAt(0).toLowerCase()+p[2].slice(1)):''}</li>`).join('')+'</ul><a href="?p=novidades#md">Ver o patch inteiro e quem chegou</a>'}
 $('mdimpact').innerHTML=MD.impact.map(x=>`<li>${chips(x)}</li>`).join('');
 
 /* tier list, calculada a partir dos top 8 */
@@ -7545,7 +7548,7 @@ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.sta
 if(standalone)$('instbtn').hidden=true;
 $('instbtn').addEventListener('click',async()=>{const t=$('insttxt');if(instEv){instEv.prompt();const r=await instEv.userChoice;instEv=null;t.textContent=r.outcome==='accepted'?'Instalado! Procura o ícone Speed Tie BR na tela inicial.':'Beleza, dá pra instalar depois por aqui.';return}
 t.textContent=/iphone|ipad/i.test(navigator.userAgent)?'No iPhone: toca no botão de compartilhar do Safari e depois em "Adicionar à Tela de Início".':'No menu do navegador (os três pontinhos), toca em "Instalar app" ou "Adicionar à tela inicial".'});
-if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 const offBar=()=>{if(!navigator.onLine){const nb=$('newbar');nb.innerHTML=`<span>Você tá sem internet. Mostrando o relatório salvo de ${esc(DATA.date)}.</span>`;nb.hidden=false}};window.addEventListener('offline',offBar);offBar();window.addEventListener('online',()=>{if($('newbar').textContent.startsWith('Você tá sem internet'))$('newbar').hidden=true});
 $('feedcp').addEventListener('click',async()=>{const sp=$('feedcp').querySelector('span');try{await navigator.clipboard.writeText(FEED);sp.textContent='Link copiado! Agora cola no seu app de notícias.'}catch(e){prompt('Copia o link do feed:',FEED)}});$('nsheet').addEventListener('click',e=>{if(e.target.id==='nsheet'||e.target.id==='nx')nClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nsheet').classList.contains('on'))nClose()});
@@ -7616,12 +7619,12 @@ const drawPgFoot=()=>{const ft=$('pgfoot');if(!PAGE){ft.hidden=true;return}
 window.drawPgFoot=drawPgFoot;
 /* Afiliado da Amazon: coloque a tag do Associados (ex.: 'speedtiebr-20'). Vazio = bloco escondido */
 const AMZ_TAG='speedtiebr-20';
-const AMZ=[['Controle pro Switch','controle nintendo switch pro'],['Cartão da eShop','cartão presente nintendo eshop'],['Headset gamer','headset gamer'],['Carregador portátil','power bank 20000mah']];
-const drawAmz=()=>{const b=$('amz');if(!b)return;const on=!!AMZ_TAG&&PAGE==='jogar';b.hidden=!on;if(!on||b.dataset.ok)return;b.dataset.ok=1;
+const AMZ=[['Nintendo Switch 2','nintendo switch 2'],['Cartão da eShop','cartão presente nintendo eshop'],['Controle Pro do Switch 2','controle pro nintendo switch 2'],['Cartão de memória pro Switch 2','cartão microsd express'],['Headset gamer','headset gamer'],['Carregador portátil','power bank 20000mah']];
+const drawAmz=()=>{const b=$('amz');if(!b)return;const on=!!AMZ_TAG&&(PAGE==='jogar'||!PAGE);b.hidden=!on;if(!on||b.dataset.ok)return;b.dataset.ok=1;
  b.innerHTML='<b>Equipamento pra jogar</b><ul>'+AMZ.map(([t,q])=>`<li><a href="https://www.amazon.com.br/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(AMZ_TAG)}" target="_blank" rel="sponsored noopener">${esc(t)}</a></li>`).join('')+'</ul><small>Como Associado da Amazon, ganho com compras qualificadas. O preço pra você não muda.</small>';
  b.addEventListener('click',e=>{const a=e.target.closest('a');if(a)try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'amazon/'+a.textContent,title:'Clique Amazon',event:true})}catch(_){}})};
 {const _d=window.drawPgFoot;window.drawPgFoot=()=>{_d();drawAmz()}}
-const drawPgExtras=()=>{const box=$('pgsecs');if(!PAGE){box.innerHTML='';drawPgFoot();return}
+const drawPgExtras=()=>{const box=$('pgsecs');if(!PAGE){box.innerHTML='';drawPgFoot();drawAmz();return}
  const html=pgSecs(PAGE).map(id=>`<a href="#${id}" data-sec="${id}" role="tab">${esc((SEC[id]||[id])[0])}</a>`).join('');if(box.innerHTML!==html){box.innerHTML=html;box.setAttribute('role','tablist')}markTabs();drawPgFoot()};
 {const _sp=setPage;window.setPageX=_sp}
 const ioPg=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting||PAGE)return;$('pgsecs').querySelectorAll('a').forEach(a=>{const on=a.dataset.sec===en.target.id;a.classList.toggle('on',on);if(on){const bx=$('pgsecs');bx.scrollLeft=a.offsetLeft-bx.clientWidth/2+a.offsetWidth/2}})})},{rootMargin:'-40% 0px -55% 0px'});
