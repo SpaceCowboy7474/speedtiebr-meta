@@ -9,6 +9,6 @@ Publique as mudanças que estão no repositório.
 3. Mostre `git status` e um resumo do `git diff --stat`.
 4. Faça o commit com a mensagem "$ARGUMENTS". Se ela estiver vazia, escreva uma frase curta em português dizendo o que mudou.
 5. `git push`. O GitHub Pages atualiza o site em 1 a 2 minutos.
-6. Responda com o link do site: https://spacecowboy7474.github.io/speedtiebr-meta/
+6. Responda com o link do site: https://speedtiebr.com.br/
 
 Lembrete: a cópia do relatório no claude.ai não é atualizada por aqui. Se o Lucas quiser, ele pede no app do Claude.

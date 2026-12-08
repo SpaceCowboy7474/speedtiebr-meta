@@ -1,7 +1,7 @@
 // Gera as páginas de compartilhamento (s/ e p/), o sitemap.xml e o feed.xml a partir do DATA do index.html.
 // Uso: node tools/build-share.js   (rodar na raiz do repositório depois de mudar o DATA)
 const fs=require('fs'),path=require('path');
-const ROOT='https://spacecowboy7474.github.io/speedtiebr-meta/';
+const ROOT='https://speedtiebr.com.br/';
 const dir=path.join(__dirname,'..');
 const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
 const a=html.indexOf('const DATA='),b=html.indexOf('/* ================= fim do DATA');

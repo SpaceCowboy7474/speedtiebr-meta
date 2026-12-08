@@ -1,7 +1,7 @@
 # Site de meta do Speed Tie BR
 
 Site público do canal Speed Tie BR (Lucas) sobre o meta de **Pokémon Champions, VGC duplas**.
-Publicado no GitHub Pages: https://spacecowboy7474.github.io/speedtiebr-meta/
+Publicado no GitHub Pages: https://speedtiebr.com.br/ (o endereço antigo github.io redireciona pra cá)
 Repositório: `SpaceCowboy7474/speedtiebr-meta`, branch `main`. Tudo que vai pro `main` entra no ar sozinho.
 
 Responda e escreva sempre em **português do Brasil**. O Lucas tem TDAH: respostas curtas, diretas, em tópicos.
