@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Relatório de Meta VGC</title>
+<title>Meta de Pokémon Champions | Speed Tie BR</title>
+<link rel="canonical" href="https://speedtiebr.com.br/">
 <meta name="description" content="O meta de Pokémon Champions (VGC) atualizado toda semana: tier list, top 8, Team IDs prontos e a M-D. Pelo Speed Tie BR.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Speed Tie BR">
@@ -18,10 +19,9 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#d7000f"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="alternate" type="application/rss+xml" title="Speed Tie BR · Meta VGC" href="feed.xml">
 <meta name="twitter:image" content="https://speedtiebr.com.br/og.png">
-<meta name="theme-color" content="#d7000f">
 <link rel="artifact-thumbnail" href="og.png">
 <script data-goatcounter="https://speedtiebr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Anton';src:url(fonts/anton.woff2) format('woff2');font-display:swap}
@@ -851,7 +851,7 @@ h2{font-size:clamp(28px,6.4vw,50px)}
 .idc .srcs{font-size:13px;color:var(--mute);margin:6px 0 0}.idc .srcs a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .hsb small{display:block;line-height:1.25;margin-bottom:3px}
 body.paged main>section.tabhide{display:none!important}
-.pgsecs a.on{background:var(--acc,#e2363f);border-color:transparent;color:#fff}
+.pgsecs a.on{background:var(--acc,#d42e37);border-color:transparent;color:#fff}
 
 /* ===== refino de design: páginas por aba mais limpas ===== */
 /* a aba já diz o nome da seção: o selo em cima do título sai nas páginas */
@@ -947,7 +947,7 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 <div class="msheet" id="nsheet"><div class="mpanel npanel" role="dialog" aria-modal="true" aria-label="Como ficar sabendo das atualizações" id="npanel"></div></div>
 <div class="msheet" id="msheet"><div class="mpanel" role="dialog" aria-modal="true" aria-label="Menu do site" id="mpanel"></div></div>
 
-<div class="pgbar" id="pgbar" hidden><a href="./" id="pghome">← Início</a><b id="pgname"></b><span class="pgdate" id="pgdate"></span><span id="pgnav"></span><div class="pgsecs" id="pgsecs"></div></div>
+<div class="pgbar" id="pgbar" role="navigation" aria-label="Seções da página" hidden><a href="./" id="pghome">← Início</a><b id="pgname" role="heading" aria-level="1"></b><span class="pgdate" id="pgdate"></span><span id="pgnav"></span><div class="pgsecs" id="pgsecs"></div></div>
 <main>
 <section class="band th pgM" id="resumo"><div class="wrap">
 <div class="kick">Em 1 minuto</div>
@@ -1037,7 +1037,7 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 
 <section class="band th pgT" id="agenda"><div class="wrap">
 <div>
-<div class="card"><div class="kick">Agenda</div><h3 style="margin-bottom:16px">Próximos torneios oficiais</h3><div class="tline" id="tline"></div><p style="color:var(--mute);font-size:14.5px;margin-top:10px" id="agnote"></p></div>
+<div class="card"><div class="kick">Agenda</div><h3 aria-level="2" style="margin-bottom:16px">Próximos torneios oficiais</h3><div class="tline" id="tline"></div><p style="color:var(--mute);font-size:14.5px;margin-top:10px" id="agnote"></p></div>
 <div id="others" hidden></div>
 </div>
 </div></section>
@@ -1124,11 +1124,11 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 </div></section>
 
 <section class="band src th pgD" id="fontes"><div class="wrap">
-<div class="card"><div class="kick">Transparência</div><h3>Fontes e notas</h3><ul class="clean" id="sources"></ul><p style="color:var(--mute);font-size:15px" id="caveat"></p></div>
+<div class="card"><div class="kick">Transparência</div><h3 aria-level="2">Fontes e notas</h3><ul class="clean" id="sources"></ul><p style="color:var(--mute);font-size:15px" id="caveat"></p></div>
 </div></section>
 </main>
 <aside class="amz" id="amz" hidden></aside>
-<div class="pgfoot" id="pgfoot" hidden></div>
+<div class="pgfoot" id="pgfoot" role="region" aria-label="Mais do site" hidden></div>
 
 <div class="pc-bg" id="pcbg" aria-hidden="true"><div class="pc" role="dialog" aria-modal="true" aria-labelledby="pct" id="pc"></div></div>
 <button class="totop" id="totop" type="button" aria-label="Voltar ao topo">▲<span>Topo</span></button>
@@ -7176,7 +7176,8 @@ let DEX=null;
 const pid=n=>{let b=n.startsWith('Mega ')?n.slice(5):n;const suf=(b.match(/ ([XYZ])$/)||[])[1];b=b.replace(/ [XYZ]$/,'');let i=b.toLowerCase().replace(/[^a-z0-9]/g,'');if(i==='floette')i='floetteeternal';if(n.startsWith('Mega '))i=(i==='floetteeternal'?'floette':i)+'mega'+(suf?suf.toLowerCase():'');return i};
 const dexOf=n=>DEX&&DEX[pid(n)]||null;
 const types=n=>{const d=dexOf(n);return d?d[0]:(MEGA_T[n]||MON[base(n)]||['normal'])};
-const orbOnly=n=>{const t=types(n),a=TY[t[0]][1],c=TY[t[1]||t[0]][1];const tip=esc(nice(n)+' · '+t.map(x=>TY[x][0]).join('/'));const ini=base(n).replace(/[^A-Za-z]/g,'').slice(0,2);const mg=/^Mega /.test(n);return `<span class="ob" role="button" tabindex="0" data-mon="${esc(n)}" aria-label="Abrir cartão: ${tip}" title="${tip}"><span class="orb${mg?' mega':''}" style="--a:${a};--b:${c}"><em>${esc(ini)}</em></span>${mg?'<span class="mb">M</span>':''}</span>`};
+const orbStatic=n=>orbOnly(n).replace(/ role="button" tabindex="0"| aria-label="[^"]*"/g,'');
+const orbOnly=n=>{const t=types(n),a=TY[t[0]][1],c=TY[t[1]||t[0]][1];const tip=esc(nice(n)+' · '+t.map(x=>TY[x][0]).join('/'));const ini=base(n).replace(/[^A-Za-z]/g,'').slice(0,2);const mg=/^Mega /.test(n);return `<span class="ob" role="button" tabindex="0" data-mon="${esc(n)}" aria-label="Abrir cartão: ${tip}" title="${tip}"><span class="orb${mg?' mega':''}" style="--a:${a};--b:${c}"><em aria-hidden="true">${esc(ini)}</em></span>${mg?'<span class="mb">M</span>':''}</span>`};
 const link=(n,short)=>`<a class="dx" data-mon="${esc(n)}" href="${dex(base(n))}" target="_blank" rel="noopener">${esc(short?(NICE[base(n)]||base(n)):nice(n))}</a>`;
 const tok=(n,extra='',short)=>`<div class="tok">${orbOnly(n)}${link(n,short)}${extra}</div>`;
 const chips=s=>esc(s).replace(/\{(\w+)\}/g,(m,k)=>TY[k]?`<span class="chip" style="background:${TY[k][1]}">${TY[k][0]}</span>`:m);
@@ -7240,7 +7241,7 @@ $('megagrid').innerHTML=!Object.keys(mc).length?'<p style="color:var(--mute);mar
 $('zmegas').innerHTML=DATA.zmegas.map(z=>`<div class="res" style="display:flex;gap:14px;align-items:center">${orbOnly(z[0])}<div><b>${link(z[0])} · ${esc(z[1])}</b><span>${esc(z[2])}</span></div></div>`).join('');
 
 /* ameaca */
-const sp=DATA.spotlight;{const d0=dexOf(sp.mon);$('hspot').innerHTML=`<button type="button" class="hsb" data-cta2="megas"><span class="hsimg">${orbOnly(sp.mon)}</span><span><small>Ameaça da vez</small><b>${esc(nice(sp.mon))}</b><em>${esc(nice(base(sp.mon)))} em ${cnt[base(sp.mon)]||0} de ${all.length} times de top 8. Toca pra ver como vencer.</em></span></button>`;$('hspot').addEventListener('click',e=>{if(!e.target.closest('.hsb'))return;e.preventDefault();e.stopPropagation();setPage('meta',true);setTimeout(()=>goTo('megas'),60)},true)}
+const sp=DATA.spotlight;{const d0=dexOf(sp.mon);$('hspot').innerHTML=`<button type="button" class="hsb" data-cta2="megas"><span class="hsimg">${orbStatic(sp.mon)}</span><span><small>Ameaça da vez</small><b>${esc(nice(sp.mon))}</b><em>${esc(nice(base(sp.mon)))} em ${cnt[base(sp.mon)]||0} de ${all.length} times de top 8. Toca pra ver como vencer.</em></span></button>`;$('hspot').addEventListener('click',e=>{if(!e.target.closest('.hsb'))return;e.preventDefault();e.stopPropagation();setPage('meta',true);setTimeout(()=>goTo('megas'),60)},true)}
 $('spot').innerHTML=`<div><div class="hd">${orbOnly(sp.mon)}<div><h2 style="font-size:clamp(28px,4.4vw,40px)">${esc(sp.title)}</h2><div class="pills">${types(sp.mon).map(t=>`<span class="chip" style="background:${TY[t][1]}">${TY[t][0]}</span>`).join(' ')}</div></div></div><p>${esc(sp.why)}</p><div class="lbl">Status base</div><div class="bst">${sp.stats.map(([k,v])=>`<div class="bs"><span>${esc(k)}</span><b>${v}</b><div class="track"><div class="fill" data-w="${Math.min(100,v/180*100)}" style="background:${v>=130?'#1f9d55':v>=90?'#e3b400':'#e3350d'}"></div></div></div>`).join('')}</div></div>
 <div><div class="lbl" style="margin-top:0">${esc(sp.setLabel||'Set mais comum')}</div><div class="pills"><span class="pill"><b>Item:</b> ${esc(sp.set.item)}</span><span class="pill"><b>Habilidade:</b> ${esc(sp.set.ability)}</span></div><div class="pills">${sp.set.moves.map(m=>`<span class="pill">${esc(m)}</span>`).join('')}</div>
 <div class="lbl">Parceiros frequentes</div><div class="keys">${sp.partners.map(m=>tok(m)).join('')}</div>
@@ -7297,11 +7298,11 @@ $('how').innerHTML=I.how.map(h=>`<li>${esc(h)}</li>`).join('');
 $('playnote').textContent=I.playNote;$('watchnote').textContent=I.watchNote;
 const idCard=d=>`<article class="idc${d.top?' top':''}" data-code="${esc(d.c)}"><div class="h"><div><b><button class="fav" type="button" data-fav="id" data-v="${esc(d.c)}" aria-label="Salvar Team ID" aria-pressed="false">☆</button> ${esc(d.t)}</b><small>${esc(d.p)} · ${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div><div class="code"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c.replace(/\s/g,''))}" aria-label="Copiar código ${esc(d.c)}">Copiar</button></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`;
 $('mdnote').textContent=I.mdNote||'';
-$('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar Team ID ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar o time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':/x\.com/.test(d.u)?'Ver o post':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p>${(d.src||[]).length?`<p class="srcs">Fonte original: ${d.src.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join(' · ')}</p>`:''}</article>`).join('');
+$('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar ID do time: ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':/x\.com/.test(d.u)?'Ver o post':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p>${(d.src||[]).length?`<p class="srcs">Fonte original: ${d.src.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join(' · ')}</p>`:''}</article>`).join('');
 $('play').innerHTML=I.play.map(idCard).join('');
 /* capa: Team ID que vira, mostrando o código atrás */
 {const d=(I.mdplay||[]).find(x=>x.pro&&x.c),w=$('tidw');if(d&&w){w.hidden=false;
- w.innerHTML=`<div class="tid" id="tid"><button class="tidf" type="button" aria-controls="tidb" aria-expanded="false"><span class="tidk">Time pra jogar hoje</span><b>${esc(d.t)}</b><span class="tids" aria-hidden="true">${d.m.map(orbOnly).join('')}</span><span class="tidh">Toca pra ver o Team ID</span></button><div class="tidb" id="tidb" aria-hidden="true"><span class="tidk">Team ID</span><kbd>${esc(d.c)}</kbd><span class="tida"><button class="cp" type="button" id="tidcp">Copiar ID</button><a class="cp" href="#teamids">Ver o time</a></span><button class="tidv" type="button">Virar de volta</button></div></div>`;
+ w.innerHTML=`<div class="tid" id="tid"><button class="tidf" type="button" aria-controls="tidb" aria-expanded="false"><span class="tidk">Time pra jogar hoje</span><b>${esc(d.t)}</b><span class="tids" aria-hidden="true">${d.m.map(orbStatic).join('')}</span><span class="tidh">Toca pra ver o Team ID</span></button><div class="tidb" id="tidb" aria-hidden="true"><span class="tidk">Team ID</span><kbd>${esc(d.c)}</kbd><span class="tida"><button class="cp" type="button" id="tidcp">Copiar ID</button><a class="cp" href="#teamids">Ver o time</a></span><button class="tidv" type="button">Virar de volta</button></div></div>`;
  const t=$('tid'),f=t.querySelector('.tidf'),bk=$('tidb');
  const flip=on=>{t.classList.toggle('on',on);f.setAttribute('aria-expanded',on);bk.setAttribute('aria-hidden',!on);bk.querySelectorAll('button,a').forEach(x=>x.tabIndex=on?0:-1);f.tabIndex=on?-1:0;(on?$('tidcp'):f).focus({preventScroll:true})};
  bk.querySelectorAll('button,a').forEach(x=>x.tabIndex=-1);
@@ -7589,7 +7590,7 @@ const setPage=(pg,push)=>{pg=PAGES[pg]?pg:null;const was=PAGE;PAGE=pg;
  $('pgbar').hidden=!pg;$('pgname').textContent=pg?PAGES[pg]:'';
  $('pgnav').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.p===pg));
  document.querySelectorAll('#bbar [data-g]').forEach(b=>b.classList.toggle('on',!!pg&&b.dataset.g===PAGES[pg]));
- document.title=(pg?PAGES[pg]+' · ':'')+DOC_TITLE;
+ document.title=(pg?PAGES[pg]+' · ':'')+DOC_TITLE;{const cl=document.querySelector('link[rel=canonical]');if(cl)cl.href='https://speedtiebr.com.br/'+(pg?'?p='+pg:'')}
  if(push)history.pushState({pg},'',pageURL(pg));
  if(!pg)document.querySelectorAll('main>section.tabhide').forEach(x=>x.classList.remove('tabhide'));else if(typeof showSec==='function')showSec(secOf(decodeURIComponent(location.hash.slice(1))));
  if(pg!==was)scrollTo(0,0);

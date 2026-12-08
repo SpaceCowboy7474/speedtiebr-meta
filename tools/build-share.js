@@ -55,7 +55,7 @@ fs.writeFileSync(path.join(dir,'sitemap.xml'),`<?xml version="1.0" encoding="UTF
 fs.writeFileSync(path.join(dir,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${ROOT}sitemap.xml\n`);
 // feed RSS: um item por relatório, identificado pela data
 const fp=path.join(dir,'feed.xml');let items=[];
-if(fs.existsSync(fp)){const old=fs.readFileSync(fp,'utf8');items=[...old.matchAll(/<item>[\s\S]*?<\/item>/g)].map(m=>m[0])}
+if(fs.existsSync(fp)){const old=fs.readFileSync(fp,'utf8');items=[...old.matchAll(/<item>[\s\S]*?<\/item>/g)].map(m=>m[0]).map(i=>i.split('https://spacecowboy7474.github.io/speedtiebr-meta/').join(ROOT))}
 const [dd,mm,yy]=DATA.date.split('/').map(Number);const pub=new Date(Date.UTC(yy,mm-1,dd,15)).toUTCString();
 const guid=`speedtiebr-${yy}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
 const title=DATA.title.replace(/\*/g,'');
