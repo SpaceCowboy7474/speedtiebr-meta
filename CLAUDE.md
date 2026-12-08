@@ -69,7 +69,7 @@ Commit curto em português. Antes de mexer, sempre `git pull`: toda segunda às 
 
 ## Afiliado da Amazon
 
-- No JS do `index.html`: `const AMZ_TAG=''` liga o bloco "Equipamento pra jogar" (só na página Jogar). Vazio = escondido.
+- No JS do `index.html`: `const AMZ_TAG=''` liga o bloco "Equipamento pra jogar" (na capa e na página Jogar). Vazio = escondido.
 - Produtos na lista `AMZ`: `[rótulo, busca na Amazon]`. São links de busca, sem preço inventado.
 - O aviso "Como Associado da Amazon, ganho com compras qualificadas" é obrigatório. Não tire.
 
