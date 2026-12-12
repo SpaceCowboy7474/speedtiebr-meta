@@ -88,4 +88,4 @@ O Lucas tem um agente pessoal, o **Muse**, em outro computador. Não existe cana
 ## Skills do projeto (`.claude/settings.json`)
 
 - **web-quality-skills** (addyosmani): auditoria de SEO, performance (Core Web Vitals), acessibilidade e boas práticas. Use antes de PR que mexe no visual ou nas páginas `p/` e `s/`.
-- **impeccable** (pbakaus): design e revisão contra cara de IA (`/impeccable audit`, `/impeccable critique`, `/impeccable polish`). Roda um script automático no começo da sessão e depois de cada edição (aprovado pelo Lucas em 11/12). Falta rodar `/impeccable init` uma vez, com o Lucas respondendo, pra gerar o `PRODUCT.md`.
+- **impeccable** (pbakaus): design e revisão contra cara de IA (`/impeccable audit`, `/impeccable critique`, `/impeccable polish`). Roda um script automático no começo da sessão e depois de cada edição (aprovado pelo Lucas em 11/12). O `/impeccable init` já rodou (12/12): o contexto de produto tá no `PRODUCT.md`.
