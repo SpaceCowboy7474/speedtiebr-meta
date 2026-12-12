@@ -1,4 +1,4 @@
-# Gera og/<seção>.png (1200x630). Só precisa rodar de novo se mudar o visual ou os títulos.
+# Gera og/<seção>.png (1200x630). Com --capa gera só o og.png da capa (tools/og-capa.html); depois suba o ?v= nas meta tags. Só precisa rodar de novo se mudar o visual ou os títulos.
 import asyncio,urllib.parse,os
 from playwright.async_api import async_playwright
 D=os.path.dirname(os.path.abspath(__file__))
@@ -24,4 +24,12 @@ async def m():
             await pg.goto('file://'+os.path.join(D,'og.html')+'?'+urllib.parse.urlencode({'t':t,'d':d,'a':a}));await pg.wait_for_timeout(400)
             await pg.screenshot(path=os.path.join(D,'..','og',i+'.png'))
         await b.close()
-asyncio.run(m())
+async def capa():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files'])
+        pg=await b.new_page(viewport={'width':1200,'height':630})
+        await pg.goto('file://'+os.path.join(D,'og-capa.html'));await pg.wait_for_load_state('networkidle');await pg.wait_for_timeout(600)
+        await pg.screenshot(path=os.path.join(D,'..','og.png'))
+        await b.close()
+import sys
+asyncio.run(capa() if '--capa' in sys.argv else m())
