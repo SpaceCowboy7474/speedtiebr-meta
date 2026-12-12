@@ -10,6 +10,7 @@
 #  - nada vaza pra fora da tela, texto cortado ou texto em cima de texto
 #  - Copiar time e Testar funcionam no 1º e no último time de cada torneio e em todos os Team IDs
 #  - o arquivo da M-C abre sem erro
+#  - as páginas de texto (s/, p/index e algumas p/) têm h1, não rolam pro lado e não mostram undefined/NaN
 # Sai com código 1 se achar problema. Sprites do PokeAPI são bloqueados de propósito (o teste não depende da internet).
 import http.server, os, shutil, socketserver, sys, threading
 from functools import partial
@@ -82,6 +83,17 @@ def main():
                     t = pg.evaluate("document.querySelector('#testador').innerText")
                     if 'Velocidade' not in t or 'NaN' in t: probs.append(f'Testar Team ID #{i+1}: testador não rodou')
                 pg.goto(base + 'arquivo/m-c.html'); pg.wait_for_timeout(1000)
+            # páginas de texto pro Google: todas as s/, o índice de p/ e algumas p/ (a 1ª, a do meio e a última)
+            pf = sorted(f for f in os.listdir(os.path.join(ROOT, 'p')) if f.endswith('.html') and f != 'index.html')
+            pags = ['s/' + f for f in sorted(os.listdir(os.path.join(ROOT, 's'))) if f.endswith('.html')]
+            pags += ['p/'] + ['p/' + pf[i] for i in sorted({0, len(pf) // 2, len(pf) - 1})] if pf else []
+            for u in pags:
+                pg.goto(base + u); pg.wait_for_timeout(150)
+                txt = pg.evaluate("document.body.innerText")
+                for bad in ('undefined', 'NaN', '[object', '{ground}', '{water}'):
+                    if bad in txt: probs.append(f'{w}px {u}: aparece "{bad}"')
+                if pg.evaluate("document.documentElement.scrollWidth>innerWidth+1"): probs.append(f'{w}px {u}: rolagem pro lado')
+                if not pg.evaluate("!!document.querySelector('h1')"): probs.append(f'{w}px {u}: sem h1')
             probs += [f'{w}px erro de JavaScript: {e}' for e in errs]
         b.close()
     srv.shutdown()
