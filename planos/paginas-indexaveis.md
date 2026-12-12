@@ -1,6 +1,6 @@
 # Plano: páginas que o Google consegue indexar
 
-Status: passo 1 no ar (PR #11). Passo 2 (seções) + checks de `s/` no PR do `claude/paginas-secoes`.
+Status: passo 1 no ar (PR #11). Passos 2 e 3 (seções + checks no check.js e no test.py) no PR #12. Falta o passo 4 (Lucas).
 Quem revisa: Muse. Quem aprova: Lucas.
 
 ## O problema
