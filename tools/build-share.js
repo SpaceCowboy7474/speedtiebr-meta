@@ -64,7 +64,7 @@ const S=[['resumo','O que você precisa saber','Os 5 pontos que resumem o meta d
 ['agenda','Agenda do VGC','Os próximos torneios grandes de Pokémon Champions.'],
 ['brasil','VGC no Brasil','Os brasileiros nos torneios grandes e onde jogar VGC no Brasil.']];
 const urls=[[ROOT,iso]];
-S.forEach(([id,t,d])=>{const img=fs.existsSync(path.join(dir,'og',id+'.png'))?'og/'+id+'.png':'og.png?v=2';
+S.forEach(([id,t,d])=>{const img=fs.existsSync(path.join(dir,'og',id+'.png'))?'og/'+id+'.png?v=2':'og.png?v=2';
 redirect(path.join(dir,'v',id+'.html'),`${t} | Speed Tie BR`,d,img,'#'+id,'s/'+id+'.html',true);
 urls.push([ROOT+'s/'+id+'.html',iso])});
 
@@ -211,7 +211,7 @@ const H=DATA.heatran;if(H)x+=`<h2>${esc(H.title)}</h2>${lead(H.lead)}<div class=
 agenda:()=>`<h2>Próximos torneios oficiais</h2>${ul((DATA.upcoming||[]).map(u=>`<b>${esc(u[0])}</b> · ${u[3]?'<b>':''}${esc(u[1])}${u[3]?'</b>':''}: ${esc(u[2])}`))}`+(DATA.agendaNote?`<p>${esc(DATA.agendaNote)}</p>`:''),
 brasil:()=>{const B=DATA.br||{};return lead(B.lead||'')+(B.facts?facts(B.facts):'')+(B.teams&&B.teams.length?`<h2>Os times dos brasileiros</h2><div class="sets">${B.teams.map(t=>box(teamLine(t,esc(t[2]))+(t[5]||[]).map(s=>`<p><b>${esc(nice(s[0]))}</b>${s[1]?` @ ${esc(s[1])}`:''} · ${esc(s[2]||'')} · ${esc(s[3]||'')}: ${(s[4]||[]).map(esc).join(', ')}</p>`).join(''))).join('')}</div>`:'')}
 };
-S.forEach(([id,t,d])=>{const img=fs.existsSync(path.join(dir,'og',id+'.png'))?'og/'+id+'.png':'og.png?v=2';
+S.forEach(([id,t,d])=>{const img=fs.existsSync(path.join(dir,'og',id+'.png'))?'og/'+id+'.png?v=2':'og.png?v=2';
 const body=(SEC[id]?SEC[id]():lead(d))+`<a class="btn" href="../#${id}">Abrir essa parte no site completo</a>`+
 `<h2>Outras partes do relatório</h2><p>${S.filter(z=>z[0]!==id).map(z=>`<a href="${z[0]}.html">${esc(z[1])}</a>`).join(' · ')}</p>`;
 shell({file:path.join(dir,'s',id+'.html'),title:`${t} | Speed Tie BR`,desc:d,h1:t,body,canon:'s/'+id+'.html',img})});
