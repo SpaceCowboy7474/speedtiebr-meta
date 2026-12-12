@@ -1017,6 +1017,23 @@ nav a.on{border-radius:99px}
 .pc .cmpl select{border-radius:12px}
 .pc .cmp{border-top:1px solid rgba(255,255,255,.14)}
 .boot footer,.boot #apoie,.boot .hubfoot{visibility:hidden}
+/* ===== Auditoria 12/12: contraste, área de toque e sobras do Persona ===== */
+/* texto em cima da cor da página (--red) usa a tinta da página (--kfg): escuro no tema escuro, branco no claro */
+.tl .n,.alert,.alert span,.alert .ic,.th .how li::before,.orb.mega::after{color:var(--kfg)}
+.alert .ic{background:rgba(0,0,0,.12)}
+.mb{color:#fff!important}
+:root[data-theme=light] .d.up{color:#157a43}
+/* botão Topo no visual novo: canto redondo, sem inclinação, sem sombra dura */
+.totop{clip-path:none;filter:none;border-radius:16px;transform:translateY(20px);box-shadow:0 6px 18px rgba(0,0,0,.35);font:400 15px/1 'Archivo Black',sans-serif}
+.totop.on{transform:none}
+.totop span{font:700 11px Inter,sans-serif;margin-top:2px}
+/* estrela de salvar: área de toque maior sem mexer no layout */
+.fav:not(.big){position:relative}
+.fav:not(.big)::after{content:"";position:absolute;inset:-7px -6px}
+/* nomes embaixo dos sprites: mínimo de 11px */
+.team .six .tok,.idc .six .tok,#brteams .six .tok{font-size:11px}
+/* o modo rápido tá desligado (os botões já somem): esconde também a escolha dele no menu */
+#mpanel .mset{display:none}
 </style>
 </head>
 <body>
@@ -1079,7 +1096,7 @@ nav a.on{border-radius:99px}
 <h3 id="htitle" class="sub2" style="margin-top:0"></h3>
 <p class="lead" id="hlead"></p>
 <div class="grid g2" id="hrows"></div>
-<p style="color:var(--mute);font-size:14px;margin-top:12px" id="hnote"></p>
+<p style="color:var(--mute);font-size:14px;margin-top:12px" id="hrnote"></p>
 </div>
 </div></section>
 
@@ -1200,7 +1217,7 @@ nav a.on{border-radius:99px}
 <div class="card"><h3 style="margin-bottom:4px">Quem chega</h3><p class="lead" style="margin:0 0 12px;font-size:15px" id="mdnewnote"></p><div id="mdnew"></div></div>
 <div class="card"><h3 style="margin-bottom:10px">O patch de 2/12</h3><div id="mdpatch"></div></div>
 </div>
-<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">O que isso muda no meta</h3><ul class="clean" id="mdimpact"></ul><p style="color:var(--mute);font-size:14.5px;margin:10px 0 0" id="mdnote"></p></div>
+<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">O que isso muda no meta</h3><ul class="clean" id="mdimpact"></ul><p style="color:var(--mute);font-size:14.5px;margin:10px 0 0" id="mdfnote"></p></div>
 <div class="card" style="margin-top:14px" id="mdcomm" hidden></div>
 </div></section>
 
@@ -7277,7 +7294,7 @@ $('tldr').innerHTML=DATA.tldr.map((t,i)=>`<div class="card tl"><div class="n">${
 
 /* M-D */
 const MD=DATA.md;
-$('mdtitle').textContent=MD.title; /* M-D: o que a galera tá testando */ {const C=MD.community;if(C){const el=$('mdcomm');el.hidden=false; el.innerHTML=`<h3 style="margin-bottom:4px">${esc(C.title)}</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 10px">${esc(C.note)}</p><ul class="clean">${C.trends.map(t=>`<li>${chips(t)}</li>`).join('')}</ul><h3 style="margin:16px 0 4px">Times postados</h3>${C.teams.map(t=>`<div class="cteam"><h4>${esc(t.t)}</h4><small>${esc(t.by)}</small><div class="tmem">${t.m.map(x=>tok(x)).join('')}</div><p>${esc(t.note)} <a class="cl" href="${esc(t.url)}" target="_blank" rel="noopener">Ver o time ↗</a>${t.src?` · <a href="${esc(t.src)}" target="_blank" rel="noopener">Post original ↗</a>`:''}</p></div>`).join('')}`;}} ;$('mdlead').textContent=MD.lead;$('mdnewnote').textContent=MD.newNote;$('mdnote').textContent=MD.note;
+$('mdtitle').textContent=MD.title; /* M-D: o que a galera tá testando */ {const C=MD.community;if(C){const el=$('mdcomm');el.hidden=false; el.innerHTML=`<h3 style="margin-bottom:4px">${esc(C.title)}</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 10px">${esc(C.note)}</p><ul class="clean">${C.trends.map(t=>`<li>${chips(t)}</li>`).join('')}</ul><h3 style="margin:16px 0 4px">Times postados</h3>${C.teams.map(t=>`<div class="cteam"><h4>${esc(t.t)}</h4><small>${esc(t.by)}</small><div class="tmem">${t.m.map(x=>tok(x)).join('')}</div><p>${esc(t.note)} <a class="cl" href="${esc(t.url)}" target="_blank" rel="noopener">Ver o time ↗</a>${t.src?` · <a href="${esc(t.src)}" target="_blank" rel="noopener">Post original ↗</a>`:''}</p></div>`).join('')}`;}} ;$('mdlead').textContent=MD.lead;$('mdnewnote').textContent=MD.newNote;$('mdfnote').textContent=MD.note;
 $('mdfacts').innerHTML=MD.facts.map(f=>`<div class="mdf"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
 $('mdnew').innerHTML=MD.news.map(n=>`<div class="mdn">${orbOnly(n[0])}<div><b>${link(n[0])}</b><span>${esc(n[1])}</span></div></div>`).join('');
 $('mdpatch').innerHTML=MD.patch.map(p=>`<div class="mdp"><b>${esc(p[0])}</b><span>${esc(p[1])}${p[2]?'<br>'+esc(p[2]):''}</span></div>`).join('');
@@ -7387,7 +7404,7 @@ $('watch').innerHTML=I.watch.map(idCard).join('');
 document.getElementById('teamids').addEventListener('click',async e=>{const ab=e.target.closest('[data-arch]');if(ab){const a=DATA.arch[ab.dataset.arch];goTo('estilos');const dd=[...document.querySelectorAll('#arch details')].find(x=>x.querySelector('h3').textContent===a[0]);if(dd){dd.open=true;setTimeout(()=>flashEl(dd),60)}return}const tb=e.target.closest('[data-test]');if(tb){const d=I.mdplay[+tb.dataset.test];$('tin').value=d.paste;goTo('testador');setTimeout(()=>$('tgo').click(),350);return}const b=e.target.closest('.cp');if(!b||b.tagName==='A')return;const c=b.dataset.c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(err){try{const r=document.createRange();const k=b.previousElementSibling;r.selectNodeContents(k);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}b.dataset.l0=b.dataset.l0||b.textContent;b.textContent=ok?'Copiado':'Selecione';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent=b.dataset.l0||'Copiar';b.classList.remove('ok')},1800)});
 
 /* núcleo do Heatran */
-if(DATA.heatran){const H=DATA.heatran;$('htitle').textContent=H.title;$('hlead').textContent=H.lead;$('hrows').innerHTML=H.rows.map(r=>`<div class="card"><h3 style="margin-bottom:8px">${esc(r[0])}</h3><p style="margin:0">${chips(r[1])}</p></div>`).join('');$('hnote').textContent=H.note}else $('heatran').hidden=true;
+if(DATA.heatran){const H=DATA.heatran;$('htitle').textContent=H.title;$('hlead').textContent=H.lead;$('hrows').innerHTML=H.rows.map(r=>`<div class="card"><h3 style="margin-bottom:8px">${esc(r[0])}</h3><p style="margin:0">${chips(r[1])}</p></div>`).join('');$('hrnote').textContent=H.note}else $('heatran').hidden=true;
 /* agenda e outros */
 $('tline').innerHTML=DATA.upcoming.map(u=>`<div class="ev${u[3]?' big':''}"><div class="when">${esc(u[0])}</div><div class="dot"></div><div class="what"><b>${esc(u[1])}</b><span>${esc(u[2])}</span></div></div>`).join('');
 $('agnote').textContent=DATA.agendaNote;
@@ -7918,9 +7935,9 @@ const Z=[.9,1,1.12,1.25,1.4];let zi=1;try{const z=+localStorage.getItem('stbr_fz
 const setZ=()=>{document.documentElement.style.setProperty('--fz',Z[zi]);try{localStorage.setItem('stbr_fz',Z[zi])}catch(e){}};setZ();
 st.querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();zi=Math.max(0,Math.min(Z.length-1,zi+(+b.dataset.z)));setZ()}));}
 /* ===== tour na primeira visita ===== */
-{const T=[['Bem-vindo ao Speed Tie BR','Aqui tem o meta de Pokémon Champions atualizado depois de cada torneio grande. O site abre no modo rápido, só com o essencial.'],
+{const T=[['Bem-vindo ao Speed Tie BR','Aqui tem o meta de Pokémon Champions atualizado depois de cada torneio grande. Escolhe um cartão na capa e vai direto no que você quer ver.'],
 ['Toca nos emblemas','Cada quadradinho com as iniciais é um Pokémon. Tocando, abre o cartão com status, parceiros, times e Team IDs dele.'],
-['Busca e modo detalhado','A lupa acha Pokémon, jogador, Team ID e termo. E o botão Modo detalhado mostra o site completo. Termo sublinhado com pontinhos tem explicação: é só tocar.']];
+['Busca e explicações','A lupa acha Pokémon, jogador, Team ID e termo. Termo sublinhado com pontinhos tem explicação: é só tocar.']];
 let seen=false;try{seen=!!localStorage.getItem('stbr_tour')}catch(e){}
 if(!seen&&!location.hash){let i=0;const t=$('tour');const draw=()=>{t.innerHTML=`<b>${T[i][0]}</b><p>${T[i][1]}</p><div class="tr"><span class="dots">${T.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span><span><button type="button" class="sk">Pular</button><button type="button" class="nx">${i<T.length-1?'Próxima':'Bora'}</button></span></div>`;
 t.querySelector('.sk').onclick=end;t.querySelector('.nx').onclick=()=>{if(i<T.length-1){i++;draw()}else{end();gc('tour-completo','Tour completo')}}};
