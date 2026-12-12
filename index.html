@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Anton';src:url(fonts/anton.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Bungee';src:url(fonts/bungee.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Bungee';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Bowlby One SC';src:url(fonts/bowlby-one-sc.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Permanent Marker';src:url(fonts/permanent-marker.woff2) format('woff2');font-display:swap}
@@ -993,6 +993,41 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 .amz ul a,.apoie summary,.apoie .pix button{border:0;border-radius:99px;background:rgba(127,127,127,.2)}
 .amz ul a:hover,.amz ul a:focus-visible{background:#e3350d;color:#fff}
 .apoie details{background:none;border:0;padding:0;box-shadow:none}
+/* ===== visual escuro colorido no site todo (12/12): sem inclinação, sem sombra dura, sem corte de canto; títulos em Archivo Black; cada página mantém a cor dela ===== */
+h2{font:400 clamp(28px,4.8vw,44px)/1.05 'Archivo Black',Rubik,sans-serif;letter-spacing:-.01em;text-transform:none}
+.th::before,.th::after,.hero::before{display:none}
+.th{clip-path:none}
+.th .card,.th details,.th .team,.th .idc,.th .tl,.th .mg,details.howto,details.how2,details.mcold{clip-path:none;border-radius:20px}
+.kick,:root .th.th .kick{transform:none;box-shadow:none!important;border-radius:99px;padding:5px 12px;font-size:12px}
+.brand,.brand>*,.stat,.stat>*,.mdf,.mdf>*,.chc h3 i,.spgrp,.side h4,.mpanel h4,.pc .sec,.morebtn button,.mbtn,.mbtn i,.cta a,.cta a span,nav a.on,.date,.champ,.champ.big,.hsb,.pc .go{transform:none}
+.stat,.mdf,.brf .mdf,:root[data-theme=light] .brf .mdf,.cta a,.cta a:first-child,.pc .go,.mb{box-shadow:none}
+.stat,.mdf,.champ,.champ.big{border-radius:20px;clip-path:none}
+.hero .sub{clip-path:none;box-shadow:none;border-radius:16px}
+.spgrp,.side h4,.mpanel h4,.pc .sec,.date{border-radius:99px;padding:3px 10px}
+.morebtn button,.cta a,.pc .go,.mbtn,.qtog{border-radius:99px}
+nav a.on{border-radius:99px}
+.mdf b,.chc h3 i,.mpanel .mh b,.gpop b,.tour b{font-family:'Archivo Black',Rubik,sans-serif;letter-spacing:0}
+.pgbar{border-bottom:1px solid rgba(255,255,255,.1)}
+.pgbar b,.pgfoot a b{font:400 20px 'Archivo Black',Rubik,sans-serif;letter-spacing:0;text-transform:none}
+.pc{clip-path:none;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.pc h3{font:400 28px/1.05 'Archivo Black',Rubik,sans-serif;text-transform:none}
+.pc .go{font:400 16px 'Archivo Black',Rubik,sans-serif;letter-spacing:0;text-transform:none}
+.gpop,.tour,.toast,.side{box-shadow:0 14px 40px rgba(0,0,0,.45);border-radius:20px}
+.tour{border:1px solid rgba(255,255,255,.18)}
+.totop{clip-path:none;border-radius:50%}
+.hsb{clip-path:none;transform:none;border-radius:16px}
+.mb{transform:none;border-radius:99px}
+.tier .tg{font-family:'Archivo Black',Rubik,sans-serif!important;font-size:24px!important;border-radius:14px!important}
+.bbar{background:#0b0d12;border-top:1px solid rgba(255,255,255,.1)}
+.bbar .on{background:none;color:#fff;clip-path:none;transform:none}
+.bbar .on::before{content:"";position:absolute;inset:6px 10px;border-radius:16px;background:#d7000f;z-index:-1}
+.pc::before{display:none}
+.pc .x{transform:none;border-radius:50%;font:400 20px 'Archivo Black',Rubik,sans-serif}
+.pc .bs b,.pc .spark b,.pc .num b,.pc .mult>b,.pc .cmp .ch b,.pc .cmp .row b{font-family:'Archivo Black',Rubik,sans-serif}
+.pc .num b{font-size:22px}
+.pc .pnav button,.pc .share,.pc .fav.big,.tour button,.pgbar #pgnav a{border-radius:99px}
+.pc .cmpl select{border-radius:12px}
+.pc .cmp{border-top:1px solid rgba(255,255,255,.14)}
 .boot footer,.boot #apoie,.boot .hubfoot{visibility:hidden}
 </style>
 </head>

@@ -40,7 +40,7 @@ Meta em português, falado do jeito do Lucas, com dado de torneio conferido na f
 
 - Nome: Speed Tie BR (canal no YouTube e nas lives).
 - Voz: direta, falada, nordestina, sem enrolação ("tá", "pra", "bora", "massa", "galera", "fica ligado"). Frases curtas, imperativo informal. Sem emoji, sem palavrão, sem abreviação de chat.
-- Visual (compromisso já escolhido pelo Lucas, registrado aqui sem detalhar): "Persona mais suave", fundo escuro, uma cor por jogo, baixa saturação.
+- Visual (escolhido pelo Lucas em 12/12, substitui o "Persona mais suave"): escuro e colorido. Fundo escuro, cartões de cor cheia por página (Meta azul, Torneios verde, Jogar roxo, M-D laranja), títulos em Archivo Black, cantos arredondados, sem inclinação, sem sombra dura e sem corte de canto. Sprites do PokeAPI mantidos.
 - Evitar: cara de site gerado por IA, texto de enchimento, emoji, imagem gerada por IA.
 
 ## Evidence on Hand
