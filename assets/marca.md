@@ -1,42 +1,50 @@
 # Marca Speed Tie BR (kit pro Claude Code)
 
 Use isto antes de mexer no visual do site. Não troque a identidade: melhore dentro dela.
+Visual atual: **escuro e colorido**, escolhido pelo Lucas em 12/12/2026. Substitui o Persona (recorte de revista, tudo torto), que saiu.
 
 ## Clima
 
-Persona 5 com Pokémon: recorte de revista, bilhete de resgate, preto, branco e vermelho, tudo meio torto.
+Fundo escuro, cartões de cor cheia, letra grande e reta. Limpo, mas colorido.
 
-- **Ousadia num lugar só:** a capa ("A M-D chegou", em letras recortadas). Dentro das páginas, tudo calmo e fácil de ler no celular.
 - **Público:** jogador brasileiro de VGC, quase sempre no celular, que quer saber o que tá forte e um time pra jogar hoje.
 - **Tarefa principal do site:** achar um time e copiar o Team ID em menos de 1 minuto.
+- **Capa:** landing page com cartões ("O que você quer ver?"), um por página. Não é uma página só rolando.
 
 ## Cores
 
 | Nome | Hex | Uso |
 |---|---|---|
-| Vermelho Speed Tie | `#e3350d` | Destaque, aba ativa, botão principal |
-| Preto | `#111111` | Cartões da capa, barra do canal, rodapé |
-| Branco | `#ffffff` | Cartões recortados da capa, texto sobre preto |
-| Fundo escuro | `#0f0f12` | Fundo do modo escuro |
-| Fundo claro | `#f4f3ef` | Fundo do modo claro |
+| Fundo | `#0b0d12` | Fundo do site e das imagens de compartilhar |
+| Meta | `#1d48a8` | Cartão e tom da página Meta |
+| Torneios | `#0d6e48` | Cartão e tom da página Torneios |
+| Jogar | `#5130b4` | Cartão e tom da página Jogar |
+| M-D | `#a33a22` | Cartão e tom da página M-D |
+| Vermelho Speed Tie | `#d7000f` / `#e3350d` | Selo da marca, aba ativa, botão principal |
+| Amarelo | `#ffd23f` | Endereço do site, destaque pequeno, estrela salva |
 
-Cada página tem um tom de fundo: Meta azul, Torneios verde, Jogar roxo, M-D vermelho. As cores dos tipos dos Pokémon ficam no objeto `TY` do JS.
+Dentro de cada página, a cor de destaque e a tinta sobre ela vêm das variáveis `--red` e `--kfg` (classes `.pgM`, `.pgT`, `.pgJ`, `.pgD`). Texto em cima de `--red` usa `--kfg`. As cores dos tipos dos Pokémon ficam no objeto `TY` do JS.
 
 ## Fontes (arquivos em `fonts/`)
 
 | Fonte | Uso |
 |---|---|
-| Anton | Títulos das seções, em caixa alta |
-| Bungee | Selos pequenos (só na capa) |
-| Archivo Black, Bowlby One SC e Permanent Marker | As letras recortadas do título da capa |
-| Rubik | Botões, nomes e textos curtos |
+| Archivo Black | Títulos |
 | Inter | Texto corrido |
+| Rubik | Botões, nomes e textos curtos |
+
+Anton e Bungee ainda aparecem em alguns números e selos: sobra do Persona, em proposta pra sair.
 
 ## Formas
 
-- Cartões com o canto de baixo cortado (`clip-path`) e levemente tortos (`rotate(-1deg)`), só na capa.
-- O Team ID aparece como canhoto de ingresso: código entre duas linhas picotadas.
-- Sem sombra cinza genérica, sem gradiente de enfeite e sem emoji.
+- Cantos arredondados (cartões ~24px, botões e abas em pílula).
+- Sem inclinação, sem sombra dura, sem corte de canto, sem gradiente de enfeite e sem emoji.
+- O Team ID aparece numa faixa escura com o código grande e o botão "Copiar ID".
+
+## Imagens de compartilhar
+
+- `og.png` (capa): `tools/og-capa.html`. As 13 das seções em `og/`: `tools/og-secao.html`. Gera com `python tools/make-og.py` (ou `--capa`).
+- Mudou a imagem? Suba o `?v=` no `index.html` e no `tools/build-share.js` e rode o `build-share.js`, senão o WhatsApp e o X mostram a antiga do cache.
 
 ## Voz
 
