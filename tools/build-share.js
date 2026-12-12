@@ -72,7 +72,7 @@ urls.push([ROOT+'s/'+id+'.html',iso])});
 const STAT=['HP','Ataque','Defesa','Atq. Esp.','Def. Esp.','Velocidade'];
 const CSS=`:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0d0d10;color:#f2f2f5}
 a{color:#ff7a84}header{background:#131317;border-bottom:1px solid #272730}.w{max-width:760px;margin:0 auto;padding:0 16px}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 0}.logo{font-weight:800;color:#fff;text-decoration:none;letter-spacing:.3px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 16px}.logo{font-weight:800;color:#fff;text-decoration:none;letter-spacing:.3px}
 nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}nav a{color:#c9c9d3;text-decoration:none}nav a:hover{color:#fff}
 .upd{color:#9a9aa6;font-size:14px;margin:18px 0 0}h1{font-size:28px;line-height:1.2;margin:4px 0 12px}h2{font-size:20px;margin:28px 0 10px;color:#fff}
 .hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.hero img{width:96px;height:96px;background:#1d1d24;border-radius:16px}
@@ -83,7 +83,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}td,th{pa
 .bar{height:8px;border-radius:4px;background:#3d8bff;min-width:2px}ul{padding-left:20px}li{margin:3px 0}
 .sets{display:grid;gap:12px}.set{background:#131317;border:1px solid #272730;border-radius:12px;padding:12px 14px}.set h3{margin:0 0 4px;font-size:16px}
 .set p{margin:2px 0;font-size:15px;color:#d8d8e0}.set small{color:#9a9aa6}.code{font:700 17px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;background:#1d1d24;padding:1px 8px;border-radius:6px}
-.btn{display:inline-block;margin:28px 0 8px;background:#ff5a66;color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:12px}
+.btn{display:inline-block;margin:28px 0 8px;background:#d7000f;color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:0;list-style:none}.grid li{background:#131317;border:1px solid #272730;border-radius:10px;padding:8px 10px}
 .grid a{text-decoration:none;color:#fff;font-weight:600}.grid small{display:block;color:#9a9aa6}footer{margin:36px 0 0;padding:16px 0 28px;border-top:1px solid #272730;color:#9a9aa6;font-size:14px}`;
 const shell=({file,title,desc,h1,body,canon,img,ld})=>{const up='../'.repeat(rel(file).split('/').length-1);write(file,`<!doctype html>
@@ -107,7 +107,8 @@ ${body}
 <footer class="w">Dado de torneio vem com a fonte do lado. Análise completa, calculadora e testador no <a href="${up}">site do Speed Tie BR</a>.</footer>
 </body></html>
 `)};
-const chip=t=>TY[t]?`<span class="chip" style="background:${TY[t][1]}">${esc(TY[t][0])}</span>`:'';
+const ink=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(c||'').trim());if(!m)return'#fff';const L=[0,2,4].map(i=>{const v=parseInt(m[1].substr(i,2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});const l=.2126*L[0]+.7152*L[1]+.0722*L[2];return (l+.05)/.0549>1.05/(l+.05)?'#141414':'#fff'};
+const chip=t=>TY[t]?`<span class="chip" style="background:${TY[t][1]};color:${ink(TY[t][1])}${ink(TY[t][1])==='#fff'?'':';text-shadow:none'}">${esc(TY[t][0])}</span>`:'';
 const evById=Object.fromEntries(DATA.events.map(e=>[e.id,e]));
 const srcOf=e=>(e.story.match(/href="([^"]+)"/)||[])[1]||'';
 const ord=n=>n+'º';
