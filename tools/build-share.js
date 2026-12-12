@@ -72,15 +72,16 @@ urls.push([ROOT+'s/'+id+'.html',iso])});
 const STAT=['HP','Ataque','Defesa','Atq. Esp.','Def. Esp.','Velocidade'];
 const CSS=`@font-face{font-family:'Archivo Black';src:url(../fonts/archivo-black.woff2) format('woff2');font-display:swap}:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b0d12;color:#f2f2f5}
 a{color:#ff7a84}header{background:#0b0d12;border-bottom:1px solid #232838}.w{max-width:760px;margin:0 auto;padding:0 16px}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 16px}.logo{font:400 18px 'Archivo Black',system-ui,sans-serif;color:#fff;text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}nav a{color:#c9c9d3;text-decoration:none}nav a:hover{color:#fff}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 16px}.logo{font:400 18px 'Archivo Black',system-ui,sans-serif;color:#fff;text-decoration:none;display:inline-block;padding:8px 0}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}nav a{color:#c9c9d3;text-decoration:none;display:inline-block;padding:9px 2px}nav a:hover{color:#fff}
 .upd{color:#9a9aa6;font-size:14px;margin:18px 0 0}h1{font:400 30px/1.1 'Archivo Black',system-ui,sans-serif;margin:4px 0 14px}h2{font:400 21px/1.2 'Archivo Black',system-ui,sans-serif;margin:30px 0 10px;color:#fff}
 .hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.hero img{width:96px;height:96px;background:#1d48a8;border-radius:20px}
 .lead{font-size:17px;margin:0}.note{background:#2a2412;padding:12px 16px;border-radius:16px}
 .chip{display:inline-block;padding:1px 10px;border-radius:99px;color:#fff;font-size:14px;font-weight:600;margin-right:4px;text-shadow:0 1px 1px #0006}
 .forms{display:grid;gap:12px}.form{background:#151821;border:1px solid #232838;border-radius:20px;padding:14px 16px}.form h3{margin:0 0 6px;font-size:17px}
 table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}td,th{padding:3px 6px;text-align:left;border-bottom:1px solid #232838}td.n{text-align:right;font-variant-numeric:tabular-nums;width:3.5em}td.b{width:55%}
-.bar{height:8px;border-radius:4px;background:#3d8bff;min-width:2px}ul{padding-left:20px}li{margin:3px 0}
+.bar{height:8px;border-radius:4px;background:#3d8bff;min-width:2px}ul{padding-left:20px}li{margin:3px 0;text-wrap:pretty}li>a{display:inline-block;padding:3px 0}p{text-wrap:pretty}
+a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:12px;top:-80px;background:#fff;color:#000;font-weight:700;padding:10px 16px;border-radius:99px;text-decoration:none;z-index:9}.skip:focus{top:12px}
 .sets{display:grid;gap:12px}.set{background:#151821;border:1px solid #232838;border-radius:20px;padding:14px 16px}.set h3{margin:0 0 4px;font-size:16px}
 .set p{margin:2px 0;font-size:15px;color:#d8d8e0}.set small{color:#9a9aa6}.code{font:700 17px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;background:#000;padding:2px 10px;border-radius:8px}
 .btn{display:inline-block;margin:28px 0 8px;background:#d7000f;color:#fff;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:99px}
@@ -98,8 +99,9 @@ const shell=({file,title,desc,h1,body,canon,img,ld})=>{const up='../'.repeat(rel
 <script type="application/ld+json">${JSON.stringify(Object.assign({'@context':'https://schema.org','@type':'Article',headline:h1,description:desc,inLanguage:'pt-BR',dateModified:iso,author:{'@type':'Person',name:'Lucas',url:ROOT},publisher:{'@type':'Organization',name:'Speed Tie BR',url:ROOT},mainEntityOfPage:ROOT+canon},ld||{})).replace(/</g,'\\u003c')}</script>
 <style>${CSS}</style>
 </head><body>
+<a class="skip" href="#conteudo">Pular pro conteúdo</a>
 <header><div class="w top"><a class="logo" href="${up}">Speed Tie BR</a><nav><a href="${up}?p=meta">Meta</a><a href="${up}?p=torneios">Torneios</a><a href="${up}?p=jogar">Jogar</a><a href="${up}p/">Pokémon</a></nav></div></header>
-<main class="w">
+<main class="w" id="conteudo">
 <p class="upd">Atualizado em ${esc(DATA.date)} · ${esc(reg)}</p>
 <h1>${esc(h1)}</h1>
 ${body}
