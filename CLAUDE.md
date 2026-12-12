@@ -18,7 +18,7 @@ Responda e escreva sempre em **português do Brasil**. O Lucas tem TDAH: respost
   - `moves.json`: golpes, no formato `id → [tipo, categoria P/S/X, poder, prioridade, spread, som]`.
   - `arquivo/m-c.html`: tudo da Regulation M-C. O site principal é só da M-D.
   - `s/`, `p/`, `og/`, `sitemap.xml` e `feed.xml`: gerados pelo `node tools/build-share.js`. Rode sempre que mudar o DATA.
-    - `p/`: página de verdade de cada Pokémon (texto pro Google), mais `p/index.html`. `v/`: links do botão Compartilhar, que abrem o site direto (noindex). `s/` ainda redireciona (passo 2 do `planos/paginas-indexaveis.md`).
+    - `p/`: página de verdade de cada Pokémon (texto pro Google), mais `p/index.html`. `v/`: links do botão Compartilhar, que abrem o site direto (noindex). `s/`: página de verdade de cada seção, com link pros Pokémon. O `check.js` confere h1, canonical, data e links de `p/` e `s/`.
 - **Imagens:** sprites vêm do PokeAPI pelo link (`raw.githubusercontent.com/PokeAPI/sprites/...`). Nunca salve imagem de Pokémon no repositório.
 
 ### Partes principais do DATA

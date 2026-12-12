@@ -9,7 +9,7 @@
 //  - Team IDs (DATA.ids.mdplay): código com 10 caracteres, paste com 6 Pokémon e 4 golpes,
 //    os Pokémon do card batem com o paste, times de pro somam 66 pontos (máx. 32 por status)
 //  - os times de `events` têm arquétipo existente em DATA.arch
-//  - páginas p/: h1, canonical, data igual à do DATA, sem redirecionar e sem link interno quebrado
+//  - páginas p/ e s/: h1, canonical, data igual à do DATA, sem redirecionar e sem link interno quebrado
 //  - sintaxe do maior <script> do index.html
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { load } = require('./data.js');
@@ -94,15 +94,17 @@ try {
   execFileSync(process.execPath, ['--check', tmp], { stdio: 'pipe' });
 } catch (e) { bad('Erro de sintaxe no script do index.html: ' + String(e.stderr || e.message).split('\n').slice(0, 4).join(' ')) }
 
-// páginas de Pokémon (p/): h1, canonical, data do DATA e links internos que existem
-{
-  const pd = path.join(ROOT, 'p');
+// páginas de Pokémon (p/) e de seção (s/): h1, canonical, data do DATA e links internos que existem
+for (const sub of ['p', 's']) {
+  const pd = path.join(ROOT, sub);
   const files = fs.existsSync(pd) ? fs.readdirSync(pd).filter(f => f.endsWith('.html')) : [];
-  if (!files.includes('index.html')) bad('p/index.html não existe: rode node tools/build-share.js');
+  if (sub === 'p' && !files.includes('index.html')) bad('p/index.html não existe: rode node tools/build-share.js');
+  if (sub === 's' && files.length < 13) bad(`s/ tem só ${files.length} páginas: rode node tools/build-share.js`);
   for (const f of files) {
-    const h = fs.readFileSync(path.join(pd, f), 'utf8'), tag = 'p/' + f;
+    const h = fs.readFileSync(path.join(pd, f), 'utf8'), tag = sub + '/' + f;
     if (!/<h1>[^<]+<\/h1>/.test(h)) bad(`${tag}: sem <h1>`);
-    if (!/<link rel="canonical" href="https:\/\/speedtiebr\.com\.br\/p\//.test(h)) bad(`${tag}: sem canonical pra própria página`);
+    const canon = (h.match(/<link rel="canonical" href="https:\/\/speedtiebr\.com\.br\/([^"]*)"/) || [])[1];
+    if (canon !== sub + '/' + (f === 'index.html' ? '' : f)) bad(`${tag}: sem canonical pra própria página`);
     if (/http-equiv="refresh"/.test(h)) bad(`${tag}: ainda redireciona (rode node tools/build-share.js)`);
     if (!h.includes('Atualizado em ' + D.date)) bad(`${tag}: data diferente do DATA (${D.date}): rode node tools/build-share.js`);
     for (const m of h.matchAll(/href="([^"#?:]+\.html)"/g)) if (!fs.existsSync(path.join(pd, m[1]))) bad(`${tag}: link quebrado ${m[1]}`);
