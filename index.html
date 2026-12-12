@@ -24,7 +24,7 @@
 <link rel="artifact-thumbnail" href="og.png">
 <script data-goatcounter="https://speedtiebr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
-@font-face{font-family:'Anton';src:url(fonts/anton.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Anton';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Bungee';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Bowlby One SC';src:url(fonts/bowlby-one-sc.woff2) format('woff2');font-display:swap}
@@ -930,7 +930,7 @@ body.paged main>section h2{margin-top:4px}
 
 
 /* barra do canal no fim de cada aba */
-.apoie{max-width:1040px;margin:14px auto 0;padding:14px 16px;border:2px solid currentColor;border-left-width:6px;border-left-color:#32bcad}
+.apoie{max-width:1040px;margin:14px auto 0;padding:14px 16px;border:2px solid currentColor}
 .apoie b{display:block;font:800 16px Rubik,sans-serif;margin-bottom:6px}
 .apoie p{margin:0 0 10px;font-size:15px}
 .apoie summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid currentColor;font:700 14px Rubik,sans-serif;cursor:pointer;list-style:none}
@@ -941,7 +941,7 @@ body.paged main>section h2{margin-top:4px}
 .apoie .pix div{flex:1 1 220px;min-width:0;font-size:14.5px}
 .apoie .pix code{display:block;overflow-wrap:anywhere;font-size:13px;margin:4px 0 10px}
 .apoie .pix button{min-height:44px;padding:8px 14px;border:2px solid currentColor;background:none;color:inherit;font:700 14px Rubik,sans-serif;cursor:pointer}
-.amz{max-width:1040px;margin:8px auto 0;padding:14px 16px;border:2px solid currentColor;border-left-width:6px;border-left-color:#e3350d}
+.amz{max-width:1040px;margin:8px auto 0;padding:14px 16px;border:2px solid currentColor}
 .amz b{display:block;font:800 16px Rubik,sans-serif;margin-bottom:8px}
 .amz ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .amz ul a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid currentColor;color:inherit;text-decoration:none;font:700 14px Rubik,sans-serif}
@@ -1034,6 +1034,28 @@ nav a.on{border-radius:99px}
 .team .six .tok,.idc .six .tok,#brteams .six .tok{font-size:11px}
 /* o modo rápido tá desligado (os botões já somem): esconde também a escolha dele no menu */
 #mpanel .mset{display:none}
+/* ===== Visual novo, propostas A, C e D (Lucas, 12/12) ===== */
+/* A: emblemas retos e arredondados, sem corte de canto, sem risco branco e sem sombra dura */
+.orb{transform:none!important;clip-path:none!important;border-radius:14px!important}
+.orb::before{border-radius:0 0 14px 14px!important}
+.orb:not(.mega)::after{display:none}
+.orb.mega::after{border-radius:14px!important;background:none!important;box-shadow:inset 0 0 0 2px #d7000f!important}
+.orb em{transform:none;font-size:calc(var(--s,60px)*.34)!important;letter-spacing:0}
+.ob{filter:none}
+.ob:hover{transform:translateY(-2px)}
+.mb{transform:none;box-shadow:none;border-radius:99px}
+.pc .x{transform:none;border-radius:99px}
+.chc h3 i{transform:none}
+/* C: no computador, dentro das páginas, sai a barra de cima com as 14 seções; Menu, busca e tema vão pra barra da página (JS) */
+body.paged nav[aria-label="Seções"]{display:none}
+#pgtools{display:flex;gap:6px;align-items:center}
+@media(max-width:760px){#pgtools{display:none}}
+/* D: Resumo sem os quadradinhos numerados; números da M-D no cartão da página, sem amarelo */
+.tl{grid-template-columns:1fr}
+.tl .n{display:none}
+#mdfacts .mdf{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#mdfacts .mdf b{color:var(--accent-ink)}
+:root[data-theme=light] #mdfacts .mdf{background:#fff}
 </style>
 </head>
 <body>
@@ -7950,6 +7972,10 @@ $('thbtn').addEventListener('click',()=>{setTheme(document.documentElement.datas
 $('mpanel').addEventListener('click',e=>{if(e.target.id==='thtog'){e.stopPropagation();setTheme(document.documentElement.dataset.theme==='light'?'dark':'light')}},true);
 $('side').insertAdjacentHTML('beforeend','<button class="q" type="button" id="qthside">Modo claro</button>');setTheme(document.documentElement.dataset.theme);
 $('qthside').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light'));
+/* C: dentro das páginas, os botões Menu, busca e tema moram na barra da página (no celular a barra de baixo já tem) */
+{const row=document.querySelector('nav .navrow'),bs=['mbtn','sbtn','thbtn'].map(i=>$(i)),tools=document.createElement('span');tools.id='pgtools';$('pgbar').insertBefore(tools,$('pgsecs'));
+const sync=()=>{const tgt=document.body.classList.contains('paged')?tools:row;if(bs[0].parentNode===tgt)return;bs.forEach((b,k)=>tgt===row?row.insertBefore(b,row.children[k]):tgt.appendChild(b))};
+sync();new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']})}
 /* eventos de uso */
 $('sbtn').addEventListener('click',()=>gc('busca','Abriu a busca'));$('sbtn2').addEventListener('click',()=>gc('busca','Abriu a busca'));
 $('qoff').addEventListener('click',()=>gc('modo-detalhado','Modo detalhado'));$('mbtn').addEventListener('click',()=>gc('menu','Abriu o menu'));$('mbtn2').addEventListener('click',()=>gc('menu','Abriu o menu'));
