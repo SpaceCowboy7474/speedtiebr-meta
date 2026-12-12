@@ -118,7 +118,6 @@ background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);box-shadow:i
 .dx{text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--red);text-underline-offset:3px}
 .dx:hover{color:var(--red)}
 
-
 /* RAIL */
 nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
@@ -278,7 +277,6 @@ details[open] .pm{transform:rotate(45deg)}
 footer{background:var(--stage);color:#b4b3bd;font-size:14px;padding:30px 0;margin-top:clamp(40px,6vw,84px)}
 footer b{color:#fff}
 
-
 /* ===== SEÇÕES TEMÁTICAS: cada seção com a paleta de um jogo da série ===== */
 .th{position:relative;isolation:isolate;overflow:hidden;background:var(--sbg);color:var(--ink);padding:clamp(56px,8vw,104px) 0 clamp(56px,8vw,104px)!important;clip-path:polygon(0 0,100% 3vw,100% 100%,0 100%);margin-top:-3vw}
 .th::before,.th::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -379,8 +377,6 @@ footer b{color:#fff}
 .pc .bs .track{height:9px;margin:0;background:#2a2a2a}
 .pc .abil{font-size:14px;color:#ddd;margin-top:8px}
 
-
-
 /* avisos, histórico, página do Pokémon */
 .notif{margin-top:14px;border:0;background:transparent;color:#fff;font:700 15px Rubik,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0;min-height:40px}
 .notif::before{content:'🔔 ';content:'';}
@@ -417,8 +413,6 @@ footer b{color:#fff}
 .fix:first-of-type{border:0}.fix .orb{--s:42px}.fix .orb::after{display:none}
 .fix small{display:block;color:var(--mute);font-size:13.5px}
 .abtag{display:block;font-size:11.5px;color:#ffb36b;text-align:center;margin-top:2px}
-
-
 
 /* glossário, tour, favoritos, comparar, abas, letra */
 .gl{border-bottom:2px dotted currentColor;cursor:help;background:none;padding:0;font:inherit;color:inherit;text-decoration:none}
@@ -734,6 +728,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 
 /* páginas por URL (?p=meta, ?p=torneios, ?p=jogar, ?p=novidades) */
 .pghide{display:none!important}
+.subsec{margin-top:clamp(28px,4vw,44px)}
 /* ===== capa como landing page: a capa mostra a grade de cartões; as seções só aparecem dentro das páginas ===== */
 body:not(.paged) main>section[id],body:not(.paged) #rail,body:not(.paged) .prog,body:not(.paged) .side,#qbtn,#qbar,#qside,#qtoggle{display:none!important}
 body.paged .hub{display:none}
@@ -974,7 +969,7 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 </header>
 
 <nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i>☀</i></button><div class="wrap" id="rail">
-<a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#estilos">Arquétipos</a><a href="#megas">Megas</a><a href="#uso">Uso</a><a href="#mudou">O que mudou</a><a href="#torneios">Top 8</a><a href="#brasil">Brasil</a><a href="#agenda">Agenda</a><a href="#teamids">Times</a><a href="#testador">Testador</a><a href="#completar">Completar</a><a href="#velocidade">Velocidade</a><a href="#dano">Dano</a><a href="#md">M-D</a><a href="#fontes">Fontes</a>
+<a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#estilos">Arquétipos</a><a href="#megas">Megas</a><a href="#torneios">Top 8</a><a href="#brasil">Brasil</a><a href="#agenda">Agenda</a><a href="#teamids">Times</a><a href="#testador">Testador</a><a href="#velocidade">Calcular</a><a href="#md">M-D</a><a href="#fontes">Fontes</a>
 </div></div><div class="prog" id="prog"></div></nav>
 <section class="hub" id="hub" aria-labelledby="hubt"><div class="wrap"><h2 class="hubt" id="hubt">O que você quer ver?</h2><div class="hubg" id="hubg"></div></div></section>
 <div class="newbar" id="newbar" hidden></div>
@@ -993,9 +988,14 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 <section class="band th pgM" id="resumo"><div class="wrap">
 <div class="kick">Em 1 minuto</div>
 <h2>O essencial</h2>
-<p class="lead">Se for ler uma parte só, lê essa.</p>
 <div class="grid g3" id="tldr"></div>
 <div class="card qpatch" id="qpatch"></div>
+<div class="subsec" id="mudou">
+<h3 class="sub2">O que mudou</h3>
+<p class="lead" id="chnote"></p>
+<div class="grid g3" id="chgrid"></div>
+<div class="card" style="margin-top:14px"><h3 style="margin-bottom:4px">Presença no top 8, torneio por torneio</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 10px" id="hnote"></p><div id="hchart"></div><div class="hleg" id="hleg"></div></div>
+</div>
 </div></section>
 
 <section class="band th pgM" id="tiers"><div class="wrap">
@@ -1003,6 +1003,14 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 <h2>Quem tá no topo</h2>
 <p class="lead" id="tiernote"></p>
 <div class="card" id="tierlist"></div>
+<div class="subsec" id="uso">
+<h3 class="sub2">Os mais usados</h3>
+<p class="lead">Primeira aba: M-D. Segunda: M-C, pra comparar.</p>
+<div class="grid g2">
+<div class="card"><div class="tabs" role="tablist" id="utabs"></div><p class="lead" style="margin:0 0 8px;font-size:15px" id="unote"></p><div id="usage"></div><button class="more" id="more" type="button">Ver top 20</button></div>
+<div class="card"><h3 id="trtitle"></h3><p class="lead" style="margin:6px 0 8px;font-size:15px" id="trnote"></p><div id="trend"></div></div>
+</div>
+</div>
 </div></section>
 
 <section class="band th pgM" id="estilos"><div class="wrap">
@@ -1032,28 +1040,10 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 </div>
 </div></section>
 
-<section class="band th pgM" id="uso"><div class="wrap">
-<div class="kick">Uso</div>
-<h2>Os mais usados</h2>
-<p class="lead">A primeira aba é da M-D, com os primeiros torneios online. A outra mostra o uso geral da M-C, pra comparar.</p>
-<div class="grid g2">
-<div class="card"><div class="tabs" role="tablist" id="utabs"></div><p class="lead" style="margin:0 0 8px;font-size:15px" id="unote"></p><div id="usage"></div><button class="more" id="more" type="button">Ver top 20</button></div>
-<div class="card"><h3 id="trtitle"></h3><p class="lead" style="margin:6px 0 8px;font-size:15px" id="trnote"></p><div id="trend"></div></div>
-</div>
-</div></section>
-
-<section class="band th pgM" id="mudou"><div class="wrap">
-<div class="kick">Desde o último relatório</div>
-<h2>O que mudou</h2>
-<p class="lead" id="chnote"></p>
-<div class="grid g3" id="chgrid"></div>
-<div class="card" style="margin-top:14px"><h3 style="margin-bottom:4px">Presença no top 8, torneio por torneio</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 10px" id="hnote"></p><div id="hchart"></div><div class="hleg" id="hleg"></div></div>
-</div></section>
-
 <section class="band th pgT" id="torneios"><div class="wrap">
 <div class="kick">Resultados</div>
 <h2>Top 8 da M-D</h2>
-<p class="lead">Toca num Pokémon pra abrir o cartão dele. Filtra por arquétipo ou procura um Pokémon ou jogador, e manda o link do filtro pra galera. O link pro Limitless tá logo abaixo do nome do torneio.</p>
+<p class="lead">Toca num Pokémon pra abrir o cartão. Filtra e manda o link pra galera.</p>
 <div class="tabs" role="tablist" id="etabs"></div>
 <div class="search"><input id="q" type="search" placeholder="Pokémon, jogador, golpe ou item (ex.: Trick Room)" aria-label="Filtrar times por Pokémon ou jogador" autocomplete="off"></div>
 <div class="tabs afil" role="group" aria-label="Filtrar por arquétipo" id="afil"></div>
@@ -1107,7 +1097,7 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 <section class="band th pgJ" id="testador"><div class="wrap">
 <div class="kick">Testador</div>
 <h2>Teste seu time</h2>
-<p class="lead">Cola o time no formato do Showdown (do jeito que sai no botão de exportar) e toca em Analisar. Nada sai do seu navegador.</p>
+<p class="lead">Cola o time do Showdown e toca em Analisar. Nada sai do seu navegador.</p>
 <div class="card">
 <textarea id="tin" rows="9" spellcheck="false" aria-label="Time no formato do Showdown" placeholder="Rillaboom @ Miracle Seed&#10;Ability: Grassy Surge&#10;- Fake Out&#10;&#10;Incineroar @ Sitrus Berry&#10;..."></textarea>
 <div class="tbtns"><button class="cp" type="button" id="tgo">Analisar</button><button class="tab" type="button" id="tex">Usar time de exemplo</button><button class="tab" type="button" id="tsh" hidden>Compartilhar análise</button><button class="tab" type="button" id="tsave">Salvar time</button><button class="tab" type="button" id="timg" hidden>Gerar imagem do time</button></div>
@@ -1116,40 +1106,35 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 </div>
 <div id="tout"></div>
 <div class="card" id="tvs" hidden style="margin-top:14px"><h3 style="margin-bottom:8px">Seu time contra um time do Top 8</h3><select id="tvssel" aria-label="Escolher time do Top 8"></select><div id="tvsout"></div></div>
-</div></section>
-
-
-
-<section class="band th pgJ" id="completar"><div class="wrap">
-<div class="kick">Completar time</div>
-<h2>Quem combina</h2>
+<div class="subsec" id="completar">
+<h3 class="sub2">Quem combina com o seu time</h3>
 <div class="card cmpl">
-<p class="spn" id="cmnote">Escolhe de 1 a 4 Pokémon que você já quer usar. O site mostra quem mais aparece junto com eles nos times de top 8 da M-D.</p>
+<p class="spn" id="cmnote">Escolhe de 1 a 4 Pokémon. O site mostra quem mais aparece com eles no top 8 da M-D.</p>
 <div class="row"><input id="cmin" list="cmlist" placeholder="Digita um Pokémon (ex.: Heatran)" aria-label="Adicionar Pokémon" autocomplete="off"><button class="cp" type="button" id="cmadd" style="margin:0">Adicionar</button></div>
 <datalist id="cmlist"></datalist>
 <div class="picks" id="cmpicks"></div>
 <div id="cmout"></div>
 </div>
+</div>
 </div></section>
 
 <section class="band th pgJ" id="velocidade"><div class="wrap">
-<div class="kick">Velocidade</div>
-<h2>Quem é mais rápido</h2>
+<div class="kick">Calcular</div>
+<h2>Velocidade e dano</h2>
+<h3 class="sub2" style="margin-top:0">Quem é mais rápido</h3>
 <div class="card spbox">
 <p class="spn" id="spnote"></p>
 <div class="tabs" role="tablist" id="sptabs"><button class="tab" role="tab" aria-selected="true" data-f="all">Todos</button><button class="tab" role="tab" aria-selected="false" data-f="mega">Só Megas</button><button class="tab" role="tab" aria-selected="false" data-f="tr">Trick Room (mais lentos primeiro)</button><button class="tab" role="tab" aria-selected="false" data-f="tw">Tailwind do seu lado</button><button class="tab" role="tab" aria-selected="false" data-f="twop">Tailwind do oponente</button></div>
 <div id="speed"></div>
 </div>
-</div></section>
-
-<section class="band th pgJ" id="dano"><div class="wrap">
-<div class="kick">Calculadora de dano</div>
-<h2>Quanto tira</h2>
-<p class="lead">Escolhe quem ataca, o golpe e quem recebe. Os Pokémon do meta vêm com o set mais usado no top 8. Depois de analisar seu time no testador, ele aparece na lista com os pontos do paste.</p>
+<div class="subsec" id="dano">
+<h3 class="sub2">Quanto tira</h3>
+<p class="lead">Escolhe quem ataca, o golpe e o alvo. Os Pokémon vêm com o set mais usado no top 8; o seu time do testador entra na lista.</p>
 <div class="card dmcard"><div class="dmg"><label>Atacante<select id="dmatk"></select></label><button type="button" class="tab" id="dmswap" aria-label="Trocar atacante e alvo">⇅</button><label>Alvo<select id="dmdef"></select></label></div>
 <div class="dmg"><label>Golpe<select id="dmmv"></select></label><label>Clima<select id="dmwx"><option value="">Nenhum</option><option value="fire">Sol</option><option value="water">Chuva</option><option value="rock">Areia</option><option value="ice">Neve</option></select></label></div>
 <div class="dmc"><label><input type="checkbox" id="dmsp" checked> Golpe que pega os dois oponentes (dano x0,75)</label><label><input type="checkbox" id="dmgr"> Grassy Terrain ativo</label></div>
 <div id="dmout"></div></div>
+</div>
 </div></section>
 
 <section class="band th pgD" id="md"><div class="wrap">
@@ -1185,7 +1170,7 @@ const DATA={
  "reg": "Regulation M-D",
  "statsReg": "dados da Regulation M-D (torneios online)",
  "title": "A M-D *chegou*",
- "sub": "São 24 Pokémon novos, 4 Megas novas e o primeiro patch de balanceamento do jogo. Ainda não rolou torneio grande na M-D, mas os 5 maiores torneios online de 4 e 5/12 já mostram pra onde o meta tá indo: Rillaboom em 72,5% dos times de top 8, Heatran e Sneasler em 47,5%, e a Mega Raichu Y como a pedra mais levada. E teve brasileiro campeão. Bora ver.",
+ "sub": "24 Pokémon novos, 4 Megas novas e o primeiro patch. Nos 5 maiores torneios online de 4 e 5/12: Rillaboom em 72,5% dos times de top 8, Heatran e Sneasler em 47,5%, Mega Raichu Y como a pedra mais levada. E teve brasileiro campeão.",
  "stats": [
   [
    "24",
@@ -1207,11 +1192,11 @@ const DATA={
  "tldr": [
   [
    "Chegou reforço pesado",
-   "24 Pokémon novos, com 12 lendários: os Regis, Latias, Latios, Heatran e o trio Cobalion, Terrakion e Virizion."
+   "24 Pokémon novos, 12 lendários: Regis, Latias, Latios, Heatran e o trio Cobalion, Terrakion e Virizion."
   ],
   [
    "4 Megas novas",
-   "Mega Heatran, Mega Latias, Mega Latios e Mega Tatsugiri. Só pode uma Mega por batalha, igual antes."
+   "Mega Heatran, Latias, Latios e Tatsugiri. Segue uma Mega por batalha."
   ],
   [
    "O patch já tá valendo",
@@ -1223,7 +1208,7 @@ const DATA={
   ],
   [
    "Os maiores torneios online da M-D já rolaram",
-   "No top 8 dos 5 maiores torneios online do Limitless de 4 e 5/12, Rillaboom apareceu em 72,5% dos times, Heatran e Sneasler em 47,5%. A Mega Raichu Y tá em 11 dos 40 times e em 2 dos 5 times campeões (Donuts #1 e Covert Cloak #1). Torneio grande na M-D, só em 16–17/1, com Atlanta e Sydney."
+   "Top 8 dos 5 maiores torneios online (4 e 5/12): Rillaboom em 72,5% dos times, Heatran e Sneasler em 47,5%. Torneio grande na M-D, só em 16–17/1."
   ]
  ],
  "history": [
@@ -1442,7 +1427,7 @@ const DATA={
   }
  ],
  "changes": {
-  "label": "Presença no top 8 do relatório anterior (5 torneios online de 2 a 4/12, 40 times) contra os 5 maiores torneios online de 4 e 5/12 (40 times). Na próxima edição, a comparação é com este relatório.",
+  "label": "Top 8 de 2 a 4/12 contra o de 4 e 5/12 (40 times cada).",
   "prevTeams": 40,
   "prev": {
    "Froslass": 11,
@@ -1505,7 +1490,7 @@ const DATA={
  },
  "md": {
   "title": "O que chegou na M-D",
-  "lead": "A M-D começou às 23h de 1/12 (Brasília) e vai até 2/3/2027. Tudo que valia na M-C continua valendo, e agora entram 24 Pokémon novos e 4 Megas novas. Junto veio a versão 1.3.0 do jogo, com o primeiro patch de balanceamento.",
+  "lead": "A M-D vai de 1/12 a 2/3/2027. Tudo da M-C segue valendo, mais 24 Pokémon novos, 4 Megas novas e o primeiro patch.",
   "facts": [
    [
     "24",
@@ -1688,7 +1673,7 @@ const DATA={
   ],
   "community": {
    "title": "O que a galera tá testando",
-   "note": "Análise de comunidade, não estatística de torneio. Fonte: canais públicos do Wolfey Sub Server (Discord) e o post do Ren no X, de 3 a 5/12. Os times são de quem postou, linkados do jeito que postaram.",
+   "note": "Papo da comunidade, não estatística: Wolfey Sub Server (Discord) e post do Ren no X, de 3 a 5/12.",
    "trends": [
     "Heatran + Rillaboom é a dupla que mais aparece nos times postados: Rillaboom de Assault Vest e Heatran de Shuca Berry pra segurar golpe de {ground}.",
     "No chat o núcleo Froslass, Heatran, Rillaboom e Regieleki tá sendo muito comentado.",
@@ -1748,7 +1733,7 @@ const DATA={
    "Regieleki, com 200 de Velocidade, ataca antes de quase todo mundo mesmo sem Tailwind. Do outro lado, o Archaludon com Stalwart ignora Follow Me e agora Substitute também.",
    "Rock Slide recuando menos deixa o Aerodactyl e o Terrakion menos assustadores. Já Screech e Metal Sound com 100% podem aparecer em time de Trick Room."
   ],
-  "note": "Dado: lista oficial da versão 1.3.0, tipos, habilidades e status pelo Serebii e notícias. Itens novos pela lista do Nintendo Life. Análise: tudo em \"O que isso muda no meta\" é palpite meu antes do primeiro torneio. Status da Mega Heatran pela forma de Legends Z-A."
+  "note": "Dado: lista oficial da 1.3.0, Serebii e Nintendo Life. \"O que isso muda no meta\" é palpite meu de antes do primeiro torneio."
  },
  "champions": [
   [
@@ -1827,7 +1812,7 @@ const DATA={
   {
    "id": "md1",
    "label": "M-D: 4 e 5/12 (40 times)",
-   "note": "Dado da M-D: % dos 40 times que ficaram no top 8 dos 5 maiores torneios online do Limitless de 4 e 5/12 (Friday Fight Night 84, Donuts #1, Covert Cloak #1, Torre Lotta Cup #5 e METAVGC Arena #6, de 114 a 176 jogadores). É torneio online: serve de sinal, não de veredito.",
+   "note": "% dos 40 times de top 8 dos 5 maiores torneios online de 4 e 5/12 (114 a 176 jogadores). Torneio online: é sinal, não veredito.",
    "rows": [
     [
      "Rillaboom",
@@ -1894,7 +1879,7 @@ const DATA={
   {
    "id": "geral",
    "label": "Geral M-C",
-   "note": "Dado da M-C: % dos times de torneio da regulation passada (agregado do Pikalytics). É a base pro começo da M-D.",
+   "note": "% dos times de torneio da M-C (Pikalytics), pra comparar.",
    "rows": [
     [
      "Sneasler",
@@ -1980,7 +1965,7 @@ const DATA={
   }
  ],
  "trend": null,
- "megaNote": "Quantos dos 40 times levaram a pedra de cada Mega, pelo time completo de cada jogador no Limitless. A mais levada agora é a Mega Raichu Y, em 11 times, na frente da Mega Froslass (9) e da Mega Floette (8). Quem leva duas pedras escolhe uma por partida, então a soma passa de 40.",
+ "megaNote": "Times de top 8 (de 40) com a pedra de cada Mega. Quem leva duas pedras escolhe uma por partida, então a soma passa de 40.",
  "zmegas": [
   [
    "Mega Heatran",
@@ -2007,7 +1992,7 @@ const DATA={
   "mon": "Mega Raichu Y",
   "title": "Mega Raichu Y",
   "setLabel": "Set dos 11 times de top 8 com a pedra (Limitless)",
-  "why": "A Mega mais levada nos 5 maiores torneios online de 4 e 5/12: pedra em 11 dos 40 times de top 8, incluindo os campeões do Donuts #1 e do Covert Cloak #1. Os 11 levaram o mesmo set de golpes. Com No Guard, o Zap Cannon nunca erra e paralisa sempre que acerta. Tem 160 de Ataque Especial e 130 de Velocidade. Em 10 dos 11 times ela tá com Rillaboom, e em 7 com Heatran.",
+  "why": "A pedra mais levada: 11 dos 40 times de top 8, com os campeões do Donuts #1 e do Covert Cloak #1. Com No Guard, o Zap Cannon nunca erra e sempre paralisa. 160 de Ataque Especial e 130 de Velocidade. Em 10 dos 11 times tá com Rillaboom.",
   "stats": [
    [
     "HP",
@@ -2696,7 +2681,7 @@ const DATA={
     "Rillaboom",
     "Sneasler"
    ],
-   "Froslass, Heatran e Rillaboom, quase sempre com Sneasler e Regieleki ou Basculegion. 8 dos 40 times, e 2 dos 5 títulos: trashstarqueen no FFN 84 e o brasileiro Gabeeel no METAVGC Arena #6.",
+   "Froslass, Heatran e Rillaboom, quase sempre com Sneasler e Regieleki ou Basculegion. 8 dos 40 times e 2 títulos: trashstarqueen no FFN 84 e o brasileiro Gabeeel no METAVGC Arena #6.",
    [
     "Heatran leva 4x de {ground} e 2x de {water} e {fighting}: Earthquake e golpe de água forte tiram ele rápido.",
     "Rillaboom e Sneasler são os que mais batem. Intimidate corta o dano, e golpe {flying} pega os dois super efetivo.",
@@ -2714,7 +2699,7 @@ const DATA={
     "Rillaboom",
     "Heatran"
    ],
-   "Herdeiro do Goodstuffs da M-C: uma Mega forte (Raichu Y ou Floette) com Rillaboom, Heatran ou Incineroar. 13 dos 40 times, o arquétipo mais comum. Ganhou o Donuts #1 e o Covert Cloak #1 com Raichu Y e Mega Salamence, e o Torre Lotta #5 com Floette e Mega Camerupt no Trick Room.",
+   "Uma Mega forte (Raichu Y ou Floette) com Rillaboom, Heatran ou Incineroar. O arquétipo mais comum: 13 dos 40 times. Ganhou o Donuts #1, o Covert Cloak #1 e o Torre Lotta #5.",
    [
     "Mega Floette ({fairy}) sofre contra {steel} e {poison}: Kingambit, Gholdengo, Heatran e Sneasler.",
     "Mega Raichu Y tem No Guard, então o Zap Cannon nunca erra. Pokémon {ground} é imune a {electric} e trava ele.",
@@ -2812,7 +2797,7 @@ const DATA={
  },
  "br": {
   "title": "VGC no Brasil",
-  "lead": "Fim de semana massa pro Brasil na M-D: dois campeões em torneio online grande, Evan Dos santos no Torre Lotta Cup #5 e Gabeeel no METAVGC Arena #6. E fica ligado: tem Regional no Rio de Janeiro em 6–7/3/2027, no Riocentro.",
+  "lead": "Dois campeões BR em torneio online grande: Evan Dos santos no Torre Lotta Cup #5 e Gabeeel no METAVGC Arena #6. E tem Regional no Rio em 6–7/3/2027.",
   "facts": [
    [
     "2",
@@ -3391,7 +3376,7 @@ const DATA={
    ],
    [
     "Torneios online BR",
-    "Rola torneio online da galera BR com frequência, tipo AMP Break e Champion of Galar. No Pikalytics dá pra ver os recentes: procura os que têm a bandeira do Brasil no nome.",
+    "Tem torneio online BR direto (AMP Break, Champion of Galar). No Pikalytics, procura os com bandeira do Brasil.",
     "https://www.pikalytics.com/tournaments"
    ],
    [
@@ -3405,7 +3390,7 @@ const DATA={
  "ids": {
   "alert": [
    "A M-D já começou, e o patch tá valendo",
-   "Desde as 23h de 1/12 (Brasília) a ranqueada é na M-D, com a versão 1.3.0. O patch vale pra todas as regulations: Rock Slide agora tem 95% de precisão e só 20% de chance de fazer recuar, Flash Fire segura o boost depois de Mega Evoluir e Stalwart ignora Substitute. Os Pokémon da M-C continuam valendo, então esses códigos seguem servindo."
+   "Ranqueada na M-D desde 1/12 às 23h, versão 1.3.0. O patch vale pra todas as regulations e os Pokémon da M-C seguem valendo, então esses códigos servem."
   ],
   "how": [
    "Abre o Training",
@@ -3413,7 +3398,7 @@ const DATA={
    "Toca em Create using Team ID",
    "Cola o código e confere o time antes de confirmar"
   ],
-  "playNote": "Times que ganharam ou chegaram na final de torneio grande da M-C. Continuam valendo na M-D e esses têm Team ID pra copiar direto. Você ainda precisa ter ou recrutar os Pokémon com VP.",
+  "playNote": "Times que ganharam ou foram à final de torneio grande da M-C. Seguem valendo na M-D.",
   "play": [
    {
     "t": "Areia de Varela",
@@ -3648,7 +3633,7 @@ const DATA={
     "w": "<b>De olho:</b> é a mesma ideia do vice do LAIC (Garchomp Z + Farigiraf + Torkoal). Já são duas finais grandes."
    }
   ],
-  "mdNote": "Os 7 primeiros têm Team ID conferido na fonte original: Wolfe Glick (campeão mundial), James Baek, o time campeão do Alpensee #86, o Shohei Kimura (campeão mundial de 2023) e o Barudoru (ex-campeão mundial), nos posts deles no X, e dois times do Aaron Zheng (Cybertron), na descrição dos vídeos dele. Os outros são de top 8 de torneio online e ainda não têm Team ID. Todo time do Top 8 também tem Copiar time e Testar: toca em Copiar time pra levar pro Showdown ou em Testar. Os Team IDs conferidos têm os pontos de status certos; nos outros, ajusta você mesmo.",
+  "mdNote": "Os 7 primeiros têm Team ID conferido na fonte original (post no X ou descrição do vídeo do jogador), com os pontos certos. Os outros são de top 8 online, sem Team ID ainda: copia o time e ajusta os pontos.",
   "mdplay": [
    {
     "t": "Neve com Mega Heatran do Wolfe Glick",
@@ -3712,7 +3697,7 @@ const DATA={
      "Basculegion",
      "Raichu"
     ],
-    "w": "<b>Por que jogar:</b> campeão do Alpensee #86 e o mesmo time que o TheBattleRoom subiu na ladder, com crédito pro MattyiVGC. Floette e Raichu dão duas opções de Mega.",
+    "w": "<b>Por que jogar:</b> campeão do Alpensee #86, o mesmo time que o TheBattleRoom subiu na ladder. Floette ou Raichu de Mega.",
     "paste": "Regirock @ Grassy Seed\nAbility: Clear Body\nLevel: 50\nEVs: 25 HP / 30 Def / 10 SpD / 1 Spe\nImpish Nature\n- Rock Slide\n- Body Press\n- Protect\n- Iron Defense\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 10 SpD / 9 Spe\nAdamant Nature\n- Fake Out\n- U-turn\n- Grassy Glide\n- Wood Hammer\n\nFloette-Eternal @ Floettite\nAbility: Flower Veil\nLevel: 50\nEVs: 28 HP / 14 Def / 15 SpA / 9 Spe\nModest Nature\n- Moonblast\n- Draining Kiss\n- Calm Mind\n- Protect\n\nIncineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 30 HP / 14 Def / 18 SpD / 2 Spe\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Last Respects\n- Liquidation\n- Aqua Jet\n- Protect\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 26 HP / 14 Def / 26 Spe\nTimid Nature\n- Zap Cannon\n- Fake Out\n- Focus Blast\n- Protect",
     "items": [
      "Grassy Seed",
@@ -3751,7 +3736,7 @@ const DATA={
      "Basculegion-F"
     ],
     "paste": "Regidrago @ Dragon Fang\nAbility: Dragon's Maw\nLevel: 50\nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe\nTimid Nature\n- Draco Meteor\n- Earth Power\n- Dragon Energy\n- Protect\n\nSneasler @ Psychic Seed\nAbility: Unburden\nLevel: 50\nEVs: 16 HP / 25 Atk / 7 SpD / 18 Spe\nAdamant Nature\n- Dire Claw\n- Close Combat\n- Rock Slide\n- Protect\n\nWhimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Moonblast\n- Tailwind\n- Encore\n- Protect\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 31 HP / 25 Atk / 1 Def / 1 SpD / 8 Spe\nAdamant Nature\n- Psychic Fangs\n- Steel Roller\n- Stomping Tantrum\n- Bullet Punch\n\nIndeedee-F @ Sitrus Berry\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Psychic\n- Helping Hand\n- Follow Me\n- Trick Room\n\nBasculegion-F @ Life Orb\nAbility: Adaptability\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nModest Nature\n- Shadow Ball\n- Muddy Water\n- Hydro Pump\n- Protect",
-    "w": "<b>Por que jogar:</b> Whimsicott liga o Tailwind com Prankster e Regidrago com Dragon Energy limpa o campo. Ele leva mais Whimsicott, Basculegion, Regidrago e Metagross. Indeedee com Trick Room é o plano B.",
+    "w": "<b>Por que jogar:</b> Whimsicott liga o Tailwind com Prankster e Regidrago limpa o campo. Indeedee com Trick Room é o plano B.",
     "top": true
    },
    {
@@ -3774,7 +3759,7 @@ const DATA={
      "Sneasler"
     ],
     "paste": "Latias @ Sitrus Berry\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 17 Def / 10 SpD / 7 Spe\nCalm Nature\n- Draco Meteor\n- Mist Ball\n- Tailwind\n- Recover\n\nHeatran @ Heatranite\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 11 Def / 15 SpA / 8 Spe\nModest Nature\n- Heat Wave\n- Flash Cannon\n- Earth Power\n- Protect\n\nGreninja @ Focus Sash\nAbility: Battle Bond\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Water Shuriken\n- Icy Wind\n- Dark Pulse\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 18 SpD / 1 Spe\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- Fake Out\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Freeze-Dry\n- Protect\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 23 HP / 20 Atk / 5 SpD / 18 Spe\nAdamant Nature\n- Dire Claw\n- Close Combat\n- Swords Dance\n- Protect",
-    "w": "<b>Por que jogar:</b> o time cobre as fraquezas do Heatran. Greninja bate nos Pokémon de Terra, Rillaboom cura com o Grassy Terrain, Ninetales põe Aurora Veil e Latias liga o Tailwind. Ele ganhou muita partida com esse time no vídeo."
+    "w": "<b>Por que jogar:</b> tudo no time cobre as fraquezas do Heatran: Greninja bate na Terra, Rillaboom cura, Latias liga o Tailwind."
    },
    {
     "t": "Areia com Zangoose do Cybertron",
@@ -3796,7 +3781,7 @@ const DATA={
      "Milotic"
     ],
     "paste": "Salamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Hyper Voice\n- Tailwind\n- Protect\n\nTyranitar @ Tyranitarite\nAbility: Sand Stream\nLevel: 50\nEVs: 18 HP / 16 Atk / 32 Spe\nJolly Nature\n- Rock Slide\n- Knock Off\n- Dragon Dance\n- Protect\n\nExcadrill @ Focus Sash\nAbility: Sand Rush\nLevel: 50\nEVs: 32 Atk / 2 Def / 32 Spe\nJolly Nature\n- Iron Head\n- High Horsepower\n- Rock Slide\n- Protect\n\nZangoose @ Toxic Orb\nAbility: Toxic Boost\nLevel: 50\nEVs: 29 HP / 25 Atk / 8 Def / 4 Spe\nAdamant Nature\n- Fake Out\n- Facade\n- Close Combat\n- Knock Off\n\nHeatran @ Life Orb\nAbility: Flash Fire\nLevel: 50\nEVs: 17 HP / 30 SpA / 19 Spe\nModest Nature\n- Heat Wave\n- Flash Cannon\n- Earth Power\n- Protect\n\nMilotic @ Rindo Berry\nAbility: Competitive\nLevel: 50\nEVs: 30 HP / 27 Def / 5 SpA / 4 Spe\nCalm Nature\n- Scald\n- Ice Beam\n- Icy Wind\n- Protect",
-    "w": "<b>Por que jogar:</b> Zangoose ficou forte na M-D. Agora tem Fake Out, e com Toxic Orb o Toxic Boost dobra o dano. Entra no time de areia com Salamence e Tyranitar e aproveita o Tailwind. Duas Megas pra escolher.",
+    "w": "<b>Por que jogar:</b> Zangoose ficou forte: agora tem Fake Out e, com Toxic Orb, dano dobrado. Areia com Salamence e Tyranitar.",
     "src": [
      [
       "Post do Seanef no X",
@@ -3824,7 +3809,7 @@ const DATA={
      "Sylveon"
     ],
     "paste": "Farigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 31 HP / 23 Def / 12 SpD\nBold Nature\n- Psychic\n- Helping Hand\n- Trick Room\n- Protect\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 28 HP / 13 Def / 25 Spe\nTimid Nature\n- Thunderbolt\n- Focus Blast\n- Fake Out\n- Protect\n\nGreninja @ Focus Sash\nAbility: Battle Bond\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Water Shuriken\n- Dark Pulse\n- Ice Beam\n- Protect\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 27 HP / 28 SpA / 11 Spe\nModest Nature\n- Heat Wave\n- Earth Power\n- Substitute\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 1 SpD / 1 Spe\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n- Fake Out\n\nSylveon @ Choice Specs\nAbility: Pixilate\nLevel: 50\nEVs: 23 HP / 15 Def / 13 SpA / 15 Spe\nModest Nature\n- Hyper Voice\n- Hyper Beam\n- Mystical Fire\n- Moonblast",
-    "w": "<b>Por que jogar:</b> Raichu abre com Sylveon ou Heatran bagunçando o campo, e o Greninja entra no fim pra limpar e ativar o Battle Bond. Farigiraf com Trick Room é o plano B. Ele mesmo disse que o Rillaboom de Assault Vest é o que mais pesa contra."
+    "w": "<b>Por que jogar:</b> Raichu abre com Sylveon ou Heatran, e o Greninja entra no fim pra limpar. Ele mesmo diz que Rillaboom de Assault Vest pesa contra."
    },
    {
     "t": "Froslass + Heatran + Rillaboom de trashstarqueen",
@@ -3843,7 +3828,7 @@ const DATA={
      "Heatran",
      "Rillaboom"
     ],
-    "w": "<b>Por que jogar:</b> é o núcleo que mais ganhou na primeira semana, e esse time levou o maior dos cinco torneios. Tem Froslassite e Latiasite, então escolhe a Mega de acordo com o oponente.",
+    "w": "<b>Por que jogar:</b> o núcleo que mais ganhou na semana, e esse time levou o maior dos cinco torneios. Froslass ou Latias de Mega.",
     "top": false,
     "paste": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nTimid Nature\n- Protect\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n\nLatias @ Latiasite\nAbility: Levitate\nLevel: 50\nTimid Nature\n- Protect\n- Dragon Pulse\n- Mist Ball\n- Calm Mind\n\nRegieleki @ Focus Sash\nAbility: Transistor\nLevel: 50\nTimid Nature\n- Protect\n- Thunderbolt\n- Electroweb\n- Volt Switch\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nAdamant Nature\n- Protect\n- Close Combat\n- Gunk Shot\n- Acrobatics\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nModest Nature\n- Protect\n- Heat Wave\n- Flash Cannon\n- Earth Power\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nAdamant Nature\n- Fake Out\n- Wood Hammer\n- High Horsepower\n- Grassy Glide",
     "items": [
@@ -3900,7 +3885,7 @@ const DATA={
      "Camerupt",
      "Floette"
     ],
-    "w": "<b>Por que jogar:</b> time campeão de brasileiro. Mega Floette e Mega Camerupt, com Farigiraf ligando o Trick Room. Leva Floettite e Cameruptite, então escolhe a Mega de acordo com o oponente.",
+    "w": "<b>Por que jogar:</b> time campeão de brasileiro. Mega Floette ou Camerupt, com Farigiraf no Trick Room.",
     "paste": "Rillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nRegieleki @ Magnet\nAbility: Transistor\nLevel: 50\nModest Nature\n- Thunderbolt\n- Electroweb\n- Protect\n- Volt Switch\n\nBasculegion @ Life Orb\nAbility: Adaptability\nLevel: 50\nAdamant Nature\n- Wave Crash\n- Last Respects\n- Protect\n- Aqua Jet\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nSassy Nature\n- Psychic\n- Protect\n- Trick Room\n- Helping Hand\n\nCamerupt @ Cameruptite\nAbility: Solid Rock\nLevel: 50\nQuiet Nature\n- Heat Wave\n- Earth Power\n- Ancient Power\n- Protect\n\nFloette-Eternal @ Floettite\nAbility: Flower Veil\nLevel: 50\nModest Nature\n- Moonblast\n- Dazzling Gleam\n- Calm Mind\n- Protect",
     "items": [
      "Assault Vest",
@@ -3956,7 +3941,7 @@ const DATA={
      "Sneasler",
      "Basculegion"
     ],
-    "w": "<b>Por que jogar:</b> a Mega mais levada da semana, com Rillaboom e Heatran. Quase o mesmo time ganhou o Covert Cloak #1 com 12-0. Leva Raichunite Y e Salamencite.",
+    "w": "<b>Por que jogar:</b> a Mega mais levada da semana. Quase o mesmo time ganhou o Covert Cloak #1 com 12-0.",
     "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- Fake Out\n- High Horsepower\n\nHeatran @ Life Orb\nAbility: Flash Fire\nLevel: 50\nModest Nature\n- Heat Wave\n- Flash Cannon\n- Earth Power\n- Protect\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nAdamant Nature\n- Dire Claw\n- Close Combat\n- Rock Slide\n- Protect\n\nBasculegion @ Choice Scarf\nAbility: Adaptability\nLevel: 50\nJolly Nature\n- Wave Crash\n- Last Respects\n- Aqua Jet\n- Flip Turn",
     "items": [
      "Raichunite Y",
@@ -4211,15 +4196,15 @@ const DATA={
  "caveat": "Até 7/12 não teve torneio presencial na M-D, então tier list, top 8, uso e arquétipos vêm dos top 8 dos 5 maiores torneios online do Limitless de 4 e 5/12 (40 times). Torneio online tem menos gente e nível mais variado que Regional, então é tendência, não verdade absoluta. A lista dos maiores torneios da M-D saiu do Ho-Oh's Battle Tower e do Pikalytics. O Covert Cloak #1 não marca a regulation no Limitless, mas os times são da M-D (Heatran, Regidrago, Mega Raichu Y). As Megas e os sets vêm do time completo de cada jogador no Limitless. Quem levou duas pedras aparece com as duas, porque escolhe uma por partida. A classificação de cada time em um arquétipo e a seção de como vencer o núcleo do Heatran são análise minha. Os Team IDs da M-C foram copiados da lista de Replica Teams do Victory Road: antes de confirmar, sempre confere se o time na tela é o esperado. A M-C completa, com Las Vegas, tá no arquivo. As cores dos emblemas seguem os tipos de cada Pokémon.",
  "heatran": {
   "title": "Como vencer o núcleo do Heatran",
-  "lead": "Heatran apareceu em 19 dos 40 times de top 8 da M-D, quase sempre com Rillaboom do lado. Os dois juntos cobrem as fraquezas um do outro. Análise minha de como quebrar.",
+  "lead": "Heatran em 19 dos 40 times, quase sempre com Rillaboom: um cobre a fraqueza do outro. Análise minha de como quebrar.",
   "rows": [
    [
     "O Heatran",
-    "Leva 4x de {ground} e 2x de {water} e {fighting}. Earthquake e Earth Power tiram ele, mas fica ligado: muito Heatran usa Shuca Berry, que corta o primeiro golpe de Terra. Flash Fire deixa ele imune a {fire}."
+    "Leva 4x de {ground} e 2x de {water} e {fighting}, e Flash Fire deixa ele imune a {fire}. Cuidado: muito Heatran usa Shuca Berry, que segura o primeiro golpe de Terra."
    ],
    [
     "O Rillaboom",
-    "Grassy Surge liga o campo de grama, que cura todo mundo no chão e corta o dano de Earthquake pela metade. Golpe {flying}, {fire}, {ice} e {poison} pega o Rillaboom. Intimidate corta o Wood Hammer e o Grassy Glide."
+    "O campo de grama cura e corta Earthquake pela metade. Golpe {flying}, {fire}, {ice} e {poison} pega o Rillaboom; Intimidate segura o Wood Hammer."
    ],
    [
     "O problema do campo",
@@ -4227,7 +4212,7 @@ const DATA={
    ],
    [
     "O que levar",
-    "Pokémon de {water} com golpe especial forte (Primarina, Basculegion, Milotic), Sneasler pra bater de {fighting} no Heatran e de {flying} no Rillaboom com Acrobatics, e Intimidate pra segurar o Fake Out e o Wood Hammer."
+    "Água especial forte (Primarina, Basculegion, Milotic), Sneasler com Luta e Acrobatics, e Intimidate."
    ]
   ],
   "note": "Contagem: Heatran em 19 dos 40 times, Rillaboom em 29, os dois juntos em 17. Os pontos fracos são análise minha de tipos e mecânicas, não dado das fontes."
@@ -7420,7 +7405,7 @@ const nowN=all.length,prevN=C.prevTeams;const keys=new Set([...Object.keys(cnt),
 const rows=[...keys].map(k=>{const a=(C.prev[k]||0)/prevN*100,b=(cnt[k]||0)/nowN*100;return {k,a,b,d:b-a,isNew:!C.prev[k]&&cnt[k],gone:C.prev[k]&&!cnt[k]}});
 const fmt=v=>Math.round(v)+'%';
 const row=r=>`<div class="chr">${orbOnly(r.k)}<div>${link(r.k)}<small>${fmt(r.a)} → ${fmt(r.b)} dos times de top 8</small></div><b class="d ${r.d>0?'up':'down'}">${r.d>0?'+':''}${Math.round(r.d)}</b></div>`;
-const up=rows.filter(r=>r.d>=4&&!r.isNew).sort((x,y)=>y.d-x.d).slice(0,6),dn=rows.filter(r=>r.d<=-4&&!r.gone).sort((x,y)=>x.d-y.d).slice(0,6),nw=rows.filter(r=>r.isNew).sort((x,y)=>y.b-x.b).slice(0,6);
+const up=rows.filter(r=>r.d>=4&&!r.isNew).sort((x,y)=>y.d-x.d).slice(0,3),dn=rows.filter(r=>r.d<=-4&&!r.gone).sort((x,y)=>x.d-y.d).slice(0,3),nw=rows.filter(r=>r.isNew).sort((x,y)=>y.b-x.b).slice(0,3);
 const box=(t,ic,col,list,empty)=>`<div class="card chc"><h3><i style="background:${col};color:#0f1d3a">${ic}</i>${t}</h3>${list.length?list.map(row).join(''):`<p style="color:var(--mute);margin:0">${empty}</p>`}</div>`;
 {const H=DATA.history||[];if(H.length>=2){const tot={};H.forEach(h=>Object.entries(h.c).forEach(([k,v])=>tot[k]=(tot[k]||0)+v/h.n));const top=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]).slice(0,6);
 const COL=['#0fd6c8','#ff6f59','#ffd23f','#b48cff','#3ee08f','#5aa9ff'];const W=600,Hh=250,L=48,R=48,T=14,B=46;const X=i=>L+(W-L-R)*(H.length===1?.5:i/(H.length-1));const mx=Math.max(50,...top.flatMap(k=>H.map(h=>(h.c[k]||0)/h.n*100)));const Y=v=>T+(Hh-T-B)*(1-v/mx);
@@ -7562,9 +7547,9 @@ drawSpeed();
 /* trilho ativo */
 const links=[...document.querySelectorAll('#rail a')];
 /* ===== navegação: menu, progresso, links de seção, ver mais ===== */
-const GROUPS=[['Meta',[['resumo','Resumo','5 pontos pra entender tudo'],['tiers','Tier list',''],['estilos','Arquétipos','e como vencer cada um'],['megas','Megas','e a ameaça da vez'],['uso','Uso',''],['mudou','O que mudou','quem subiu e quem caiu']]],
+const GROUPS=[['Meta',[['resumo','Resumo','5 pontos e o que mudou'],['tiers','Tier list','e os mais usados'],['estilos','Arquétipos','e como vencer cada um'],['megas','Megas','e a ameaça da vez']]],
 ['Torneios',[['torneios','Top 8','times de cada torneio'],['brasil','VGC no Brasil','os brasileiros e onde jogar'],['agenda','Agenda','próximos torneios']]],
-['Jogar',[['teamids','Times pra jogar','Team IDs e times pra copiar'],['testador','Testador','seu time contra o meta'],['completar','Completar time','quem combina com seu núcleo'],['velocidade','Velocidade','com Tailwind e Trick Room'],['dano','Calculadora de dano','quanto cada golpe tira']]],
+['Jogar',[['teamids','Times pra jogar','Team IDs e times pra copiar'],['testador','Testador','teste e complete seu time'],['velocidade','Calcular','velocidade e dano']]],
 ['M-D',[['md','O que chegou','Pokémon novos e o patch'],['fontes','Fontes','']]]];
 $('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><button class="qtog thtog" type="button" id="thtog">Modo claro</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4><a class="pgl" href="?p=${(g[0]==='M-D'?'novidades':g[0].toLowerCase())}" data-p="${(g[0]==='M-D'?'novidades':g[0].toLowerCase())}">${g[0]} ›</a></h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
 let mLast=null;
@@ -7696,7 +7681,6 @@ document.querySelectorAll('.cta [data-cta]').forEach(a=>a.addEventListener('clic
  main.addEventListener('touchstart',e=>{ok=!!PAGE&&!e.target.closest('.tabs,#teams,.dtab,.pgsecs,input,textarea,select,table,.tmem,#speed,svg');x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  main.addEventListener('touchend',e=>{if(!ok||x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<110||Math.abs(dx)<Math.abs(dy)*2.2)return;const d=dx<0?1:-1,L=pgSecs(PAGE),k=L.indexOf(SECT);if(L[k+d]){goTo(L[k+d]);return}const i=PORDER.indexOf(PAGE),n=PORDER[i+d];if(n){setPage(n,true);if(d<0){const M=pgSecs(n);goTo(M[M.length-1],false)}}},{passive:true});}
 
-
 /* marcas de novo */
 const hsh=o=>{const t=JSON.stringify(o);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
 const SIG={resumo:hsh(DATA.tldr),mudou:hsh([DATA.changes,DATA.history]),md:hsh(DATA.md),tiers:hsh(cnt),uso:hsh([DATA.usageSets,DATA.trend]),megas:hsh([DATA.megaNote,DATA.zmegas]),ameaca:hsh(DATA.spotlight),torneios:hsh(DATA.events),teamids:hsh(DATA.ids),estilos:hsh(DATA.arch),agenda:hsh([DATA.upcoming,DATA.others]),brasil:hsh(DATA.br)};
@@ -7822,7 +7806,6 @@ const lines=window.LASTSUM||[];g.fillStyle='#111';g.fillRect(60,980,W-120,250);g
 g.fillStyle='#fff';g.font=font(800,26);g.fillText('speedtiebr.com.br',62,1300);
 c.toBlob(async bl=>{b.textContent='Gerar imagem do time';if(!bl){$('tmsg').textContent='Não consegui gerar a imagem nesse navegador.';return}const f=new File([bl],'speedtiebr-time.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Meu time'});return}catch(e){}}const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='speedtiebr-time.png';document.body.appendChild(a);a.click();a.remove()},'image/png')});
 
-
 /* ===== glossário ===== */
 const GLOSS={'STAB':'Same Type Attack Bonus. Golpe do mesmo tipo do Pokémon bate 50% mais forte.',
 'Tailwind':'Dobra a velocidade do seu lado do campo por 4 turnos, contando o turno em que foi usado.',
@@ -7908,8 +7891,6 @@ $('qoff').addEventListener('click',()=>gc('modo-detalhado','Modo detalhado'));$(
 document.getElementById('teamids').addEventListener('click',e=>{if(e.target.closest('.cp'))gc('teamid-copiado','Copiou Team ID')});
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ssheet').classList.contains('on'))OV.back();if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)&&!document.querySelector('.msheet.on,.pc-bg.on')){e.preventDefault();sOpen()}});
-
-
 
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const on=links.find(a=>a.classList.contains('on'));if(on){const r=$('rail');r.scrollTo({left:on.offsetLeft-r.clientWidth/2+on.clientWidth/2,behavior:'smooth'})}}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
