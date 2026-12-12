@@ -27,8 +27,8 @@
 @font-face{font-family:'Anton';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Bungee';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Bowlby One SC';src:url(fonts/bowlby-one-sc.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Permanent Marker';src:url(fonts/permanent-marker.woff2) format('woff2');font-display:swap}
+
+
 @font-face{font-family:'Inter';font-weight:400;src:url(fonts/inter-400.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Inter';font-weight:500;src:url(fonts/inter-500.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Inter';font-weight:600;src:url(fonts/inter-600.woff2) format('woff2');font-display:swap}
@@ -1056,9 +1056,31 @@ body.paged nav[aria-label="Seções"]{display:none}
 #mdfacts .mdf{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 #mdfacts .mdf b{color:var(--accent-ink)}
 :root[data-theme=light] #mdfacts .mdf{background:#fff}
+/* ===== Melhorias 1 a 7 (Lucas, 12/12) ===== */
+/* 2: área de toque maior nos links pequenos, sem mexer no desenho */
+a.dx,.idc .srcs a,a.cl,footer a{position:relative}
+a.dx::after,.idc .srcs a::after,a.cl::after,footer a::after{content:"";position:absolute;inset:-6px -2px}
+/* 3: sem palavra sozinha na última linha */
+p,li{text-wrap:pretty}
+/* 4: linha de texto até ~75 letras */
+footer .wrap{max-width:min(1040px,75ch)}
+.card>p,.idc p.why,.story p{max-width:75ch}
+/* 5: pular pro conteúdo (teclado) */
+.skip{position:absolute;left:12px;top:-80px;z-index:200;background:#fff;color:#000;font:700 15px Rubik,sans-serif;padding:10px 16px;border-radius:99px;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+/* 6: tour de boas-vindas menor; no computador vai pro canto */
+.tour{padding:12px 14px 10px;width:min(360px,calc(100vw - 24px))}
+.tour b{font-size:17px;margin-bottom:4px}
+.tour p{font-size:14px;line-height:1.4;margin:0 0 8px}
+.tour button{min-height:36px;padding:7px 12px}
+@media(min-width:761px){.tour{left:auto;right:24px;bottom:24px;transform:none}}
+/* 7: Pokémon do meta na capa: 3 por linha no celular, sem sprite sozinho */
+@media(max-width:760px){.hmons{display:grid;grid-template-columns:repeat(3,max-content);gap:6px 10px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular pro conteúdo</a>
 
 
 <nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i>☀</i></button><div class="wrap" id="rail">
@@ -1077,7 +1099,7 @@ body.paged nav[aria-label="Seções"]{display:none}
 <div class="msheet" id="msheet"><div class="mpanel" role="dialog" aria-modal="true" aria-label="Menu do site" id="mpanel"></div></div>
 
 <div class="pgbar" id="pgbar" role="navigation" aria-label="Seções da página" hidden><a href="./" id="pghome">← Início</a><b id="pgname" role="heading" aria-level="1"></b><span class="pgdate" id="pgdate"></span><span id="pgnav"></span><div class="pgsecs" id="pgsecs"></div></div>
-<main>
+<main id="conteudo" tabindex="-1">
 <section class="band th pgM" id="resumo"><div class="wrap">
 <div class="kick">Em 1 minuto</div>
 <h2>O essencial</h2>
@@ -7976,6 +7998,8 @@ $('qthside').addEventListener('click',()=>setTheme(document.documentElement.data
 {const row=document.querySelector('nav .navrow'),bs=['mbtn','sbtn','thbtn'].map(i=>$(i)),tools=document.createElement('span');tools.id='pgtools';$('pgbar').insertBefore(tools,$('pgsecs'));
 const sync=()=>{const tgt=document.body.classList.contains('paged')?tools:row;if(bs[0].parentNode===tgt)return;bs.forEach((b,k)=>tgt===row?row.insertBefore(b,row.children[k]):tgt.appendChild(b))};
 sync();new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']})}
+/* 5: o "Pular pro conteúdo" só leva o foco pro conteúdo, sem mexer na URL */
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const m=$('conteudo');m.focus({preventScroll:true});m.scrollIntoView()},true);
 /* eventos de uso */
 $('sbtn').addEventListener('click',()=>gc('busca','Abriu a busca'));$('sbtn2').addEventListener('click',()=>gc('busca','Abriu a busca'));
 $('qoff').addEventListener('click',()=>gc('modo-detalhado','Modo detalhado'));$('mbtn').addEventListener('click',()=>gc('menu','Abriu o menu'));$('mbtn2').addEventListener('click',()=>gc('menu','Abriu o menu'));
