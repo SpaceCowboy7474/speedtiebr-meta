@@ -183,6 +183,7 @@ const archCnt={};all.forEach(t=>archCnt[t[3]]=(archCnt[t[3]]||0)+1);
 const teamLine=(t,extra)=>`<h3>${ord(t[0])} · ${esc(t[1])}${extra?` <small>· ${extra}</small>`:''}</h3><p>${mlist(t[4])}</p>`;
 const SEC={
 resumo:()=>lead(DATA.sub.replace(/\*/g,''))+`<h2>Os 5 pontos</h2><div class="sets">${DATA.tldr.map(x=>box(`<h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>`)).join('')}</div>`+(DATA.stats&&DATA.stats.length?`<h2>Em números</h2>${facts(DATA.stats)}`:''),
+// mesmos cortes da tier list do index.html (const tiers=..., S 25% / A 15% / B 7,5% / C a partir de 2 times): mudou lá, muda aqui
 tiers:()=>{const NT=all.length,lo=f=>Math.max(2,Math.ceil(f*NT-1e-9));const T=[['S',lo(.25),999],['A',lo(.15),lo(.25)-1],['B',lo(.075),lo(.15)-1],['C',2,lo(.075)-1]];
 return lead(DATA.tierNote)+T.map(([t,a,b])=>{const ms=Object.entries(cnt).filter(([,v])=>v>=a&&v<=b).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0]));return ms.length?`<h2>Tier ${t}</h2>${ul(ms.map(([m,v])=>`${ml(m)}: ${v} de ${NT} times (${Math.round(v/NT*100)}%)`))}`:''}).join('')},
 mudou:()=>{const C=DATA.changes;if(!C)return'';const nowN=all.length,prevN=C.prevTeams;const ks=new Set([...Object.keys(cnt),...Object.keys(C.prev)]);
