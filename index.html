@@ -945,7 +945,7 @@ body.paged main>section h2{margin-top:4px}
 .amz b{display:block;font:800 16px Rubik,sans-serif;margin-bottom:8px}
 .amz ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .amz ul a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid currentColor;color:inherit;text-decoration:none;font:700 14px Rubik,sans-serif}
-.amz ul a:hover,.amz ul a:focus-visible{background:#e3350d;border-color:#e3350d;color:#fff}
+.amz ul a:hover,.amz ul a:focus-visible{background:#c42d0a;border-color:#c42d0a;color:#fff}
 .amz small{display:block;margin-top:10px;font-size:13px;opacity:.75}
 .side{transition:opacity .2s,visibility .2s}
 body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
@@ -979,7 +979,7 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 .amz,.apoie{border:0;border-radius:24px;background:rgba(127,127,127,.12);padding:20px}
 .amz b,.apoie b{font:400 18px 'Archivo Black',Rubik,sans-serif}
 .amz ul a,.apoie summary,.apoie .pix button{border:0;border-radius:99px;background:rgba(127,127,127,.2)}
-.amz ul a:hover,.amz ul a:focus-visible{background:#e3350d;color:#fff}
+.amz ul a:hover,.amz ul a:focus-visible{background:#c42d0a;color:#fff}
 .apoie details{background:none;border:0;padding:0;box-shadow:none}
 /* ===== visual escuro colorido no site todo (12/12): sem inclinação, sem sombra dura, sem corte de canto; títulos em Archivo Black; cada página mantém a cor dela ===== */
 h2{font:400 clamp(28px,4.8vw,44px)/1.05 'Archivo Black',Rubik,sans-serif;letter-spacing:-.01em;text-transform:none}
@@ -3559,7 +3559,7 @@ const DATA={
     "t": "Sol e chuva de Kiran Singh",
     "tag": [
      "Clima duplo",
-     "#e3350d"
+     "#c42d0a"
     ],
     "p": "Kiran Singh · Austrália",
     "r": "Campeão em Brisbane (26/9) e no VR October Challenge #2 (11/10)",
@@ -7609,7 +7609,7 @@ $('tout').innerHTML=`<div class="card" style="margin-top:14px"><h3 style="margin
 <div class="grid g2" style="margin-top:14px"><div class="card"><h3 style="margin-bottom:8px">Quem do meta mais te ameaça</h3>${top.map(x=>{const P=x.th.P;const by={};x.th.hits.forEach(h=>{const key=h.a?h.a.name:'STAB';(by[key]=by[key]||{a:h.a,who:[]}).who.push(nice(h.x.n)+(h.berry?' (a berry segura o primeiro)':''))});const lines=Object.values(by).map(g=>g.a?`<b>${esc(g.a.name)}</b> ${tchip(g.a.type)} em ${Math.round(g.a.c/P.n*100)}% dos sets acerta ${g.who.join(', ')}`:`o tipo dele acerta ${g.who.join(', ')}`);const it=P?topOf(P.it)[0]:null;return `<div class="thr">${orbOnly(VAR[x.k]||x.k)}<div>${link(VAR[x.k]||x.k)}<small>${x.hit.length?lines.join('. ')+'.':'Os golpes que ele mais usa não acertam ninguém do seu time super efetivo.'}${it?` Item mais comum: ${esc(it[0])} (${Math.round(it[1]/P.n*100)}%).`:''} Tá em ${x.p} de ${all.length} times de top 8.</small></div></div>`}).join('')}</div>
 <div class="card"><h3 style="margin-bottom:8px">Sem golpe super efetivo</h3>${noans.length?noans.slice(0,6).map(x=>{const D=x.an.D;return `<div class="thr">${orbOnly(D.n)}<div>${link(D.n)}<small>Nenhum golpe do seu time acerta ele super efetivo${D.ab&&ABI[D.ab]?` (lembra que ele costuma ter ${esc(D.ab)})`:''}. Vai precisar de dano neutro forte ou de outro plano.</small></div></div>`}).join(''):'<p style="color:var(--mute);margin:0">Seu time tem golpe super efetivo contra todos os Pokémon mais usados do top 8.</p>'}${(()=>{const bw=thr.filter(x=>x.an.berry&&x.ans.length).slice(0,3);return bw.length?`<p style="color:var(--mute);font-size:14px;margin:10px 0 0">Fica ligado na berry: ${bw.map(x=>`${x.an.berry.pct}% dos ${esc(nice(x.k))} levam ${esc(x.an.berry.it)}`).join('; ')}. O primeiro golpe super efetivo desse tipo entra pela metade.</p>`:''})()}</div></div>
 ${(()=>{const ks=Object.keys(DATA.arch).filter(k=>k!=='other').map(k=>({k,n:all.filter(t=>t[3]===k).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
-const rows=ks.map(({k,n})=>{const A=DATA.arch[k];const keys=A[3].map(m=>VAR[m]||m);const off=keys.filter(m=>answerOf(base(m)).out.length);const def=keys.filter(m=>threatOf(base(m)).hits.length>=2);const sc=off.length-def.length;const lab=sc>=2?['Favorável','#3aa655']:sc<=-1?['Difícil','#e3350d']:['Equilibrado','#e2a83a'];
+const rows=ks.map(({k,n})=>{const A=DATA.arch[k];const keys=A[3].map(m=>VAR[m]||m);const off=keys.filter(m=>answerOf(base(m)).out.length);const def=keys.filter(m=>threatOf(base(m)).hits.length>=2);const sc=off.length-def.length;const lab=sc>=2?['Favorável','#3aa655']:sc<=-1?['Difícil','#c42d0a']:['Equilibrado','#e2a83a'];
 return `<div class="arow"><div class="ah"><span class="sw" style="background:${A[1]}"></span><b>${esc(A[6]||A[0])}</b><span class="tag" style="background:${lab[1]};color:${ink(lab[1])}">${lab[0]}</span></div><small>Seus golpes acertam ${off.length} de ${keys.length} peças-chave super efetivo${off.length?' ('+off.map(nice).join(', ')+')':''}. ${def.length?def.length+(def.length===1?' delas acerta':' delas acertam')+' 2 ou mais do seu time com os golpes que mais usam: '+def.map(nice).join(', ')+'.':'Nenhuma delas acerta 2 ou mais do seu time.'} ${n} de ${all.length} times de top 8.</small></div>`}).join('');
 return `<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">Seu time contra cada arquétipo</h3><p style="color:var(--mute);font-size:14.5px;margin:0 0 10px">Análise minha usando os golpes do seu time e os golpes que as peças-chave de cada arquétipo mais usam no top 8. É um norte, não resultado de partida.</p>${rows}</div>`})()}
 <p style="color:var(--hmute);font-size:14px;margin-top:12px">Análise pelos golpes de verdade: os do seu paste e os que cada Pokémon do meta usa em pelo menos 25% dos sets do top 8. Golpe de status e golpe fraco (menos de 50 de poder, tipo Infestation e Fake Out) não contam como ameaça. Entram habilidades que mudam o tipo do golpe (Pixilate, Liquid Voice, Weather Ball no clima do time) e que dão imunidade ou resistência (Levitate, Flash Fire, Lightning Rod, Storm Drain, Soundproof, Filter). Berry que corta golpe super efetivo e Air Balloon também entram. A tabela de fraquezas por tipo continua sendo só por tipo. Se o paste não tiver a linha Ability, uso a habilidade quando o Pokémon só tem uma. Mega entra com a habilidade da Mega. Megas entram com o tipo da Mega quando a pedra tá no item.</p>`;
