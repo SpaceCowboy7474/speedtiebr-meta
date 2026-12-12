@@ -750,7 +750,7 @@ body.paged .hub{display:none}
 .hcard p{margin:0;color:var(--mute);font-size:16px;line-height:1.45;max-width:34em}
 .hcard .hgo{font:700 14px Inter,system-ui,sans-serif;color:var(--red);margin-top:auto}
 .hchips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:2}
-.hchips a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font:600 14px Inter,system-ui,sans-serif}
+.hchips a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font:600 14px Inter,system-ui,sans-serif}
 .hchips a:hover,.hchips a:focus-visible{background:var(--red);color:var(--kfg);border-color:var(--red)}
 .hcard.wide{grid-column:1/-1;min-height:0}
 .hpk{--sbg:#1b1b1f;--card:#26262c;--ink:#fff;--mute:#bdbdc6;--line:#3b3b44;--red:#ffd23f;--kfg:#111}
@@ -7612,7 +7612,7 @@ $('qbtn').addEventListener('click',()=>setQuick(!document.body.classList.contain
 $('mbtn2').addEventListener('click',mOpen);
 $('side').innerHTML=GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}</a>`).join('')).join('')+'<button class="q" type="button" id="qside">Modo detalhado</button>';
 $('qside').addEventListener('click',()=>setQuick(!document.body.classList.contains('quick')));
-{let pref=null;try{pref=localStorage.getItem('stbr_quick')}catch(e){};const h=location.hash;const deep=h&&!/^#pokemon=/.test(h)&&!(h.length>1&&(QSEC.includes(h.slice(1))||h==='#fontes'));setQuick(false,false,false)}
+setQuick(false,false,false); // modo rápido desligado: a capa em cartões já faz esse papel
 
 /* ===== páginas por URL: a barra de baixo abre uma página por grupo ===== */
 const PAGES={meta:'Meta',torneios:'Torneios',jogar:'Jogar',novidades:'M-D'};
