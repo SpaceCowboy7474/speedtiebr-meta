@@ -22,14 +22,20 @@
 <meta name="twitter:image" content="https://speedtiebr.com.br/og.png">
 <link rel="artifact-thumbnail" href="og.png">
 <script data-goatcounter="https://speedtiebr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Anton';src:url(fonts/anton.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Bungee';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Bowlby One SC';src:url(fonts/bowlby-one-sc.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Permanent Marker';src:url(fonts/permanent-marker.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Inter';font-weight:400;src:url(fonts/inter-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Inter';font-weight:500;src:url(fonts/inter-500.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Inter';font-weight:600;src:url(fonts/inter-600.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Inter';font-weight:700;src:url(fonts/inter-700.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Rubik';font-weight:400;src:url(fonts/rubik-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Rubik';font-weight:600;src:url(fonts/rubik-600.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Rubik';font-weight:800;src:url(fonts/rubik-800.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Rubik';font-weight:900;src:url(fonts/rubik-900.woff2) format('woff2');font-display:swap}
 /* VOICE: esports desk coverage, short punchy lines, built to scan (reader has ADHD, often on a phone)
    IDEA: a tournament broadcast scouting report, the kind a caster keeps on the desk
    PICTURE: the three major champions as type-coloured emblem teams on a dark stage
@@ -863,7 +869,7 @@ h2{font-size:clamp(28px,6.4vw,50px)}
 .team .six .orb,.idc .six .orb,#brteams .six .orb{--s:46px!important}
 .team .six .tok,.idc .six .tok,#brteams .six .tok{font-size:10.5px;gap:4px}
 .team .six .tok a.dx,.idc .six .tok a.dx,#brteams .six .tok a.dx{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
-@media(max-width:520px){.team .six .orb,.idc .six .orb,#brteams .six .orb{--s:40px!important}.team .six .tok,.idc .six .tok,#brteams .six .tok{font-size:9.5px}}
+@media(max-width:520px){.team .six .orb,.idc .six .orb,#brteams .six .orb{--s:40px!important}.team .six .tok a.dx,.idc .six .tok a.dx,#brteams .six .tok a.dx{display:none}}
 /* 4. tier list estilo tier maker */
 #tierlist{padding:8px}.tier{grid-template-columns:56px minmax(0,1fr)!important;gap:8px;border-top:0;margin:6px 0}
 .tier .tg{border-radius:4px!important;margin:0!important;font:400 34px 'Anton',Rubik,sans-serif!important;min-height:64px}
@@ -966,6 +972,7 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 .hub{background:#0b0d12}
 .hubt{font:400 clamp(30px,5vw,48px)/1 'Archivo Black',Rubik,sans-serif;letter-spacing:-.01em;transform:none;background:none;color:#fff;padding:0;box-shadow:none;text-transform:none}
 .hubg{gap:12px}
+.hubt{margin-bottom:6px}.hubsub{font:500 clamp(15px,1.8vw,18px)/1.4 Inter,system-ui,sans-serif;color:#c8ccd6;margin:0 0 clamp(18px,3vw,28px)}
 .hcard{--hc:#1b3f99;background:var(--hc);color:#fff;border:0;border-radius:24px;transform:none;box-shadow:none;padding:clamp(20px,2.6vw,28px);overflow:hidden;transition:transform .15s}
 .hcard>*{transform:none}
 .hcard.pgM{--hc:#1d48a8}.hcard.pgT{--hc:#0d6e48}.hcard.pgJ{--hc:#5130b4}.hcard.pgD{--hc:#a33a22}.hcard.hpk{--hc:#191c25}
@@ -1037,7 +1044,7 @@ nav a.on{border-radius:99px}
 <nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i>☀</i></button><div class="wrap" id="rail">
 <a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#estilos">Arquétipos</a><a href="#megas">Megas</a><a href="#torneios">Top 8</a><a href="#brasil">Brasil</a><a href="#agenda">Agenda</a><a href="#teamids">Times</a><a href="#testador">Testador</a><a href="#velocidade">Calcular</a><a href="#md">M-D</a><a href="#fontes">Fontes</a>
 </div></div><div class="prog" id="prog"></div></nav>
-<section class="hub" id="hub" aria-labelledby="hubt"><div class="wrap"><h1 class="hubt" id="hubt">O que você quer ver?</h1><div class="news" id="news" hidden></div><div class="hubg" id="hubg"></div><div class="hubfoot"><span class="date" id="date"></span><div class="hlinks"><button class="notif" id="nbtn" type="button" aria-haspopup="dialog">Me avisa quando atualizar</button><a class="notif" href="https://www.youtube.com/@speedtiebr" target="_blank" rel="noopener">Speed Tie BR no YouTube</a><button class="notif" id="qbtn" type="button">Modo rápido: o meta em 2 minutos</button></div></div></div></section>
+<section class="hub" id="hub" aria-labelledby="hubt"><div class="wrap"><h1 class="hubt" id="hubt">O que você quer ver?</h1><p class="hubsub">Meta de Pokémon Champions VGC, em português</p><div class="news" id="news" hidden></div><div class="hubg" id="hubg"></div><div class="hubfoot"><span class="date" id="date"></span><div class="hlinks"><button class="notif" id="nbtn" type="button" aria-haspopup="dialog">Me avisa quando atualizar</button><a class="notif" href="https://www.youtube.com/@speedtiebr" target="_blank" rel="noopener">Speed Tie BR no YouTube</a><button class="notif" id="qbtn" type="button">Modo rápido: o meta em 2 minutos</button></div></div></div></section>
 <div class="newbar" id="newbar" hidden></div>
 <div class="qbar" id="qbar" hidden><span>Modo rápido: só o essencial.</span><button type="button" id="qoff">Modo detalhado</button></div>
 <nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="?p=meta" data-p="meta" data-g="Meta"><i aria-hidden="true">★</i>Meta</a><a href="?p=torneios" data-p="torneios" data-g="Torneios"><i aria-hidden="true">♛</i>Torneios</a><a href="?p=jogar" data-p="jogar" data-g="Jogar"><i aria-hidden="true">⚔</i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true">⌕</i>Buscar</button><button type="button" id="mbtn2" data-g="M-D"><i aria-hidden="true">☰</i>Menu</button></nav>
@@ -7274,7 +7281,7 @@ const pid=n=>{let b=n.startsWith('Mega ')?n.slice(5):n;const suf=(b.match(/ ([XY
 const dexOf=n=>DEX&&DEX[pid(n)]||null;
 const types=n=>{const d=dexOf(n);return d?d[0]:(MEGA_T[n]||MON[base(n)]||['normal'])};
 const orbStatic=n=>orbOnly(n).replace(/ role="button" tabindex="0"| aria-label="[^"]*"/g,'');
-const orbOnly=n=>{const t=types(n),a=TY[t[0]][1],c=TY[t[1]||t[0]][1];const tip=esc(nice(n)+' · '+t.map(x=>TY[x][0]).join('/'));const ini=base(n).replace(/[^A-Za-z]/g,'').slice(0,2);const mg=/^Mega /.test(n);return `<span class="ob" role="button" tabindex="0" data-mon="${esc(n)}" aria-label="Abrir cartão: ${tip}" title="${tip}"><span class="orb${mg?' mega':''}" style="--a:${a};--b:${c}"><em aria-hidden="true">${esc(ini)}</em></span>${mg?'<span class="mb">M</span>':''}</span>`};
+const orbOnly=n=>{const t=types(n),a=TY[t[0]][1],c=TY[t[1]||t[0]][1];const tip=esc(nice(n)+' · '+t.map(x=>TY[x][0]).join('/'));const ini=base(n).replace(/[^A-Za-z]/g,'').slice(0,2);const mg=/^Mega /.test(n);return `<span class="ob" role="button" tabindex="0" data-mon="${esc(n)}" aria-label="${tip}, abrir cartão" title="${tip}"><span class="orb${mg?' mega':''}" style="--a:${a};--b:${c}"><em aria-hidden="true">${esc(ini)}</em></span>${mg?'<span class="mb">M</span>':''}</span>`};
 const link=(n,short)=>`<a class="dx" data-mon="${esc(n)}" href="${dex(base(n))}" target="_blank" rel="noopener">${esc(short?(NICE[base(n)]||base(n)):nice(n))}</a>`;
 const tok=(n,extra='',short)=>`<div class="tok">${orbOnly(n)}${link(n,short)}${extra}</div>`;
 const chips=s=>esc(s).replace(/\{(\w+)\}/g,(m,k)=>TY[k]?`<span class="chip" style="background:${TY[k][1]};color:${ink(TY[k][1])}">${TY[k][0]}</span>`:m);
