@@ -81,7 +81,7 @@ nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}nav a{color:#c9c9d3;
 .forms{display:grid;gap:12px}.form{background:#151821;border:1px solid #232838;border-radius:20px;padding:14px 16px}.form h3{margin:0 0 6px;font-size:17px}
 table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}td,th{padding:3px 6px;text-align:left;border-bottom:1px solid #232838}td.n{text-align:right;font-variant-numeric:tabular-nums;width:3.5em}td.b{width:55%}
 .bar{height:8px;border-radius:4px;background:#3d8bff;min-width:2px}ul{padding-left:20px}li{margin:3px 0;text-wrap:pretty}li>a{display:inline-block;padding:3px 0}p{text-wrap:pretty}
-a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:12px;top:-80px;background:#fff;color:#000;font-weight:700;padding:10px 16px;border-radius:99px;text-decoration:none;z-index:9}.skip:focus{top:12px}
+a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:12px;top:-80px;background:#fff;color:#000;font-weight:700;padding:10px 16px;border-radius:99px;text-decoration:none;z-index:9}.skip:focus{top:12px}main:focus{outline:none}
 .sets{display:grid;gap:12px}.set{background:#151821;border:1px solid #232838;border-radius:20px;padding:14px 16px}.set h3{margin:0 0 4px;font-size:16px}
 .set p{margin:2px 0;font-size:15px;color:#d8d8e0}.set small{color:#9a9aa6}.code{font:700 17px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;background:#000;padding:2px 10px;border-radius:8px}
 .btn{display:inline-block;margin:28px 0 8px;background:#d7000f;color:#fff;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:99px}
@@ -101,7 +101,7 @@ const shell=({file,title,desc,h1,body,canon,img,ld})=>{const up='../'.repeat(rel
 </head><body>
 <a class="skip" href="#conteudo">Pular pro conteúdo</a>
 <header><div class="w top"><a class="logo" href="${up}">Speed Tie BR</a><nav><a href="${up}?p=meta">Meta</a><a href="${up}?p=torneios">Torneios</a><a href="${up}?p=jogar">Jogar</a><a href="${up}p/">Pokémon</a></nav></div></header>
-<main class="w" id="conteudo">
+<main class="w" id="conteudo" tabindex="-1">
 <p class="upd">Atualizado em ${esc(DATA.date)} · ${esc(reg)}</p>
 <h1>${esc(h1)}</h1>
 ${body}
