@@ -733,7 +733,7 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 body:not(.paged) main>section[id],body:not(.paged) #rail,body:not(.paged) .prog,body:not(.paged) .side,#qbtn,#qbar,#qside,#qtoggle{display:none!important}
 body.paged .hub{display:none}
 @media(max-width:860px){body:not(.paged) .hero .champs{display:none}}
-.hub{background:#0d0d10;color:#fff;padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,96px);clip-path:polygon(0 3vw,100% 0,100% 100%,0 100%);margin-top:-3vw;position:relative}
+.hub{background:#0d0d10;color:#fff;padding:clamp(8px,2vw,24px) 0 clamp(40px,6vw,72px);position:relative}
 .hubt{font:400 clamp(26px,4.4vw,44px)/1.05 'Bungee',sans-serif;margin:clamp(18px,3vw,36px) 0 clamp(18px,3vw,28px);transform:skewX(-6deg);display:inline-block;background:#fff;color:#000;padding:6px 16px;box-shadow:6px 6px 0 #d7000f}
 .hubg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
 .hcard{position:relative;background:var(--sbg);color:var(--ink);border:2px solid var(--red);padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:10px;transform:skewX(-3deg);box-shadow:7px 7px 0 var(--red);transition:transform .15s,box-shadow .15s;min-height:220px}
@@ -950,6 +950,11 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 </head>
 <body>
 
+
+<nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i>☀</i></button><div class="wrap" id="rail">
+<a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#estilos">Arquétipos</a><a href="#megas">Megas</a><a href="#torneios">Top 8</a><a href="#brasil">Brasil</a><a href="#agenda">Agenda</a><a href="#teamids">Times</a><a href="#testador">Testador</a><a href="#velocidade">Calcular</a><a href="#md">M-D</a><a href="#fontes">Fontes</a>
+</div></div><div class="prog" id="prog"></div></nav>
+<section class="hub" id="hub" aria-labelledby="hubt"><div class="wrap"><h2 class="hubt" id="hubt">O que você quer ver?</h2><div class="hubg" id="hubg"></div></div></section>
 <header class="hero">
 <div class="wrap">
 <div>
@@ -967,11 +972,6 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 <div class="champs" id="champs" aria-label="Campeões dos maiores torneios"></div>
 </div>
 </header>
-
-<nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i>☀</i></button><div class="wrap" id="rail">
-<a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#estilos">Arquétipos</a><a href="#megas">Megas</a><a href="#torneios">Top 8</a><a href="#brasil">Brasil</a><a href="#agenda">Agenda</a><a href="#teamids">Times</a><a href="#testador">Testador</a><a href="#velocidade">Calcular</a><a href="#md">M-D</a><a href="#fontes">Fontes</a>
-</div></div><div class="prog" id="prog"></div></nav>
-<section class="hub" id="hub" aria-labelledby="hubt"><div class="wrap"><h2 class="hubt" id="hubt">O que você quer ver?</h2><div class="hubg" id="hubg"></div></div></section>
 <div class="newbar" id="newbar" hidden></div>
 <div class="qbar" id="qbar" hidden><span>Modo rápido: só o essencial.</span><button type="button" id="qoff">Modo detalhado</button></div>
 <nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="?p=meta" data-p="meta" data-g="Meta"><i aria-hidden="true">★</i>Meta</a><a href="?p=torneios" data-p="torneios" data-g="Torneios"><i aria-hidden="true">♛</i>Torneios</a><a href="?p=jogar" data-p="jogar" data-g="Jogar"><i aria-hidden="true">⚔</i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true">⌕</i>Buscar</button><button type="button" id="mbtn2" data-g="M-D"><i aria-hidden="true">☰</i>Menu</button></nav>
