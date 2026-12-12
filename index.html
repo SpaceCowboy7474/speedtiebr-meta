@@ -734,6 +734,33 @@ button.gl{border:0;border-bottom:2px dotted currentColor;background:none;box-sha
 
 /* páginas por URL (?p=meta, ?p=torneios, ?p=jogar, ?p=novidades) */
 .pghide{display:none!important}
+/* ===== capa como landing page: a capa mostra a grade de cartões; as seções só aparecem dentro das páginas ===== */
+body:not(.paged) main>section[id],body:not(.paged) #rail,body:not(.paged) .prog,body:not(.paged) .side,#qbtn,#qbar,#qside,#qtoggle{display:none!important}
+body.paged .hub{display:none}
+@media(max-width:860px){body:not(.paged) .hero .champs{display:none}}
+.hub{background:#0d0d10;color:#fff;padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,96px);clip-path:polygon(0 3vw,100% 0,100% 100%,0 100%);margin-top:-3vw;position:relative}
+.hubt{font:400 clamp(26px,4.4vw,44px)/1.05 'Bungee',sans-serif;margin:clamp(18px,3vw,36px) 0 clamp(18px,3vw,28px);transform:skewX(-6deg);display:inline-block;background:#fff;color:#000;padding:6px 16px;box-shadow:6px 6px 0 #d7000f}
+.hubg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.hcard{position:relative;background:var(--sbg);color:var(--ink);border:2px solid var(--red);padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:10px;transform:skewX(-3deg);box-shadow:7px 7px 0 var(--red);transition:transform .15s,box-shadow .15s;min-height:220px}
+.hcard>*{transform:skewX(3deg)}
+.hcard:hover,.hcard:focus-within{transform:skewX(-3deg) translate(-3px,-3px);box-shadow:10px 10px 0 var(--red)}
+.hcard{overflow:visible}
+.hmon{position:absolute;right:-6px;top:-26px;width:clamp(96px,11vw,132px);height:auto;transform:skewX(3deg);filter:drop-shadow(4px 4px 0 var(--red));pointer-events:none;z-index:0}
+.hcard h3,.hcard p{position:relative;z-index:1;padding-right:clamp(70px,8vw,110px)}
+.hmons{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.hmini{width:64px;height:64px;filter:drop-shadow(3px 3px 0 var(--red))}
+.hcard h3{font:400 clamp(24px,3vw,34px)/1 'Bungee',sans-serif;margin:0;color:#fff}
+.hcard h3 a{color:inherit;text-decoration:none}
+.hcard h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.hcard p{margin:0;color:var(--mute);font-size:16px;line-height:1.45;max-width:34em}
+.hcard .hgo{font:700 14px Inter,system-ui,sans-serif;color:var(--red);margin-top:auto}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:2}
+.hchips a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font:600 14px Inter,system-ui,sans-serif}
+.hchips a:hover,.hchips a:focus-visible{background:var(--red);color:var(--kfg);border-color:var(--red)}
+.hcard.wide{grid-column:1/-1;min-height:0}
+.hpk{--sbg:#1b1b1f;--card:#26262c;--ink:#fff;--mute:#bdbdc6;--line:#3b3b44;--red:#ffd23f;--kfg:#111}
+@media(max-width:700px){.hubg{grid-template-columns:minmax(0,1fr)}.hcard{min-height:0;box-shadow:5px 5px 0 var(--red)}.hmon{width:92px;top:-18px}.hmini{width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){.hcard{transition:none}}
 .pgbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#0d0d10;color:#fff;padding:10px 16px;border-bottom:3px solid #a3141d}
 .pgbar[hidden]{display:none}
 .pgbar a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;min-height:36px;display:inline-flex;align-items:center}
@@ -949,6 +976,7 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 <nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i>☀</i></button><div class="wrap" id="rail">
 <a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#estilos">Arquétipos</a><a href="#megas">Megas</a><a href="#uso">Uso</a><a href="#mudou">O que mudou</a><a href="#torneios">Top 8</a><a href="#brasil">Brasil</a><a href="#agenda">Agenda</a><a href="#teamids">Times</a><a href="#testador">Testador</a><a href="#completar">Completar</a><a href="#velocidade">Velocidade</a><a href="#dano">Dano</a><a href="#md">M-D</a><a href="#fontes">Fontes</a>
 </div></div><div class="prog" id="prog"></div></nav>
+<section class="hub" id="hub" aria-labelledby="hubt"><div class="wrap"><h2 class="hubt" id="hubt">O que você quer ver?</h2><div class="hubg" id="hubg"></div></div></section>
 <div class="newbar" id="newbar" hidden></div>
 <div class="qbar" id="qbar" hidden><span>Modo rápido: só o essencial.</span><button type="button" id="qoff">Modo detalhado</button></div>
 <nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="?p=meta" data-p="meta" data-g="Meta"><i aria-hidden="true">★</i>Meta</a><a href="?p=torneios" data-p="torneios" data-g="Torneios"><i aria-hidden="true">♛</i>Torneios</a><a href="?p=jogar" data-p="jogar" data-g="Jogar"><i aria-hidden="true">⚔</i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true">⌕</i>Buscar</button><button type="button" id="mbtn2" data-g="M-D"><i aria-hidden="true">☰</i>Menu</button></nav>
@@ -7526,7 +7554,7 @@ const fromHash=()=>{const h=location.hash.match(/^#time=(.+)$/);if(!h)return fal
 $('tex').addEventListener('click',()=>{$('tin').value=EX;runTest()});
 
 /* ===== carrega o Pokédex compacto ===== */
-fetch('dex.json').then(r=>r.json()).then(d=>{DEX=d;addSprites(document);drawSpeed();if(fromHash()){runTest();setTimeout(()=>$('testador').scrollIntoView({behavior:'smooth'}),300)}
+fetch('dex.json').then(r=>r.json()).then(d=>{DEX=d;addSprites(document);if(window.drawHubMons)window.drawHubMons();drawSpeed();if(fromHash()){runTest();setTimeout(()=>$('testador').scrollIntoView({behavior:'smooth'}),300)}
 document.querySelectorAll('.ob[data-mon]').forEach(o=>{if(o.closest('.pc'))return;const n=o.dataset.mon,t=types(n),orb=o.querySelector('.orb');orb.style.setProperty('--a',TY[t[0]][1]);orb.style.setProperty('--b',TY[t[1]||t[0]][1])});
 }).catch(()=>{$('speed').innerHTML='<p style="color:var(--mute);margin:0">Não consegui carregar os status agora.</p>'});
 drawSpeed();
@@ -7592,10 +7620,19 @@ $('qbtn').addEventListener('click',()=>setQuick(!document.body.classList.contain
 $('mbtn2').addEventListener('click',mOpen);
 $('side').innerHTML=GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}</a>`).join('')).join('')+'<button class="q" type="button" id="qside">Modo detalhado</button>';
 $('qside').addEventListener('click',()=>setQuick(!document.body.classList.contains('quick')));
-{let pref=null;try{pref=localStorage.getItem('stbr_quick')}catch(e){};const h=location.hash;const deep=h&&!/^#pokemon=/.test(h)&&!(h.length>1&&(QSEC.includes(h.slice(1))||h==='#fontes'));setQuick(pref!=='0'&&!deep,false,false)}
+setQuick(false,false,false); // modo rápido desligado: a capa em cartões já faz esse papel
 
 /* ===== páginas por URL: a barra de baixo abre uma página por grupo ===== */
 const PAGES={meta:'Meta',torneios:'Torneios',jogar:'Jogar',novidades:'M-D'};
+{/* cartões da capa: um Pokémon do meta atual por página (sprite oficial do PokeAPI, forma normal) */
+const HSPR='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/';
+const HUB={meta:['pgM','Rillaboom',812,'O que tá forte: tier list, arquétipos, Megas e quem subiu ou caiu.'],torneios:['pgT','Froslass',478,'Quem ganhou: top 8 dos torneios grandes, os brasileiros e a agenda.'],jogar:['pgJ','Raichu',26,'Bora jogar: Team IDs pra copiar, testador de time, calculadora de dano e velocidade.'],novidades:['pgD','Heatran',485,'O que chegou na M-D: Pokémon novos, Megas novas e o patch.']};
+const himg=(nm,id,cls)=>`<img class="${cls}" src="${HSPR}${id}.png" alt="${esc(nm)}" width="160" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`;
+const byName=Object.fromEntries(GROUPS.map(g=>[g[0],g[1]]));
+$('hubg').innerHTML=Object.keys(PAGES).map(k=>{const [cls,nm,id,tx]=HUB[k],secs=(byName[PAGES[k]]||[]).filter(i=>i[0]!=='fontes');return `<div class="hcard ${cls}">${himg(nm,id,'hmon')}<h3><a href="?p=${k}" data-p="${k}">${esc(PAGES[k])}</a></h3><p>${esc(tx)}</p><div class="hchips">${secs.map(i=>`<a href="#${i[0]}">${esc(i[1])}</a>`).join('')}</div></div>`}).join('')+
+`<div class="hcard hpk wide"><h3><a href="p/">Pokémon do meta</a></h3><p>Uma página pra cada Pokémon: sets do top 8, parceiros e Team IDs.</p><div class="hmons" id="hmons" aria-hidden="true"></div></div>`;
+/* os 6 mais usados no top 8 (sai do DATA, muda sozinho a cada relatório); precisa do dex.json pro id do sprite */
+window.drawHubMons=()=>{const box=$('hmons');if(!box||!DEX)return;const rows=((DATA.usageSets||[])[0]||{rows:[]}).rows.slice(0,6);box.innerHTML=rows.map(r=>{const d=DEX[pid(r[0])];return d&&d[3]?himg(nice(r[0]),d[3],'hmini'):''}).join('')}}
 const pageOf=id=>{let g=SEC[id]&&SEC[id][1];if(!g){const el=document.getElementById(id),sc=el&&el.closest('main>section[id]');g=sc&&SEC[sc.id]&&SEC[sc.id][1]}return Object.keys(PAGES).find(k=>PAGES[k]===g)||null};
 var PAGE=null,QBEFORE=null;
 $('pgnav').innerHTML=Object.keys(PAGES).map(k=>`<a href="?p=${k}" data-p="${k}">${PAGES[k]}</a>`).join('');
