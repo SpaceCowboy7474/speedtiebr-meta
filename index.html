@@ -381,6 +381,7 @@ footer b{color:#fff}
 .notif{margin-top:14px;border:0;background:transparent;color:#fff;font:700 15px Rubik,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0;min-height:40px}
 .notif::before{content:'🔔 ';content:'';}
 .notif:hover{color:#ffd23f}
+a.notif{display:inline-flex;align-items:center}
 .newbar{position:sticky;top:62px;z-index:8;background:#ffd23f;color:#000;font-weight:700;font-size:15px;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
 .newbar[hidden]{display:none}
 .newbar a{color:#000}
@@ -756,6 +757,20 @@ body.paged .hub{display:none}
 .hpk{--sbg:#1b1b1f;--card:#26262c;--ink:#fff;--mute:#bdbdc6;--line:#3b3b44;--red:#ffd23f;--kfg:#111}
 @media(max-width:700px){.hubg{grid-template-columns:minmax(0,1fr)}.hcard{min-height:0;box-shadow:5px 5px 0 var(--red)}.hmon{width:92px;top:-18px}.hmini{width:52px;height:52px}}
 @media(prefers-reduced-motion:reduce){.hcard{transition:none}}
+/* ===== novidades na capa: cada bloco aparece de `de` até a véspera de `ate` (padrão: 7 dias) e some sozinho ===== */
+.news{display:grid;gap:clamp(14px,2vw,20px);margin:0 0 clamp(26px,3.4vw,36px)}
+.news[hidden]{display:none}
+.nw{--red:#ffd23f;background:#1b1b1f;color:#fff;border:2px solid var(--red);box-shadow:6px 6px 0 var(--red);padding:clamp(16px,2.2vw,24px);transform:skewX(-3deg)}
+.nw>*{transform:skewX(3deg)}
+.nw small{display:block;font:700 13px Inter,system-ui,sans-serif;color:var(--red)}
+.nw h2{font:400 clamp(22px,2.8vw,30px)/1.05 'Bungee',sans-serif;margin:6px 0 8px;color:#fff}
+.nw p{margin:0;color:#bdbdc6;font-size:16px;line-height:1.45;max-width:46em}
+.nw a{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:6px 14px;border:1.5px solid var(--red);color:#fff;text-decoration:none;font:600 14px Inter,system-ui,sans-serif}
+.nw a:hover,.nw a:focus-visible{background:var(--red);color:#111}
+.hubfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:clamp(26px,3.4vw,40px)}
+.hubfoot .date{margin-top:0}
+.hubfoot .notif{margin-top:0}
+@media(max-width:700px){.nw{box-shadow:5px 5px 0 var(--red)}}
 .pgbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#0d0d10;color:#fff;padding:10px 16px;border-bottom:3px solid #a3141d}
 .pgbar[hidden]{display:none}
 .pgbar a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;min-height:36px;display:inline-flex;align-items:center}
@@ -954,24 +969,7 @@ body:not(.navstuck) .side{opacity:0;visibility:hidden;pointer-events:none}
 <nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i>☀</i></button><div class="wrap" id="rail">
 <a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#estilos">Arquétipos</a><a href="#megas">Megas</a><a href="#torneios">Top 8</a><a href="#brasil">Brasil</a><a href="#agenda">Agenda</a><a href="#teamids">Times</a><a href="#testador">Testador</a><a href="#velocidade">Calcular</a><a href="#md">M-D</a><a href="#fontes">Fontes</a>
 </div></div><div class="prog" id="prog"></div></nav>
-<section class="hub" id="hub" aria-labelledby="hubt"><div class="wrap"><h2 class="hubt" id="hubt">O que você quer ver?</h2><div class="hubg" id="hubg"></div></div></section>
-<header class="hero">
-<div class="wrap">
-<div>
-<div class="brand"><span class="ball" aria-hidden="true"></span><a class="yt" href="https://www.youtube.com/@speedtiebr" target="_blank" rel="noopener" aria-label="Speed Tie BR no YouTube">Speed Tie BR</a>· Relatório de Meta</div>
-<h1 class="ransom" id="title"></h1>
-<div class="cta"><a href="?p=meta" data-cta="meta"><span>O que tá forte</span></a><a href="?p=jogar" data-cta="teamids"><span>Times pra copiar</span></a><a href="?p=jogar" data-cta="testador"><span>Testar meu time</span></a></div>
-<div class="hspot" id="hspot"></div>
-<div class="tidw" id="tidw" hidden></div>
-<p class="sub" id="sub"></p>
-<div class="stats" id="stats"></div>
-<span class="date" id="date"></span>
-
-<div class="hlinks"><button class="notif" id="nbtn" type="button" aria-haspopup="dialog">Me avisa quando atualizar</button><button class="notif" id="qbtn" type="button">Modo rápido: o meta em 2 minutos</button></div>
-</div>
-<div class="champs" id="champs" aria-label="Campeões dos maiores torneios"></div>
-</div>
-</header>
+<section class="hub" id="hub" aria-labelledby="hubt"><div class="wrap"><h1 class="hubt" id="hubt">O que você quer ver?</h1><div class="news" id="news" hidden></div><div class="hubg" id="hubg"></div><div class="hubfoot"><span class="date" id="date"></span><div class="hlinks"><button class="notif" id="nbtn" type="button" aria-haspopup="dialog">Me avisa quando atualizar</button><a class="notif" href="https://www.youtube.com/@speedtiebr" target="_blank" rel="noopener">Speed Tie BR no YouTube</a><button class="notif" id="qbtn" type="button">Modo rápido: o meta em 2 minutos</button></div></div></div></section>
 <div class="newbar" id="newbar" hidden></div>
 <div class="qbar" id="qbar" hidden><span>Modo rápido: só o essencial.</span><button type="button" id="qoff">Modo detalhado</button></div>
 <nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="?p=meta" data-p="meta" data-g="Meta"><i aria-hidden="true">★</i>Meta</a><a href="?p=torneios" data-p="torneios" data-g="Torneios"><i aria-hidden="true">♛</i>Torneios</a><a href="?p=jogar" data-p="jogar" data-g="Jogar"><i aria-hidden="true">⚔</i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true">⌕</i>Buscar</button><button type="button" id="mbtn2" data-g="M-D"><i aria-hidden="true">☰</i>Menu</button></nav>
@@ -1171,6 +1169,7 @@ const DATA={
  "statsReg": "dados da Regulation M-D (torneios online)",
  "title": "A M-D *chegou*",
  "sub": "24 Pokémon novos, 4 Megas novas e o primeiro patch. Nos 5 maiores torneios online de 4 e 5/12: Rillaboom em 72,5% dos times de top 8, Heatran e Sneasler em 47,5%, Mega Raichu Y como a pedra mais levada. E teve brasileiro campeão.",
+ "novidades": [],
  "stats": [
   [
    "24",
@@ -7213,15 +7212,9 @@ const pct=v=>v.toFixed(1).replace('.',',')+'%';
 const $=id=>document.getElementById(id);
 const grow=root=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
 
-/* hero */
-{const fonts=["'Anton'","'Bungee'","'Archivo Black'","'Bowlby One SC'","'Permanent Marker'"],bg=['b','wt','r','wt','b','r','wt'];let k=0;const rnd=i=>{const x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)};
-$('title').setAttribute('aria-label',DATA.title.replace(/\*/g,''));
-$('title').innerHTML=DATA.title.split(' ').map(w=>{const acc=/^\*.*\*$/.test(w);const word=w.replace(/\*/g,'');return `<span class="w${acc?' acc':''}" aria-hidden="true">${[...word].map(ch=>{const i=k++;const f=fonts[Math.floor(rnd(i+3)*fonts.length)];const rot=((rnd(i+7)-.5)*14).toFixed(1);const sc=(0.86+rnd(i+11)*.28).toFixed(2);const up=ch.toUpperCase();return `<span class="l ${bg[i%bg.length]}" style="font-family:${f},Impact,sans-serif;transform:rotate(${rot}deg) scale(${sc})">${esc(up)}</span>`}).join('')}</span>`}).join(' ')}
-$('sub').textContent=DATA.sub;
+/* capa */
 $('date').textContent='Atualizado em '+DATA.date+' · '+DATA.reg;
 $('foot').textContent='dados até '+DATA.date;
-$('stats').innerHTML=DATA.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
-$('champs').innerHTML=DATA.champions.map(c=>`<div class="champ${c[4]?' big':''}"><div class="ch"><b>${esc(c[1])}</b><span>${esc(c[0])} · ${esc(c[2])}</span></div><div class="row6">${c[3].map(m=>tok(m,'',true)).join('')}</div></div>`).join('');
 $('tldr').innerHTML=DATA.tldr.map((t,i)=>`<div class="card tl"><div class="n">${i+1}</div><div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div></div>`).join('');
 
 /* M-D */
@@ -7270,7 +7263,7 @@ $('megagrid').innerHTML=!Object.keys(mc).length?'<p style="color:var(--mute);mar
 $('zmegas').innerHTML=DATA.zmegas.map(z=>`<div class="res" style="display:flex;gap:14px;align-items:center">${orbOnly(z[0])}<div><b>${link(z[0])} · ${esc(z[1])}</b><span>${esc(z[2])}</span></div></div>`).join('');
 
 /* ameaca */
-const sp=DATA.spotlight;{const d0=dexOf(sp.mon);$('hspot').innerHTML=`<button type="button" class="hsb" data-cta2="megas"><span class="hsimg">${orbStatic(sp.mon)}</span><span><small>Ameaça da vez</small><b>${esc(nice(sp.mon))}</b><em>${esc(nice(base(sp.mon)))} em ${cnt[base(sp.mon)]||0} de ${all.length} times de top 8. Toca pra ver como vencer.</em></span></button>`;$('hspot').addEventListener('click',e=>{if(!e.target.closest('.hsb'))return;e.preventDefault();e.stopPropagation();setPage('meta',true);setTimeout(()=>goTo('megas'),60)},true)}
+const sp=DATA.spotlight;
 $('spot').innerHTML=`<div><div class="hd">${orbOnly(sp.mon)}<div><h2 style="font-size:clamp(28px,4.4vw,40px)">${esc(sp.title)}</h2><div class="pills">${types(sp.mon).map(t=>`<span class="chip" style="background:${TY[t][1]}">${TY[t][0]}</span>`).join(' ')}</div></div></div><p>${esc(sp.why)}</p><div class="lbl">Status base</div><div class="bst">${sp.stats.map(([k,v])=>`<div class="bs"><span>${esc(k)}</span><b>${v}</b><div class="track"><div class="fill" data-w="${Math.min(100,v/180*100)}" style="background:${v>=130?'#1f9d55':v>=90?'#e3b400':'#e3350d'}"></div></div></div>`).join('')}</div></div>
 <div><div class="lbl" style="margin-top:0">${esc(sp.setLabel||'Set mais comum')}</div><div class="pills"><span class="pill"><b>Item:</b> ${esc(sp.set.item)}</span><span class="pill"><b>Habilidade:</b> ${esc(sp.set.ability)}</span></div><div class="pills">${sp.set.moves.map(m=>`<span class="pill">${esc(m)}</span>`).join('')}</div>
 <div class="lbl">Parceiros frequentes</div><div class="keys">${sp.partners.map(m=>tok(m)).join('')}</div>
@@ -7332,16 +7325,6 @@ const archOf=(ms,tag)=>{const ks=Object.keys(DATA.arch).filter(k=>k!=='other');c
 const weakLine=(ms,tag)=>{const k=archOf(ms,tag),a=k&&DATA.arch[k];return a&&a[5]&&a[5].length?`<p class="why weak"><b>Onde quebra:</b> ${chips(a[5][0])} <button type="button" class="lnk" data-arch="${k}">Ver o arquétipo ${esc(a[6]||a[0])}</button></p>`:''};
 $('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar ID do time: ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':/x\.com/.test(d.u)?'Ver o post':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p>${weakLine(d.m,d.tag&&d.tag[0])}${(d.src||[]).length?`<p class="srcs">Fonte original: ${d.src.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join(' · ')}</p>`:''}</article>`).join('');
 $('play').innerHTML=I.play.map(idCard).join('');
-/* capa: Team ID que vira, mostrando o código atrás */
-{const d=(I.mdplay||[]).find(x=>x.pro&&x.c),w=$('tidw');if(d&&w){w.hidden=false;
- w.innerHTML=`<div class="tid" id="tid"><button class="tidf" type="button" aria-controls="tidb" aria-expanded="false"><span class="tidk">Time pra jogar hoje</span><b>${esc(d.t)}</b><span class="tids" aria-hidden="true">${d.m.map(orbStatic).join('')}</span><span class="tidh">Toca pra ver o Team ID</span></button><div class="tidb" id="tidb" aria-hidden="true"><span class="tidk">Team ID</span><kbd>${esc(d.c)}</kbd><span class="tida"><button class="cp" type="button" id="tidcp">Copiar ID</button><a class="cp" href="#teamids">Ver o time</a></span><button class="tidv" type="button">Virar de volta</button></div></div>`;
- const t=$('tid'),f=t.querySelector('.tidf'),bk=$('tidb');
- const flip=on=>{t.classList.toggle('on',on);f.setAttribute('aria-expanded',on);bk.setAttribute('aria-hidden',!on);bk.querySelectorAll('button,a').forEach(x=>x.tabIndex=on?0:-1);f.tabIndex=on?-1:0;(on?$('tidcp'):f).focus({preventScroll:true})};
- bk.querySelectorAll('button,a').forEach(x=>x.tabIndex=-1);
- f.addEventListener('click',()=>flip(true));t.querySelector('.tidv').addEventListener('click',()=>flip(false));
- $('tidcp').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(d.c.replace(/\s/g,''));b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar ID',1800)}catch(_){prompt('Copia o Team ID:',d.c)}});
-}}
-
 $('watch').innerHTML=I.watch.map(idCard).join('');
 document.getElementById('teamids').addEventListener('click',async e=>{const ab=e.target.closest('[data-arch]');if(ab){const a=DATA.arch[ab.dataset.arch];goTo('estilos');const dd=[...document.querySelectorAll('#arch details')].find(x=>x.querySelector('h3').textContent===a[0]);if(dd){dd.open=true;setTimeout(()=>flashEl(dd),60)}return}const tb=e.target.closest('[data-test]');if(tb){const d=I.mdplay[+tb.dataset.test];$('tin').value=d.paste;goTo('testador');setTimeout(()=>$('tgo').click(),350);return}const b=e.target.closest('.cp');if(!b||b.tagName==='A')return;const c=b.dataset.c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(err){try{const r=document.createRange();const k=b.previousElementSibling;r.selectNodeContents(k);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}b.dataset.l0=b.dataset.l0||b.textContent;b.textContent=ok?'Copiado':'Selecione';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent=b.dataset.l0||'Copiar';b.classList.remove('ok')},1800)});
 
@@ -7616,6 +7599,14 @@ const himg=(nm,id,cls)=>`<img class="${cls}" src="${HSPR}${id}.png" alt="${esc(n
 const byName=Object.fromEntries(GROUPS.map(g=>[g[0],g[1]]));
 $('hubg').innerHTML=Object.keys(PAGES).map(k=>{const [cls,nm,id,tx]=HUB[k],secs=(byName[PAGES[k]]||[]).filter(i=>i[0]!=='fontes');return `<div class="hcard ${cls}">${himg(nm,id,'hmon')}<h3><a href="?p=${k}" data-p="${k}">${esc(PAGES[k])}</a></h3><p>${esc(tx)}</p><div class="hchips">${secs.map(i=>`<a href="#${i[0]}">${esc(i[1])}</a>`).join('')}</div></div>`}).join('')+
 `<div class="hcard hpk wide"><h3><a href="p/">Pokémon do meta</a></h3><p>Uma página pra cada Pokémon: sets do top 8, parceiros e Team IDs.</p><div class="hmons" id="hmons" aria-hidden="true"></div></div>`;
+/* novidades da capa: DATA.novidades = [{de:'AAAA-MM-DD', ate:'AAAA-MM-DD' (opcional, padrão de+7), t, txt, link:[rótulo, url]}].
+   Aparece de `de` até a véspera de `ate`, no horário de São Paulo. Some sozinho, sem PR. Prévia: ?hoje=AAAA-MM-DD */
+{const hojeSP=()=>{const q=new URLSearchParams(location.search).get('hoje');if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q))return q;try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
+ const mais7=d=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+7);return x.toISOString().slice(0,10)};
+ const br=d=>d.slice(8,10)+'/'+d.slice(5,7);
+ const hoje=hojeSP(),on=(DATA.novidades||[]).filter(n=>n&&n.de&&n.de<=hoje&&hoje<(n.ate||mais7(n.de))).sort((a,b)=>a.de<b.de?1:-1);
+ const el=$('news');if(el&&on.length){el.hidden=false;el.setAttribute('aria-label','Novidades');
+  el.innerHTML=on.map(n=>`<article class="nw"><small>Novidade de ${br(n.de)}</small><h2>${esc(n.t)}</h2>${n.txt?`<p>${esc(n.txt)}</p>`:''}${n.link&&n.link[1]?`<a href="${esc(n.link[1])}">${esc(n.link[0]||'Ver mais')}</a>`:''}</article>`).join('')}}
 /* os 6 mais usados no top 8 (sai do DATA, muda sozinho a cada relatório); precisa do dex.json pro id do sprite */
 window.drawHubMons=()=>{const box=$('hmons');if(!box||!DEX)return;const rows=((DATA.usageSets||[])[0]||{rows:[]}).rows.slice(0,6);box.innerHTML=rows.map(r=>{const d=DEX[pid(r[0])];return d&&d[3]?himg(nice(r[0]),d[3],'hmini'):''}).join('')}}
 const pageOf=id=>{let g=SEC[id]&&SEC[id][1];if(!g){const el=document.getElementById(id),sc=el&&el.closest('main>section[id]');g=sc&&SEC[sc.id]&&SEC[sc.id][1]}return Object.keys(PAGES).find(k=>PAGES[k]===g)||null};
@@ -7626,7 +7617,6 @@ const setPage=(pg,push)=>{pg=PAGES[pg]?pg:null;const was=PAGE;PAGE=pg;
  if(pg&&!was){QBEFORE=document.body.classList.contains('quick');if(QBEFORE)setQuick(false,false,false)}
  if(!pg&&was&&QBEFORE){setQuick(true,false,false)}
  document.body.classList.toggle('paged',!!pg);
- document.querySelector('header.hero').classList.toggle('pghide',!!pg);
  document.querySelectorAll('main>section[id]').forEach(x=>x.classList.toggle('pghide',!!pg&&pageOf(x.id)!==pg));
  $('pgbar').hidden=!pg;$('pgname').textContent=pg?PAGES[pg]:'';
  $('pgnav').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.p===pg));
