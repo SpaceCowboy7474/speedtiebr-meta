@@ -84,3 +84,8 @@ O Lucas tem um agente pessoal, o **Muse**, em outro computador. Não existe cana
 - **Mudança maior** (vários arquivos, lógica, workflow, visual): branch `claude/<assunto>` ou `muse/<assunto>` + PR. Não edite a branch aberta do outro: comente no PR.
 - **Handoff escrito:** commit relevante termina com `Handoff: <o que ficou pronto> | Próximo: <passo> | Dono: <claude/muse/lucas>`.
 - **Automação do DATA:** uma só, a tarefa agendada do claude.ai (segunda 19h33), que abre PR `claude/meta-AAAA-MM-DD`. Antes de mexer no DATA, confira se tem PR desses aberto. O workflow `atualizar-meta.yml` virou reserva manual.
+
+## Skills do projeto (`.claude/settings.json`)
+
+- **web-quality-skills** (addyosmani): auditoria de SEO, performance (Core Web Vitals), acessibilidade e boas práticas. Use antes de PR que mexe no visual ou nas páginas `p/` e `s/`.
+- **impeccable** (pbakaus): design e revisão contra cara de IA (`/impeccable audit`, `/impeccable critique`, `/impeccable polish`). Roda um script automático no começo da sessão e depois de cada edição (aprovado pelo Lucas em 11/12). Falta rodar `/impeccable init` uma vez, com o Lucas respondendo, pra gerar o `PRODUCT.md`.
