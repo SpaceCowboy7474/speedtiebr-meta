@@ -10,6 +10,7 @@
 //    os Pokémon do card batem com o paste, times de pro somam 66 pontos (máx. 32 por status)
 //  - os times de `events` têm arquétipo existente em DATA.arch
 //  - páginas p/ e s/: h1, canonical, data igual à do DATA, sem redirecionar e sem link interno quebrado
+//  - novidades da capa (DATA.novidades): datas AAAA-MM-DD, `ate` depois de `de`, título, texto curto e link
 //  - sintaxe do maior <script> do index.html
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { load } = require('./data.js');
@@ -93,6 +94,17 @@ try {
   fs.writeFileSync(tmp, big);
   execFileSync(process.execPath, ['--check', tmp], { stdio: 'pipe' });
 } catch (e) { bad('Erro de sintaxe no script do index.html: ' + String(e.stderr || e.message).split('\n').slice(0, 4).join(' ')) }
+
+// novidades da capa: aparecem de `de` até a véspera de `ate` (padrão: 7 dias) e somem sozinhas
+const DIA = /^\d{4}-\d{2}-\d{2}$/;
+(D.novidades || []).forEach((n, i) => {
+  const tag = `novidades.${i}`;
+  if (!n || !DIA.test(n.de || '') || isNaN(Date.parse(n.de))) return bad(`${tag}: \`de\` tem que ser AAAA-MM-DD`);
+  if (n.ate != null && (!DIA.test(n.ate) || n.ate <= n.de)) bad(`${tag}: \`ate\` tem que ser AAAA-MM-DD depois de \`de\``);
+  if (!n.t || !String(n.t).trim()) bad(`${tag}: sem título (t)`);
+  if (n.txt && String(n.txt).trim().split(/\s+/).length > 30) bad(`${tag}: texto com mais de 30 palavras`);
+  if (n.link && (!Array.isArray(n.link) || !n.link[0] || !n.link[1])) bad(`${tag}: link tem que ser [rótulo, url]`);
+});
 
 // páginas de Pokémon (p/) e de seção (s/): h1, canonical, data do DATA e links internos que existem
 for (const sub of ['p', 's']) {

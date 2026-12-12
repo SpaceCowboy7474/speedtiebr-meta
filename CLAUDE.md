@@ -26,13 +26,21 @@ Responda e escreva sempre em **português do Brasil**. O Lucas tem TDAH: respost
 | Chave | O que é |
 |---|---|
 | `date`, `reg`, `sub` | Data do relatório, regulation e frase do topo |
-| `tldr`, `stats`, `spotlight` | Resumo em 5 pontos, números da capa e a ameaça da vez |
+| `novidades` | Blocos de novidade da capa (ver "Novidades na capa" abaixo) |
+| `tldr`, `stats`, `spotlight` | Resumo em 5 pontos, números do resumo e a ameaça da vez (na aba Megas) |
 | `events` | Torneios do Top 8. Cada time é `[colocação, jogador, país, arquétipo, [6 Pokémon]]`. Pokémon com a pedra da Mega leva o nome da Mega (`"Mega Froslass"`) |
 | `sets[idDoEvento]` | Um item por time, na mesma ordem: 6 entradas `[nome Showdown, item, habilidade, natureza, [4 golpes]]` |
 | `arch` | Arquétipos: `[nome, cor, descrição, [peças-chave], texto, ..., nomeCurto]` |
 | `ids.mdplay` | "Times da M-D pra jogar agora": `t, tag, p, r, u, m, w, c, pro, paste, src` |
 | `br` | Seção "VGC no Brasil" (título fixo) |
 | `zmegas`, `megaNote`, `heatran`, `changes`, `history`, `agenda`, `md`, `sources`, `caveat` | Megas novas, núcleo do Heatran, o que mudou, agenda, novidades da M-D e fontes |
+
+### Novidades na capa
+
+- A capa abre direto nos cartões ("O que você quer ver?"). Não tem mais hero.
+- Patch ou regulation nova: adicione um item em `DATA.novidades`: `{"de": "AAAA-MM-DD", "t": "título", "txt": "até 30 palavras", "link": ["rótulo", "?p=novidades#md"]}`. `ate` é opcional (padrão: `de` + 7 dias).
+- O bloco aparece acima dos cartões de `de` até a véspera de `ate` (horário de São Paulo) e some sozinho. Não precisa de PR pra tirar; item vencido pode ser apagado no PR semanal.
+- Prévia antes da data: abra `?hoje=AAAA-MM-DD`. O `check.js` confere datas, título, tamanho do texto e link.
 
 ## Regras de conteúdo (não quebre)
 
