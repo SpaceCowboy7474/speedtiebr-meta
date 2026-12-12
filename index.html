@@ -917,6 +917,7 @@ body.paged main>section h2{margin-top:4px}
 .apoie .pix button{min-height:44px;padding:8px 14px;border:2px solid currentColor;background:none;color:inherit;font:700 14px Rubik,sans-serif;cursor:pointer}
 .amz{max-width:1040px;margin:8px auto 0;padding:14px 16px;border:2px solid currentColor;border-left-width:6px;border-left-color:#e3350d}
 .amz b{display:block;font:800 16px Rubik,sans-serif;margin-bottom:8px}
+.amz b.ml{margin-top:16px}
 .amz ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .amz ul a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid currentColor;color:inherit;text-decoration:none;font:700 14px Rubik,sans-serif}
 .amz ul a:hover,.amz ul a:focus-visible{background:#e3350d;border-color:#e3350d;color:#fff}
@@ -7633,10 +7634,13 @@ window.drawPgFoot=drawPgFoot;
 const AMZ_TAG='speedtiebr-20';
 // [rótulo, ASIN da página do produto (vazio = busca pelo nome exato), busca na Amazon]
 const AMZ=[['Nintendo Switch 2','B0F6D7MQQB','console nintendo switch 2 modelo nacional'],['Switch OLED Branco + Mario Wonder','','console nintendo switch oled branco super mario bros wonder'],['Controle Pro do Switch 2','B0F6CY514C','pro controller nintendo switch 2'],['microSD Express 256 GB (Samsung) pro Switch 2','B0F3VTCZK8','cartão samsung microsd express 256gb nintendo switch 2'],['Pokémon Legends: Z-A (Switch 2 Edition)','','pokémon legends z-a nintendo switch 2 edition'],['Pokémon Scarlet (Switch)','','pokémon scarlet nintendo switch'],['Pokémon TCG Mega Evolução: box com 18 boosters','','pokémon tcg mega evolução booster box 18 boosters']];
+// Mercado Livre (links de afiliado gerados pelo Lucas na Central de Afiliados). Lista vazia = some.
+// Nunca pôr o microSD genérico (meli.la/17gM9Lo): não serve pro Switch 2.
+const ML=[['Controle GameSir T4 Nova Lite (mais barato que o Pro)','https://meli.la/33UuCkj'],['Pokémon TCG Reinado Delta: blister triplo','https://meli.la/1dF7kvY'],['Pra colecionar: kit 4 bonecos Pokémon Pop','https://meli.la/1yTJDCM']];
 const amzUrl=([,a,q])=>a?`https://www.amazon.com.br/dp/${a}?tag=${encodeURIComponent(AMZ_TAG)}`:`https://www.amazon.com.br/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(AMZ_TAG)}`;
 const drawAmz=()=>{const b=$('amz');if(!b)return;const on=!!AMZ_TAG&&(PAGE==='jogar'||PAGE==='torneios'||!PAGE);b.hidden=!on;if(!on||b.dataset.ok)return;b.dataset.ok=1;
- b.innerHTML='<b>Equipamento pra jogar</b><ul>'+AMZ.map(x=>`<li><a href="${amzUrl(x)}" target="_blank" rel="sponsored noopener">${esc(x[0])}</a></li>`).join('')+'</ul><small>Como Associado da Amazon, ganho com compras qualificadas. O preço pra você não muda.</small>';
- b.addEventListener('click',e=>{const a=e.target.closest('a');if(a)try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'amazon/'+a.textContent,title:'Clique Amazon',event:true})}catch(_){}})};
+ b.innerHTML='<b>Equipamento pra jogar</b><ul>'+AMZ.map(x=>`<li><a href="${amzUrl(x)}" target="_blank" rel="sponsored noopener">${esc(x[0])}</a></li>`).join('')+'</ul><small>Como Associado da Amazon, ganho com compras qualificadas. O preço pra você não muda.</small>'+(ML.length?'<b class="ml">No Mercado Livre</b><ul>'+ML.map(x=>`<li><a href="${x[1]}" target="_blank" rel="sponsored noopener">${esc(x[0])}</a></li>`).join('')+'</ul><small>Link de afiliado do Mercado Livre: ganho uma comissão se você comprar. O preço pra você não muda.</small>':'');
+ b.addEventListener('click',e=>{const a=e.target.closest('a');if(a)try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count(/meli\.la/.test(a.href)?{path:'mercadolivre/'+a.textContent,title:'Clique Mercado Livre',event:true}:{path:'amazon/'+a.textContent,title:'Clique Amazon',event:true})}catch(_){}})};
 {const b=document.getElementById('pixcp');if(b)b.addEventListener('click',async()=>{const t=document.getElementById('pixcode').textContent;try{await navigator.clipboard.writeText(t);b.textContent='Código copiado'}catch(e){prompt('Copia o código Pix:',t)}setTimeout(()=>b.textContent='Copiar código Pix',2500)})}
 {const _d=window.drawPgFoot;window.drawPgFoot=()=>{_d();drawAmz()}}
 const drawPgExtras=()=>{const box=$('pgsecs');if(!PAGE){box.innerHTML='';drawPgFoot();drawAmz();return}
