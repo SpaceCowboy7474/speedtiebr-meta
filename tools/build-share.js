@@ -64,7 +64,7 @@ const S=[['resumo','O que você precisa saber','Os 5 pontos que resumem o meta d
 ['agenda','Agenda do VGC','Os próximos torneios grandes de Pokémon Champions.'],
 ['brasil','VGC no Brasil','Os brasileiros nos torneios grandes e onde jogar VGC no Brasil.']];
 const urls=[[ROOT,iso]];
-S.forEach(([id,t,d])=>{const img=fs.existsSync(path.join(dir,'og',id+'.png'))?'og/'+id+'.png':'og.png';
+S.forEach(([id,t,d])=>{const img=fs.existsSync(path.join(dir,'og',id+'.png'))?'og/'+id+'.png?v=2':'og.png?v=2';
 redirect(path.join(dir,'v',id+'.html'),`${t} | Speed Tie BR`,d,img,'#'+id,'s/'+id+'.html',true);
 urls.push([ROOT+'s/'+id+'.html',iso])});
 
@@ -92,8 +92,8 @@ const shell=({file,title,desc,h1,body,canon,img,ld})=>{const up='../'.repeat(rel
 <link rel="canonical" href="${ROOT}${canon}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Speed Tie BR"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${ROOT}${img||'og.png'}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="${ROOT}${canon}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ROOT}${img||'og.png'}">
+<meta property="og:image" content="${ROOT}${img||'og.png?v=2'}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="${ROOT}${canon}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ROOT}${img||'og.png?v=2'}">
 <link rel="icon" href="${up}icons/icon-192.png">
 <script type="application/ld+json">${JSON.stringify(Object.assign({'@context':'https://schema.org','@type':'Article',headline:h1,description:desc,inLanguage:'pt-BR',dateModified:iso,author:{'@type':'Person',name:'Lucas',url:ROOT},publisher:{'@type':'Organization',name:'Speed Tie BR',url:ROOT},mainEntityOfPage:ROOT+canon},ld||{})).replace(/</g,'\\u003c')}</script>
 <style>${CSS}</style>
@@ -153,7 +153,7 @@ if(sets.length)B+=`<h2>Sets dos times de top 8</h2><div class="sets">${sets.map(
 if(tids.length)B+=`<h2>Team IDs com ${esc(nice(k))}</h2><div class="sets">${tids.map(d=>`<div class="set"><h3>${esc(d.t)}</h3>${d.c?`<p>Team ID: <span class="code">${esc(d.c)}</span></p>`:''}${d.r?`<p>${esc(d.r)}</p>`:''}<small>${(d.m||[]).map(m=>base(m)===k?esc(nice(m)):`<a href="${slug(m)}.html">${esc(nice(m))}</a>`).join(', ')}${d.u?` · <a href="${esc(d.u)}" target="_blank" rel="noopener">fonte original</a>`:''}${(d.src||[]).map(z=>` · <a href="${esc(z[1])}" target="_blank" rel="noopener">${esc(z[0])}</a>`).join('')}</small></div>`).join('')}</div>`;
 B+=`<a class="btn" href="../#pokemon=${encodeURIComponent(k)}">Abrir no site completo (calculadora, velocidade, testador)</a>`;
 shell({file:path.join(dir,'p',s+'.html'),title,desc,h1:`${nice(k)} no meta VGC`,body:B,canon:'p/'+s+'.html',ld:{about:{'@type':'Thing',name:nice(k)}}});
-redirect(path.join(dir,'v','p',s+'.html'),title,desc,'og.png','#pokemon='+encodeURIComponent(k),'p/'+s+'.html',true);
+redirect(path.join(dir,'v','p',s+'.html'),title,desc,'og.png?v=2','#pokemon='+encodeURIComponent(k),'p/'+s+'.html',true);
 urls.push([ROOT+'p/'+s+'.html',iso]);
 return {k,s,c,news:news.length>0,tid:tids.length>0,gone:!!gone}};
 const mons=new Set(Object.keys(cnt));((DATA.md&&DATA.md.news)||[]).forEach(n=>mons.add(base(n[0])));((DATA.ids&&DATA.ids.mdplay)||[]).forEach(d=>(d.m||[]).forEach(m=>mons.add(base(m))));
@@ -211,7 +211,7 @@ const H=DATA.heatran;if(H)x+=`<h2>${esc(H.title)}</h2>${lead(H.lead)}<div class=
 agenda:()=>`<h2>Próximos torneios oficiais</h2>${ul((DATA.upcoming||[]).map(u=>`<b>${esc(u[0])}</b> · ${u[3]?'<b>':''}${esc(u[1])}${u[3]?'</b>':''}: ${esc(u[2])}`))}`+(DATA.agendaNote?`<p>${esc(DATA.agendaNote)}</p>`:''),
 brasil:()=>{const B=DATA.br||{};return lead(B.lead||'')+(B.facts?facts(B.facts):'')+(B.teams&&B.teams.length?`<h2>Os times dos brasileiros</h2><div class="sets">${B.teams.map(t=>box(teamLine(t,esc(t[2]))+(t[5]||[]).map(s=>`<p><b>${esc(nice(s[0]))}</b>${s[1]?` @ ${esc(s[1])}`:''} · ${esc(s[2]||'')} · ${esc(s[3]||'')}: ${(s[4]||[]).map(esc).join(', ')}</p>`).join(''))).join('')}</div>`:'')}
 };
-S.forEach(([id,t,d])=>{const img=fs.existsSync(path.join(dir,'og',id+'.png'))?'og/'+id+'.png':'og.png';
+S.forEach(([id,t,d])=>{const img=fs.existsSync(path.join(dir,'og',id+'.png'))?'og/'+id+'.png?v=2':'og.png?v=2';
 const body=(SEC[id]?SEC[id]():lead(d))+`<a class="btn" href="../#${id}">Abrir essa parte no site completo</a>`+
 `<h2>Outras partes do relatório</h2><p>${S.filter(z=>z[0]!==id).map(z=>`<a href="${z[0]}.html">${esc(z[1])}</a>`).join(' · ')}</p>`;
 shell({file:path.join(dir,'s',id+'.html'),title:`${t} | Speed Tie BR`,desc:d,h1:t,body,canon:'s/'+id+'.html',img})});
