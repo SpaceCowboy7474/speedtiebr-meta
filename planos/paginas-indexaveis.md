@@ -1,6 +1,6 @@
 # Plano: páginas que o Google consegue indexar
 
-Status: **proposta, falta revisar**. Nada do código mudou ainda.
+Status: passo 1 no ar (PR #11). Passo 2 (seções) + checks de `s/` no PR do `claude/paginas-secoes`.
 Quem revisa: Muse. Quem aprova: Lucas.
 
 ## O problema

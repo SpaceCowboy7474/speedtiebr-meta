@@ -2,7 +2,7 @@
 //  - p/<nome>.html: página de verdade de cada Pokémon (texto pro Google: tipos, status, torneios, parceiros, sets, Team IDs)
 //  - p/index.html: lista de todos os Pokémon com página
 //  - v/<seção>.html e v/p/<nome>.html: links de compartilhar, que abrem o site direto (fora do Google)
-//  - s/<seção>.html: por enquanto ainda redirecionam pro site (passo 2 do plano planos/paginas-indexaveis.md)
+//  - s/<seção>.html: página de verdade de cada seção do relatório (texto pro Google), com link pros Pokémon
 //  - sitemap.xml (com lastmod), robots.txt e feed.xml
 // Uso: node tools/build-share.js   (rodar na raiz do repositório depois de mudar o DATA)
 const fs=require('fs'),path=require('path');
@@ -65,7 +65,6 @@ const S=[['resumo','O que você precisa saber','Os 5 pontos que resumem o meta d
 ['brasil','VGC no Brasil','Os brasileiros nos torneios grandes e onde jogar VGC no Brasil.']];
 const urls=[[ROOT,iso]];
 S.forEach(([id,t,d])=>{const img=fs.existsSync(path.join(dir,'og',id+'.png'))?'og/'+id+'.png':'og.png';
-redirect(path.join(dir,'s',id+'.html'),`${t} | Speed Tie BR`,d,img,'#'+id);
 redirect(path.join(dir,'v',id+'.html'),`${t} | Speed Tie BR`,d,img,'#'+id,'s/'+id+'.html',true);
 urls.push([ROOT+'s/'+id+'.html',iso])});
 
@@ -170,6 +169,50 @@ const li=m=>`<li><a href="${m.s}.html">${esc(nice(m.k))}</a><small>${m.c?`${m.c}
 shell({file:path.join(dir,'p','index.html'),title:'Pokémon do meta VGC | Speed Tie BR',desc:`Todos os Pokémon do meta de Pokémon Champions (${reg}): quantos times de top 8 usam, sets, parceiros e Team IDs.`,h1:'Pokémon do meta VGC',canon:'p/',
 body:`<p class="lead">Ordem: quem mais aparece nos ${all.length} times de top 8 dos maiores torneios (${esc(DATA.statsReg||reg)}). Toca no nome pra ver sets, parceiros e Team IDs.</p><ul class="grid" style="margin-top:16px">${live.map(li).join('')}</ul>${gone.length?`<h2>Fora do top 8 da ${esc(reg)}</h2><ul class="grid">${gone.map(li).join('')}</ul>`:''}<a class="btn" href="../">Abrir o site completo</a>`});
 urls.splice(1,0,[ROOT+'p/',iso]);
+
+// ---------- páginas de seção (s/): texto de verdade, tirado do DATA ----------
+const pct=v=>String(Math.round(v*10)/10).replace('.',',')+'%';
+const ml=m=>pslug.has(slug(m))?`<a href="../p/${slug(m)}.html">${esc(nice(m))}</a>`:esc(nice(m)); // Pokémon com link pra página dele
+const mlist=ms=>ms.map(ml).join(', ');
+const tyText=t=>esc(t).replace(/\{([a-z]+)\}/g,(x,k)=>TY[k]?TY[k][0]:x); // {ground} → Terra
+const ul=xs=>`<ul>${xs.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const box=x=>`<div class="set">${x}</div>`;
+const facts=fs=>ul(fs.map(f=>`<b>${esc(f[0])}</b>: ${esc(f[1])}`));
+const lead=t=>`<p class="lead">${esc(t)}</p>`;
+const archCnt={};all.forEach(t=>archCnt[t[3]]=(archCnt[t[3]]||0)+1);
+const teamLine=(t,extra)=>`<h3>${ord(t[0])} · ${esc(t[1])}${extra?` <small>· ${extra}</small>`:''}</h3><p>${mlist(t[4])}</p>`;
+const SEC={
+resumo:()=>lead(DATA.sub.replace(/\*/g,''))+`<h2>Os 5 pontos</h2><div class="sets">${DATA.tldr.map(x=>box(`<h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>`)).join('')}</div>`+(DATA.stats&&DATA.stats.length?`<h2>Em números</h2>${facts(DATA.stats)}`:''),
+tiers:()=>{const NT=all.length,lo=f=>Math.max(2,Math.ceil(f*NT-1e-9));const T=[['S',lo(.25),999],['A',lo(.15),lo(.25)-1],['B',lo(.075),lo(.15)-1],['C',2,lo(.075)-1]];
+return lead(DATA.tierNote)+T.map(([t,a,b])=>{const ms=Object.entries(cnt).filter(([,v])=>v>=a&&v<=b).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0]));return ms.length?`<h2>Tier ${t}</h2>${ul(ms.map(([m,v])=>`${ml(m)}: ${v} de ${NT} times (${Math.round(v/NT*100)}%)`))}`:''}).join('')},
+mudou:()=>{const C=DATA.changes;if(!C)return'';const nowN=all.length,prevN=C.prevTeams;const ks=new Set([...Object.keys(cnt),...Object.keys(C.prev)]);
+const R=[...ks].map(k=>{const a=(C.prev[k]||0)/prevN*100,b=(cnt[k]||0)/nowN*100;return {k,a,b,d:b-a,isNew:!C.prev[k]&&cnt[k],gone:C.prev[k]&&!cnt[k]}});
+const f=v=>Math.round(v)+'%',row=r=>`${ml(r.k)}: ${f(r.a)} → ${f(r.b)} dos times de top 8`;
+const up=R.filter(r=>r.d>=4&&!r.isNew).sort((x,y)=>y.d-x.d).slice(0,6),dn=R.filter(r=>r.d<=-4&&!r.gone).sort((x,y)=>x.d-y.d).slice(0,6),nw=R.filter(r=>r.isNew).sort((x,y)=>y.b-x.b).slice(0,6);
+const sec=(t,l,e)=>`<h2>${t}</h2>${l.length?ul(l.map(row)):`<p>${e}</p>`}`;
+return lead(C.label)+sec('Subiram',up,'Ninguém subiu muito.')+sec('Caíram',dn,'Ninguém caiu muito.')+sec('Chegaram no top 8',nw,'Ninguém novo no top 8.')},
+md:()=>{const M=DATA.md||{};return `<h2>${esc(M.title||'')}</h2>`+lead(M.lead||'')+(M.facts?facts(M.facts):'')+(M.news&&M.news.length?`<h2>As novidades</h2>${M.newNote?`<p>${esc(M.newNote.replace(/ Toca no emblema[^.]*\./,''))}</p>`:''}${ul(M.news.map(n=>`<b>${ml(n[0])}</b>: ${esc(n[1])}`))}`:'')},
+uso:()=>(DATA.usageSets||[]).map(s=>`<h2>${esc(s.label)}</h2><p>${esc(s.note)}</p><ol>${s.rows.map(r=>`<li>${ml(r[0])}: ${pct(r[1])}</li>`).join('')}</ol>`).join(''),
+megas:()=>{const mc={};all.forEach(t=>t[4].filter(m=>/^Mega /.test(m)).forEach(m=>mc[m]=(mc[m]||0)+1));
+return lead(DATA.megaNote)+(Object.keys(mc).length?`<h2>Pedras levadas no top 8</h2>${ul(Object.entries(mc).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([m,v])=>`${ml(m)}: ${v} de ${all.length} times`))}`:'')+(DATA.zmegas&&DATA.zmegas.length?`<h2>As Megas novas</h2><div class="sets">${DATA.zmegas.map(z=>box(`<h3>${ml(z[0])} · ${esc(z[1])}</h3><p>${esc(z[2])}</p>`)).join('')}</div>`:'')+`<p style="margin-top:20px">Ameaça da vez: <a href="ameaca.html">${esc(nice(DATA.spotlight.mon))}</a>.</p>`},
+ameaca:()=>{const p=DATA.spotlight;return `<h2>${ml(p.mon)}</h2>`+lead(p.why)+`<h2>Status base</h2><table>${p.stats.map(([k,v])=>`<tr><th>${esc(k)}</th><td class="n">${v}</td><td class="b"><div class="bar" style="width:${Math.min(100,Math.round(v/1.8))}%"></div></td></tr>`).join('')}</table>`+
+(p.set?`<h2>${esc(p.setLabel||'Set')}</h2>${box(`<p>Item: ${esc(p.set.item)}</p><p>Habilidade: ${esc(p.set.ability)}</p><p>Golpes: ${p.set.moves.map(esc).join(', ')}</p>`)}`:'')+
+(p.partners&&p.partners.length?`<h2>Parceiros</h2><p>${mlist(p.partners)}</p>`:'')+(p.beat&&p.beat.length?`<h2>Como vencer</h2>${ul(p.beat.map(tyText))}`:'')},
+torneios:()=>(DATA.champions&&DATA.champions.length?`<h2>Campeões</h2>${ul(DATA.champions.map(c=>`<b>${esc(c[1])}</b> (${esc(c[0])}) · ${esc(c[2])}: ${mlist(c[3])}`))}`:'')+
+DATA.events.map(e=>`<h2>${esc(e.name)}</h2><p>${e.meta.map(esc).join(' · ')}${srcOf(e)?` · <a href="${esc(srcOf(e))}" target="_blank" rel="noopener">resultado completo</a>`:''}</p><div class="sets">${e.teams.map(t=>box(teamLine(t,esc((DATA.arch[t[3]]||[])[0]||'')))).join('')}</div>`).join(''),
+teamids:()=>{const I=DATA.ids||{};return (I.alert?`<p class="note"><b>${esc(I.alert[0])}:</b> ${esc(I.alert[1])}</p>`:'')+(I.how&&I.how.length?`<h2>Como usar um Team ID</h2><ol>${I.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`:'')+
+(I.mdNote?`<p>${esc(I.mdNote.replace(/ Todo time do Top 8[^.]*\.[^.]*\./,''))}</p>`:'')+`<h2>Times pra jogar</h2><div class="sets">${(I.mdplay||[]).map(d=>box(`<h3>${esc(d.t)}</h3>${d.c?`<p>Team ID: <span class="code">${esc(d.c)}</span></p>`:''}${d.r?`<p>${esc(d.r)}</p>`:''}<small>${mlist(d.m||[])}${d.u?` · <a href="${esc(d.u)}" target="_blank" rel="noopener">fonte original</a>`:''}${(d.src||[]).map(z=>` · <a href="${esc(z[1])}" target="_blank" rel="noopener">${esc(z[0])}</a>`).join('')}</small>`)).join('')}</div>`},
+testador:()=>lead('Cola o time no formato do Showdown e o site mostra as fraquezas dele contra o meta do VGC: quem bate super efetivo, quem é mais rápido e quais arquétipos dão mais trabalho. Nada sai do seu navegador.')+`<p>O testador é ferramenta, então roda no site completo. Toca no botão aqui embaixo.</p>`,
+estilos:()=>{const ks=Object.keys(DATA.arch).sort((a,b)=>(archCnt[b]||0)-(archCnt[a]||0));
+let x=lead(DATA.archNote||'')+ks.map(k=>{const a=DATA.arch[k];return `<h2>${esc(a[0])}</h2><p><b>${archCnt[k]||0} de ${all.length} times de top 8.</b> ${esc(a[2])}</p><p>Peças-chave: ${mlist(a[3])}</p><p>${esc(a[4])}</p>${a[5]&&a[5].length?`<h3>Como vencer</h3>${ul(a[5].map(tyText))}`:''}`}).join('');
+const H=DATA.heatran;if(H)x+=`<h2>${esc(H.title)}</h2>${lead(H.lead)}<div class="sets">${H.rows.map(r=>box(`<h3>${esc(r[0])}</h3><p>${tyText(r[1])}</p>`)).join('')}</div>${H.note?`<p><small>${esc(H.note)}</small></p>`:''}`;return x},
+agenda:()=>`<h2>Próximos torneios oficiais</h2>${ul((DATA.upcoming||[]).map(u=>`<b>${esc(u[0])}</b> · ${u[3]?'<b>':''}${esc(u[1])}${u[3]?'</b>':''}: ${esc(u[2])}`))}`+(DATA.agendaNote?`<p>${esc(DATA.agendaNote)}</p>`:''),
+brasil:()=>{const B=DATA.br||{};return lead(B.lead||'')+(B.facts?facts(B.facts):'')+(B.teams&&B.teams.length?`<h2>Os times dos brasileiros</h2><div class="sets">${B.teams.map(t=>box(teamLine(t,esc(t[2]))+(t[5]||[]).map(s=>`<p><b>${esc(nice(s[0]))}</b>${s[1]?` @ ${esc(s[1])}`:''} · ${esc(s[2]||'')} · ${esc(s[3]||'')}: ${(s[4]||[]).map(esc).join(', ')}</p>`).join(''))).join('')}</div>`:'')}
+};
+S.forEach(([id,t,d])=>{const img=fs.existsSync(path.join(dir,'og',id+'.png'))?'og/'+id+'.png':'og.png';
+const body=(SEC[id]?SEC[id]():lead(d))+`<a class="btn" href="../#${id}">Abrir essa parte no site completo</a>`+
+`<h2>Outras partes do relatório</h2><p>${S.filter(z=>z[0]!==id).map(z=>`<a href="${z[0]}.html">${esc(z[1])}</a>`).join(' · ')}</p>`;
+shell({file:path.join(dir,'s',id+'.html'),title:`${t} | Speed Tie BR`,desc:d,h1:t,body,canon:'s/'+id+'.html',img})});
 // sitemap
 write(path.join(dir,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u,d])=>`<url><loc>${esc(u)}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write(path.join(dir,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${ROOT}sitemap.xml\n`);
