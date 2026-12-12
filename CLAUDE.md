@@ -12,7 +12,7 @@ Responda e escreva sempre em **português do Brasil**. O Lucas tem TDAH: respost
 - **Dados no bloco DATA:** um JSON dentro do `index.html`, entre `const DATA=` e `/* ================= fim do DATA`.
   - Sempre edite com script, nunca à mão: `const {load,save}=require('./tools/data.js')`. O `save` grava no mesmo formato (JSON com 1 espaço).
   - Pra olhar: `node tools/data.js keys` e `node tools/data.js get ids.mdplay.0`.
-- **Páginas:** `?p=meta`, `?p=torneios`, `?p=jogar` e `?p=novidades` (rótulo "M-D"). Cada seção é uma aba, com URL `?p=meta#megas`. A lista fica em `GROUPS` no JS. A página inicial sem `?p=` mostra a capa e todas as seções.
+- **Páginas:** `?p=meta`, `?p=torneios`, `?p=jogar` e `?p=novidades` (rótulo "M-D"). Cada seção é uma aba, com URL `?p=meta#megas`. A lista fica em `GROUPS` no JS. Meta tem 4 abas (Resumo + O que mudou, Tier list + Uso, Arquétipos, Megas) e Jogar tem 3 (Times, Testador + Completar, Calcular = velocidade + dano). Bloco dentro de outra aba é `<div class="subsec" id="...">`: o link antigo (`#uso`, `#mudou`, `#dano`, `#completar`) cai na aba certa sozinho. A página inicial sem `?p=` mostra a capa e todas as seções.
 - **Outros arquivos:**
   - `dex.json`: tipos, status, habilidades e id do PokeAPI de cada Pokémon. Formato `[tipos, status, habilidades, idPokeAPI, 1 se a imagem é da forma normal]`.
   - `moves.json`: golpes, no formato `id → [tipo, categoria P/S/X, poder, prioridade, spread, som]`.
@@ -43,6 +43,7 @@ Responda e escreva sempre em **português do Brasil**. O Lucas tem TDAH: respost
   - `u` é o link direto do post ou vídeo, nunca só o perfil nem um agregador.
   - Time de outra pessoa leva `src: [["Post do Fulano no X", "https://x.com/.../status/..."]]`.
   - Pro tem paste completo: Level 50, EVs e natureza. Cada Pokémon soma **66 pontos**, no máximo 32 por status.
+- **Texto enxuto (pedido do Lucas, 11/12):** sem encheção de linguiça. Cada texto do DATA com no máximo ~30 palavras ("Por que jogar" e "Onde quebra": 1–2 frases). Número só uma vez por bloco; não repita o que a tier list ou o gráfico já mostram. Detalhe de fonte vai pra `caveat`/Fontes, não pro meio da página.
 - **Fatos fixos:** Raichu usa No Guard; Mega Staraptor é Lutador/Voador (Contrary); Mega Heatran tem Water Compaction. O `dex.json` nunca perde entradas.
 - **Status no nível 50 (Champions):** `floor((floor((2*Base+31)*50/100)+5+Pontos)*Natureza)`. HP: `floor((2*Base+31)*50/100)+60+Pontos`.
 
