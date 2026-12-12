@@ -1077,6 +1077,10 @@ main:focus{outline:none}
 @media(min-width:761px){.tour{left:auto;right:24px;bottom:24px;transform:none}}
 /* 7: Pokémon do meta na capa: 3 por linha no celular, sem sprite sozinho */
 @media(max-width:760px){.hmons{display:grid;grid-template-columns:repeat(3,max-content);gap:6px 10px}}
+/* capa: Pokémon do cartão inteiro dentro do cartão (o Rillaboom saía cortado em cima e do lado) */
+.hmon{top:12px;right:10px}
+.hcard h2,.hcard p,.hcard .hchips{padding-right:clamp(104px,13vw,150px)}
+@media(max-width:760px){.hmon{width:90px}.hcard h2,.hcard p{padding-right:100px}.hcard .hchips{padding-right:0}}
 </style>
 </head>
 <body>
