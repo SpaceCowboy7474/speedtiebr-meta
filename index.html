@@ -1081,6 +1081,26 @@ main:focus{outline:none}
 .hmon{top:12px;right:10px}
 .hcard h2,.hcard p,.hcard .hchips{padding-right:clamp(104px,13vw,150px)}
 @media(max-width:760px){.hmon{width:90px}.hcard h2,.hcard p{padding-right:100px}.hcard .hchips{padding-right:0}}
+/* ===== Revisão de design 2 (Lucas, 12/12) ===== */
+/* 1: texto de exemplo dos campos legível */
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
+/* 4: "Como funciona" da velocidade dentro do cartão */
+.spdet{margin:0 0 12px}.spdet .spn{margin:8px 0 0}
+/* 5: filtros da velocidade numa linha que desliza no celular */
+@media(max-width:760px){#sptabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:0 4px 4px}#sptabs::-webkit-scrollbar{display:none}#sptabs .tab{flex:none}}
+/* 6: etiqueta do time embaixo do título no celular, pro nome não espremer */
+@media(max-width:760px){.idc .h{flex-direction:column;gap:8px}.idc .h .tag{align-self:flex-start!important;order:2;margin:0!important}}
+/* 7: equipamento em 2 colunas */
+.amz ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+@media(max-width:760px){.amz ul{grid-template-columns:1fr 1fr}.amz ul a{font-size:13px;line-height:1.25;padding:8px 12px;min-height:52px}}
+/* 8: modo claro: barra do topo das páginas clara (a capa continua escura, é a vitrine) */
+:root[data-theme=light] .pgbar{background:#fff;color:#111;border-bottom:1px solid #e3e1db}
+:root[data-theme=light] .pgbar a,:root[data-theme=light] .pgbar b{color:#111}
+:root[data-theme=light] .pgdate{color:#6b6b76}
+:root[data-theme=light] .pgsecs a{color:#3a3a44;border-color:#d6d4ce}
+:root[data-theme=light] .pgsecs a.on{color:#fff}
+:root[data-theme=light] .pgbar #pgnav a{border-color:#d6d4ce}
+:root[data-theme=light] .pgbar #pgnav a.on{color:#fff}
 </style>
 </head>
 <body>
@@ -1164,7 +1184,7 @@ main:focus{outline:none}
 <h2>Top 8 da M-D</h2>
 <p class="lead">Toca num Pokémon pra abrir o cartão. Filtra e manda o link pra galera.</p>
 <div class="tabs" role="tablist" id="etabs"></div>
-<div class="search"><input id="q" type="search" placeholder="Pokémon, jogador, golpe ou item (ex.: Trick Room)" aria-label="Filtrar times por Pokémon ou jogador" autocomplete="off"></div>
+<div class="search"><input id="q" type="search" placeholder="Pokémon, jogador ou golpe" aria-label="Filtrar times por Pokémon ou jogador" autocomplete="off"></div>
 <div class="tabs afil" role="group" aria-label="Filtrar por arquétipo" id="afil"></div>
 <button class="share" type="button" id="fshare" style="margin:4px 0 10px">Copiar link desse filtro</button>
 <div class="evhead" id="evhead"></div>
@@ -1242,7 +1262,7 @@ main:focus{outline:none}
 <h2>Velocidade e dano</h2>
 <h3 class="sub2" style="margin-top:0">Quem é mais rápido</h3>
 <div class="card spbox">
-<p class="spn" id="spnote"></p>
+<details class="howto spdet"><summary>Como funciona</summary><p class="spn" id="spnote"></p></details>
 <div class="tabs" role="tablist" id="sptabs"><button class="tab" role="tab" aria-selected="true" data-f="all">Todos</button><button class="tab" role="tab" aria-selected="false" data-f="mega">Só Megas</button><button class="tab" role="tab" aria-selected="false" data-f="tr">Trick Room (mais lentos primeiro)</button><button class="tab" role="tab" aria-selected="false" data-f="tw">Tailwind do seu lado</button><button class="tab" role="tab" aria-selected="false" data-f="twop">Tailwind do oponente</button></div>
 <div id="speed"></div>
 </div>
@@ -7365,7 +7385,7 @@ const shareLink=async(url,title,btn,label)=>{try{if(navigator.share&&matchMedia(
 let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){prompt('Copia o link:',url)}if(ok&&btn){btn.textContent='Link copiado';btn.classList.add('ok');setTimeout(()=>{btn.textContent=label;btn.classList.remove('ok')},1800)}};
 const NT=all.length,lo_=f=>Math.max(2,Math.ceil(f*NT-1e-9));const tiers=[['S','#e3350d',lo_(.25),999],['A','#f08a24',lo_(.15),lo_(.25)-1],['B','#3aa655',lo_(.075),lo_(.15)-1],['C','#6f8a9c',2,lo_(.075)-1]];
 $('tiernote').textContent=DATA.tierNote;
-$('tierlist').innerHTML=tiers.map(([t,c,lo,hi])=>{const ms=Object.entries(cnt).filter(([,v])=>v>=lo&&v<=hi).sort((a,b)=>b[1]-a[1]);if(!ms.length)return'';return `<div class="tier"><div class="tg" style="background:${c}">${t}</div><div class="tm">${ms.map(([m,v])=>tok(m,`<span class="cnt">${Math.round(v/all.length*100)}%</span>`)).join('')}</div></div>`}).join('');
+$('tierlist').innerHTML=tiers.map(([t,c,lo,hi])=>{const ms=Object.entries(cnt).filter(([,v])=>v>=lo&&v<=hi).sort((a,b)=>b[1]-a[1]);if(!ms.length)return'';return `<div class="tier"><div class="tg" style="background:${c};color:${ink(c)}">${t}</div><div class="tm">${ms.map(([m,v])=>tok(m,`<span class="cnt">${Math.round(v/all.length*100)}%</span>`)).join('')}</div></div>`}).join('');
 
 /* uso */
 let uset=0,shown=10;
