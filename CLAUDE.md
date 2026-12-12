@@ -50,6 +50,7 @@ Responda e escreva sempre em **português do Brasil**. O Lucas tem TDAH: respost
   - `pro: true` só com Team ID conferido na **fonte original**: descrição do vídeo do jogador ou do canal (WolfeyVGC, James Baek, TheBattleRoom, CybertronVGC), post do jogador no X, ou Victory Road.
   - `u` é o link direto do post ou vídeo, nunca só o perfil nem um agregador.
   - Time de outra pessoa leva `src: [["Post do Fulano no X", "https://x.com/.../status/..."]]`.
+  - Cor da `tag` em vermelho: use `#c42d0a`, nunca `#e3350d` (letra branca nele não passa no contraste AA).
   - Pro tem paste completo: Level 50, EVs e natureza. Cada Pokémon soma **66 pontos**, no máximo 32 por status.
 - **Texto enxuto (pedido do Lucas, 11/12):** sem encheção de linguiça. Cada texto do DATA com no máximo ~30 palavras ("Por que jogar" e "Onde quebra": 1–2 frases). Número só uma vez por bloco; não repita o que a tier list ou o gráfico já mostram. Detalhe de fonte vai pra `caveat`/Fontes, não pro meio da página.
 - **Fatos fixos:** Raichu usa No Guard; Mega Staraptor é Lutador/Voador (Contrary); Mega Heatran tem Water Compaction. O `dex.json` nunca perde entradas.

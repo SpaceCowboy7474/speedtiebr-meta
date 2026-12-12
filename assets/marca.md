@@ -20,7 +20,8 @@ Fundo escuro, cartões de cor cheia, letra grande e reta. Limpo, mas colorido.
 | Torneios | `#0d6e48` | Cartão e tom da página Torneios |
 | Jogar | `#5130b4` | Cartão e tom da página Jogar |
 | M-D | `#a33a22` | Cartão e tom da página M-D |
-| Vermelho Speed Tie | `#d7000f` / `#e3350d` | Selo da marca, aba ativa, botão principal |
+| Vermelho Speed Tie | `#d7000f` / `#e3350d` | Selo da marca, detalhes e destaque sem texto em cima |
+| Vermelho com texto | `#c42d0a` | Fundo vermelho com letra branca (etiqueta, botão): passa no contraste AA (5,6:1); o `#e3350d` dá 4,4:1 e não passa |
 | Amarelo | `#ffd23f` | Endereço do site, destaque pequeno, estrela salva |
 
 Dentro de cada página, a cor de destaque e a tinta sobre ela vêm das variáveis `--red` e `--kfg` (classes `.pgM`, `.pgT`, `.pgJ`, `.pgD`). Texto em cima de `--red` usa `--kfg`. As cores dos tipos dos Pokémon ficam no objeto `TY` do JS.
