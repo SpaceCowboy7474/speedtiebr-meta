@@ -1107,16 +1107,34 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .mpanel.npanel{border-inline-end:0;border-inline-start:1px solid rgba(255,255,255,.12)}
 @media(max-width:760px){
  #msheet .mpanel{left:auto;right:0;border-inline-end:0;border-inline-start:1px solid rgba(255,255,255,.12)}
- #msheet.on .mpanel{animation:mIn .22s cubic-bezier(.2,.8,.2,1)}
 }
-@media(max-width:760px){#ssheet .mpanel{left:auto;right:0}#ssheet.on .mpanel{animation:mIn .22s cubic-bezier(.2,.8,.2,1)}}
-@media(prefers-reduced-motion:reduce){#ssheet.on .mpanel{animation:none}}
+@media(max-width:760px){#ssheet .mpanel{left:auto;right:0}}
 @keyframes mIn{from{transform:translateX(100%)}to{transform:none}}
+/* ===== Movimento leve (13/12, skill motion-design): 150-300 ms, nada começa invisível nem atrasa clique. A capa não anima. ===== */
+:root{--m-rapido:150ms;--m-padrao:220ms;--m-lento:280ms;--m-sai:cubic-bezier(.2,0,0,1);--m-entra:cubic-bezier(.05,.7,.1,1)}
+@media(prefers-reduced-motion:no-preference){
+ /* troca de aba: a seção nova sobe 8 px */
+ body.paged main>section.tabin{animation:m-sobe var(--m-lento) var(--m-entra)}
+ /* menu e busca: fundo escurece e o painel desliza do lado do botão */
+ .msheet.on{animation:m-fundo var(--m-rapido) var(--m-sai)}
+ #msheet.on .mpanel{animation:m-esq var(--m-padrao) var(--m-entra)}
+ #ssheet.on .mpanel{animation:m-esq var(--m-padrao) var(--m-entra)}
+ #nsheet.on .mpanel{animation:mIn var(--m-padrao) var(--m-entra)}
+ /* cartões de time: sobem 2 px no hover */
+ body.paged .idc,body.paged .team{transition:transform var(--m-rapido) var(--m-sai),border-color var(--m-rapido) var(--m-sai)}
+ /* toque: botão encolhe a 97% */
+ .cp,.pc .go,.tab,.mbtn,.bbar a,.bbar button{transition:transform 120ms var(--m-sai)}
+ .cp:active,.pc .go:active,.tab:active,.bbar a:active,.bbar button:active{transform:scale(.97)}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){body.paged .idc:hover,body.paged .team:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--red) 45%,var(--line))}}
+@media(prefers-reduced-motion:no-preference) and (max-width:760px){#msheet.on .mpanel,#ssheet.on .mpanel{animation:mIn var(--m-padrao) var(--m-entra)}}
+@keyframes m-sobe{from{transform:translateY(8px);opacity:.5}}
+@keyframes m-esq{from{transform:translateX(-100%)}}
+@keyframes m-fundo{from{background-color:rgba(0,0,0,0)}}
 /* fechar, A−/A+ e caixas do menu com canto arredondado, como o resto do site */
 .mpanel .mx{border-radius:12px;background:rgba(255,255,255,.1);color:#fff}
 .mpanel .mset,.mpanel details.mset{border-radius:12px}
 .mpanel button:not(.qtog):not(.mx){border-radius:12px}
-@media(prefers-reduced-motion:reduce){#msheet.on .mpanel{animation:none}}
 </style>
 </head>
 <body>
@@ -7797,7 +7815,7 @@ function pgSecs(pg){return [...document.querySelectorAll('main>section[id]')].fi
 var SECT=null;
 function secOf(id){if(!id)return null;const el=document.getElementById(id);const sc=el&&(el.matches('main>section[id]')?el:el.closest('main>section[id]'));return sc?sc.id:null}
 function markTabs(){document.querySelectorAll('#pgsecs a').forEach(a=>{const on=a.dataset.sec===SECT;a.classList.toggle('on',on);a.setAttribute('aria-selected',on);if(on){const bx=$('pgsecs');bx.scrollLeft=a.offsetLeft-bx.clientWidth/2+a.offsetWidth/2}})}
-function showSec(id){if(!PAGE)return;const L=pgSecs(PAGE);if(!L.includes(id))id=L[0];SECT=id;document.querySelectorAll('main>section[id]').forEach(x=>x.classList.toggle('tabhide',x.id!==id));markTabs();if(window.drawPgFoot)window.drawPgFoot()}
+function showSec(id){if(!PAGE)return;const L=pgSecs(PAGE);if(!L.includes(id))id=L[0];const mudou=SECT!==id;SECT=id;document.querySelectorAll('main>section[id]').forEach(x=>x.classList.toggle('tabhide',x.id!==id));if(mudou){const sx=document.getElementById(id);if(sx){sx.classList.remove('tabin');void sx.offsetWidth;sx.classList.add('tabin')}}markTabs();if(window.drawPgFoot)window.drawPgFoot()}
 const drawPgFoot=()=>{const ft=$('pgfoot');if(!PAGE){ft.hidden=true;return}
  const L=pgSecs(PAGE),k=L.indexOf(SECT),i=PORDER.indexOf(PAGE),pv=PORDER[i-1],nx=PORDER[i+1];const nm=id=>esc((SEC[id]||[id])[0]);
  const left=k>0?`<a href="#${L[k-1]}"><small>← Anterior</small><b>${nm(L[k-1])}</b></a>`:pv?`<a href="?p=${pv}" data-p="${pv}"><small>← Página anterior</small><b>${PAGES[pv]}</b></a>`:`<a href="./" id="pgfhome"><small>← Voltar pro</small><b>Início</b></a>`;
