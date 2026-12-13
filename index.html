@@ -1406,6 +1406,49 @@ body.paged .pgsecs a::before{content:none!important}
 body.paged .tl .n{display:none!important}
 /* Lucas 13/12: chão do Apoie e do Equipamento vira arena de duplas (4 posições + pokébola), igual às internas */
 :is(.amz,.apoie)::before{border-radius:22px;background:radial-gradient(circle at 50% 50%,rgba(140,175,255,.5) 0 6px,transparent 7px 11px,rgba(140,175,255,.5) 12px 14px,transparent 15px 37px,rgba(140,175,255,.5) 38px 40px,transparent 41px),radial-gradient(ellipse 7% 12% at 26% 30%,transparent 0 84%,rgba(140,175,255,.5) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 74% 30%,transparent 0 84%,rgba(140,175,255,.5) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 26% 70%,transparent 0 84%,rgba(140,175,255,.5) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 74% 70%,transparent 0 84%,rgba(140,175,255,.5) 86% 100%,transparent 101%),linear-gradient(rgba(140,175,255,.5),rgba(140,175,255,.5)) 0 50%/calc(50% - 40px) 2px no-repeat,linear-gradient(rgba(140,175,255,.5),rgba(140,175,255,.5)) 100% 50%/calc(50% - 40px) 2px no-repeat,radial-gradient(ellipse at 50% 60%,rgba(70,120,255,.28),transparent 70%),#16204a!important}
+/* Onde quebra por time (13/12): título, dado e análise em linhas separadas */
+body .why.weak{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+body .why.weak p{margin:0}
+.wkh{font:800 14px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase}
+.wkd>span,.wka>span{font-weight:700}
+.wka>span{font-style:italic}
+/* nomes nos cards de time: quebram em 2 linhas em vez de cortar com "..." (Ninetales de Alola, Basculegion-F) */
+body :is(.team,.idc,.champ) .six .tok a.dx,body #brteams .six .tok a.dx,body .champ .tok a{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.15;text-wrap:balance;max-width:100%}
+/* arena das internas povoada (13/12): 4 Pokémon da página em cima das 4 posições, etiqueta de placar. Arena desce 30 px pra caber os de trás */
+body.paged main>section.th{--ah:clamp(140px,13vw,180px);--at:40px;padding-top:calc(var(--ah) + var(--at) + 28px)!important}
+body.paged main>section.th::before{top:var(--at)!important}
+.parena{display:none}
+body.paged .parena{display:block;position:absolute;top:var(--at);left:50%;transform:translateX(-50%);width:min(1000px,96vw);height:var(--ah);pointer-events:none;z-index:1}
+.parena>b{position:absolute;left:clamp(14px,3vw,34px);top:0;z-index:3;max-width:min(60%,420px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#c42d0a;color:#fff;padding:5px 9px;font:800 14px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase}
+.parena .ps{position:absolute;transform:translate(-50%,-64%);display:flex;flex-direction:column;align-items:center}
+.parena .ps::after{content:"";width:86%;height:clamp(8px,1.1vw,14px);margin-top:-12%;background:rgba(0,0,0,.55);border-radius:50%}
+.psimg{display:block;width:100%;height:auto;position:relative;z-index:1}
+.parena .ps1{left:34.5%;top:57%;width:clamp(62px,6.6vw,88px);z-index:2}
+.parena .ps2{left:65.5%;top:57%;width:clamp(62px,6.6vw,88px);z-index:2}
+.parena .ps3{left:35.3%;top:25%;width:clamp(46px,4.8vw,64px)}
+.parena .ps4{left:64.7%;top:25%;width:clamp(46px,4.8vw,64px)}
+.parena .ps3 .psimg,.parena .ps4 .psimg{filter:brightness(.8)}
+@media(max-width:760px){
+ body.paged main>section.th{--ah:104px;--at:34px;padding-top:calc(var(--ah) + var(--at) + 18px)!important}
+ .parena>b{font-size:12px;padding:4px 7px;left:10px;top:-26px}
+ .parena .ps{transform:translate(-50%,-80%)}
+ .parena .ps1{left:24.6%;top:64%;width:58px}.parena .ps2{left:75.4%;top:64%;width:58px}
+ .parena .ps3{left:28%;top:22%;width:40px}.parena .ps4{left:72%;top:22%;width:40px}
+}
+:root[data-theme=light] .parena .ps::after{background:rgba(20,24,40,.25)}
+/* rodapé: navegação pelas seções */
+body footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+footer .ft{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+body footer nav.fnav{padding:0;margin:0;position:static;z-index:auto;background:none;backdrop-filter:none;border:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px}
+.fcol{display:flex;flex-direction:column;gap:2px}
+.fnav a{color:#c9cfe6;text-decoration:none;font-size:14px;min-height:32px;display:flex;align-items:center}
+.fnav a:hover,.fnav a:focus-visible{color:#fff;text-decoration:underline}
+.fnav a.fpg{font:800 18px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#ffd23f;min-height:36px}
+footer .fhome{color:#ffd23f;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){body footer .wrap{grid-template-columns:1fr}body footer nav.fnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root[data-theme=light] body footer .fnav a{color:#3a3a44!important}
+:root[data-theme=light] body footer .fnav a.fpg,:root[data-theme=light] body footer .fhome{color:#8a3d00!important}
+:root[data-theme=light] footer .ft{border-top-color:rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
@@ -1604,7 +1647,7 @@ body.paged .tl .n{display:none!important}
 
 <div class="pc-bg" id="pcbg" aria-hidden="true"><div class="pc" role="dialog" aria-modal="true" aria-labelledby="pct" id="pc"></div></div>
 <button class="totop" id="totop" type="button" aria-label="Voltar ao topo">▲<span>Topo</span></button>
-<footer><div class="wrap"><div class="fb"><a class="brand" href="./" aria-label="Speed Tie BR, início"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><polygon points="3,8 12,8 21,24 12,40 3,40 12,24" fill="#e3350d"/><polygon points="45,8 36,8 27,24 36,40 45,40 36,24" fill="#e3350d"/><rect x="22" y="3" width="4" height="42" fill="#ffd23f"/></svg><span>SPEED TIE</span><b>BR</b></a><p>Meta de Pokémon Champions feito pela galera, pra galera.</p></div><div class="ft"><p><span id="foot"></span> · Relatórios anteriores: <a href="arquivo/m-c.html" style="color:#ffd23f">M-C</a></p><p class="fine">Pokémon e nomes relacionados são marcas de Nintendo, Game Freak e The Pokémon Company. Os emblemas são originais e usam as cores dos tipos de cada Pokémon. As imagens no cartão de cada Pokémon são carregadas do projeto PokeAPI e pertencem a Nintendo, Game Freak e The Pokémon Company.</p></div></div></footer>
+<footer><div class="wrap"><div class="fb"><a class="brand" href="./" aria-label="Speed Tie BR, início"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><polygon points="3,8 12,8 21,24 12,40 3,40 12,24" fill="#e3350d"/><polygon points="45,8 36,8 27,24 36,40 45,40 36,24" fill="#e3350d"/><rect x="22" y="3" width="4" height="42" fill="#ffd23f"/></svg><span>SPEED TIE</span><b>BR</b></a><p>Meta de Pokémon Champions feito pela galera, pra galera.</p><a class="fhome" href="./">Voltar pro início</a></div><nav class="fnav" id="fnav" aria-label="Seções do site"></nav><div class="ft"><p><span id="foot"></span> · Relatórios anteriores: <a href="arquivo/m-c.html" style="color:#ffd23f">M-C</a></p><p class="fine">Pokémon e nomes relacionados são marcas de Nintendo, Game Freak e The Pokémon Company. Os emblemas são originais e usam as cores dos tipos de cada Pokémon. As imagens no cartão de cada Pokémon são carregadas do projeto PokeAPI e pertencem a Nintendo, Game Freak e The Pokémon Company.</p></div></div></footer>
 
 <script>
 {
@@ -4101,7 +4144,8 @@ const DATA={
     ],
     "paste": "Heatran @ Heatranite\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 23 Def / 5 SpA / 1 SpD / 5 Spe\nModest Nature\n- Protect\n- Heat Wave\n- Earth Power\n- Magma Storm\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 5 Atk / 3 Def / 18 SpD / 8 Spe\nAdamant Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- U-turn\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 1 Def / 1 SpA / 32 Spe\nTimid Nature\n- Protect\n- Blizzard\n- Aurora Veil\n- Encore\n\nBasculegion @ Choice Scarf\nAbility: Adaptability\nLevel: 50\nEVs: 21 Atk / 13 Def / 32 Spe\nJolly Nature\n- Wave Crash\n- Aqua Jet\n- Last Respects\n- Flip Turn\n\nGarchomp @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Earth Power\n- Draco Meteor\n- Power Gem\n\nRegieleki @ Life Orb\nAbility: Transistor\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nRash Nature\n- Protect\n- Thunderbolt\n- Volt Switch\n- Wild Charge",
     "w": "<b>Por que jogar:</b> campeão mundial testando o núcleo do momento (Heatran + Rillaboom) com Aurora Veil da Ninetales. Duas Megas pra escolher: Heatran e Garchomp Z.",
-    "top": true
+    "top": true,
+    "q": "tudo gira em torno do Heatran. Derruba a Ninetales antes da Aurora Veil e o time perde a proteção."
    },
    {
     "t": "Mega Tatsugiri do James Baek",
@@ -4123,7 +4167,8 @@ const DATA={
      "Gholdengo"
     ],
     "paste": "Dondozo @ Leftovers\nAbility: Oblivious\nLevel: 50\nEVs: 23 Atk / 1 Def / 22 SpD / 20 Spe\nAdamant Nature\n- Wave Crash\n- Order Up\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Tatsugirinite\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 5 Def / 32 SpA / 27 Spe\nModest Nature\n- Muddy Water\n- Draco Meteor\n- Taunt\n- Protect\n\nTalonflame @ Life Orb\nAbility: Gale Wings\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Brave Bird\n- Flare Blitz\n- Tailwind\n- Protect\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Dragon Claw\n- Rock Slide\n- Stomping Tantrum\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nModest Nature\n- Sludge Bomb\n- Power Gem\n- Earth Power\n- Spiky Shield\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Make It Rain\n- Shadow Ball\n- Power Gem\n- Steel Beam",
-    "w": "<b>Por que jogar:</b> a Mega nova mais diferente da M-D, montada por um dos melhores do mundo. Talonflame liga o Tailwind com prioridade."
+    "w": "<b>Por que jogar:</b> a Mega nova mais diferente da M-D, montada por um dos melhores do mundo. Talonflame liga o Tailwind com prioridade.",
+    "q": "se o Tatsugiri não entrar no Dondozo no turno 1, o time perde força. Fake Out no Talonflame atrasa o Tailwind."
    },
    {
     "t": "Balance de Floette de Magic_rana",
@@ -4159,7 +4204,8 @@ const DATA={
       "Vídeo do TheBattleRoom",
       "https://www.youtube.com/watch?v=zxw1k0GohBs"
      ]
-    ]
+    ],
+    "q": "Mega Floette sofre com {steel} e {poison}, e Raichu Y trava em Pokémon {ground}. Kingambit ou Gholdengo do lado de lá já complicam."
    },
    {
     "t": "Tailwind com Regidrago e Mega Metagross de Shohei Kimura",
@@ -4182,7 +4228,8 @@ const DATA={
     ],
     "paste": "Regidrago @ Dragon Fang\nAbility: Dragon's Maw\nLevel: 50\nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe\nTimid Nature\n- Draco Meteor\n- Earth Power\n- Dragon Energy\n- Protect\n\nSneasler @ Psychic Seed\nAbility: Unburden\nLevel: 50\nEVs: 16 HP / 25 Atk / 7 SpD / 18 Spe\nAdamant Nature\n- Dire Claw\n- Close Combat\n- Rock Slide\n- Protect\n\nWhimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Moonblast\n- Tailwind\n- Encore\n- Protect\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 31 HP / 25 Atk / 1 Def / 1 SpD / 8 Spe\nAdamant Nature\n- Psychic Fangs\n- Steel Roller\n- Stomping Tantrum\n- Bullet Punch\n\nIndeedee-F @ Sitrus Berry\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Psychic\n- Helping Hand\n- Follow Me\n- Trick Room\n\nBasculegion-F @ Life Orb\nAbility: Adaptability\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nModest Nature\n- Shadow Ball\n- Muddy Water\n- Hydro Pump\n- Protect",
     "w": "<b>Por que jogar:</b> Whimsicott liga o Tailwind com Prankster e Regidrago limpa o campo. Indeedee com Trick Room é o plano B.",
-    "top": true
+    "top": true,
+    "q": "Prankster do Whimsicott falha em Pokémon {dark}. Kingambit na frente segura o Tailwind e ainda bate forte no Metagross."
    },
    {
     "t": "Neve com Mega Heatran e Latias do Cybertron",
@@ -4204,7 +4251,8 @@ const DATA={
      "Sneasler"
     ],
     "paste": "Latias @ Sitrus Berry\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 17 Def / 10 SpD / 7 Spe\nCalm Nature\n- Draco Meteor\n- Mist Ball\n- Tailwind\n- Recover\n\nHeatran @ Heatranite\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 11 Def / 15 SpA / 8 Spe\nModest Nature\n- Heat Wave\n- Flash Cannon\n- Earth Power\n- Protect\n\nGreninja @ Focus Sash\nAbility: Battle Bond\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Water Shuriken\n- Icy Wind\n- Dark Pulse\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 18 SpD / 1 Spe\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- Fake Out\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Freeze-Dry\n- Protect\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 23 HP / 20 Atk / 5 SpD / 18 Spe\nAdamant Nature\n- Dire Claw\n- Close Combat\n- Swords Dance\n- Protect",
-    "w": "<b>Por que jogar:</b> tudo no time cobre as fraquezas do Heatran: Greninja bate na Terra, Rillaboom cura, Latias liga o Tailwind."
+    "w": "<b>Por que jogar:</b> tudo no time cobre as fraquezas do Heatran: Greninja bate na Terra, Rillaboom cura, Latias liga o Tailwind.",
+    "q": "o time existe pra cobrir o Heatran. Tira a Ninetales cedo e a Aurora Veil some. Earthquake ainda pega Heatran e Sneasler juntos."
    },
    {
     "t": "Areia com Zangoose do Cybertron",
@@ -4232,7 +4280,8 @@ const DATA={
       "Post do Seanef no X",
       "https://x.com/Seanefy/status/2128223360786239708"
      ]
-    ]
+    ],
+    "q": "o time depende da areia. Leva chuva ou neve pra trocar o clima e o Excadrill perde o Sand Rush. Intimidate segura o Zangoose."
    },
    {
     "t": "Mega Raichu Y com Greninja do Barudoru",
@@ -4254,7 +4303,8 @@ const DATA={
      "Sylveon"
     ],
     "paste": "Farigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 31 HP / 23 Def / 12 SpD\nBold Nature\n- Psychic\n- Helping Hand\n- Trick Room\n- Protect\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 28 HP / 13 Def / 25 Spe\nTimid Nature\n- Thunderbolt\n- Focus Blast\n- Fake Out\n- Protect\n\nGreninja @ Focus Sash\nAbility: Battle Bond\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Water Shuriken\n- Dark Pulse\n- Ice Beam\n- Protect\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 27 HP / 28 SpA / 11 Spe\nModest Nature\n- Heat Wave\n- Earth Power\n- Substitute\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 1 SpD / 1 Spe\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n- Fake Out\n\nSylveon @ Choice Specs\nAbility: Pixilate\nLevel: 50\nEVs: 23 HP / 15 Def / 13 SpA / 15 Spe\nModest Nature\n- Hyper Voice\n- Hyper Beam\n- Mystical Fire\n- Moonblast",
-    "w": "<b>Por que jogar:</b> Raichu abre com Sylveon ou Heatran, e o Greninja entra no fim pra limpar. Ele mesmo diz que Rillaboom de Assault Vest pesa contra."
+    "w": "<b>Por que jogar:</b> Raichu abre com Sylveon ou Heatran, e o Greninja entra no fim pra limpar. Ele mesmo diz que Rillaboom de Assault Vest pesa contra.",
+    "q": "o Farigiraf segura o Fake Out com Armor Tail. Tirou ele, o Raichu Y fica exposto, e Pokémon {ground} ainda trava o Raichu."
    },
    {
     "t": "Froslass + Heatran + Rillaboom de trashstarqueen",
@@ -4283,7 +4333,8 @@ const DATA={
      "Grassy Seed",
      "Shuca Berry",
      "Assault Vest"
-    ]
+    ],
+    "q": "Froslass é frágil: golpe {fire}, {steel} ou {dark} derruba ela antes de atrapalhar. Sem ela, o resto fica bem mais fácil."
    },
    {
     "t": "Tailwind com Regidrago de Zach K",
@@ -4311,7 +4362,8 @@ const DATA={
      "White Herb",
      "Assault Vest",
      "Life Orb"
-    ]
+    ],
+    "q": "o time vive do Tailwind do Whimsicott. Taunt nele ou Trick Room do lado de lá viram o jogo."
    },
    {
     "t": "Floette com Trick Room do Evan Dos santos",
@@ -4339,7 +4391,8 @@ const DATA={
      "Sitrus Berry",
      "Cameruptite",
      "Floettite"
-    ]
+    ],
+    "q": "sem Trick Room o Camerupt fica parado. Taunt no Farigiraf derruba o plano todo."
    },
    {
     "t": "Tatsugiri de Great Papayaman",
@@ -4367,7 +4420,8 @@ const DATA={
      "White Herb",
      "Life Orb",
      "Froslassite"
-    ]
+    ],
+    "q": "Commander prende o Dondozo em campo: Perish Song ou Haze tiram os boosts. Sem o combo, sobra pouco."
    },
    {
     "t": "Raichu Y com Mega Salamence do Shishio_Ax",
@@ -4395,7 +4449,8 @@ const DATA={
      "Life Orb",
      "Grassy Seed",
      "Choice Scarf"
-    ]
+    ],
+    "q": "Raichu Y trava em Pokémon {ground}. Garchomp do lado de lá ainda pega Heatran e Sneasler: aí bota o Salamence de Mega."
    }
   ]
  },
@@ -7640,13 +7695,13 @@ const DATA={
 const ink=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(c||'').trim());if(!m)return'#fff';const L=[0,2,4].map(i=>{const v=parseInt(m[1].substr(i,2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});const l=.2126*L[0]+.7152*L[1]+.0722*L[2];return (l+.05)/.0549>1.05/(l+.05)?'#141414':'#fff'};
 
 const TY={normal:['Normal','#9a9a8c'],fire:['Fogo','#f06a2a'],water:['Água','#3d8bff'],grass:['Planta','#3aa655'],electric:['Elétrico','#e3b400'],ice:['Gelo','#3fb8c9'],fighting:['Luta','#c4413a'],poison:['Veneno','#9b4fc0'],ground:['Terra','#b8863b'],flying:['Voador','#7f97e8'],psychic:['Psíquico','#ec5a8c'],bug:['Inseto','#8fae1b'],rock:['Pedra','#a1903f'],ghost:['Fantasma','#6a52a6'],dragon:['Dragão','#5a4ee0'],dark:['Sombrio','#4d4450'],steel:['Aço','#6f8a9c'],fairy:['Fada','#e2629d']};
-const MON={Sneasler:['fighting','poison'],Rillaboom:['grass'],Incineroar:['fire','dark'],Garchomp:['dragon','ground'],Charizard:['fire','flying'],Kingambit:['dark','steel'],Archaludon:['steel','dragon'],Farigiraf:['normal','psychic'],Golisopod:['bug','water'],Basculegion:['water','ghost'],'Indeedee-F':['psychic','normal'],Indeedee:['psychic','normal'],Salamence:['dragon','flying'],Gholdengo:['steel','ghost'],Raichu:['electric'],Pelipper:['water','flying'],Grimmsnarl:['dark','fairy'],Whimsicott:['grass','fairy'],Politoed:['water'],Milotic:['water'],Floette:['fairy'],Gengar:['ghost','poison'],Swampert:['water','ground'],Delphox:['fire','psychic'],Torkoal:['fire'],Venusaur:['grass','poison'],Tyranitar:['rock','dark'],Excadrill:['ground','steel'],Sinistcha:['grass','ghost'],Staraptor:['normal','flying'],'Arcanine-Hisui':['fire','rock'],Volcarona:['bug','fire'],Dragonite:['dragon','flying'],Sylveon:['fairy'],Aerodactyl:['rock','flying'],Metagross:['steel','psychic'],Lucario:['fighting','steel'],Absol:['dark'],Corviknight:['steel','flying'],Vivillon:['bug','flying'],Ceruledge:['fire','ghost'],Froslass:['ice','ghost'],Glimmora:['rock','poison'],Scovillain:['grass','fire'],'Ninetales-Alola':['ice','fairy'],Runerigus:['ground','ghost'],Clefable:['fairy'],Heatran:['fire','steel'],Dondozo:['water'],Tatsugiri:['dragon','water'],Armarouge:['fire','psychic'],Snorlax:['normal'],Scrafty:['dark','fighting'],Primarina:['water','fairy'],Starmie:['water','psychic'],Annihilape:['fighting','ghost'],Kommo:['dragon','fighting'],'Kommo-o':['dragon','fighting'],Hippowdon:['ground'],Pyroar:['fire','normal'],Gardevoir:['psychic','fairy'],Camerupt:['fire','ground'],Mawile:['steel','fairy'],Kangaskhan:['normal'],Grapploct:['fighting'],Baxcalibur:['dragon','ice'],Dragapult:['dragon','ghost'],Altaria:['dragon','flying'],Noivern:['flying','dragon'],Blaziken:['fire','fighting'],Toxapex:['poison','water'],Meowstic:['psychic'],Watchog:['normal'],Latias:['dragon','psychic'],Latios:['dragon','psychic'],Cobalion:['steel','fighting'],Terrakion:['rock','fighting'],Virizion:['grass','fighting'],Regirock:['rock'],Regice:['ice'],Registeel:['steel'],Regigigas:['normal'],Regieleki:['electric'],Regidrago:['dragon'],Greninja:['water','dark'],Grafaiai:['poison','normal'],Flamigo:['flying','fighting'],'Porygon-Z':['normal'],Flygon:['ground','dragon'],Zangoose:['normal'],Seviper:['poison'],Kecleon:['normal'],Cryogonal:['ice'],Grumpig:['psychic']};
-const NICE={'Arcanine-Hisui':'Arcanine de Hisui','Ninetales-Alola':'Ninetales de Alola'};
+const MON={Talonflame:['fire','flying'],'Basculegion-F':['water','ghost'],Gallade:['psychic','fighting'],'Lycanroc-Dusk':['rock'],Maushold:['normal'],Hydreigon:['dark','dragon'],Gyarados:['water','flying'],Sableye:['dark','ghost'],Florges:['fairy'],Sneasler:['fighting','poison'],Rillaboom:['grass'],Incineroar:['fire','dark'],Garchomp:['dragon','ground'],Charizard:['fire','flying'],Kingambit:['dark','steel'],Archaludon:['steel','dragon'],Farigiraf:['normal','psychic'],Golisopod:['bug','water'],Basculegion:['water','ghost'],'Indeedee-F':['psychic','normal'],Indeedee:['psychic','normal'],Salamence:['dragon','flying'],Gholdengo:['steel','ghost'],Raichu:['electric'],Pelipper:['water','flying'],Grimmsnarl:['dark','fairy'],Whimsicott:['grass','fairy'],Politoed:['water'],Milotic:['water'],Floette:['fairy'],Gengar:['ghost','poison'],Swampert:['water','ground'],Delphox:['fire','psychic'],Torkoal:['fire'],Venusaur:['grass','poison'],Tyranitar:['rock','dark'],Excadrill:['ground','steel'],Sinistcha:['grass','ghost'],Staraptor:['normal','flying'],'Arcanine-Hisui':['fire','rock'],Volcarona:['bug','fire'],Dragonite:['dragon','flying'],Sylveon:['fairy'],Aerodactyl:['rock','flying'],Metagross:['steel','psychic'],Lucario:['fighting','steel'],Absol:['dark'],Corviknight:['steel','flying'],Vivillon:['bug','flying'],Ceruledge:['fire','ghost'],Froslass:['ice','ghost'],Glimmora:['rock','poison'],Scovillain:['grass','fire'],'Ninetales-Alola':['ice','fairy'],Runerigus:['ground','ghost'],Clefable:['fairy'],Heatran:['fire','steel'],Dondozo:['water'],Tatsugiri:['dragon','water'],Armarouge:['fire','psychic'],Snorlax:['normal'],Scrafty:['dark','fighting'],Primarina:['water','fairy'],Starmie:['water','psychic'],Annihilape:['fighting','ghost'],Kommo:['dragon','fighting'],'Kommo-o':['dragon','fighting'],Hippowdon:['ground'],Pyroar:['fire','normal'],Gardevoir:['psychic','fairy'],Camerupt:['fire','ground'],Mawile:['steel','fairy'],Kangaskhan:['normal'],Grapploct:['fighting'],Baxcalibur:['dragon','ice'],Dragapult:['dragon','ghost'],Altaria:['dragon','flying'],Noivern:['flying','dragon'],Blaziken:['fire','fighting'],Toxapex:['poison','water'],Meowstic:['psychic'],Watchog:['normal'],Latias:['dragon','psychic'],Latios:['dragon','psychic'],Cobalion:['steel','fighting'],Terrakion:['rock','fighting'],Virizion:['grass','fighting'],Regirock:['rock'],Regice:['ice'],Registeel:['steel'],Regigigas:['normal'],Regieleki:['electric'],Regidrago:['dragon'],Greninja:['water','dark'],Grafaiai:['poison','normal'],Flamigo:['flying','fighting'],'Porygon-Z':['normal'],Flygon:['ground','dragon'],Zangoose:['normal'],Seviper:['poison'],Kecleon:['normal'],Cryogonal:['ice'],Grumpig:['psychic']};
+const NICE={'Arcanine-Hisui':'Arcanine de Hisui','Ninetales-Alola':'Ninetales de Alola','Basculegion-F':'Basculegion fêmea'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base=n=>n.replace(/^Mega /,'').replace(/ (X|Y|Z)$/,'');
 const dex=b=>'https://serebii.net/pokedex-champions/'+(b==='Kommo-o'?'kommo-o':b==='Porygon-Z'?'porygon-z':b.split('-')[0]).toLowerCase().replace(/[^a-z0-9-]/g,'');
 const nice=n=>{const b=base(n);return n.replace(b,NICE[b]||b)};
-const MEGA_T={'Mega Golisopod':['bug','steel'],'Mega Garchomp Z':['dragon'],'Mega Absol Z':['dark','ghost'],'Mega Lucario Z':['fighting','steel'],'Mega Heatran':['fire','steel'],'Mega Tatsugiri':['dragon','water']};
+const MEGA_T={'Mega Staraptor':['fighting','flying'],'Mega Golisopod':['bug','steel'],'Mega Garchomp Z':['dragon'],'Mega Absol Z':['dark','ghost'],'Mega Lucario Z':['fighting','steel'],'Mega Heatran':['fire','steel'],'Mega Tatsugiri':['dragon','water']};
 let DEX=null;
 const pid=n=>{let b=n.startsWith('Mega ')?n.slice(5):n;const suf=(b.match(/ ([XYZ])$/)||[])[1];b=b.replace(/ [XYZ]$/,'');let i=b.toLowerCase().replace(/[^a-z0-9]/g,'');if(i==='floette')i='floetteeternal';if(n.startsWith('Mega '))i=(i==='floetteeternal'?'floette':i)+'mega'+(suf?suf.toLowerCase():'');return i};
 const dexOf=n=>DEX&&DEX[pid(n)]||null;
@@ -7771,7 +7826,9 @@ $('mdnote').textContent=I.mdNote||'';
 /* arquétipo do time (2+ peças-chave em comum) pra mostrar onde ele quebra junto do "Por que jogar" */
 const archOf=(ms,tag)=>{const ks=Object.keys(DATA.arch).filter(k=>k!=='other');const t=ks.find(k=>tag&&(DATA.arch[k][6]===tag||DATA.arch[k][0]===tag));if(t)return t;const bs=new Set(ms.map(base));let best=null,bs_=0;ks.forEach(k=>{const kp=DATA.arch[k][3],n=kp.filter(m=>bs.has(base(m))).length;const sc=n>=2?n/kp.length+n/100:0;if(sc>bs_){bs_=sc;best=k}});return best};
 const weakLine=(ms,tag)=>{const k=archOf(ms,tag),a=k&&DATA.arch[k];return a&&a[5]&&a[5].length?`<p class="why weak"><b>Onde quebra:</b> ${chips(a[5][0])} <button type="button" class="lnk" data-arch="${k}">Ver o arquétipo ${esc(a[6]||a[0])}</button></p>`:''};
-$('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]};color:${ink(d.tag[1])}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar ID do time: ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':/x\.com/.test(d.u)?'Ver o post':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m,'',1)).join('')}</div><p class="why">${d.w}</p>${weakLine(d.m,d.tag&&d.tag[0])}${(d.src||[]).length?`<p class="srcs">Fonte original: ${d.src.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join(' · ')}</p>`:''}</article>`).join('');
+/* Onde quebra por time (Lucas 13/12): dado calculado pelos tipos do dex.json + texto próprio do time (q), marcado como análise */
+const quebra=(d,i)=>{const k=archOf(d.m,d.tag&&d.tag[0]),a=k&&DATA.arch[k];if(!d.q)return weakLine(d.m,d.tag&&d.tag[0]);return `<div class="why weak"><b class="wkh">Onde quebra</b><p class="wkd" data-wk="${i}" hidden></p><p class="wka"><span>Análise minha:</span> ${chips(d.q.charAt(0).toUpperCase()+d.q.slice(1))}</p>${a?`<button type="button" class="lnk" data-arch="${k}">Ver o arquétipo ${esc(a[6]||a[0])}</button>`:''}</div>`};
+$('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]};color:${ink(d.tag[1])}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar ID do time: ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':/x\.com/.test(d.u)?'Ver o post':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m,'',1)).join('')}</div><p class="why">${d.w}</p>${quebra(d,i)}${(d.src||[]).length?`<p class="srcs">Fonte original: ${d.src.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join(' · ')}</p>`:''}</article>`).join('');
 $('play').innerHTML=I.play.map(idCard).join('');
 $('watch').innerHTML=I.watch.map(idCard).join('');
 document.getElementById('teamids').addEventListener('click',async e=>{const ab=e.target.closest('[data-arch]');if(ab){const a=DATA.arch[ab.dataset.arch];goTo('estilos');const dd=[...document.querySelectorAll('#arch details')].find(x=>x.querySelector('h3').textContent===a[0]);if(dd){dd.open=true;setTimeout(()=>flashEl(dd),60)}return}const tb=e.target.closest('[data-test]');if(tb){const d=I.mdplay[+tb.dataset.test];$('tin').value=d.paste;goTo('testador');setTimeout(()=>$('tgo').click(),350);return}const b=e.target.closest('.cp');if(!b||b.tagName==='A')return;const c=b.dataset.c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(err){try{const r=document.createRange();const k=b.previousElementSibling;r.selectNodeContents(k);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}b.dataset.l0=b.dataset.l0||b.textContent;b.textContent=ok?'Copiado':'Selecione';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent=b.dataset.l0||'Copiar';b.classList.remove('ok')},1800)});
@@ -7793,7 +7850,7 @@ const pcbg=$('pcbg'),pc=$('pc');let lastFocus=null,byKey=false;
 const SPR='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/';
 const sprBox=n=>{const e=dexOf(n);if(!e||!e[3])return orbOnly(n);return `<span class="sprw">${orbOnly(n)}<img class="spr" src="${SPR}${e[3]}.png" alt="${esc(nice(n))}" width="96" height="96" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">${e[4]?'<small>imagem da forma normal</small>':''}</span>`};
 const SPS='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
-const addSprites=root=>{if(!DEX)return;root.querySelectorAll('.ob[data-mon] .orb:not([data-sp])').forEach(o=>{o.dataset.sp='1';const e=dexOf(o.parentNode.dataset.mon);if(!e||!e[3])return;const ob=o.parentNode,i=new Image();i.className='osp';i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onload=()=>{ob.classList.add('sp');ob.style.setProperty('--s',getComputedStyle(o).getPropertyValue('--s')||(o.offsetWidth+'px'))};i.onerror=()=>i.remove();i.src=SPS+e[3]+'.png';o.after(i)})};
+const addSprites=root=>{if(!DEX)return;root.querySelectorAll('.ob[data-mon] .orb:not([data-sp])').forEach(o=>{o.dataset.sp='1';const nm=o.parentNode.dataset.mon,e=dexOf(nm);if(e&&e[0]&&TY[e[0][0]]){/* tipos de verdade do dex.json: o orb pode ter sido desenhado antes do dex carregar */const t=e[0],tip=nice(nm)+' · '+t.map(x=>TY[x][0]).join('/');o.style.setProperty('--a',TY[t[0]][1]);o.style.setProperty('--b',TY[t[1]||t[0]][1]);o.parentNode.title=tip;o.parentNode.setAttribute('aria-label',tip+', abrir cartão')}if(!e||!e[3])return;const ob=o.parentNode,i=new Image();i.className='osp';i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onload=()=>{ob.classList.add('sp');ob.style.setProperty('--s',getComputedStyle(o).getPropertyValue('--s')||(o.offsetWidth+'px'))};i.onerror=()=>i.remove();i.src=SPS+e[3]+'.png';o.after(i)})};
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;addSprites(document)})}).observe(document.body,{childList:true,subtree:true})}
 const openCard=n=>{const b=base(n),t=types(n),mega=/^Mega /.test(n);
 const m={};Object.keys(TY).forEach(a=>{m[a]=t.reduce((x,d)=>x*((CH[a][d]??1)),1)});
@@ -7898,6 +7955,8 @@ Ability: Grassy Surge`;
 const normSp=sp=>{sp=sp.trim();const map={'Floette-Eternal':'Floette','Basculegion-M':'Basculegion','Indeedee-M':'Indeedee','Tatsugiri-Curly':'Tatsugiri','Tatsugiri-Droopy':'Tatsugiri','Tatsugiri-Stretchy':'Tatsugiri'};return map[sp]||sp};
 const parseTeam=txt=>txt.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const first=b.split('\n')[0];let [left,item]=first.split(' @ ');left=left.replace(/\((M|F)\)/g,'').trim();const par=left.match(/\(([^)]+)\)\s*$/);let sp=normSp(par?par[1]:left);item=(item||'').trim();const st=item.match(/^([A-Z][a-z]+)ite(?: ([XYZ]))?$/);let name=sp;if(st){const cand='Mega '+sp+(st[2]?' '+st[2]:'');if(DEX&&DEX[pid(cand)])name=cand}const ab=(b.match(/^Ability:\s*(.+)$/m)||[])[1];const moves=[...b.matchAll(/^\s*-\s*(.+)$/gm)].map(x=>x[1].trim().replace(/\s*\[.*\]$/,'')).slice(0,4);const nat=(b.match(/^\s*(\w+) Nature/m)||[])[1]||'';const evl=(b.match(/^\s*EVs:(.+)$/m)||[])[1]||'';const EVK={HP:'hp',Atk:'atk',Def:'def',SpA:'spa',SpD:'spd',Spe:'spe'};const evo={};evl.split('/').forEach(p=>{const m=p.trim().match(/^(\d+)\s+(\w+)/);if(m&&EVK[m[2]])evo[EVK[m[2]]]=+m[1]});if(Object.values(evo).some(v=>v>32))Object.keys(evo).forEach(k=>evo[k]=Math.min(32,Math.floor(evo[k]/8)));const spe=evo.spe!=null?evo.spe:(evl?0:null);return {n:name,ab:ab?ab.trim():'',item,moves,nat,sp:spe,ev:evl?evo:null}}).filter(o=>o.n.length<40).slice(0,6);
 const mult=(atk,ts)=>ts.reduce((x,d)=>x*((CH[atk][d]??1)),1);
+/* dado do Onde quebra: o tipo que pega mais gente do time com dano dobrado (só pelos tipos, sem habilidade nem item) */
+window.fillWeak=()=>{if(!DEX)return;document.querySelectorAll('[data-wk]').forEach(el=>{const d=(DATA.ids.mdplay||[])[+el.dataset.wk];if(!d)return;let best=null;Object.keys(CH).forEach(a=>{const hit=d.m.filter(m=>mult(a,types(m))>1);if(!best||hit.length>best[1].length)best=[a,hit]});if(!best||best[1].length<2){el.hidden=true;return}el.innerHTML=`<span>Pelos tipos:</span> ${best[1].length} dos 6 levam 2x de ${chips('{'+best[0]+'}')} (${best[1].map(m=>esc(nice(m))).join(', ')})`;el.hidden=false})};
 const ABI={'Levitate':{ground:0},'Earth Eater':{ground:0},'Water Absorb':{water:0},'Storm Drain':{water:0},'Dry Skin':{water:0},'Volt Absorb':{electric:0},'Lightning Rod':{electric:0},'Motor Drive':{electric:0},'Flash Fire':{fire:0},'Well-Baked Body':{fire:0},'Sap Sipper':{grass:0},'Thick Fat':{fire:.5,ice:.5},'Heatproof':{fire:.5},'Water Bubble':{fire:.5},'Purifying Salt':{ghost:.5}};
 const mt=(a,x)=>mult(a,x.t)*((ABI[x.ab]||{})[a]??1);
 /* ===== motor de golpes: tipo, categoria, poder, habilidade, item ===== */
@@ -7970,7 +8029,7 @@ const fromHash=()=>{const h=location.hash.match(/^#time=(.+)$/);if(!h)return fal
 $('tex').addEventListener('click',()=>{$('tin').value=EX;runTest()});
 
 /* ===== carrega o Pokédex compacto ===== */
-fetch('dex.json').then(r=>r.json()).then(d=>{DEX=d;addSprites(document);if(window.drawHubMons)window.drawHubMons();drawSpeed();if(fromHash()){runTest();setTimeout(()=>$('testador').scrollIntoView({behavior:'smooth'}),300)}
+fetch('dex.json').then(r=>r.json()).then(d=>{DEX=d;addSprites(document);if(window.fillWeak)fillWeak();if(window.drawArenas)drawArenas();if(window.drawHubMons)window.drawHubMons();drawSpeed();if(fromHash()){runTest();setTimeout(()=>$('testador').scrollIntoView({behavior:'smooth'}),300)}
 document.querySelectorAll('.ob[data-mon]').forEach(o=>{if(o.closest('.pc'))return;const n=o.dataset.mon,t=types(n),orb=o.querySelector('.orb');orb.style.setProperty('--a',TY[t[0]][1]);orb.style.setProperty('--b',TY[t[1]||t[0]][1])});
 }).catch(()=>{$('speed').innerHTML='<p style="color:var(--mute);margin:0">Não consegui carregar os status agora.</p>'});
 drawSpeed();
@@ -7983,6 +8042,9 @@ const GROUPS=[['Meta',[['resumo','Resumo','5 pontos e o que mudou'],['tiers','Ti
 ['Jogar',[['teamids','Times pra jogar','Team IDs e times pra copiar'],['testador','Testador','teste e complete seu time'],['velocidade','Calcular','velocidade e dano']]],
 ['M-D',[['md','O que chegou','Pokémon novos e o patch'],['fontes','Fontes','']]]];
 $('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><button class="qtog thtog" type="button" id="thtog">Modo claro</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4><a class="pgl" href="?p=${(g[0]==='M-D'?'novidades':g[0].toLowerCase())}" data-p="${(g[0]==='M-D'?'novidades':g[0].toLowerCase())}">${g[0]} ›</a></h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
+/* rodapé com navegação (Lucas 13/12): quem chega no fim da página tem pra onde ir */
+{const fn=$('fnav');if(fn){fn.innerHTML=GROUPS.map(g=>{const k=g[0]==='M-D'?'novidades':g[0].toLowerCase();return `<div class="fcol"><a class="fpg" href="?p=${k}" data-p="${k}">${esc(g[0])}</a>${g[1].map(i=>`<a href="?p=${k}#${i[0]}" data-go="${i[0]}">${esc(i[1])}</a>`).join('')}</div>`}).join('');
+ fn.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();goTo(a.dataset.go)})}}
 let mLast=null;
 const mOpen=()=>{if(window.drawSavedX)window.drawSavedX();mLast=document.activeElement;$('msheet').classList.add('on');document.body.style.overflow='hidden';const cur=document.body.classList.contains('paged')?links.find(a=>a.classList.contains('on')):null;$('mpanel').querySelectorAll('a').forEach(a=>a.classList.toggle('on',cur&&a.getAttribute('href')===cur.getAttribute('href')));$('mx').focus();OV.push(mCloseReal)};
 const mCloseReal=()=>{$('msheet').classList.remove('on');document.body.style.overflow='';mLast&&mLast.focus&&mLast.focus()};const mClose=()=>OV.back();
@@ -8057,6 +8119,16 @@ $('hubg').innerHTML=Object.keys(PAGES).map((k,n)=>{const [cls,nm,id,tx]=HUB[k],s
  const el=$('news');if(el&&on.length){el.hidden=false;el.setAttribute('aria-label','Novidades');
   el.innerHTML=on.map(n=>`<article class="nw"><small>Novidade de ${br(n.de)}</small><h2>${esc(n.t)}</h2>${n.txt?`<p>${esc(n.txt)}</p>`:''}${n.link&&n.link[1]?`<a href="${esc(n.link[1])}">${esc(n.link[0]||'Ver mais')}</a>`:''}</article>`).join('')}}
 /* os 6 mais usados no top 8 (sai do DATA, muda sozinho a cada relatório); precisa do dex.json pro id do sprite */
+/* arena das páginas internas povoada (Lucas 13/12): cada página mostra os seus — Meta: top 4 de uso, Torneios: time campeão, Jogar: time em destaque, M-D: Megas da M-D */
+window.drawArenas=()=>{if(!DEX)return;const ok=n=>{const d=DEX[pid(n)];return d&&d[3]?[n,d[3]]:null};
+ const ev=(DATA.events||[])[0],ch=ev&&ev.teams&&ev.teams[0],ft=((DATA.ids||{}).mdplay||[]).find(t=>t.top)||((DATA.ids||{}).mdplay||[])[0];
+ const SETS={pgM:[((DATA.usageSets||[])[0]||{rows:[]}).rows.map(r=>r[0]),'Top 4 do meta'],
+  pgT:[ch?ch[4]:[],ch?`Campeão · ${ch[1]} · ${ev.name}`:'Campeão'],
+  pgJ:[ft?ft.m:[],ft?`Em destaque · ${ft.p.split(' · ')[0]}`:'Em destaque'],
+  pgD:[(DATA.zmegas||[]).map(z=>z[0]),'Megas da M-D']};
+ document.querySelectorAll('main>section.th').forEach(sc=>{if(sc.querySelector(':scope>.parena'))return;const k=Object.keys(SETS).find(c=>sc.classList.contains(c));if(!k)return;const [ms,lb]=SETS[k],L=ms.map(ok).filter(Boolean).slice(0,4);if(L.length<4)return;
+  const el=document.createElement('div');el.className='parena';el.setAttribute('aria-hidden','true');
+  el.innerHTML=`<b>${esc(lb)}</b>`+L.map(([n,id],i)=>`<span class="ps ps${i+1}">${himg(nice(n),id,'psimg')}</span>`).join('');sc.prepend(el)})};
 window.drawHubMons=()=>{const box=$('hmons');if(!box||!DEX)return;const rows=((DATA.usageSets||[])[0]||{rows:[]}).rows.slice(0,6);{const ar=$('harena');if(ar)ar.innerHTML=rows.slice(0,4).map((r,i)=>{const d=DEX[pid(r[0])];return d&&d[3]?`<span class="hs hs${i+1}">${himg(nice(r[0]),d[3],'hsimg')}</span>`:''}).join('')}box.innerHTML=rows.map(r=>{const d=DEX[pid(r[0])];return d&&d[3]?himg(nice(r[0]),d[3],'hmini'):''}).join('')}}
 const pageOf=id=>{let g=SEC[id]&&SEC[id][1];if(!g){const el=document.getElementById(id),sc=el&&el.closest('main>section[id]');g=sc&&SEC[sc.id]&&SEC[sc.id][1]}return Object.keys(PAGES).find(k=>PAGES[k]===g)||null};
 var PAGE=null,QBEFORE=null;
