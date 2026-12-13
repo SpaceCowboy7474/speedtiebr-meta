@@ -1439,11 +1439,12 @@ body.paged .parena{display:block;position:absolute;top:var(--at);left:50%;transf
 /* rodapé: navegação pelas seções */
 body footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 footer .ft{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
-body footer nav.fnav{padding:0;margin:0;position:static;z-index:auto;background:none;backdrop-filter:none;border:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px}
+body footer nav.fnav{padding:0;margin:0;position:static;z-index:auto;background:none;backdrop-filter:none;border:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 20px}
+.fcol{gap:0!important}
 .fcol{display:flex;flex-direction:column;gap:2px}
-.fnav a{color:#c9cfe6;text-decoration:none;font-size:14px;min-height:32px;display:flex;align-items:center}
+.fnav a{color:#c9cfe6;text-decoration:none;font-size:14px;min-height:44px;display:flex;align-items:center}
 .fnav a:hover,.fnav a:focus-visible{color:#fff;text-decoration:underline}
-.fnav a.fpg{font:800 18px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#ffd23f;min-height:36px}
+.fnav a.fpg{font:800 18px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#ffd23f;min-height:44px}
 footer .fhome{color:#ffd23f;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){body footer .wrap{grid-template-columns:1fr}body footer nav.fnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 :root[data-theme=light] body footer .fnav a{color:#3a3a44!important}
@@ -7960,7 +7961,7 @@ const normSp=sp=>{sp=sp.trim();const map={'Floette-Eternal':'Floette','Basculegi
 const parseTeam=txt=>txt.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const first=b.split('\n')[0];let [left,item]=first.split(' @ ');left=left.replace(/\((M|F)\)/g,'').trim();const par=left.match(/\(([^)]+)\)\s*$/);let sp=normSp(par?par[1]:left);item=(item||'').trim();const st=item.match(/^([A-Z][a-z]+)ite(?: ([XYZ]))?$/);let name=sp;if(st){const cand='Mega '+sp+(st[2]?' '+st[2]:'');if(DEX&&DEX[pid(cand)])name=cand}const ab=(b.match(/^Ability:\s*(.+)$/m)||[])[1];const moves=[...b.matchAll(/^\s*-\s*(.+)$/gm)].map(x=>x[1].trim().replace(/\s*\[.*\]$/,'')).slice(0,4);const nat=(b.match(/^\s*(\w+) Nature/m)||[])[1]||'';const evl=(b.match(/^\s*EVs:(.+)$/m)||[])[1]||'';const EVK={HP:'hp',Atk:'atk',Def:'def',SpA:'spa',SpD:'spd',Spe:'spe'};const evo={};evl.split('/').forEach(p=>{const m=p.trim().match(/^(\d+)\s+(\w+)/);if(m&&EVK[m[2]])evo[EVK[m[2]]]=+m[1]});if(Object.values(evo).some(v=>v>32))Object.keys(evo).forEach(k=>evo[k]=Math.min(32,Math.floor(evo[k]/8)));const spe=evo.spe!=null?evo.spe:(evl?0:null);return {n:name,ab:ab?ab.trim():'',item,moves,nat,sp:spe,ev:evl?evo:null}}).filter(o=>o.n.length<40).slice(0,6);
 const mult=(atk,ts)=>ts.reduce((x,d)=>x*((CH[atk][d]??1)),1);
 /* dado do Onde quebra: o tipo que pega mais gente do time com dano dobrado (só pelos tipos, sem habilidade nem item) */
-window.fillWeak=()=>{if(!DEX)return;document.querySelectorAll('[data-wk]').forEach(el=>{const d=(DATA.ids.mdplay||[])[+el.dataset.wk];if(!d)return;let best=null;Object.keys(CH).forEach(a=>{const hit=d.m.filter(m=>mult(a,types(m))>1);if(!best||hit.length>best[1].length)best=[a,hit]});if(!best||best[1].length<2){el.hidden=true;return}el.innerHTML=`<span>Pelos tipos:</span> ${best[1].length} dos 6 levam 2x de ${chips('{'+best[0]+'}')} (${best[1].map(m=>esc(nice(m))).join(', ')})`;el.hidden=false})};
+window.fillWeak=()=>{if(!DEX)return;document.querySelectorAll('[data-wk]').forEach(el=>{const d=(DATA.ids.mdplay||[])[+el.dataset.wk];if(!d)return;let best=null;Object.keys(CH).forEach(a=>{const hit=d.m.filter(m=>mult(a,types(m))>1);if(!best||hit.length>best[1].length)best=[a,hit]});if(!best||best[1].length<2){el.hidden=true;return}el.innerHTML=`<span>Pelos tipos:</span> ${best[1].length} dos 6 têm fraqueza a ${chips('{'+best[0]+'}')} (${best[1].map(m=>esc(nice(m))).join(', ')})`;el.hidden=false})};
 const ABI={'Levitate':{ground:0},'Earth Eater':{ground:0},'Water Absorb':{water:0},'Storm Drain':{water:0},'Dry Skin':{water:0},'Volt Absorb':{electric:0},'Lightning Rod':{electric:0},'Motor Drive':{electric:0},'Flash Fire':{fire:0},'Well-Baked Body':{fire:0},'Sap Sipper':{grass:0},'Thick Fat':{fire:.5,ice:.5},'Heatproof':{fire:.5},'Water Bubble':{fire:.5},'Purifying Salt':{ghost:.5}};
 const mt=(a,x)=>mult(a,x.t)*((ABI[x.ab]||{})[a]??1);
 /* ===== motor de golpes: tipo, categoria, poder, habilidade, item ===== */
