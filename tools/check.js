@@ -110,6 +110,15 @@ for (const d of (D.ids && D.ids.mdplay) || []) {
   if (!d.q) { bad(`${tag}: falta o "Onde quebra" (q)`); continue }
   if (d.q.split(/\s+/).length > 30) bad(`${tag}: "Onde quebra" com mais de 30 palavras`);
 }
+// pertinência: o primeiro Pokémon citado no "Onde quebra" tem que estar no time (mesma regra do site)
+{
+  const names = [...new Set([...(D.events || []).flatMap(e => e.teams.flatMap(t => t[4])), ...((D.ids || {}).mdplay || []).flatMap(t => t.m)].map(base))].sort((a, b) => b.length - a.length);
+  const firstMon = txt => { let best = null, at = 1e9; names.forEach(n => { const i = txt.search(new RegExp('(^|[^A-Za-z])' + n.replace(/-/g, '\\-') + '(?![A-Za-z])')); if (i >= 0 && i < at) { at = i; best = n } }); return best };
+  for (const d of (D.ids && D.ids.mdplay) || []) {
+    const f = d.q && firstMon(d.q);
+    if (f && !(d.m || []).map(base).includes(f)) bad(`Team ID "${d.t}": "Onde quebra" começa falando de ${f}, que não tá no time`);
+  }
+}
 const qs = ((D.ids && D.ids.mdplay) || []).map(d => d.q).filter(Boolean);
 if (new Set(qs).size !== qs.length) bad('Dois times com o mesmo "Onde quebra"');
 
