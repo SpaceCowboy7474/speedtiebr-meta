@@ -1394,8 +1394,13 @@ footer .fb .brand{background:none!important;border:0!important;box-shadow:none!i
 body .amz ul li{display:flex}body .amz ul a{width:100%;box-sizing:border-box}
 /* capa no celular: os 4 dentro da tela */
 @media(max-width:760px){.hs1{left:calc(50% - 27vw);width:30vw}.hs2{left:calc(50% + 27vw);width:30vw}.hs3{left:calc(50% - 13vw);width:17vw}.hs4{left:calc(50% + 13vw);width:17vw}}
-/* celular: botão Topo sai (cobria número e texto; a barra de baixo já leva pras páginas) */
-@media(max-width:760px){.totop{display:none!important}}
+/* celular: botão Topo volta como pílula pequena no meio, acima da barra de baixo, e só aparece quando a pessoa rola pra CIMA (lendo, fica escondido e não cobre número nem texto) */
+@media(max-width:760px){
+ .totop{left:50%;right:auto;bottom:calc(70px + env(safe-area-inset-bottom));width:auto;height:38px;padding:0 16px;flex-direction:row;gap:6px;border-radius:19px;font-size:13px;transform:translate(-50%,12px)}
+ .totop span{font-size:12px;margin:0}
+ .totop.on{opacity:0;pointer-events:none;transform:translate(-50%,12px)}
+ .totop.on.up{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+}
 </style>
 </head>
 <body>
@@ -7817,7 +7822,7 @@ pc.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y
 pc.addEventListener('touchend',()=>{if(y0!=null&&dy>110)OV.back();pc.style.transform='';y0=null});}
 
 /* voltar ao topo */
-const tt=$('totop');const onScroll=()=>tt.classList.toggle('on',window.scrollY>700);window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+const tt=$('totop');let lastY=window.scrollY;const onScroll=()=>{const y=window.scrollY;tt.classList.toggle('on',y>700);if(Math.abs(y-lastY)>8){tt.classList.toggle('up',y<lastY);lastY=y}};window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 tt.addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const f=document.querySelector('.brand');});
 
 /* ===== o que mudou ===== */
