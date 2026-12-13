@@ -54,3 +54,12 @@ Frases curtas, português falado do Nordeste ("tá", "pra", "bora", "fica ligado
 ## Logo
 
 O ícone do site fica em `icons/icon-512.png`. Se tiver o logo do canal em PNG transparente ou SVG, salve como `assets/logo.png` ou `assets/logo.svg`.
+
+## Direção "arena de transmissão" (13/12/2026, aprovada pelo Lucas)
+
+- **Símbolo:** duas setas vermelhas batendo numa barra amarela (o empate de velocidade). Arquivo: `assets/logo.svg`. Na capa vai com "SPEED TIE" + selo amarelo "BR".
+- **Letra:** Big Shoulders Display (900/800) em títulos, números e etiquetas, com cara de placar. Os nomes antigos (Archivo Black, Anton, Bungee) agora apontam pro arquivo dela. Inter no texto. JetBrains Mono só no Team ID.
+- **Arena:** na capa, chão em perspectiva com holofote e os 4 mais usados (2 na frente, 2 no fundo) com sombra no chão. Nas páginas internas, o chão fica numa faixa própria acima do título de cada aba, na cor da página.
+- **Cartões da capa:** 3 tamanhos (Meta destaque, Torneios e Jogar médios e desencontrados, M-D em faixa), número grande apagado no fundo, sprite com sombra no chão.
+- **Formas:** canto de 6 a 10 px. Pílula só em barra de progresso, chave e botão de fechar.
+- **Ícones:** desenhados em SVG (traço 2,6, ponta redonda, um detalhe amarelo). Nada de caractere (★ ☰ ⌕) como ícone.
