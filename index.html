@@ -18,7 +18,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},4000);try{var t=localStorage.getItem("stbr_theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#d7000f"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f12"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="alternate" type="application/rss+xml" title="Speed Tie BR · Meta VGC" href="feed.xml">
 <meta name="twitter:image" content="https://speedtiebr.com.br/og.png?v=2">
 <link rel="artifact-thumbnail" href="og.png">
@@ -1101,6 +1101,22 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 :root[data-theme=light] .pgsecs a.on{color:#fff}
 :root[data-theme=light] .pgbar #pgnav a{border-color:#d6d4ce}
 :root[data-theme=light] .pgbar #pgnav a.on{color:#fff}
+/* ===== Auditoria 13/12 (impeccable) ===== */
+/* menu: painel sem a sombra vermelha dura (sobra do Persona); no celular abre pela direita, do lado do botão Menu da barra de baixo */
+.mpanel,.mpanel.npanel{box-shadow:none;border-inline-end:1px solid rgba(255,255,255,.12)}
+.mpanel.npanel{border-inline-end:0;border-inline-start:1px solid rgba(255,255,255,.12)}
+@media(max-width:760px){
+ #msheet .mpanel{left:auto;right:0;border-inline-end:0;border-inline-start:1px solid rgba(255,255,255,.12)}
+ #msheet.on .mpanel{animation:mIn .22s cubic-bezier(.2,.8,.2,1)}
+}
+@media(max-width:760px){#ssheet .mpanel{left:auto;right:0}#ssheet.on .mpanel{animation:mIn .22s cubic-bezier(.2,.8,.2,1)}}
+@media(prefers-reduced-motion:reduce){#ssheet.on .mpanel{animation:none}}
+@keyframes mIn{from{transform:translateX(100%)}to{transform:none}}
+/* fechar, A−/A+ e caixas do menu com canto arredondado, como o resto do site */
+.mpanel .mx{border-radius:12px;background:rgba(255,255,255,.1);color:#fff}
+.mpanel .mset,.mpanel details.mset{border-radius:12px}
+.mpanel button:not(.qtog):not(.mx){border-radius:12px}
+@media(prefers-reduced-motion:reduce){#msheet.on .mpanel{animation:none}}
 </style>
 </head>
 <body>
@@ -7679,7 +7695,7 @@ const GROUPS=[['Meta',[['resumo','Resumo','5 pontos e o que mudou'],['tiers','Ti
 ['M-D',[['md','O que chegou','Pokémon novos e o patch'],['fontes','Fontes','']]]];
 $('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><button class="qtog thtog" type="button" id="thtog">Modo claro</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4><a class="pgl" href="?p=${(g[0]==='M-D'?'novidades':g[0].toLowerCase())}" data-p="${(g[0]==='M-D'?'novidades':g[0].toLowerCase())}">${g[0]} ›</a></h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
 let mLast=null;
-const mOpen=()=>{if(window.drawSavedX)window.drawSavedX();mLast=document.activeElement;$('msheet').classList.add('on');document.body.style.overflow='hidden';const cur=links.find(a=>a.classList.contains('on'));$('mpanel').querySelectorAll('a').forEach(a=>a.classList.toggle('on',cur&&a.getAttribute('href')===cur.getAttribute('href')));$('mx').focus();OV.push(mCloseReal)};
+const mOpen=()=>{if(window.drawSavedX)window.drawSavedX();mLast=document.activeElement;$('msheet').classList.add('on');document.body.style.overflow='hidden';const cur=document.body.classList.contains('paged')?links.find(a=>a.classList.contains('on')):null;$('mpanel').querySelectorAll('a').forEach(a=>a.classList.toggle('on',cur&&a.getAttribute('href')===cur.getAttribute('href')));$('mx').focus();OV.push(mCloseReal)};
 const mCloseReal=()=>{$('msheet').classList.remove('on');document.body.style.overflow='';mLast&&mLast.focus&&mLast.focus()};const mClose=()=>OV.back();
 $('mbtn').addEventListener('click',mOpen);
 $('msheet').addEventListener('click',e=>{const a=e.target.closest('#mpanel a');if(a&&a.dataset.p){e.preventDefault();e.stopPropagation();const pg=a.dataset.p;OV.after=()=>setPage(pg,true);mClose();return}if(a){e.preventDefault();const h=a.getAttribute('href');OV.after=()=>goTo(h.slice(1));mClose();return}const qb=e.target.closest('#qtoggle');if(qb){OV.after=()=>setQuick(!document.body.classList.contains('quick'));mClose();return}if(e.target.id==='msheet'||e.target.id==='mx')mClose()});
@@ -8007,12 +8023,12 @@ st.querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',e=>{e.stop
 ['Toca nos emblemas','Cada quadradinho com as iniciais é um Pokémon. Tocando, abre o cartão com status, parceiros, times e Team IDs dele.'],
 ['Busca e explicações','A lupa acha Pokémon, jogador, Team ID e termo. Termo sublinhado com pontinhos tem explicação: é só tocar.']];
 let seen=false;try{seen=!!localStorage.getItem('stbr_tour')}catch(e){}
-if(!seen&&!location.hash){let i=0;const t=$('tour');const draw=()=>{t.innerHTML=`<b>${T[i][0]}</b><p>${T[i][1]}</p><div class="tr"><span class="dots">${T.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span><span><button type="button" class="sk">Pular</button><button type="button" class="nx">${i<T.length-1?'Próxima':'Bora'}</button></span></div>`;
+if(!seen&&!location.hash&&!/[?&]p=/.test(location.search)){let i=0;const t=$('tour');const draw=()=>{t.innerHTML=`<b>${T[i][0]}</b><p>${T[i][1]}</p><div class="tr"><span class="dots">${T.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span><span><button type="button" class="sk">Pular</button><button type="button" class="nx">${i<T.length-1?'Próxima':'Bora'}</button></span></div>`;
 t.querySelector('.sk').onclick=end;t.querySelector('.nx').onclick=()=>{if(i<T.length-1){i++;draw()}else{end();gc('tour-completo','Tour completo')}}};
 const end=()=>{t.hidden=true;try{localStorage.setItem('stbr_tour','1')}catch(e){}};setTimeout(()=>{draw();t.hidden=false},1500)}}
 
 /* ===== modo claro e escuro ===== */
-const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('stbr_theme',t)}catch(e){}const dark=t==='dark';$('thbtn').querySelector('i').textContent=dark?'☀':'☾';$('thbtn').setAttribute('aria-label',dark?'Mudar pro modo claro':'Mudar pro modo escuro');$('thtog').textContent=dark?'Modo claro':'Modo escuro';const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=dark?'#a3141d':'#a3141d';const qs=$('qthside');if(qs)qs.textContent=dark?'Modo claro':'Modo escuro'};
+const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('stbr_theme',t)}catch(e){}const dark=t==='dark';$('thbtn').querySelector('i').textContent=dark?'☀':'☾';$('thbtn').setAttribute('aria-label',dark?'Mudar pro modo claro':'Mudar pro modo escuro');$('thtog').textContent=dark?'Modo claro':'Modo escuro';const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=dark?'#0f0f12':'#f4f3ef';const qs=$('qthside');if(qs)qs.textContent=dark?'Modo claro':'Modo escuro'};
 setTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
 $('thbtn').addEventListener('click',()=>{setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');gc('tema','Trocou o tema')});
 $('mpanel').addEventListener('click',e=>{if(e.target.id==='thtog'){e.stopPropagation();setTheme(document.documentElement.dataset.theme==='light'?'dark':'light')}},true);
