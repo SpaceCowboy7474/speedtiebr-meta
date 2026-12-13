@@ -1249,6 +1249,109 @@ body.paged main>section.th::before{display:block;top:calc(clamp(118px,16vw,170px
 .fav.big .fico{width:18px;height:18px}
 /* menos pílula: botão e etiqueta com canto de 6 px (barra de progresso, chave e botão de fechar continuam redondos) */
 :is(.tab,.pill,.share,.slink,.pgsecs a,.cmpl .pk,.mv,.tsaved .pk,.vso span,#fshare,.nw a,.idc .tag,.idc .acts .cp,.amz ul a,.apoie summary,.apoie .pix button,.kick,.spgrp,.pc .sec,.date,.morebtn button,.cta a,.pc .go,.mbtn,.mb,.pc .pnav button,.pc .fav.big,.tour button){border-radius:6px!important}
+/* ===== Resíduos da arena (13/12, recado do Muse 03h31): título longe da arena, arena de duplas, rodapé/Apoie/Equipamento no visual novo, modo claro completo, menos pílula ===== */
+/* arena das internas: termina ANTES do título (nada de texto em cima do chão), cara de campo de duplas: 4 posições, pokébola no meio */
+body.paged main>section.th{--ah:clamp(150px,15vw,210px);padding-top:calc(var(--ah) + 34px)!important}
+body.paged main>section.th::before{top:10px;height:var(--ah);width:min(1000px,96vw);border-radius:28px;border:2px solid var(--aline);transform:translateX(-50%) perspective(900px) rotateX(38deg);
+ --aline:color-mix(in srgb,var(--red) 70%,transparent);--afloor:color-mix(in srgb,var(--red) 26%,#0b0d12);
+ background:
+  radial-gradient(circle at 50% 50%,var(--aline) 0 7px,transparent 8px 13px,var(--aline) 14px 16px,transparent 17px 46px,var(--aline) 47px 49px,transparent 50px),
+  radial-gradient(ellipse 6.5% 12% at 34% 30%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),
+  radial-gradient(ellipse 6.5% 12% at 66% 30%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),
+  radial-gradient(ellipse 6.5% 12% at 34% 70%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),
+  radial-gradient(ellipse 6.5% 12% at 66% 70%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),
+  linear-gradient(var(--aline),var(--aline)) 0 50%/calc(50% - 49px) 2px no-repeat,
+  linear-gradient(var(--aline),var(--aline)) 100% 50%/calc(50% - 49px) 2px no-repeat,
+  radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--red) 40%,transparent),transparent 70%),
+  var(--afloor)!important;
+ -webkit-mask:none;mask:none}
+:root[data-theme=light] body.paged main>section.th::before{--aline:color-mix(in srgb,var(--red) 70%,#555);--afloor:color-mix(in srgb,var(--red) 14%,#fff);border-color:var(--aline)}
+body.paged main>section.th>.wrap>h2:first-of-type,body.paged main>section.th>.wrap>.kick+h2{margin-top:0}
+@media(max-width:760px){
+ body.paged main>section.th{--ah:104px;padding-top:calc(var(--ah) + 26px)!important}
+ body.paged main>section.th::before{background:radial-gradient(circle at 50% 50%,var(--aline) 0 6px,transparent 7px 11px,var(--aline) 12px 14px,transparent 15px 31px,var(--aline) 32px 34px,transparent 35px),radial-gradient(ellipse 7% 12% at 22% 30%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 78% 30%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 22% 70%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 78% 70%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),linear-gradient(var(--aline),var(--aline)) 0 50%/calc(50% - 34px) 2px no-repeat,linear-gradient(var(--aline),var(--aline)) 100% 50%/calc(50% - 34px) 2px no-repeat,radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--red) 40%,transparent),transparent 70%),var(--afloor)!important;width:112vw;border-radius:20px;transform:translateX(-50%) perspective(520px) rotateX(36deg)}
+}
+/* respiro entre título e conteúdo */
+body.paged .th h2{margin-bottom:18px}
+body.paged .th h2+.lead,body.paged .th h2+.howto,body.paged .th h2+details{margin-top:-6px}
+.mdfacts{margin-top:18px}
+/* O essencial: primeiro card largo, sem célula vazia na grade de 5 */
+@media(min-width:761px){#tldr{grid-template-columns:repeat(3,minmax(0,1fr))}#tldr>:first-child{grid-column:span 2}#tldr>:first-child h3{font-size:22px}}
+/* M-D: o card do patch não estica; acompanha a rolagem do lado da lista */
+@media(min-width:900px){#md .grid.g2{align-items:start}#md .grid.g2>:last-child{position:sticky;top:96px}}
+/* times: 2 por linha no computador, pros nomes caberem */
+.teams{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.team .six .tok a.dx,.idc .six .tok a.dx,#brteams .six .tok a.dx{font-size:12px}
+.team .h,.idc .h{flex-wrap:wrap}
+/* capa: sem os números gigantes 01-04 (cara de template) */
+.hcard::before{display:none}
+/* capa: Pokémon EM CIMA do chão, 2 de cada lado do meio, os de trás menores */
+.hs1{left:auto;right:auto;bottom:6%;left:calc(50% - clamp(150px,22vw,290px));width:clamp(112px,15vw,190px);transform:translateX(-50%)}
+.hs2{left:auto;right:auto;bottom:4%;left:calc(50% + clamp(150px,22vw,290px));width:clamp(112px,15vw,190px);transform:translateX(-50%)}
+.hs3{left:calc(50% - clamp(84px,11vw,150px));top:auto;right:auto;bottom:38%;width:clamp(64px,7.5vw,100px);transform:translateX(-50%)}
+.hs4{left:calc(50% + clamp(84px,11vw,150px));top:auto;right:auto;bottom:40%;width:clamp(64px,7.5vw,100px);transform:translateX(-50%)}
+@media(min-width:761px){.hs3{top:auto;left:calc(50% - clamp(84px,11vw,150px))}.hs4{top:auto;right:auto;left:calc(50% + clamp(84px,11vw,150px))}}
+.hs::after{height:clamp(10px,1.6vw,18px);margin-top:-10%}
+/* barra das páginas: abas com traço embaixo, sem pílula */
+body .pgsecs a,body .pgbar #pgnav a{border:0!important;border-radius:0!important;background:none!important;padding:6px 4px;margin-inline:4px;box-shadow:inset 0 -2px 0 transparent;color:#b9b8c2}
+body .pgsecs a:hover,body .pgbar #pgnav a:hover{color:#fff}
+body .pgsecs a.on,body .pgbar #pgnav a.on{color:#fff;box-shadow:inset 0 -3px 0 var(--acc,var(--red))}
+:root[data-theme=light] body .pgsecs a,:root[data-theme=light] body .pgbar #pgnav a{color:#55545e}
+:root[data-theme=light] body .pgsecs a.on,:root[data-theme=light] body .pgbar #pgnav a.on,:root[data-theme=light] body .pgsecs a:hover,:root[data-theme=light] body .pgbar #pgnav a:hover{color:#111}
+/* menu e índice lateral: rótulo de grupo sem pílula vermelha */
+body .mpanel h4,body .side h4{background:none!important;color:#8f8e9a!important;border-radius:0;padding:0;transform:none;font:800 13px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;display:block;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+body .mpanel h4 a.pgl,body .side h4 a{color:inherit!important}
+body .mpanel h4:first-of-type,body .side h4:first-child{border-top:0;padding-top:0}
+/* índice lateral (tela larga): cartão do visual novo, sem sombra vermelha */
+@media(min-width:1500px){
+ body .side{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:none;left:20px;width:190px}
+ body .side a{color:var(--mute)}body .side a:hover{color:var(--ink)}body .side a.on{color:var(--ink);box-shadow:inset 3px 0 0 var(--red);padding-left:10px}
+ body .side .q{border-radius:6px;border-color:var(--line);color:var(--ink)}
+}
+/* Apoie e Equipamento: cartão do visual novo, na largura do conteúdo */
+body .apoie,body .amz{box-sizing:border-box;max-width:calc(1120px - 2*max(4vw,16px));width:calc(100% - 2*max(4vw,16px));margin:20px auto 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;color:var(--ink)}
+body .apoie>b,body .amz>b{font:900 26px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px}
+body .apoie p{color:var(--mute);max-width:70ch}
+body .apoie summary,body .amz ul a,body .apoie .pix button{border:1px solid var(--line);border-radius:6px;background:var(--card2)}
+body .apoie summary{background:#32bcad;border-color:#32bcad;color:#0d0d10}
+body .amz ul a{color:var(--ink)}
+/* anterior / próximo: na largura do conteúdo, cartões, tema claro incluso */
+body .pgfoot{box-sizing:border-box;max-width:calc(1120px - 2*max(4vw,16px));width:calc(100% - 2*max(4vw,16px));margin:20px auto 0;padding:0 0 8px;background:none}
+body .pgfoot a{background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:14px 18px}
+body .pgfoot a small{color:var(--mute)}
+body .pgfoot a b{font:900 24px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+body .pgfoot a:hover{border-color:var(--red)}
+/* rodapé: alinhado com o conteúdo, marca à esquerda, letra miúda à direita */
+footer{margin-top:clamp(32px,5vw,64px)!important}
+body footer .wrap{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 40px;align-items:start}
+footer .fb{display:flex;flex-direction:column;gap:8px}
+footer .fb .brand{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
+footer .fb .logo{width:28px;height:28px}
+footer .fb .brand span{font:900 22px/1 var(--disp);letter-spacing:.02em}
+footer .fb .brand b{font:900 12px/1 var(--disp);background:#ffd23f;color:#0b0d12;padding:2px 5px}
+footer .fb p,footer .ft p{margin:0}
+footer .ft{display:flex;flex-direction:column;gap:10px}
+footer .ft .fine{font-size:12.5px;color:#8f8e9a}
+@media(max-width:760px){body .pgfoot a b{font-size:19px}body footer .wrap{grid-template-columns:1fr}footer{padding-bottom:96px!important}}
+:root[data-theme=light] body.paged footer{background:#e9e7e1;color:#4a4a54}
+:root[data-theme=light] body.paged footer b,:root[data-theme=light] body.paged footer .fb .brand{color:#111}
+:root[data-theme=light] body.paged footer .ft .fine{color:#6b6b76}
+:root[data-theme=light] body.paged footer a{color:#8a3d00!important}
+
+body .hfloor{height:100%;bottom:-2%;transform:translateX(-50%) perspective(900px) rotateX(44deg)}
+@media(max-width:760px){body .hfloor{width:150vw;transform:translateX(-50%) perspective(520px) rotateX(46deg)}}
+.hs1,.hs2{z-index:2}.hs3,.hs4{z-index:1}
+
+footer .fb .brand{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;transform:none!important;min-height:44px}
+:root[data-theme=light] body.paged footer .fb .brand span{color:#111}
+/* capa: M-D e Pokémon do meta lado a lado (o M-D sozinho ficava meio vazio) */
+@media(min-width:761px){body .hk-novidades{grid-column:1/8}body .hcard.hpk{grid-column:8/13}body .hpk .hmons{display:grid;grid-template-columns:repeat(3,max-content);gap:6px 10px}body .hk-novidades .hplat .hmon{width:clamp(120px,13vw,170px)}}
+/* equipamento: botões do mesmo tamanho na grade */
+body .amz ul li{display:flex}body .amz ul a{width:100%;box-sizing:border-box}
+/* capa no celular: os 4 dentro da tela */
+@media(max-width:760px){.hs1{left:calc(50% - 27vw);width:30vw}.hs2{left:calc(50% + 27vw);width:30vw}.hs3{left:calc(50% - 13vw);width:17vw}.hs4{left:calc(50% + 13vw);width:17vw}}
+/* celular: botão Topo sai (cobria número e texto; a barra de baixo já leva pras páginas) */
+@media(max-width:760px){.totop{display:none!important}}
 </style>
 </head>
 <body>
@@ -1447,7 +1550,7 @@ body.paged main>section.th::before{display:block;top:calc(clamp(118px,16vw,170px
 
 <div class="pc-bg" id="pcbg" aria-hidden="true"><div class="pc" role="dialog" aria-modal="true" aria-labelledby="pct" id="pc"></div></div>
 <button class="totop" id="totop" type="button" aria-label="Voltar ao topo">▲<span>Topo</span></button>
-<footer><div class="wrap"><b>Speed Tie BR</b> · Meta de Pokémon Champions feito pela galera, pra galera · <span id="foot"></span> · Relatórios anteriores: <a href="arquivo/m-c.html" style="color:#ffd23f">M-C</a><br>Pokémon e nomes relacionados são marcas de Nintendo, Game Freak e The Pokémon Company. Os emblemas são originais e usam as cores dos tipos de cada Pokémon. As imagens no cartão de cada Pokémon são carregadas do projeto PokeAPI e pertencem a Nintendo, Game Freak e The Pokémon Company.</div></footer>
+<footer><div class="wrap"><div class="fb"><a class="brand" href="./" aria-label="Speed Tie BR, início"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><polygon points="3,8 12,8 21,24 12,40 3,40 12,24" fill="#e3350d"/><polygon points="45,8 36,8 27,24 36,40 45,40 36,24" fill="#e3350d"/><rect x="22" y="3" width="4" height="42" fill="#ffd23f"/></svg><span>SPEED TIE</span><b>BR</b></a><p>Meta de Pokémon Champions feito pela galera, pra galera.</p></div><div class="ft"><p><span id="foot"></span> · Relatórios anteriores: <a href="arquivo/m-c.html" style="color:#ffd23f">M-C</a></p><p class="fine">Pokémon e nomes relacionados são marcas de Nintendo, Game Freak e The Pokémon Company. Os emblemas são originais e usam as cores dos tipos de cada Pokémon. As imagens no cartão de cada Pokémon são carregadas do projeto PokeAPI e pertencem a Nintendo, Game Freak e The Pokémon Company.</p></div></div></footer>
 
 <script>
 {
@@ -7574,7 +7677,7 @@ $('afil').innerHTML=ak.length>1?`<button class="tab" type="button" aria-pressed=
 $('evhead').innerHTML=`<b>${esc(e.name)}</b>${e.meta.map(m=>`<span>${esc(m)}</span>`).join('')}`;
 $('story').innerHTML=e.story?`<div class="story">${e.story}</div>`:'';
 let shownN=0;
-$('teams').innerHTML=e.teams.map((t,ti)=>{const a=DATA.arch[t[3]];const SS=(DATA.sets||{})[e.id]&&DATA.sets[e.id][ti]||[];const hit=(!AF||t[3]===AF)&&(!q||t[1].toLowerCase().includes(q)||t[4].some(m=>nice(m).toLowerCase().includes(q)||m.toLowerCase().includes(q))||SS.some(z=>z&&((z[1]||'').toLowerCase().includes(q)||z[4].some(x=>x.toLowerCase().includes(q)))));if(hit)shownN++;return `<article class="team${t[0]===1?' first':''}${hit?'':' dim'}"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b>${t[2]&&t[2]!=='Online'?`<span>${esc(t[2])}</span>`:''}</div><span class="tag" style="background:${a[1]};color:${ink(a[1])}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div>${tacts((DATA.sets||{})[e.id]&&DATA.sets[e.id][ti],e.id+':'+ti)}</article>`}).join('');
+$('teams').innerHTML=e.teams.map((t,ti)=>{const a=DATA.arch[t[3]];const SS=(DATA.sets||{})[e.id]&&DATA.sets[e.id][ti]||[];const hit=(!AF||t[3]===AF)&&(!q||t[1].toLowerCase().includes(q)||t[4].some(m=>nice(m).toLowerCase().includes(q)||m.toLowerCase().includes(q))||SS.some(z=>z&&((z[1]||'').toLowerCase().includes(q)||z[4].some(x=>x.toLowerCase().includes(q)))));if(hit)shownN++;return `<article class="team${t[0]===1?' first':''}${hit?'':' dim'}"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b>${t[2]&&t[2]!=='Online'?`<span>${esc(t[2])}</span>`:''}</div><span class="tag" style="background:${a[1]};color:${ink(a[1])}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m,'',1)).join('')}</div>${tacts((DATA.sets||{})[e.id]&&DATA.sets[e.id][ti],e.id+':'+ti)}</article>`}).join('');
 $('empty').style.display=(q||AF)&&!shownN?'block':'none';syncTop()};
 /* estado do top 8 no link: ?p=torneios&t=torneio&a=arquétipo&q=busca */
 const topURL=()=>{const u=new URL(location.href);['t','a','q'].forEach(k=>u.searchParams.delete(k));u.searchParams.set('p','torneios');u.hash='';if(ev>0)u.searchParams.set('t',DATA.events[ev].id);if(AF)u.searchParams.set('a',AF);const q=$('q').value.trim();if(q)u.searchParams.set('q',q);return u};
@@ -7600,7 +7703,7 @@ $('arch').innerHTML=keys.map((k,i)=>{const a=DATA.arch[k];return `<details${i===
 const BR=DATA.br;
 $('brtitle').textContent=BR.title;$('brlead').textContent=BR.lead;
 $('brfacts').innerHTML=BR.facts.map(f=>`<div class="mdf"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
-$('brteams').innerHTML=BR.teams.map((t,bi)=>{const a=DATA.arch[t[3]];return `<article class="team"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div><span class="tag" style="background:${a[1]};color:${ink(a[1])}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m)).join('')}</div>${tacts(t[5],'br:'+bi)}</article>`}).join('');
+$('brteams').innerHTML=BR.teams.map((t,bi)=>{const a=DATA.arch[t[3]];return `<article class="team"><div class="thead"><div class="pl">${t[0]}º</div><div class="who"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div><span class="tag" style="background:${a[1]};color:${ink(a[1])}">${esc(a[6]||a[0])}</span></div><div class="six">${t[4].map(m=>tok(m,'',1)).join('')}</div>${tacts(t[5],'br:'+bi)}</article>`}).join('');
 $('brmore').innerHTML=BR.more.map(m=>`<div class="res"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')+`<p style="color:var(--mute);font-size:13.5px;margin:10px 0 0">${esc(BR.note)}</p>`;
 $('brplay').innerHTML=BR.play.map(m=>`<div class="res"><b><a class="dx" href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[0])}</a></b><span>${esc(m[1])}</span></div>`).join('');
 
@@ -7609,12 +7712,12 @@ const I=DATA.ids;
 $('alert').innerHTML=`<div class="ic" aria-hidden="true">!</div><div><b>${esc(I.alert[0])}</b><span>${esc(I.alert[1])}</span></div>`;
 $('how').innerHTML=I.how.map(h=>`<li>${esc(h)}</li>`).join('');
 $('playnote').textContent=I.playNote;$('watchnote').textContent=I.watchNote;
-const idCard=d=>`<article class="idc${d.top?' top':''}" data-code="${esc(d.c)}"><div class="h"><div><b><button class="fav" type="button" data-fav="id" data-v="${esc(d.c)}" aria-label="Salvar Team ID" aria-pressed="false">${favIco(false)}</button> ${esc(d.t)}</b><small>${esc(d.p)} · ${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]};color:${ink(d.tag[1])}">${esc(d.tag[0])}</span></div><div class="code"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c.replace(/\s/g,''))}" aria-label="Copiar código ${esc(d.c)}">Copiar</button></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p></article>`;
+const idCard=d=>`<article class="idc${d.top?' top':''}" data-code="${esc(d.c)}"><div class="h"><div><b><button class="fav" type="button" data-fav="id" data-v="${esc(d.c)}" aria-label="Salvar Team ID" aria-pressed="false">${favIco(false)}</button> ${esc(d.t)}</b><small>${esc(d.p)} · ${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]};color:${ink(d.tag[1])}">${esc(d.tag[0])}</span></div><div class="code"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c.replace(/\s/g,''))}" aria-label="Copiar código ${esc(d.c)}">Copiar</button></div><div class="six">${d.m.map(m=>tok(m,'',1)).join('')}</div><p class="why">${d.w}</p></article>`;
 $('mdnote').textContent=I.mdNote||'';
 /* arquétipo do time (2+ peças-chave em comum) pra mostrar onde ele quebra junto do "Por que jogar" */
 const archOf=(ms,tag)=>{const ks=Object.keys(DATA.arch).filter(k=>k!=='other');const t=ks.find(k=>tag&&(DATA.arch[k][6]===tag||DATA.arch[k][0]===tag));if(t)return t;const bs=new Set(ms.map(base));let best=null,bs_=0;ks.forEach(k=>{const kp=DATA.arch[k][3],n=kp.filter(m=>bs.has(base(m))).length;const sc=n>=2?n/kp.length+n/100:0;if(sc>bs_){bs_=sc;best=k}});return best};
 const weakLine=(ms,tag)=>{const k=archOf(ms,tag),a=k&&DATA.arch[k];return a&&a[5]&&a[5].length?`<p class="why weak"><b>Onde quebra:</b> ${chips(a[5][0])} <button type="button" class="lnk" data-arch="${k}">Ver o arquétipo ${esc(a[6]||a[0])}</button></p>`:''};
-$('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]};color:${ink(d.tag[1])}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar ID do time: ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':/x\.com/.test(d.u)?'Ver o post':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m)).join('')}</div><p class="why">${d.w}</p>${weakLine(d.m,d.tag&&d.tag[0])}${(d.src||[]).length?`<p class="srcs">Fonte original: ${d.src.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join(' · ')}</p>`:''}</article>`).join('');
+$('mdplay').innerHTML=(I.mdplay||[]).map((d,i)=>`<article class="idc${d.top?' top':''}"><div class="h"><div><b>${esc(d.t)}</b><small>${esc(d.r)}</small></div><span class="tag" style="background:${d.tag[1]};color:${ink(d.tag[1])}">${esc(d.tag[0])}</span></div>${d.c?`<div class="code" style="margin-bottom:8px"><kbd>${esc(d.c)}</kbd><button class="cp" type="button" data-c="${esc(d.c)}" aria-label="Copiar ID do time: ${esc(d.c)}">Copiar ID</button></div>`:''}<div class="code acts">${d.paste?`<button class="cp" type="button" data-c="${esc(d.paste)}" aria-label="Copiar time de ${esc(d.p)} no formato do Showdown">Copiar time</button><button class="cp" type="button" data-test="${i}">Testar</button>`:''}<a class="cp" href="${esc(d.u)}" target="_blank" rel="noopener">${/youtube/.test(d.u)?'Ver o vídeo':/x\.com/.test(d.u)?'Ver o post':'Ver no Limitless'}</a></div><div class="six">${d.m.map(m=>tok(m,'',1)).join('')}</div><p class="why">${d.w}</p>${weakLine(d.m,d.tag&&d.tag[0])}${(d.src||[]).length?`<p class="srcs">Fonte original: ${d.src.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join(' · ')}</p>`:''}</article>`).join('');
 $('play').innerHTML=I.play.map(idCard).join('');
 $('watch').innerHTML=I.watch.map(idCard).join('');
 document.getElementById('teamids').addEventListener('click',async e=>{const ab=e.target.closest('[data-arch]');if(ab){const a=DATA.arch[ab.dataset.arch];goTo('estilos');const dd=[...document.querySelectorAll('#arch details')].find(x=>x.querySelector('h3').textContent===a[0]);if(dd){dd.open=true;setTimeout(()=>flashEl(dd),60)}return}const tb=e.target.closest('[data-test]');if(tb){const d=I.mdplay[+tb.dataset.test];$('tin').value=d.paste;goTo('testador');setTimeout(()=>$('tgo').click(),350);return}const b=e.target.closest('.cp');if(!b||b.tagName==='A')return;const c=b.dataset.c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(err){try{const r=document.createRange();const k=b.previousElementSibling;r.selectNodeContents(k);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}b.dataset.l0=b.dataset.l0||b.textContent;b.textContent=ok?'Copiado':'Selecione';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent=b.dataset.l0||'Copiar';b.classList.remove('ok')},1800)});
