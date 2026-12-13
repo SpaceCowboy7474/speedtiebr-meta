@@ -85,6 +85,43 @@ for (const d of (D.ids && D.ids.mdplay) || []) {
   });
 }
 
+// tipos de reserva (MON/MEGA_T no index.html): o site desenha os times antes do dex.json carregar.
+// Pokémon sem reserva aparecia como Normal (Talonflame, Basculegion-F). Reserva tem que bater com o dex.json.
+try {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const grab = re => { const m = html.match(re); return m ? Function('return ' + m[1])() : {} };
+  const MON = grab(/const MON=(\{.*?\});/), MEGA_T = grab(/const MEGA_T=(\{.*?\});/);
+  const pidOf = n => { let b = n.startsWith('Mega ') ? n.slice(5) : n; const suf = (b.match(/ ([XYZ])$/) || [])[1]; b = b.replace(/ [XYZ]$/, ''); let i = key(b); if (i === 'floette') i = 'floetteeternal'; if (n.startsWith('Mega ')) i = (i === 'floetteeternal' ? 'floette' : i) + 'mega' + (suf ? suf.toLowerCase() : ''); return i };
+  const all = new Set();
+  (D.events || []).forEach(e => e.teams.forEach(t => t[4].forEach(m => all.add(m))));
+  ['mdplay', 'play', 'watch'].forEach(k => ((D.ids || {})[k] || []).forEach(t => (t.m || []).forEach(m => all.add(m))));
+  ((D.br || {}).teams || []).forEach(t => t[4].forEach(m => all.add(m)));
+  for (const m of all) {
+    const d = dex[pidOf(m)], res = MEGA_T[m] || MON[base(m)];
+    if (!d) continue;
+    if (!res) bad(`"${m}" sem tipo de reserva em MON/MEGA_T no index.html (aparece como Normal até o dex.json carregar)`);
+    else if (String(res) !== String(d[0])) bad(`"${m}": tipo de reserva [${res}] ≠ dex.json [${d[0]}]`);
+  }
+} catch (e) { bad('Não deu pra conferir os tipos de reserva: ' + e.message) }
+
+// "Onde quebra" de cada time da M-D: texto próprio (q), curto, que só cita Pokémon do time
+for (const d of (D.ids && D.ids.mdplay) || []) {
+  const tag = `Team ID "${d.t}"`;
+  if (!d.q) { bad(`${tag}: falta o "Onde quebra" (q)`); continue }
+  if (d.q.split(/\s+/).length > 30) bad(`${tag}: "Onde quebra" com mais de 30 palavras`);
+}
+// pertinência: o primeiro Pokémon citado no "Onde quebra" tem que estar no time (mesma regra do site)
+{
+  const names = [...new Set([...(D.events || []).flatMap(e => e.teams.flatMap(t => t[4])), ...((D.ids || {}).mdplay || []).flatMap(t => t.m)].map(base))].sort((a, b) => b.length - a.length);
+  const firstMon = txt => { let best = null, at = 1e9; names.forEach(n => { const i = txt.search(new RegExp('(^|[^A-Za-z])' + n.replace(/-/g, '\\-') + '(?![A-Za-z])')); if (i >= 0 && i < at) { at = i; best = n } }); return best };
+  for (const d of (D.ids && D.ids.mdplay) || []) {
+    const f = d.q && firstMon(d.q);
+    if (f && !(d.m || []).map(base).includes(f)) bad(`Team ID "${d.t}": "Onde quebra" começa falando de ${f}, que não tá no time`);
+  }
+}
+const qs = ((D.ids && D.ids.mdplay) || []).map(d => d.q).filter(Boolean);
+if (new Set(qs).size !== qs.length) bad('Dois times com o mesmo "Onde quebra"');
+
 // sintaxe do script principal
 try {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
