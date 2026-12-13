@@ -1121,20 +1121,25 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
  #ssheet.on .mpanel{animation:m-esq var(--m-padrao) var(--m-entra)}
  #nsheet.on .mpanel{animation:mIn var(--m-padrao) var(--m-entra)}
  /* cartões de time: sobem 2 px no hover */
- body.paged .idc,body.paged .team{transition:transform var(--m-rapido) var(--m-sai),border-color var(--m-rapido) var(--m-sai)}
+ body.paged :is(.idc,.team,.mg,.card.tl,.card.chc){transition:transform 180ms var(--m-sai),border-color 180ms var(--m-sai),box-shadow 180ms var(--m-sai)}
  /* toque: botão encolhe a 97% */
  .cp,.pc .go,.tab,.mbtn,.bbar a,.bbar button{transition:transform 120ms var(--m-sai)}
  .cp:active,.pc .go:active,.tab:active,.bbar a:active,.bbar button:active{transform:scale(.97)}
 }
-@media(prefers-reduced-motion:no-preference) and (hover:hover){body.paged .idc:hover,body.paged .team:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--red) 45%,var(--line))}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){body.paged :is(.idc,.team,.mg,.card.tl,.card.chc):hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--red) 75%,var(--line));box-shadow:0 10px 24px rgba(0,0,0,.22)}}
 @media(prefers-reduced-motion:no-preference) and (max-width:760px){#msheet.on .mpanel,#ssheet.on .mpanel{animation:mIn var(--m-padrao) var(--m-entra)}}
 @keyframes m-sobe{from{transform:translateY(8px);opacity:.5}}
 @keyframes m-esq{from{transform:translateX(-100%)}}
 @keyframes m-fundo{from{background-color:rgba(0,0,0,0)}}
+/* ===== Modo claro (13/12): a capa é sempre escura, de propósito (vitrine). Só as páginas internas clareiam. ===== */
+:root[data-theme=light]:not(:has(body.paged)){color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme]):not(:has(body.paged)){color-scheme:dark}}
+/* na capa o botão de tema não muda nada visível: some do topo (continua no Menu, pras páginas internas) */
+body:not(.paged) #thbtn{display:none}
 /* ===== Fundo: campo de batalha 2 contra 2 (Lucas aprovou 13/12, opção A) ===== */
 /* só nas páginas internas (a capa não muda); desenho de linhas na cor da página, bem apagado, atrás do topo de cada seção */
-body.paged main>section.th::before{display:block;inset:clamp(12px,3vw,32px) 0 auto 50%;width:min(1100px,150vw);height:min(420px,57vw);transform:translateX(-50%);background:var(--red);opacity:.13;-webkit-mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" fill="none" stroke="%23000" stroke-width="3"><rect x="40" y="30" width="1020" height="360" rx="40"/><path d="M40 210H1060"/><circle cx="550" cy="210" r="62"/><circle cx="380" cy="112" r="36"/><circle cx="720" cy="112" r="36"/><circle cx="380" cy="308" r="36"/><circle cx="720" cy="308" r="36"/></svg>') center top/100% 100% no-repeat;mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" fill="none" stroke="%23000" stroke-width="3"><rect x="40" y="30" width="1020" height="360" rx="40"/><path d="M40 210H1060"/><circle cx="550" cy="210" r="62"/><circle cx="380" cy="112" r="36"/><circle cx="720" cy="112" r="36"/><circle cx="380" cy="308" r="36"/><circle cx="720" cy="308" r="36"/></svg>') center top/100% 100% no-repeat}
-:root[data-theme=light] body.paged main>section.th::before{opacity:.18}
+body.paged main>section.th::before{display:block;inset:clamp(12px,3vw,32px) 0 auto 50%;width:min(1400px,170vw);height:min(534px,65vw);transform:translateX(-50%);background:var(--red);opacity:.3;-webkit-mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420"><rect x="40" y="30" width="1020" height="360" rx="40" fill="%23000" fill-opacity=".22"/><g fill="none" stroke="%23000" stroke-width="6"><rect x="40" y="30" width="1020" height="360" rx="40"/><path d="M40 210H1060"/><circle cx="550" cy="210" r="62"/><circle cx="380" cy="112" r="36"/><circle cx="720" cy="112" r="36"/><circle cx="380" cy="308" r="36"/><circle cx="720" cy="308" r="36"/></g></svg>') center top/100% 100% no-repeat;mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420"><rect x="40" y="30" width="1020" height="360" rx="40" fill="%23000" fill-opacity=".22"/><g fill="none" stroke="%23000" stroke-width="6"><rect x="40" y="30" width="1020" height="360" rx="40"/><path d="M40 210H1060"/><circle cx="550" cy="210" r="62"/><circle cx="380" cy="112" r="36"/><circle cx="720" cy="112" r="36"/><circle cx="380" cy="308" r="36"/><circle cx="720" cy="308" r="36"/></g></svg>') center top/100% 100% no-repeat}
+:root[data-theme=light] body.paged main>section.th::before{opacity:.34}
 /* fechar, A−/A+ e caixas do menu com canto arredondado, como o resto do site */
 .mpanel .mx{border-radius:12px;background:rgba(255,255,255,.1);color:#fff}
 .mpanel .mset,.mpanel details.mset{border-radius:12px}
