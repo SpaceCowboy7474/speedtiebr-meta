@@ -24,11 +24,14 @@
 <link rel="artifact-thumbnail" href="og.png">
 <script data-goatcounter="https://speedtiebr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
-@font-face{font-family:'Anton';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Bungee';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Anton';src:url(fonts/big-shoulders-900.woff2) format('woff2');font-display:swap;size-adjust:112%}
+@font-face{font-family:'Bungee';src:url(fonts/big-shoulders-900.woff2) format('woff2');font-display:swap;size-adjust:112%}
+@font-face{font-family:'Archivo Black';src:url(fonts/big-shoulders-900.woff2) format('woff2');font-display:swap;size-adjust:112%}
 
 
+@font-face{font-family:'Big Shoulders';font-weight:800;src:url(fonts/big-shoulders-800.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Big Shoulders';font-weight:900;src:url(fonts/big-shoulders-900.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'JetBrains Mono';font-weight:700;src:url(fonts/jetbrains-mono-700.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Inter';font-weight:400;src:url(fonts/inter-400.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Inter';font-weight:500;src:url(fonts/inter-500.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Inter';font-weight:600;src:url(fonts/inter-600.woff2) format('woff2');font-display:swap}
@@ -1144,19 +1147,117 @@ body.paged main>section.th::before{display:block;inset:clamp(12px,3vw,32px) 0 au
 .mpanel .mx{border-radius:12px;background:rgba(255,255,255,.1);color:#fff}
 .mpanel .mset,.mpanel details.mset{border-radius:12px}
 .mpanel button:not(.qtog):not(.mx){border-radius:12px}
+/* ===== Direção "arena de transmissão" (Lucas aprovou 13/12): marca, letra de placar, arena com chão, cartões em 3 tamanhos, ícones desenhados ===== */
+:root{--disp:'Big Shoulders','Archivo Black',Rubik,sans-serif}
+.ico{width:1.25em;height:1.25em;display:inline-block;vertical-align:-.25em;flex:none}
+.mbtn i{display:inline-flex;align-items:center;gap:6px}
+.mbtn i .ico,.thbtn i .ico{width:20px;height:20px}
+.bbar i .ico{width:24px;height:24px}
+/* marca */
+.hbrand{display:flex;align-items:center;padding-top:6px}
+body .hub .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-height:44px;border:0;box-shadow:none;background:none;padding:0;transform:none}
+.brand .logo{width:36px;height:36px;flex:none}
+.brand span{font:900 28px/1 var(--disp);letter-spacing:.02em}
+.brand b{font:900 15px/1 var(--disp);background:#ffd23f;color:#0b0d12;padding:3px 6px}
+/* arena da capa: chão em perspectiva, holofote, 2 contra 2 com sombra no chão */
+.harena{position:relative;height:clamp(290px,40vw,420px);overflow:hidden;margin-top:2px}
+.hspot{position:absolute;left:50%;top:-38%;width:min(900px,130vw);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(70,120,255,.42),rgba(70,120,255,0) 62%);pointer-events:none}
+.hfloor{position:absolute;left:50%;bottom:-4%;width:min(1180px,124vw);height:80%;box-sizing:border-box;transform:translateX(-50%) perspective(560px) rotateX(56deg);transform-origin:50% 100%;background:#131b36;border:3px solid rgba(140,175,255,.55)}
+.hfloor i{position:absolute;display:block}
+.hfloor i:nth-child(1){left:0;right:0;top:50%;height:3px;background:rgba(140,175,255,.55)}
+.hfloor i:nth-child(2){left:50%;top:50%;width:min(24%,170px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid rgba(140,175,255,.55);border-radius:50%}
+.hfloor i:nth-child(3){inset:10% 12%;border:2px solid rgba(140,175,255,.22)}
+.hscore{position:absolute;left:0;right:0;top:12px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 15px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase}
+.hscore b{background:#c42d0a;color:#fff;padding:5px 9px;font-weight:800}
+.hscore span{color:#b9c6ee}
+.hmonsA{position:absolute;inset:0}
+.hs{position:absolute;display:flex;flex-direction:column;align-items:center}
+.hs::after{content:"";width:104%;height:clamp(14px,2.4vw,24px);margin-top:-12%;background:rgba(0,0,0,.62);border-radius:50%}
+.hsimg{display:block;width:100%;height:auto;position:relative;z-index:1}
+.hs1{left:7%;bottom:7%;width:clamp(124px,19vw,210px)}
+.hs2{right:7%;bottom:9%;width:clamp(118px,18vw,200px)}
+.hs3{left:28%;top:19%;width:clamp(66px,9vw,104px)}
+.hs4{right:28%;top:17%;width:clamp(66px,9vw,104px)}
+.hs3 .hsimg,.hs4 .hsimg{filter:brightness(.78)}
+.hkick{margin:clamp(14px,2vw,22px) 0 6px;font:800 16px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:#ffd23f}
+body .hubt{font:900 clamp(50px,8vw,86px)/.9 var(--disp);letter-spacing:0;margin:0 0 8px}
+/* cartões da capa: destaque, médio e faixa */
+.hubg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.hcard{border-radius:8px;min-height:0;isolation:isolate}
+.hcard::before{content:attr(data-n);position:absolute;right:-.02em;bottom:-.22em;font:900 clamp(120px,15vw,210px)/1 var(--disp);color:rgba(255,255,255,.07);pointer-events:none;z-index:-1}
+.hcard>.ico{width:34px;height:34px;color:#fff;position:relative;z-index:2}
+body .hcard h2{font:900 clamp(40px,5vw,62px)/.88 var(--disp);text-transform:uppercase;letter-spacing:.005em}
+.hcard.hpk h2{font-size:clamp(34px,4vw,48px)}
+.hcard p{font-size:15px}
+.hplat{position:absolute;right:clamp(10px,1.6vw,22px);top:clamp(10px,1.4vw,18px);display:flex;flex-direction:column;align-items:center;z-index:1;pointer-events:none}
+.hplat::after{content:"";width:118%;height:18px;margin-top:-14px;background:rgba(0,0,0,.42);border-radius:50%}
+body .hplat .hmon{position:relative;inset:auto;top:auto;right:auto;width:clamp(96px,11vw,140px);z-index:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.hchips{gap:6px}
+body .hchips a{border-radius:3px;background:rgba(0,0,0,.26);font:800 16px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;min-height:44px}
+body .hchips a:hover,body .hchips a:focus-visible{background:#fff;color:#0b0d12}
+.hk-meta{grid-column:1/8;grid-row:span 2;min-height:430px}
+.hk-meta .hchips{margin-top:auto}
+body .hk-meta h2{font-size:clamp(66px,8.5vw,116px)}
+body .hk-meta .hplat .hmon{width:clamp(150px,20vw,250px)}
+.hk-meta p{max-width:26ch}
+.hk-torneios,.hk-jogar{grid-column:8/13}
+.hk-novidades,.hpk{grid-column:1/-1}
+.hub .date{border-radius:3px}
+@media(max-width:760px){
+ .hubg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .hk-meta,.hk-novidades,.hpk{grid-column:1/-1}
+ .hk-meta{grid-row:auto;min-height:310px}
+ body .hk-meta h2{font-size:72px;padding-right:0}
+ body .hk-meta .hplat .hmon{width:132px}
+ .hk-meta p{padding-right:0;max-width:22ch}
+ .hk-torneios{grid-column:1;min-height:236px}
+ .hk-jogar{grid-column:2;margin-top:34px;min-height:202px}
+ .hk-torneios .hchips,.hk-jogar .hchips{display:none}
+ body .hk-torneios h2,body .hk-jogar h2{font-size:34px;padding-right:0;margin-top:auto}
+ .hk-torneios p,.hk-jogar p{padding-right:0;font-size:14px;line-height:1.35}
+ body .hk-torneios .hplat .hmon,body .hk-jogar .hplat .hmon{width:70px}
+ .hk-torneios .hplat,.hk-jogar .hplat{top:8px;right:6px}
+ .hk-torneios,.hk-jogar{padding:16px}
+ body .hk-novidades h2{font-size:44px}
+}
+/* menos pílula: etiqueta de canto reto */
+.pill,.cmpl .pk,.tsaved .pk,.vso span,.mv{border-radius:4px}
+body .pc .pnav button,body .pc .share,body .pc .fav.big,body .tour button,body .pgbar #pgnav a{border-radius:6px}
+.card{border-radius:10px}
+.th .card,.th details,.th .team,.th .idc,.th .tl,.th .mg,details.howto,details.how2,details.mcold{border-radius:10px}
+body .pgbar b{font:900 26px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+/* Team ID em letra de código: 0 e O não se confundem */
+#teamids .idc .code:not(.acts) kbd,#mdplay .idc .code:not(.acts) kbd,.idc .code:not(.acts) kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;letter-spacing:.08em}
+#teamids .idc .code:not(.acts),#mdplay .idc .code:not(.acts){border-radius:6px!important}
+/* páginas internas: arena de verdade no topo de cada seção (chão na cor da página, holofote, some antes do conteúdo) */
+body.paged main>section.th{padding-top:clamp(118px,16vw,170px)}
+body.paged main>section.th::before{display:block;top:calc(clamp(118px,16vw,170px) + 34px - clamp(230px,26vw,320px));bottom:auto;left:50%;right:auto;width:min(1080px,108vw);height:clamp(230px,26vw,320px);box-sizing:border-box;opacity:1;transform:translateX(-50%) perspective(600px) rotateX(50deg);transform-origin:50% 100%;border:3px solid color-mix(in srgb,var(--red) 85%,transparent);
+ background:radial-gradient(circle at 50% 50%,transparent 0 56px,color-mix(in srgb,var(--red) 85%,transparent) 57px 60px,transparent 61px),linear-gradient(color-mix(in srgb,var(--red) 85%,transparent),color-mix(in srgb,var(--red) 85%,transparent)) 50% 50%/100% 3px no-repeat,radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--red) 55%,transparent),transparent 72%),color-mix(in srgb,var(--red) 48%,#0b0d12);
+ -webkit-mask:linear-gradient(#000 62%,transparent 100%);mask:linear-gradient(#000 78%,transparent 100%)}
+:root[data-theme=light] body.paged main>section.th::before{opacity:1;background:radial-gradient(circle at 50% 50%,transparent 0 56px,color-mix(in srgb,var(--red) 45%,transparent) 57px 60px,transparent 61px),linear-gradient(color-mix(in srgb,var(--red) 45%,transparent),color-mix(in srgb,var(--red) 45%,transparent)) 50% 50%/100% 3px no-repeat,color-mix(in srgb,var(--red) 10%,#fff);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+
+@media(min-width:761px){
+ .hfloor{height:96%;transform:translateX(-50%) perspective(700px) rotateX(52deg)}
+ .hs3{top:30%;left:30%}.hs4{top:28%;right:30%}
+ .hk-meta .hplat{top:auto;bottom:96px;right:28px}
+ body .hk-meta p{padding-right:0;max-width:34ch;font-size:17px}
+ .hk-meta{min-height:0}
+}
+/* menos pílula: botão e etiqueta com canto de 6 px (barra de progresso, chave e botão de fechar continuam redondos) */
+:is(.tab,.pill,.share,.slink,.pgsecs a,.cmpl .pk,.mv,.tsaved .pk,.vso span,#fshare,.nw a,.idc .tag,.idc .acts .cp,.amz ul a,.apoie summary,.apoie .pix button,.kick,.spgrp,.pc .sec,.date,.morebtn button,.cta a,.pc .go,.mbtn,.mb,.pc .pnav button,.pc .fav.big,.tour button){border-radius:6px!important}
 </style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular pro conteúdo</a>
 
 
-<nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i>☰ Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i>⌕</i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i>☀</i></button><div class="wrap" id="rail">
+<nav aria-label="Seções"><div class="navrow"><button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="msheet"><i><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h22M5 16h15M5 23h22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Menu</i></button><button class="mbtn sbtn" id="sbtn" type="button" aria-haspopup="dialog" aria-label="Buscar no site"><i><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M20 20l7 7" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/></svg></i></button><button class="mbtn thbtn" id="thbtn" type="button" aria-label="Trocar entre modo claro e escuro"><i><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></i></button><div class="wrap" id="rail">
 <a href="#resumo">Resumo</a><a href="#tiers">Tier list</a><a href="#estilos">Arquétipos</a><a href="#megas">Megas</a><a href="#torneios">Top 8</a><a href="#brasil">Brasil</a><a href="#agenda">Agenda</a><a href="#teamids">Times</a><a href="#testador">Testador</a><a href="#velocidade">Calcular</a><a href="#md">M-D</a><a href="#fontes">Fontes</a>
 </div></div><div class="prog" id="prog"></div></nav>
-<section class="hub" id="hub" aria-labelledby="hubt"><div class="wrap"><h1 class="hubt" id="hubt">O que você quer ver?</h1><p class="hubsub">Meta de Pokémon Champions VGC, em português</p><div class="news" id="news" hidden></div><div class="hubg" id="hubg"></div><div class="hubfoot"><span class="date" id="date"></span><div class="hlinks"><button class="notif" id="nbtn" type="button" aria-haspopup="dialog">Me avisa quando atualizar</button><a class="notif" href="https://www.youtube.com/@speedtiebr" target="_blank" rel="noopener">Speed Tie BR no YouTube</a><button class="notif" id="qbtn" type="button">Modo rápido: o meta em 2 minutos</button></div></div></div></section>
+<section class="hub" id="hub" aria-labelledby="hubt"><div class="hbrand wrap"><a class="brand" href="./" aria-label="Speed Tie BR, início"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><polygon points="3,8 12,8 21,24 12,40 3,40 12,24" fill="#e3350d"/><polygon points="45,8 36,8 27,24 36,40 45,40 36,24" fill="#e3350d"/><rect x="22" y="3" width="4" height="42" fill="#ffd23f"/></svg><span>SPEED TIE</span><b>BR</b></a></div><div class="harena" aria-hidden="true"><div class="hspot"></div><div class="hfloor"><i></i><i></i><i></i></div><div class="hscore wrap"><b id="hsdate">META DA SEMANA</b><span id="hsreg"></span></div><div class="hmonsA" id="harena"></div></div><div class="wrap"><p class="hkick">Meta de Pokémon Champions</p><h1 class="hubt" id="hubt">O que você quer ver?</h1><p class="hubsub">VGC duplas, em português, depois de cada torneio grande</p><div class="news" id="news" hidden></div><div class="hubg" id="hubg"></div><div class="hubfoot"><span class="date" id="date"></span><div class="hlinks"><button class="notif" id="nbtn" type="button" aria-haspopup="dialog">Me avisa quando atualizar</button><a class="notif" href="https://www.youtube.com/@speedtiebr" target="_blank" rel="noopener">Speed Tie BR no YouTube</a><button class="notif" id="qbtn" type="button">Modo rápido: o meta em 2 minutos</button></div></div></div></section>
 <div class="newbar" id="newbar" hidden></div>
 <div class="qbar" id="qbar" hidden><span>Modo rápido: só o essencial.</span><button type="button" id="qoff">Modo detalhado</button></div>
-<nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="?p=meta" data-p="meta" data-g="Meta"><i aria-hidden="true">★</i>Meta</a><a href="?p=torneios" data-p="torneios" data-g="Torneios"><i aria-hidden="true">♛</i>Torneios</a><a href="?p=jogar" data-p="jogar" data-g="Jogar"><i aria-hidden="true">⚔</i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true">⌕</i>Buscar</button><button type="button" id="mbtn2" data-g="M-D"><i aria-hidden="true">☰</i>Menu</button></nav>
+<nav class="bbar" id="bbar" aria-label="Navegação rápida"><a href="?p=meta" data-p="meta" data-g="Meta"><i aria-hidden="true"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V16M13 26V8M20 26v-6M27 26V12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="13" cy="4.5" r="2.2" fill="#ffd23f"/></svg></i>Meta</a><a href="?p=torneios" data-p="torneios" data-g="Torneios"><i aria-hidden="true"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5h12v8a6 6 0 0 1-12 0zM10 8H5c0 4 2 6 5 6M22 8h5c0 4-2 6-5 6M16 19v5M11 27h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="16" cy="10" r="2" fill="#ffd23f"/></svg></i>Torneios</a><a href="?p=jogar" data-p="jogar" data-g="Jogar"><i aria-hidden="true"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11h14a5 5 0 0 1 5 5v3a4 4 0 0 1-7 2.6L19 19h-6l-2 2.6A4 4 0 0 1 4 19v-3a5 5 0 0 1 5-5zM10 14v4M8 16h4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="22" cy="16" r="1.8" fill="#ffd23f"/></svg></i>Jogar</a><button type="button" id="sbtn2"><i aria-hidden="true"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M20 20l7 7" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/></svg></i>Buscar</button><button type="button" id="mbtn2" data-g="M-D"><i aria-hidden="true"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h22M5 16h15M5 23h22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></i>Menu</button></nav>
 <aside class="side" id="side" aria-label="Índice"></aside>
 <div class="toast" id="toast" hidden></div>
 <div class="gpop" id="gpop" role="dialog" aria-live="polite" hidden></div>
@@ -7399,7 +7500,7 @@ const $=id=>document.getElementById(id);
 const grow=root=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
 
 /* capa */
-$('date').textContent='Atualizado em '+DATA.date+' · '+DATA.reg;
+$('date').textContent='Atualizado em '+DATA.date+' · '+DATA.reg;{const hd=$('hsdate'),hr=$('hsreg');if(hd)hd.textContent='ATUALIZADO '+String(DATA.date).slice(0,5);if(hr)hr.textContent=DATA.reg}
 $('foot').textContent='dados até '+DATA.date;
 $('tldr').innerHTML=DATA.tldr.map((t,i)=>`<div class="card tl"><div class="n">${i+1}</div><div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div></div>`).join('');
 
@@ -7781,9 +7882,10 @@ const PAGES={meta:'Meta',torneios:'Torneios',jogar:'Jogar',novidades:'M-D'};
 {/* cartões da capa: um Pokémon do meta atual por página (sprite oficial do PokeAPI, forma normal) */
 const HSPR='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/';
 const HUB={meta:['pgM','Rillaboom',812,'O que tá forte: tier list, arquétipos, Megas e quem subiu ou caiu.'],torneios:['pgT','Froslass',478,'Quem ganhou: top 8 dos torneios grandes, os brasileiros e a agenda.'],jogar:['pgJ','Raichu',26,'Bora jogar: Team IDs pra copiar, testador de time, calculadora de dano e velocidade.'],novidades:['pgD','Heatran',485,'O que chegou na M-D: Pokémon novos, Megas novas e o patch.']};
+const HICO={'meta': '<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V16M13 26V8M20 26v-6M27 26V12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="13" cy="4.5" r="2.2" fill="#ffd23f"/></svg>', 'torneios': '<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5h12v8a6 6 0 0 1-12 0zM10 8H5c0 4 2 6 5 6M22 8h5c0 4-2 6-5 6M16 19v5M11 27h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="16" cy="10" r="2" fill="#ffd23f"/></svg>', 'jogar': '<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11h14a5 5 0 0 1 5 5v3a4 4 0 0 1-7 2.6L19 19h-6l-2 2.6A4 4 0 0 1 4 19v-3a5 5 0 0 1 5-5zM10 14v4M8 16h4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="22" cy="16" r="1.8" fill="#ffd23f"/></svg>', 'novidades': '<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M17 3 7 18h8l-2 11 12-16h-8z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M17 3l-2 10" stroke="#ffd23f" stroke-width="2.6" stroke-linecap="round"/></svg>'};
 const himg=(nm,id,cls)=>`<img class="${cls}" src="${HSPR}${id}.png" alt="${esc(nm)}" width="160" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`;
 const byName=Object.fromEntries(GROUPS.map(g=>[g[0],g[1]]));
-$('hubg').innerHTML=Object.keys(PAGES).map(k=>{const [cls,nm,id,tx]=HUB[k],secs=(byName[PAGES[k]]||[]).filter(i=>i[0]!=='fontes');return `<div class="hcard ${cls}">${himg(nm,id,'hmon')}<h2><a href="?p=${k}" data-p="${k}">${esc(PAGES[k])}</a></h2><p>${esc(tx)}</p><div class="hchips">${secs.map(i=>`<a href="#${i[0]}">${esc(i[1])}</a>`).join('')}</div></div>`}).join('')+
+$('hubg').innerHTML=Object.keys(PAGES).map((k,n)=>{const [cls,nm,id,tx]=HUB[k],secs=(byName[PAGES[k]]||[]).filter(i=>i[0]!=='fontes');return `<div class="hcard ${cls} hk-${k}" data-n="0${n+1}">${HICO[k]||''}<span class="hplat">${himg(nm,id,'hmon')}</span><h2><a href="?p=${k}" data-p="${k}">${esc(PAGES[k])}</a></h2><p>${esc(tx)}</p><div class="hchips">${secs.map(i=>`<a href="#${i[0]}">${esc(i[1])}</a>`).join('')}</div></div>`}).join('')+
 `<div class="hcard hpk wide"><h2><a href="p/">Pokémon do meta</a></h2><p>Uma página pra cada Pokémon: sets do top 8, parceiros e Team IDs.</p><div class="hmons" id="hmons" aria-hidden="true"></div></div>`;
 /* novidades da capa: DATA.novidades = [{de:'AAAA-MM-DD', ate:'AAAA-MM-DD' (opcional, padrão de+7), t, txt, link:[rótulo, url]}].
    Aparece de `de` até a véspera de `ate`, no horário de São Paulo. Some sozinho, sem PR. Prévia: ?hoje=AAAA-MM-DD */
@@ -7794,7 +7896,7 @@ $('hubg').innerHTML=Object.keys(PAGES).map(k=>{const [cls,nm,id,tx]=HUB[k],secs=
  const el=$('news');if(el&&on.length){el.hidden=false;el.setAttribute('aria-label','Novidades');
   el.innerHTML=on.map(n=>`<article class="nw"><small>Novidade de ${br(n.de)}</small><h2>${esc(n.t)}</h2>${n.txt?`<p>${esc(n.txt)}</p>`:''}${n.link&&n.link[1]?`<a href="${esc(n.link[1])}">${esc(n.link[0]||'Ver mais')}</a>`:''}</article>`).join('')}}
 /* os 6 mais usados no top 8 (sai do DATA, muda sozinho a cada relatório); precisa do dex.json pro id do sprite */
-window.drawHubMons=()=>{const box=$('hmons');if(!box||!DEX)return;const rows=((DATA.usageSets||[])[0]||{rows:[]}).rows.slice(0,6);box.innerHTML=rows.map(r=>{const d=DEX[pid(r[0])];return d&&d[3]?himg(nice(r[0]),d[3],'hmini'):''}).join('')}}
+window.drawHubMons=()=>{const box=$('hmons');if(!box||!DEX)return;const rows=((DATA.usageSets||[])[0]||{rows:[]}).rows.slice(0,6);{const ar=$('harena');if(ar)ar.innerHTML=rows.slice(0,4).map((r,i)=>{const d=DEX[pid(r[0])];return d&&d[3]?`<span class="hs hs${i+1}">${himg(nice(r[0]),d[3],'hsimg')}</span>`:''}).join('')}box.innerHTML=rows.map(r=>{const d=DEX[pid(r[0])];return d&&d[3]?himg(nice(r[0]),d[3],'hmini'):''}).join('')}}
 const pageOf=id=>{let g=SEC[id]&&SEC[id][1];if(!g){const el=document.getElementById(id),sc=el&&el.closest('main>section[id]');g=sc&&SEC[sc.id]&&SEC[sc.id][1]}return Object.keys(PAGES).find(k=>PAGES[k]===g)||null};
 var PAGE=null,QBEFORE=null;
 $('pgnav').innerHTML=Object.keys(PAGES).map(k=>`<a href="?p=${k}" data-p="${k}">${PAGES[k]}</a>`).join('');
@@ -8055,7 +8157,8 @@ t.querySelector('.sk').onclick=end;t.querySelector('.nx').onclick=()=>{if(i<T.le
 const end=()=>{t.hidden=true;try{localStorage.setItem('stbr_tour','1')}catch(e){}};setTimeout(()=>{draw();t.hidden=false},1500)}}
 
 /* ===== modo claro e escuro ===== */
-const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('stbr_theme',t)}catch(e){}const dark=t==='dark';$('thbtn').querySelector('i').textContent=dark?'☀':'☾';$('thbtn').setAttribute('aria-label',dark?'Mudar pro modo claro':'Mudar pro modo escuro');$('thtog').textContent=dark?'Modo claro':'Modo escuro';const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=dark?'#0f0f12':'#f4f3ef';const qs=$('qthside');if(qs)qs.textContent=dark?'Modo claro':'Modo escuro'};
+const ICO_SOL='<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',ICO_LUA='<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 19A10 10 0 1 1 13 7a8 8 0 0 0 12 12z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('stbr_theme',t)}catch(e){}const dark=t==='dark';$('thbtn').querySelector('i').innerHTML=dark?ICO_SOL:ICO_LUA;$('thbtn').setAttribute('aria-label',dark?'Mudar pro modo claro':'Mudar pro modo escuro');$('thtog').textContent=dark?'Modo claro':'Modo escuro';const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=dark?'#0f0f12':'#f4f3ef';const qs=$('qthside');if(qs)qs.textContent=dark?'Modo claro':'Modo escuro'};
 setTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
 $('thbtn').addEventListener('click',()=>{setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');gc('tema','Trocou o tema')});
 $('mpanel').addEventListener('click',e=>{if(e.target.id==='thtog'){e.stopPropagation();setTheme(document.documentElement.dataset.theme==='light'?'dark':'light')}},true);
