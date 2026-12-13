@@ -1379,7 +1379,7 @@ footer .ft .fine{font-size:12.5px;color:#8f8e9a}
 @media(max-width:760px){body .pgfoot a b{font-size:19px}body footer .wrap{grid-template-columns:1fr}footer{padding-bottom:96px!important}}
 :root[data-theme=light] body.paged footer{background:#e9e7e1;color:#4a4a54}
 :root[data-theme=light] body.paged footer b,:root[data-theme=light] body.paged footer .fb .brand{color:#111}
-:root[data-theme=light] body.paged footer .ft .fine{color:#6b6b76}
+:root[data-theme=light] body.paged footer .ft .fine{color:#55545e}
 :root[data-theme=light] body.paged footer a{color:#8a3d00!important}
 
 body .hfloor{height:100%;bottom:-2%;transform:translateX(-50%) perspective(900px) rotateX(44deg)}
@@ -1401,6 +1401,11 @@ body .amz ul li{display:flex}body .amz ul a{width:100%;box-sizing:border-box}
  .totop.on{opacity:0;pointer-events:none;transform:translate(-50%,12px)}
  .totop.on.up{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 }
+/* Lucas 13/12: sem números 01-05 nas páginas internas (abas e O essencial) */
+body.paged .pgsecs a::before{content:none!important}
+body.paged .tl .n{display:none!important}
+/* Lucas 13/12: chão do Apoie e do Equipamento vira arena de duplas (4 posições + pokébola), igual às internas */
+:is(.amz,.apoie)::before{border-radius:22px;background:radial-gradient(circle at 50% 50%,rgba(140,175,255,.5) 0 6px,transparent 7px 11px,rgba(140,175,255,.5) 12px 14px,transparent 15px 37px,rgba(140,175,255,.5) 38px 40px,transparent 41px),radial-gradient(ellipse 7% 12% at 26% 30%,transparent 0 84%,rgba(140,175,255,.5) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 74% 30%,transparent 0 84%,rgba(140,175,255,.5) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 26% 70%,transparent 0 84%,rgba(140,175,255,.5) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 74% 70%,transparent 0 84%,rgba(140,175,255,.5) 86% 100%,transparent 101%),linear-gradient(rgba(140,175,255,.5),rgba(140,175,255,.5)) 0 50%/calc(50% - 40px) 2px no-repeat,linear-gradient(rgba(140,175,255,.5),rgba(140,175,255,.5)) 100% 50%/calc(50% - 40px) 2px no-repeat,radial-gradient(ellipse at 50% 60%,rgba(70,120,255,.28),transparent 70%),#16204a!important}
 </style>
 </head>
 <body>
