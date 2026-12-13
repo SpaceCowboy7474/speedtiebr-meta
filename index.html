@@ -1414,8 +1414,15 @@ body .why.weak p{margin:0}
 .wka>span{font-style:italic}
 /* nomes nos cards de time: quebram em 2 linhas em vez de cortar com "..." (Ninetales de Alola, Basculegion-F) */
 body :is(.team,.idc,.champ) .six .tok a.dx,body #brteams .six .tok a.dx,body .champ .tok a{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.15;text-wrap:balance;max-width:100%}
+/* Lucas 13/12 (ressalvas do #39): nome de Pokémon nunca quebra no meio da palavra. Card estreito (tablet, 3 colunas de cards) vira 3+3 em vez de 6 apertados */
+body :is(.team,.idc,.champ) .six .tok a.dx,body #brteams .six .tok a.dx,body .champ .tok a{overflow-wrap:normal;word-break:normal;hyphens:none}
+@media(min-width:521px){
+ :is(.team,.idc,.brt):has(>.six){container-type:inline-size}
+ @container (max-width:520px){.six .tok a.dx{font-size:min(12px,calc((100cqi - 24px)*.027))!important}}
+ @container (max-width:400px){.six{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:10px!important}.six .tok a.dx{font-size:12px!important}}
+}
 /* arena das internas povoada (13/12): 4 Pokémon da página em cima das 4 posições, etiqueta de placar. Arena desce 30 px pra caber os de trás */
-body.paged main>section.th{--ah:clamp(140px,13vw,180px);--at:40px;padding-top:calc(var(--ah) + var(--at) + 28px)!important}
+body.paged main>section.th{--ah:clamp(140px,13vw,180px);--at:40px;margin-top:0!important;padding-top:calc(var(--ah) + var(--at) + 28px)!important}
 body.paged main>section.th::before{top:var(--at)!important}
 .parena{display:none}
 body.paged .parena{display:block;position:absolute;top:var(--at);left:50%;transform:translateX(-50%);width:min(1000px,96vw);height:var(--ah);pointer-events:none;z-index:1}
