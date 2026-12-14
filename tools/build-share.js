@@ -164,7 +164,7 @@ const made=[...mons].map(k=>pokePage(k)).filter(Boolean);
 const REV=Object.fromEntries(Object.entries(NICE).map(([x,y])=>[y,x]));
 fs.readdirSync(path.join(dir,'p')).filter(f=>/\.html$/.test(f)&&f!=='index.html'&&!pslug.has(f.slice(0,-5))).forEach(f=>{
 const t=(fs.readFileSync(path.join(dir,'p',f),'utf8').match(/<title>(.+?) no meta VGC/)||[])[1];if(!t)return;
-const k=REV[t]||t;if(slug(k)!==f.slice(0,-5)){console.warn('pulei p/'+f+' (nome não bate: '+t+')');return}
+const k=[REV[t],t].find(x=>x&&slug(x)===f.slice(0,-5));if(!k){console.warn('pulei p/'+f+' (nome não bate: '+t+')');return}
 const r=pokePage(k,{gone:true});if(r)made.push(r)});
 // índice
 const live=made.filter(m=>!m.gone).sort((x,y)=>y.c-x.c||x.k.localeCompare(y.k)),gone=made.filter(m=>m.gone).sort((x,y)=>x.k.localeCompare(y.k));
