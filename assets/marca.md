@@ -44,8 +44,9 @@ Anton e Bungee ainda aparecem em alguns números e selos: sobra do Persona, em p
 
 ## Imagens de compartilhar
 
-- `og.png` (capa): `tools/og-capa.html`. As 13 das seções em `og/`: `tools/og-secao.html`. Gera com `python tools/make-og.py` (ou `--capa`).
-- Mudou a imagem? Suba o `?v=` no `index.html` e no `tools/build-share.js` e rode o `build-share.js`, senão o WhatsApp e o X mostram a antiga do cache.
+- `og.png` (capa): `tools/og-capa.html`, gera com `python tools/make-og.py --capa`.
+- As 13 das seções em `og/`: `python tools/og_secoes.py` (só Pillow, sem navegador). Visual arena de transmissão (15/12): logo das setas, Big Shoulders, etiqueta vermelha com o nome da página, fundo na cor da página com holofote e o Pokémon do cartão da capa em pé no chão da arena.
+- Mudou a imagem? Suba o `?v=` (capa: `index.html` e `tools/build-share.js`; seções: `OGV` no `tools/build-share.js`) e rode o `build-share.js`, senão o WhatsApp e o X mostram a antiga do cache.
 
 ## Voz
 
