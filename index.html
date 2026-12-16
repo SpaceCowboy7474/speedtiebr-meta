@@ -1443,6 +1443,37 @@ body.paged .parena{display:block;position:absolute;top:var(--at);left:50%;transf
  .parena .ps3{left:28%;top:22%;width:40px}.parena .ps4{left:72%;top:22%;width:40px}
 }
 :root[data-theme=light] .parena .ps::after{background:rgba(20,24,40,.25)}
+/* ===== Movimento de transmissão (15/12, Lucas pediu animação mais caprichada no Speed Tie): Pokémon entram em campo, letreiro de placar, cartões em cascata, barra da aba deslizando. 150-320 ms, nada começa invisível nem atrasa clique, a capa não anima ===== */
+@media(prefers-reduced-motion:no-preference){
+ /* troca de aba: a seção só clareia; quem se mexe são a arena e os cartões */
+ body.paged main>section.tabin{animation:m-claro var(--m-padrao) var(--m-sai)}
+ /* arena: os 4 Pokémon entram em campo (da frente pra trás) e a sombra no chão cresce junto */
+ body.paged main>section.tabin .parena .ps{animation:m-campo 320ms var(--m-entra) both}
+ body.paged main>section.tabin .parena .ps2{animation-delay:50ms}
+ body.paged main>section.tabin .parena .ps3{animation-delay:100ms}
+ body.paged main>section.tabin .parena .ps4{animation-delay:150ms}
+ body.paged main>section.tabin .parena .ps::after{animation:m-sombra 320ms var(--m-entra) both;animation-delay:inherit}
+ /* etiqueta da arena entra pela esquerda, como letreiro de transmissão */
+ body.paged main>section.tabin .parena>b{animation:m-placar var(--m-padrao) var(--m-entra) both}
+ /* cartões entram em cascata: até 8, 35 ms entre um e outro (a ordem vem do JS em --mi) */
+ body.paged main>section.tabin .mi{animation:m-sobe var(--m-lento) var(--m-entra) both;animation-delay:calc(var(--mi,0)*35ms + 60ms)}
+ /* abas de dentro (torneio, uso, filtros): a cor troca suave em vez de piscar */
+ .tab{transition:transform 120ms var(--m-sai),background-color var(--m-rapido) var(--m-sai),color var(--m-rapido) var(--m-sai),border-color var(--m-rapido) var(--m-sai)}
+ /* menu: os itens entram em cascata logo atrás do painel */
+ #msheet.on .mpanel>*{animation:m-sobe var(--m-padrao) var(--m-entra) both;animation-delay:calc(var(--mi,0)*16ms + 40ms)}
+ /* barra amarela da aba da página desliza até a aba escolhida */
+ body.paged .pgsecs.ind.ok .pgind{transition:translate 260ms var(--m-entra),width 260ms var(--m-entra)}
+}
+@keyframes m-claro{from{opacity:.6}}
+@keyframes m-campo{from{translate:0 18px;scale:.86;opacity:.5}}
+@keyframes m-sombra{from{scale:.5;opacity:.4}}
+@keyframes m-placar{from{translate:-18px 0;opacity:.5}}
+/* barra da aba: um elemento só (.pgind) que anda por baixo das abas; sem ele, fica o sublinhado de antes */
+body.paged .pgsecs.ind{position:relative}
+body.paged .pgsecs .pgind{position:absolute;left:0;bottom:4px;height:4px;width:0;background:#ffd23f;pointer-events:none}
+body.paged .pgsecs.ind a.on{box-shadow:none!important}
+:root[data-theme=light] body.paged .pgsecs .pgind{background:#c42d0a}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) body.paged .pgsecs .pgind{background:#c42d0a}}
 /* rodapé: navegação pelas seções */
 body footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 footer .ft{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
@@ -8107,6 +8138,8 @@ const GROUPS=[['Meta',[['resumo','Resumo','5 pontos e o que mudou'],['tiers','Ti
 ['Jogar',[['teamids','Times pra jogar','Team IDs e times pra copiar'],['testador','Testador','teste e complete seu time'],['velocidade','Calcular','velocidade e dano']]],
 ['M-D',[['md','O que chegou','Pokémon novos e o patch'],['fontes','Fontes','']]]];
 $('mpanel').innerHTML=`<div class="mh"><b>Speed Tie BR</b><button class="mx" type="button" id="mx" aria-label="Fechar menu">×</button></div><button class="qtog" type="button" id="qtoggle">Modo rápido: o meta em 2 minutos</button><button class="qtog thtog" type="button" id="thtog">Modo claro</button><h4>Meus salvos</h4><div class="msaved" id="msaved"></div>`+GROUPS.map(g=>`<h4><a class="pgl" href="?p=${(g[0]==='M-D'?'novidades':g[0].toLowerCase())}" data-p="${(g[0]==='M-D'?'novidades':g[0].toLowerCase())}">${g[0]} ›</a></h4>`+g[1].map(i=>`<a href="#${i[0]}">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</a>`).join('')).join('');
+/* menu (15/12): ordem dos itens pra cascata de entrada (no máximo 12 passos) */
+[...$('mpanel').children].forEach((c,i)=>c.style.setProperty('--mi',Math.min(i,12)));
 /* rodapé com navegação (Lucas 13/12): quem chega no fim da página tem pra onde ir */
 {const fn=$('fnav');if(fn){fn.innerHTML=GROUPS.map(g=>{const k=g[0]==='M-D'?'novidades':g[0].toLowerCase();return `<div class="fcol"><a class="fpg" href="?p=${k}" data-p="${k}">${esc(g[0])}</a>${g[1].map(i=>`<a href="?p=${k}#${i[0]}" data-go="${i[0]}">${esc(i[1])}</a>`).join('')}</div>`}).join('');
  fn.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();goTo(a.dataset.go)})}}
@@ -8223,8 +8256,13 @@ const PORDER=['meta','torneios','jogar','novidades'];
 function pgSecs(pg){return [...document.querySelectorAll('main>section[id]')].filter(x=>pageOf(x.id)===pg).map(x=>x.id)}
 var SECT=null;
 function secOf(id){if(!id)return null;const el=document.getElementById(id);const sc=el&&(el.matches('main>section[id]')?el:el.closest('main>section[id]'));return sc?sc.id:null}
-function markTabs(){document.querySelectorAll('#pgsecs a').forEach(a=>{const on=a.dataset.sec===SECT;a.classList.toggle('on',on);a.setAttribute('aria-selected',on);if(on){const bx=$('pgsecs');bx.scrollLeft=a.offsetLeft-bx.clientWidth/2+a.offsetWidth/2}})}
-function showSec(id){if(!PAGE)return;const L=pgSecs(PAGE);if(!L.includes(id))id=L[0];const mudou=SECT!==id;SECT=id;document.querySelectorAll('main>section[id]').forEach(x=>x.classList.toggle('tabhide',x.id!==id));if(mudou){const sx=document.getElementById(id);if(sx){sx.classList.remove('tabin');void sx.offsetWidth;sx.classList.add('tabin')}}markTabs();if(window.drawPgFoot)window.drawPgFoot()}
+function markTabs(){document.querySelectorAll('#pgsecs a').forEach(a=>{const on=a.dataset.sec===SECT;a.classList.toggle('on',on);a.setAttribute('aria-selected',on);if(on){const bx=$('pgsecs');bx.scrollTo({left:a.offsetLeft-bx.clientWidth/2+a.offsetWidth/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});placeInd()}
+/* barra da aba da página (15/12): anda até a aba escolhida; na primeira vez aparece no lugar, sem deslizar */
+function placeInd(){const bx=$('pgsecs');if(!bx||!PAGE)return;const a=bx.querySelector('a.on');let i=bx.querySelector('.pgind');if(!a){if(i)i.style.width='0';return}if(!i){bx.classList.remove('ok');i=document.createElement('i');i.className='pgind';i.setAttribute('aria-hidden','true');bx.appendChild(i);bx.classList.add('ind')}i.style.translate=a.offsetLeft+'px 0';i.style.width=a.offsetWidth+'px';if(!bx.classList.contains('ok'))requestAnimationFrame(()=>requestAnimationFrame(()=>bx.classList.add('ok')))}
+addEventListener('resize',()=>{const bx=$('pgsecs');if(bx)bx.classList.remove('ok');placeInd()});if(document.fonts)document.fonts.ready.then(()=>placeInd());
+/* cascata (15/12): marca os 8 primeiros cartões da aba com a ordem (--mi); o CSS só anima sem prefers-reduced-motion */
+function cascata(sx){sx.querySelectorAll('.mi').forEach(e=>e.classList.remove('mi'));const P=[];sx.querySelectorAll('.wrap>.grid>*,.wrap>.card,.subsec>.grid>*,.idc,.team,.mg').forEach(e=>{if(P.length<8&&!P.some(p=>p.contains(e)||e.contains(p)))P.push(e)});P.forEach((e,i)=>{e.style.setProperty('--mi',i);e.classList.add('mi')})}
+function showSec(id){if(!PAGE)return;const L=pgSecs(PAGE);if(!L.includes(id))id=L[0];const mudou=SECT!==id;SECT=id;document.querySelectorAll('main>section[id]').forEach(x=>x.classList.toggle('tabhide',x.id!==id));if(mudou){const sx=document.getElementById(id);if(sx){cascata(sx);sx.classList.remove('tabin');void sx.offsetWidth;sx.classList.add('tabin')}}markTabs();if(window.drawPgFoot)window.drawPgFoot()}
 const drawPgFoot=()=>{const ft=$('pgfoot');if(!PAGE){ft.hidden=true;return}
  const L=pgSecs(PAGE),k=L.indexOf(SECT),i=PORDER.indexOf(PAGE),pv=PORDER[i-1],nx=PORDER[i+1];const nm=id=>esc((SEC[id]||[id])[0]);
  const left=k>0?`<a href="#${L[k-1]}"><small>← Anterior</small><b>${nm(L[k-1])}</b></a>`:pv?`<a href="?p=${pv}" data-p="${pv}"><small>← Página anterior</small><b>${PAGES[pv]}</b></a>`:`<a href="./" id="pgfhome"><small>← Voltar pro</small><b>Início</b></a>`;
@@ -8242,7 +8280,7 @@ const drawAmz=()=>{const b=$('amz');if(!b)return;const on=!!AMZ_TAG&&(PAGE==='jo
 {const b=document.getElementById('pixcp');if(b)b.addEventListener('click',async()=>{const t=document.getElementById('pixcode').textContent;try{await navigator.clipboard.writeText(t);b.textContent='Código copiado'}catch(e){prompt('Copia o código Pix:',t)}setTimeout(()=>b.textContent='Copiar código Pix',2500)})}
 {const _d=window.drawPgFoot;window.drawPgFoot=()=>{_d();drawAmz()}}
 const drawPgExtras=()=>{const box=$('pgsecs');if(!PAGE){box.innerHTML='';drawPgFoot();drawAmz();return}
- const html=pgSecs(PAGE).map(id=>`<a href="#${id}" data-sec="${id}" role="tab">${esc((SEC[id]||[id])[0])}</a>`).join('');if(box.innerHTML!==html){box.innerHTML=html;box.setAttribute('role','tablist')}markTabs();drawPgFoot()};
+ const html=pgSecs(PAGE).map(id=>`<a href="#${id}" data-sec="${id}" role="tab">${esc((SEC[id]||[id])[0])}</a>`).join('');if(box.innerHTML.replace(/<i class="pgind"[^>]*><\/i>/,'')!==html){box.innerHTML=html;box.setAttribute('role','tablist')}markTabs();drawPgFoot()};
 {const _sp=setPage;window.setPageX=_sp}
 const ioPg=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting||PAGE)return;$('pgsecs').querySelectorAll('a').forEach(a=>{const on=a.dataset.sec===en.target.id;a.classList.toggle('on',on);if(on){const bx=$('pgsecs');bx.scrollLeft=a.offsetLeft-bx.clientWidth/2+a.offsetWidth/2}})})},{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('main>section[id]').forEach(x=>ioPg.observe(x));
