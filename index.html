@@ -1304,8 +1304,8 @@ body.paged main>section.th::before{top:10px;height:var(--ah);width:min(1000px,96
  --aline:color-mix(in srgb,var(--red) 70%,transparent);--afloor:color-mix(in srgb,var(--red) 26%,#0b0d12);
  background:
   radial-gradient(circle at 50% 50%,var(--aline) 0 7px,transparent 8px 13px,var(--aline) 14px 16px,transparent 17px 46px,var(--aline) 47px 49px,transparent 50px),
-  radial-gradient(ellipse 6.5% 12% at 34% 30%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),
-  radial-gradient(ellipse 6.5% 12% at 66% 30%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),
+  radial-gradient(ellipse 6.5% 12% at 40% 30%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),
+  radial-gradient(ellipse 6.5% 12% at 60% 30%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),
   radial-gradient(ellipse 6.5% 12% at 34% 70%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),
   radial-gradient(ellipse 6.5% 12% at 66% 70%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),
   linear-gradient(var(--aline),var(--aline)) 0 50%/calc(50% - 49px) 2px no-repeat,
@@ -1317,7 +1317,7 @@ body.paged main>section.th::before{top:10px;height:var(--ah);width:min(1000px,96
 body.paged main>section.th>.wrap>h2:first-of-type,body.paged main>section.th>.wrap>.kick+h2{margin-top:0}
 @media(max-width:760px){
  body.paged main>section.th{--ah:104px;padding-top:calc(var(--ah) + 26px)!important}
- body.paged main>section.th::before{background:radial-gradient(circle at 50% 50%,var(--aline) 0 6px,transparent 7px 11px,var(--aline) 12px 14px,transparent 15px 31px,var(--aline) 32px 34px,transparent 35px),radial-gradient(ellipse 7% 12% at 22% 30%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 78% 30%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 22% 70%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 78% 70%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),linear-gradient(var(--aline),var(--aline)) 0 50%/calc(50% - 34px) 2px no-repeat,linear-gradient(var(--aline),var(--aline)) 100% 50%/calc(50% - 34px) 2px no-repeat,radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--red) 40%,transparent),transparent 70%),var(--afloor)!important;width:112vw;border-radius:20px;transform:translateX(-50%) perspective(520px) rotateX(36deg)}
+ body.paged main>section.th::before{background:radial-gradient(circle at 50% 50%,var(--aline) 0 6px,transparent 7px 11px,var(--aline) 12px 14px,transparent 15px 31px,var(--aline) 32px 34px,transparent 35px),radial-gradient(ellipse 7% 12% at 36% 30%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 64% 30%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 22% 70%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),radial-gradient(ellipse 7% 12% at 78% 70%,transparent 0 84%,var(--aline) 86% 100%,transparent 101%),linear-gradient(var(--aline),var(--aline)) 0 50%/calc(50% - 34px) 2px no-repeat,linear-gradient(var(--aline),var(--aline)) 100% 50%/calc(50% - 34px) 2px no-repeat,radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--red) 40%,transparent),transparent 70%),var(--afloor)!important;width:112vw;border-radius:20px;transform:translateX(-50%) perspective(520px) rotateX(36deg)}
 }
 /* respiro entre título e conteúdo */
 body.paged .th h2{margin-bottom:18px}
@@ -1443,6 +1443,22 @@ body.paged .parena{display:block;position:absolute;top:var(--at);left:50%;transf
  .parena .ps3{left:28%;top:22%;width:40px}.parena .ps4{left:72%;top:22%;width:40px}
 }
 :root[data-theme=light] .parena .ps::after{background:rgba(20,24,40,.25)}
+/* ===== Consertos de design (Lucas 16/12): nada flutuando por cima do conteúdo, Pokémon com o pé no campo, um estilo só de imagem ===== */
+/* dica de boas-vindas: bloco normal da capa, embaixo dos cartões (não cobre cartão nem título) */
+.tour.inline{position:static;left:auto;right:auto;bottom:auto;transform:none;width:auto;max-width:560px;margin:18px 0 0;box-shadow:none;border:2px solid rgba(255,255,255,.22);border-radius:20px}
+:root[data-theme=light] .tour.inline{border-color:rgba(20,24,40,.2)}
+/* arena das internas: a sombra de cada Pokémon cai no centro do círculo do chão (posições calculadas pela inclinação do chão). Os de trás ficam entre os da frente, pra não sumirem atrás deles */
+.parena .ps{--sh:clamp(8px,1.1vw,14px);transform:translate(-50%,calc(var(--sh)/2 - 100%))}
+.parena .ps::after{height:var(--sh)}
+.parena .ps1{left:34.5%;top:77%}.parena .ps2{left:65.5%;top:77%}
+.parena .ps3{left:40.7%;top:48.7%}.parena .ps4{left:59.3%;top:48.7%}
+@media(max-width:760px){
+ .parena .ps{--sh:8px;transform:translate(-50%,calc(var(--sh)/2 - 100%))}
+ .parena .ps1{left:18.4%;top:76.5%}.parena .ps2{left:81.6%;top:76.5%}
+ .parena .ps3{left:34.9%;top:47.7%}.parena .ps4{left:65.1%;top:47.7%}
+}
+/* cartão de time: imagem HD igual à da arena (a HD ocupa mais o quadro que a de pixel, então entra menor) */
+.ob img.osp.hd{image-rendering:auto;width:calc(var(--s,60px)*1.02);height:calc(var(--s,60px)*1.02);margin:calc(var(--s,60px)*-.56) 0 0 calc(var(--s,60px)*-.51)}
 /* ===== Movimento de transmissão (15/12, Lucas pediu animação mais caprichada no Speed Tie): Pokémon entram em campo, letreiro de placar, cartões em cascata, barra da aba deslizando. 150-320 ms, nada começa invisível nem atrasa clique, a capa não anima ===== */
 @media(prefers-reduced-motion:no-preference){
  /* troca de aba: a seção só clareia; quem se mexe são a arena e os cartões */
@@ -7946,7 +7962,7 @@ const pcbg=$('pcbg'),pc=$('pc');let lastFocus=null,byKey=false;
 const SPR='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/';
 const sprBox=n=>{const e=dexOf(n);if(!e||!e[3])return orbOnly(n);return `<span class="sprw">${orbOnly(n)}<img class="spr" src="${SPR}${e[3]}.png" alt="${esc(nice(n))}" width="96" height="96" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">${e[4]?'<small>imagem da forma normal</small>':''}</span>`};
 const SPS='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
-const addSprites=root=>{if(!DEX)return;root.querySelectorAll('.ob[data-mon] .orb:not([data-sp])').forEach(o=>{o.dataset.sp='1';const nm=o.parentNode.dataset.mon,e=dexOf(nm);if(e&&e[0]&&TY[e[0][0]]){/* tipos de verdade do dex.json: o orb pode ter sido desenhado antes do dex carregar */const t=e[0],tip=nice(nm)+' · '+t.map(x=>TY[x][0]).join('/');o.style.setProperty('--a',TY[t[0]][1]);o.style.setProperty('--b',TY[t[1]||t[0]][1]);o.parentNode.title=tip;o.parentNode.setAttribute('aria-label',tip+', abrir cartão')}if(!e||!e[3])return;const ob=o.parentNode,i=new Image();i.className='osp';i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onload=()=>{ob.classList.add('sp');ob.style.setProperty('--s',getComputedStyle(o).getPropertyValue('--s')||(o.offsetWidth+'px'))};i.onerror=()=>i.remove();i.src=SPS+e[3]+'.png';o.after(i)})};
+const addSprites=root=>{if(!DEX)return;root.querySelectorAll('.ob[data-mon] .orb:not([data-sp])').forEach(o=>{o.dataset.sp='1';const nm=o.parentNode.dataset.mon,e=dexOf(nm);if(e&&e[0]&&TY[e[0][0]]){/* tipos de verdade do dex.json: o orb pode ter sido desenhado antes do dex carregar */const t=e[0],tip=nice(nm)+' · '+t.map(x=>TY[x][0]).join('/');o.style.setProperty('--a',TY[t[0]][1]);o.style.setProperty('--b',TY[t[1]||t[0]][1]);o.parentNode.title=tip;o.parentNode.setAttribute('aria-label',tip+', abrir cartão')}if(!e||!e[3])return;const ob=o.parentNode,i=new Image();i.className='osp';i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onload=()=>{ob.classList.add('sp');ob.style.setProperty('--s',getComputedStyle(o).getPropertyValue('--s')||(o.offsetWidth+'px'))};i.onerror=()=>i.remove();/* cartão de time usa a mesma imagem HD da arena (Lucas 16/12); o resto segue leve */const hd=!!o.closest('.six');if(hd){i.classList.add('hd');i.decoding='async'}i.src=(hd?SPR:SPS)+e[3]+'.png';o.after(i)})};
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;addSprites(document)})}).observe(document.body,{childList:true,subtree:true})}
 const openCard=n=>{const b=base(n),t=types(n),mega=/^Mega /.test(n);
 const m={};Object.keys(TY).forEach(a=>{m[a]=t.reduce((x,d)=>x*((CH[a][d]??1)),1)});
@@ -8310,7 +8326,7 @@ if(NEWS.has(id)){NEWS.delete(id);saveSig();setTimeout(paintDots,1500)}})},{rootM
 document.querySelectorAll('main section[id]').forEach(x=>io2.observe(x));
 let svT=0;window.addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem('stbr_pos',JSON.stringify({d:DATA.date,id:curSec,y:scrollY}))}catch(e){}},600)},{passive:true});
 const toast=(html,ms)=>{const t=$('toast');t.innerHTML=html;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,ms||9000);return t};
-try{const ps=JSON.parse(localStorage.getItem('stbr_pos')||'null');if(ps&&!location.hash&&ps.y>1200&&SEC[ps.id]&&ps.d===DATA.date&&$('newbar').hidden){const t=toast(`<span>Continuar em ${esc(SEC[ps.id][0])}?</span><button type="button" class="go2">Continuar</button><button type="button" class="tx" aria-label="Fechar">×</button>`);t.querySelector('.go2').onclick=()=>{t.hidden=true;goTo(ps.id)};t.querySelector('.tx').onclick=()=>t.hidden=true}}catch(e){}
+try{const ps=JSON.parse(localStorage.getItem('stbr_pos')||'null');const pgNow=new URLSearchParams(location.search).get('p');if(ps&&!location.hash&&ps.y>1200&&SEC[ps.id]&&ps.d===DATA.date&&$('newbar').hidden&&(!pgNow||pageOf(ps.id)===pgNow)){const t=toast(`<span>Continuar em ${esc(SEC[ps.id][0])}?</span><button type="button" class="go2">Continuar</button><button type="button" class="tx" aria-label="Fechar">×</button>`);t.querySelector('.go2').onclick=()=>{t.hidden=true;goTo(ps.id)};t.querySelector('.tx').onclick=()=>t.hidden=true}}catch(e){}
 /* arrastar pro lado troca de torneio */
 {let x0=null,y0=0;const box=$('teams');box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 box.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;const n=ev+(dx<0?1:-1);const b=$('etabs').querySelector(`[data-i="${n}"]`);if(b){b.click();$('evhead').scrollIntoView({block:'center'})}},{passive:true});}
@@ -8492,7 +8508,7 @@ st.querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',e=>{e.stop
 let seen=false;try{seen=!!localStorage.getItem('stbr_tour')}catch(e){}
 if(!seen&&!location.hash&&!/[?&]p=/.test(location.search)){let i=0;const t=$('tour');const draw=()=>{t.innerHTML=`<b>${T[i][0]}</b><p>${T[i][1]}</p><div class="tr"><span class="dots">${T.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span><span><button type="button" class="sk">Pular</button><button type="button" class="nx">${i<T.length-1?'Próxima':'Bora'}</button></span></div>`;
 t.querySelector('.sk').onclick=end;t.querySelector('.nx').onclick=()=>{if(i<T.length-1){i++;draw()}else{end();gc('tour-completo','Tour completo')}}};
-const end=()=>{t.hidden=true;try{localStorage.setItem('stbr_tour','1')}catch(e){}};setTimeout(()=>{draw();t.hidden=false},1500)}}
+const end=()=>{t.hidden=true;try{localStorage.setItem('stbr_tour','1')}catch(e){}};/* Lucas 16/12: dica fica no fluxo da capa, embaixo dos cartões, em vez de flutuar por cima */const g=$('hubg');if(g){g.after(t);t.classList.add('inline');t.setAttribute('role','region')}draw();t.hidden=false}}
 
 /* ===== modo claro e escuro ===== */
 const ICO_SOL='<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',ICO_LUA='<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 19A10 10 0 1 1 13 7a8 8 0 0 0 12 12z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
