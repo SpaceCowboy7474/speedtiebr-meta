@@ -31,7 +31,8 @@ const SPR='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/poke
 const reg=DATA.reg||'';
 const [dd,mm,yy]=DATA.date.split('/').map(Number);
 const iso=`${yy}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
-const all=DATA.events.flatMap(e=>e.teams);
+// torneio com extra:true sai na página de torneios, mas fica fora da conta da tier list e das páginas de Pokémon
+const EVS=DATA.events.filter(e=>!e.extra),all=EVS.flatMap(e=>e.teams);
 const cnt={};all.forEach(t=>t[4].forEach(m=>{const k=base(m);cnt[k]=(cnt[k]||0)+1}));
 const PAIR={};all.forEach(t=>{const bs=[...new Set(t[4].map(base))];bs.forEach(x=>{PAIR[x]=PAIR[x]||{};bs.forEach(y=>{if(x!==y)PAIR[x][y]=(PAIR[x][y]||0)+1})})});
 const rel=file=>path.relative(dir,file).split(path.sep).join('/');
@@ -143,13 +144,13 @@ B+=`<div class="form"><h3>${esc(nice(f))}${fc[f]&&forms.length>1?` <small style=
 B+=`</div>`;
 if(c){
 // torneios
-const per=DATA.events.map(e=>{const ts=e.teams.filter(t=>t[4].some(m=>base(m)===k));return ts.length?`<li><a href="${esc(srcOf(e))}" target="_blank" rel="noopener">${esc(e.name)}</a> (${esc(e.meta[0])}): ${ts.map(t=>`${esc(t[1])} (${ord(t[0])})`).join(', ')}</li>`:''}).filter(Boolean);
+const per=EVS.map(e=>{const ts=e.teams.filter(t=>t[4].some(m=>base(m)===k));return ts.length?`<li><a href="${esc(srcOf(e))}" target="_blank" rel="noopener">${esc(e.name)}</a> (${esc(e.meta[0])}): ${ts.map(t=>`${esc(t[1])} (${ord(t[0])})`).join(', ')}</li>`:''}).filter(Boolean);
 B+=`<h2>Em quais torneios</h2><ul>${per.join('')}</ul>`;
 // parceiros
 const pr=Object.entries(PAIR[k]||{}).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0])).slice(0,8);
 if(pr.length)B+=`<h2>Parceiros mais comuns</h2><p style="margin:0 0 6px;color:#c9c9d3;font-size:15px">Quantos dos ${c} times dele também levam esse Pokémon.</p><ul>${pr.map(([m,v])=>`<li><a href="${slug(m)}.html">${esc(nice(m))}</a>: ${v} de ${c}</li>`).join('')}</ul>`;
 // sets
-const sets=[];DATA.events.forEach(e=>e.teams.forEach((t,ti)=>{const i=t[4].findIndex(m=>base(m)===k);if(i<0)return;const S=(DATA.sets[e.id]||[])[ti];if(!S)return;
+const sets=[];EVS.forEach(e=>e.teams.forEach((t,ti)=>{const i=t[4].findIndex(m=>base(m)===k);if(i<0)return;const S=(DATA.sets[e.id]||[])[ti];if(!S)return;
 let x=S.find(z=>key(FORM(z[0]))===key(FORM(base(t[4][i]))));if(!x)x=S[i];if(!x)return;sets.push({e,t,x,mon:t[4][i]})}));
 if(sets.length)B+=`<h2>Sets dos times de top 8</h2><div class="sets">${sets.map(({e,t,x,mon})=>`<div class="set"><h3>${ord(t[0])} · ${esc(t[1])} <small>· ${esc(e.name)}</small></h3><p><b>${esc(nice(mon))}</b>${x[1]?` @ ${esc(x[1])}`:''}</p><p>Habilidade: ${esc(x[2]||'?')} · Natureza: ${esc(x[3]||'?')}</p><p>Golpes: ${(x[4]||[]).map(esc).join(', ')}</p><small>Time: ${t[4].map(m=>base(m)===k?esc(nice(m)):`<a href="${slug(m)}.html">${esc(nice(m))}</a>`).join(', ')} · <a href="${esc(srcOf(e))}" target="_blank" rel="noopener">fonte</a></small></div>`).join('')}</div>`;
 }
