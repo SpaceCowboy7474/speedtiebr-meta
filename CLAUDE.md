@@ -47,6 +47,7 @@ Responda e escreva sempre em **português do Brasil**. O Lucas tem TDAH: respost
 - **Fatos exatos.** Número, colocação, Team ID e set só entram com fonte. Dado separado de análise; opinião vai marcada como "análise minha".
 - **Voz do Lucas:** frases curtas, português falado do Nordeste ("tá", "tão", "pra", "bora", "massa", "galera", "fica ligado"), imperativo informal. Sem emoji, sem palavrão, sem abreviação de chat. Use sempre a palavra "arquétipo".
 - **Team IDs (`ids.mdplay`):**
+  - Ordem: do mais novo pro mais antigo (pedido do Lucas, 18/12). Vale também pros torneios em `events` e pra `champions`.
   - `pro: true` só com Team ID conferido na **fonte original**: descrição do vídeo do jogador ou do canal (WolfeyVGC, James Baek, TheBattleRoom, CybertronVGC), post do jogador no X, ou Victory Road.
   - `u` é o link direto do post ou vídeo, nunca só o perfil nem um agregador.
   - Time de outra pessoa leva `src: [["Post do Fulano no X", "https://x.com/.../status/..."]]`.
