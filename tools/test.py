@@ -38,6 +38,7 @@ def chrome():
     return None
 
 def main():
+    socketserver.TCPServer.allow_reuse_address = True  # rodar duas vezes seguidas não trava na porta
     srv = socketserver.TCPServer(('127.0.0.1', PORT), partial(Quiet, directory=ROOT))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{PORT}/'

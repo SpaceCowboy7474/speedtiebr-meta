@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Respostas do init dadas pelo Lucas no chat em 12/12/2026 (sem rodada extra de perguntas, a pedido dele). O resto vem do repositório (`CLAUDE.md`, `MUSE.md`).
+Respostas do init dadas pelo Lucas no chat em 12/12/2026 (sem rodada extra de perguntas, a pedido dele). O resto vem do repositório (`CLAUDE.md`).
 
 ## Platform
 
@@ -24,7 +24,7 @@ Meta em português, falado do jeito do Lucas, com dado de torneio conferido na f
 
 - Leitura rápida no celular entre partidas; copiar time e Team ID direto pro jogo.
 - Links de Pokémon vão pro Serebii; times vindos do X ou do YouTube levam o link do post ou vídeo original.
-- Atualização semanal: tarefa agendada no claude.ai (segunda 19h33) abre PR `claude/meta-AAAA-MM-DD`; o Muse revisa, o Lucas aprova.
+- Atualização semanal: tarefa agendada no claude.ai (sábado 19h33) abre PR `claude/meta-AAAA-MM-DD`; o `revisor-pr` confere, o Lucas aprova.
 
 ## Capabilities and Constraints
 
